@@ -21,8 +21,7 @@ public:
         this->mPtr = p;
         if (p) p->AddRef();
     }
-    cSndRef(const cSndRef& o) {
-        this->mPtr = o.mPtr;
+    cSndRef(const cSndRef& o) : cRZAutoRefCount<T>(o) {
         if (this->mPtr) this->mPtr->AddRef();
     }
     cSndRef& operator=(const cSndRef& o) {
@@ -86,23 +85,30 @@ public:
     cIGZResourceManager* mPtr;
 };
 
-class cSndMutex {  // guess
+class cRZCriticalSection {
 public:
+    cRZCriticalSection();
     virtual void Mutex00();
     virtual void Lock();
     virtual void Unlock();
+    virtual void Mutex03();
+    virtual void Mutex04();
+    virtual void Mutex05();
+    virtual ~cRZCriticalSection();
+
+    void* mUnknown04;
 };
 
 class cSndLock {  // guess
 public:
-    cSndLock(cSndMutex* mutex) : mMutex(mutex), mbLocked(false) {
+    cSndLock(cRZCriticalSection* mutex) : mMutex(mutex), mbLocked(false) {
         mMutex->Lock();
         mbLocked = true;
     }
     ~cSndLock() {
         if (mbLocked) mMutex->Unlock();
     }
-    cSndMutex* mMutex;
+    cRZCriticalSection* mMutex;
     bool mbLocked;
 };
 
@@ -118,14 +124,27 @@ public:
     virtual bool OnTick(uint32 unknown);
 };
 
+class cGZSndSegmentDataSourceCreator : public cIGZSndDataSourceCreator {  // guess
+public:
+    cGZSndSegmentDataSourceCreator();
+    virtual bool CreateSndDataSource(uint32 a, uint32 b, uint32 c, cIGZVariant* v, uint32 riid, void** out);  // guess
+
+    uint32 mUnknown04 = 0;                              // 0x4
+    cRZAutoRefCount<cIGZResourceManager> mResourceManager;  // 0x8
+    std::list<cRZAutoRefCount<cIGZSystemService> > mList;   // 0xc
+};
+
 class cRZUnknownMT : public cIGZUnknown {
 public:
+    virtual ~cRZUnknownMT();
     uint32 RefCount();
     uint32 mUnknown04[5];
 };
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
+    cRZSystemService(uint32 unknownA, uint32 unknownB);
+    virtual ~cRZSystemService();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -175,6 +194,7 @@ inline uint64 MakeSndKey(uint32 instance, uint32 group) {  // guess
 class cGZSndMgr : public cRZSystemService, public cIGZSndMgr, public cIGZSndUpdateTarget {
 public:
     cGZSndMgr();
+    virtual ~cGZSndMgr();
     virtual bool QueryInterface(uint32 riid, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -216,29 +236,44 @@ public:
     typedef std::map<uint32, cSndRef<cIGZSndDataSourceCreator> > SourceCreatorMap;
     typedef std::map<uint64, cSndRef<cIGZSndDataSource> > SourceMap;
 
-    bool mInitialized;                          // 0x24
+    bool mInitialized = false;                  // 0x24
     cRZAutoRefCount<cTSSound> mSound;           // 0x28
     cRZAutoRefCount<cIGZResourceManager> mResourceManager;  // 0x2c
-    long mVolume;                               // 0x30
+    long mVolume = 0x400;                       // 0x30
     SndMap mSnds;                               // 0x34
-    long mSndsBusy;                             // 0x54
+    long mSndsBusy = 0;                         // 0x54
     SystemSndMap mSystemSnds;                   // 0x58
-    cSndMutex* mMutex;                          // 0x78
+    cRZCriticalSection* mMutex = 0;             // 0x78
     CreatorList mCreators;                      // 0x7c
-    long mCreatorsBusy;                         // 0x84
+    long mCreatorsBusy = 0;                     // 0x84
     SndList mAutoPlay;                          // 0x88
-    long mAutoPlayBusy;                         // 0x90
+    long mAutoPlayBusy = 0;                     // 0x90
     SourceCreatorMap mSourceCreators;           // 0x94
-    long mSourceCreatorsBusy;                   // 0x9c
+    long mSourceCreatorsBusy = 0;               // 0x9c
     SourceMap mSources;                         // 0xa0
-    long mSourcesBusy;                          // 0xa8
+    long mSourcesBusy = 0;                      // 0xa8
     std::map<uint32, void*> mUnknownMap;       // 0xac
-    uint32 mDefault2DClassId;                   // 0xb4
-    uint32 mDefault3DClassId;                   // 0xb8
+    uint32 mDefault2DClassId = 0;               // 0xb4
+    uint32 mDefault3DClassId = 0;               // 0xb8
 };
 
-// guess: stands in for the constructor, so the vtables are emitted here
-cGZSndMgr::cGZSndMgr() {}
+template std::pair<const uint64, cSndRef<cIGZSnd> >::pair(std::pair<const uint64, cSndRef<cIGZSnd> >&&);
+
+cGZSndSegmentDataSourceCreator::cGZSndSegmentDataSourceCreator() {
+    cResourceManagerPtr resourceManager;
+    mResourceManager = resourceManager;
+}
+
+cGZSndMgr::cGZSndMgr()
+    : cRZSystemService(0x1af85bfb, 0x7a11e) {
+    mMutex = new cRZCriticalSection();
+}
+
+cGZSndMgr::~cGZSndMgr() {
+    Shutdown();
+    delete mMutex;
+    mMutex = 0;
+}
 
 bool cGZSndMgr::QueryInterface(uint32 riid, void** out) {
     if (riid == 0x3af85bb7) {
@@ -268,7 +303,7 @@ bool cGZSndMgr::Init() {
 }
 
 bool cGZSndMgr::Shutdown() {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     ++mAutoPlayBusy;
     mAutoPlay.clear();
@@ -299,7 +334,7 @@ bool cGZSndMgr::GetResource(const cGZPersistResourceKey& key, uint32 riid, void*
 }
 
 uint32 cGZSndMgr::SystemSndID(long key) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     SystemSndMap::iterator it = mSystemSnds.find(key);
     uint32 result;
@@ -312,7 +347,7 @@ uint32 cGZSndMgr::SystemSndID(long key) {
 }
 
 void cGZSndMgr::SetSystemSndID(long key, uint32 instance, uint32 group) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     SystemSndMap::iterator it = mSystemSnds.find(key);
     if (it != mSystemSnds.end()) mSystemSnds.erase(it);
@@ -341,7 +376,7 @@ bool cGZSndMgr::GetDefaultSndDataSourcePlayer3DClassId(uint32& classId) {
 }
 
 void cGZSndMgr::RegisterSnd(cIGZSnd* snd, uint32 instance, uint32 group) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     if (mSnds.find(MakeSndKey(instance, group)) == mSnds.end())
         mSnds.insert(SndMap::value_type(MakeSndKey(instance, group), snd));
@@ -349,7 +384,7 @@ void cGZSndMgr::RegisterSnd(cIGZSnd* snd, uint32 instance, uint32 group) {
 }
 
 void cGZSndMgr::UnregisterSnd(uint32 instance, uint32 group) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     SndMap::iterator it = mSnds.find(MakeSndKey(instance, group));
     if (it != mSnds.end()) mSnds.erase(it);
@@ -357,7 +392,7 @@ void cGZSndMgr::UnregisterSnd(uint32 instance, uint32 group) {
 }
 
 void cGZSndMgr::UnregisterSnd(cIGZSnd* snd) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     ++mSndsBusy;
     for (SndMap::iterator it = mSnds.begin(), end = mSnds.end(); it != end; ++it) {
@@ -376,7 +411,7 @@ bool cGZSndMgr::RegisterSndCreator(cIGZSoundCreator* creator) {
     cSndRef<cIGZSoundCreator> ref;
     if (creator->QueryInterface(0x3af9866f, (void**)&ref.mPtr)) {
         RemoveSndCreator(creator);
-        cSndMutex* mutex = mMutex;
+        cRZCriticalSection* mutex = mMutex;
         mutex->Lock();
         ++mCreatorsBusy;
         mCreators.push_front(creator);
@@ -389,7 +424,7 @@ bool cGZSndMgr::RegisterSndCreator(cIGZSoundCreator* creator) {
 
 bool cGZSndMgr::RemoveSndCreator(cIGZSoundCreator* creator) {
     bool result = false;
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     ++mCreatorsBusy;
     for (CreatorList::iterator it = mCreators.begin(), end = mCreators.end(); it != end; ++it) {
@@ -437,7 +472,7 @@ bool cGZSndMgr::SndAutoPlay(uint32 instance, uint32 group) {
 
 bool cGZSndMgr::SndAutoPlay(uint32 instance, uint32 group, long volume) {
     cIGZSnd* snd = 0;
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     ++mSndsBusy;
     SndMap::iterator it = mSnds.find(MakeSndKey(instance, group));
@@ -460,7 +495,7 @@ bool cGZSndMgr::SystemSndAutoPlay(uint32 id, uint32 unknown) {
 }
 
 bool cGZSndMgr::SystemSndAutoPlay(uint32 id, uint32 unknown, long volume) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     SystemSndMap::iterator it = mSystemSnds.find(id);
     uint64 value;
@@ -501,7 +536,7 @@ bool cGZSndMgr::RegisterSndDataSourceCreator(cIGZSndDataSourceCreator* creator, 
         if (creator->QueryInterface(0x9b75709e, (void**)&check)) {
         check->Release();
         RemoveSndDataSourceCreator(id);
-        cSndMutex* mutex = mMutex;
+        cRZCriticalSection* mutex = mMutex;
         mutex->Lock();
         ++mSourceCreatorsBusy;
         mSourceCreators[id] = cSndRef<cIGZSndDataSourceCreator>(creator);
@@ -515,7 +550,7 @@ bool cGZSndMgr::RegisterSndDataSourceCreator(cIGZSndDataSourceCreator* creator, 
 
 bool cGZSndMgr::RemoveSndDataSourceCreator(uint32 id) {
     bool result = false;
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     ++mSourceCreatorsBusy;
     SourceCreatorMap::iterator it = mSourceCreators.find(id);
@@ -530,7 +565,7 @@ bool cGZSndMgr::RemoveSndDataSourceCreator(uint32 id) {
 
 bool cGZSndMgr::RemoveSndDataSourceCreator(cIGZSndDataSourceCreator* creator) {
     bool result = false;
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     ++mSourceCreatorsBusy;
     for (SourceCreatorMap::iterator it = mSourceCreators.begin(), end = mSourceCreators.end(); it != end; ++it) {
@@ -546,7 +581,7 @@ bool cGZSndMgr::RemoveSndDataSourceCreator(cIGZSndDataSourceCreator* creator) {
 }
 
 bool cGZSndMgr::GetSndDataSourceCreator(uint32 id, uint32 riid, void** out) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     ++mSourceCreatorsBusy;
     SourceCreatorMap::iterator it = mSourceCreators.find(id);
@@ -561,7 +596,7 @@ bool cGZSndMgr::GetSndDataSourceCreator(uint32 id, uint32 riid, void** out) {
 }
 
 void cGZSndMgr::RegisterSndDataSource(cIGZSndDataSource* source, uint32 instance, uint32 group) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     uint64 key = MakeSndKey(instance, group);
     if (mSources.find(key) == mSources.end())
@@ -570,7 +605,7 @@ void cGZSndMgr::RegisterSndDataSource(cIGZSndDataSource* source, uint32 instance
 }
 
 void cGZSndMgr::UnregisterSndDataSource(uint32 instance, uint32 group) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     SourceMap::iterator it = mSources.find(MakeSndKey(instance, group));
     if (it != mSources.end()) mSources.erase(it);
@@ -578,7 +613,7 @@ void cGZSndMgr::UnregisterSndDataSource(uint32 instance, uint32 group) {
 }
 
 void cGZSndMgr::UnregisterSndDataSource(cIGZSndDataSource* source) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     ++mSourcesBusy;
     for (SourceMap::iterator it = mSources.begin(), end = mSources.end(); it != end; ++it) {
@@ -592,7 +627,7 @@ void cGZSndMgr::UnregisterSndDataSource(cIGZSndDataSource* source) {
 }
 
 void cGZSndMgr::DoUpdate(uint32 unknown) {
-    cSndMutex* mutex = mMutex;
+    cRZCriticalSection* mutex = mMutex;
     mutex->Lock();
     if (!mAutoPlay.empty() && !mAutoPlay.front()->IsPlaying())
         mAutoPlay.pop_front();
