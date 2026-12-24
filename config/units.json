@@ -7023,6 +7023,7 @@
    "_get_compTM": "a0c8d730",
    "_luaV_concat": "a0c8d7b0",
    "_luaV_equalval": "a0c8da90",
+   "_luaV_execute": "a0c8db60",
    "_luaV_getnotable": "a0c8f1b0",
    "_luaV_gettable": "a0c8f210",
    "_luaV_index": "a0c8f280",
@@ -7037,6 +7038,7 @@
    "third_party/lua-5.0/src"
   ],
   "locals": {
+   "_Arith": "a0c8d3d0",
    "_callTMres": "a0c8d5b0",
    "_call_binTM": "a0c8d630",
    "_call_orderTM": "a0c8d6b0",
