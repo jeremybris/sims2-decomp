@@ -1,4 +1,5 @@
 #include <string>
+#include <unordered_map>
 #include "cRZAutoRefCount.h"
 
 class cITSObjectSelector;
@@ -42,7 +43,7 @@ public:
     virtual void Unknown07();
     virtual bool Unknown08Test();  // guess
     virtual bool Unknown09Test();  // guess
-    virtual void Unknown10();
+    virtual short Unknown10(int index, int flag);  // guess
     virtual void Unknown11();
     virtual void Unknown12();
     virtual void Unknown13();
@@ -75,6 +76,14 @@ public:
     virtual void Unknown07();
     virtual void Unknown08();
     virtual int GetCount();  // guess
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
 };
 
 class cITSResourceList : public cIGZUnknown {
@@ -305,6 +314,9 @@ ITSNeighborhoodSystem* GetNeighborhoodSystem();  // guess
 template <class T>
 class tSelectorPtr {  // guess
 public:
+    ~tSelectorPtr() {
+        if (mPtr) mPtr->Release();
+    }
     tSelectorPtr& operator=(T* other) {
         if (other != mPtr) {
             T* old = mPtr;
@@ -317,6 +329,14 @@ public:
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
     T* mPtr;
+};
+
+struct cGZPersistResourceKey;
+
+class cTSUnknownMap {  // guess
+public:
+    void Clear();  // guess
+    char mData[0x20];  // guess
 };
 
 class cITSObjectSelector : public cIGZUnknown {
@@ -333,7 +353,7 @@ public:
     virtual void IncrementUsageCount();  // guess
     virtual bool Writable();  // guess
     virtual int GetGUID();  // guess
-    virtual void Unknown15();
+    virtual int Unknown15(cITSObjectDefinition* definition);  // guess
     virtual void GetStateObject(cITSStateObject** out, uint32 instance);  // guess
     virtual void Unknown17();
     virtual cITSResourceFile* GetFile();  // guess
@@ -351,7 +371,7 @@ public:
     virtual bool HasCatalogResource();  // guess
     virtual void SetCatalogResource(cIGZUnknown* resource);  // guess
     virtual int GetSemiGlobal();  // guess
-    virtual void Unknown33();
+    virtual int Unknown33(int* out);  // guess
     virtual int GetUnknownCC();  // guess
     virtual int GetUnknown07();  // guess
     virtual bool HasInteractions();  // guess
@@ -359,11 +379,11 @@ public:
     virtual bool IsPersonType();  // guess
     virtual bool Unknown39Test();  // guess
     virtual int GetMainTreeVersion();  // guess
-    virtual void Unknown41();
+    virtual void Unknown41(int value);  // guess
     virtual int GetInitTreeVersion();  // guess
     virtual void Unknown43();
     virtual bool GetNeedsReset();  // guess
-    virtual void Unknown45();
+    virtual short Unknown45();  // guess
     virtual int GetEntryFirst();  // guess
     virtual int GetEntrySecond();  // guess
     virtual bool Query48(void* arg);  // guess
@@ -373,15 +393,15 @@ public:
     virtual bool GetNames(cIGZString** out);  // guess
     virtual bool GetNameString(cIGZString& out);  // guess
     virtual cITSObjectExtension* GetExtension();  // guess
-    virtual void Unknown55();
-    virtual void Unknown56();
-    virtual void Unknown57();
+    virtual void Unknown55(cIGZUnknown* value);  // guess
+    virtual int Unknown56(int index);  // guess
+    virtual short Unknown57();  // guess
     virtual void SetUnknown76(short value);  // guess
     virtual void SetNeedsReset(bool value);  // guess
-    virtual void Unknown60();
-    virtual void Unknown61();
-    virtual void Unknown62();
-    virtual void Unknown63();
+    virtual int Unknown60();  // guess
+    virtual int Unknown61();  // guess
+    virtual void Unknown62(bool value);  // guess
+    virtual bool Unknown63();  // guess
     virtual void Unknown64();
     virtual bool IsMultiTileSubObject();  // guess
     virtual uint32 GetGroupId();  // guess
@@ -389,7 +409,7 @@ public:
     virtual void Unknown68();
     virtual void Unknown69();
     virtual void Unknown70();
-    virtual void Unknown71();
+    virtual void Unknown71(const cGZPersistResourceKey& key, cIGZUnknown* value);  // guess
     virtual void Unknown72();
     virtual void Unknown73();
     virtual void Unknown74();
@@ -399,7 +419,12 @@ public:
     virtual ~cITSObjectSelector() {}
 };
 
-struct cGZPersistResourceKey;
+struct cGZPersistResourceKey {
+    uint32 mType;
+    uint32 mGroup;
+    uint32 mInstance;
+};
+
 
 class cIGZPersistResource : public cIGZUnknown {
 public:
@@ -428,6 +453,7 @@ public:
     virtual void IncrementUsageCount();  // guess
     virtual bool Writable();  // guess
     virtual int GetGUID();  // guess
+    virtual int Unknown15(cITSObjectDefinition* definition);  // guess
     virtual void GetStateObject(cITSStateObject** out, uint32 instance);  // guess
     virtual void SetBehavior(cIGZUnknown* behavior);  // guess
     virtual void GetCatalogName(cIGZString& out);  // guess
@@ -438,6 +464,7 @@ public:
     virtual bool HasCatalogResource();  // guess
     virtual void SetCatalogResource(cIGZUnknown* resource);  // guess
     virtual int GetSemiGlobal();  // guess
+    virtual int Unknown33(int* out);  // guess
     virtual int GetUnknownCC();  // guess
     virtual int GetUnknown07();  // guess
     virtual bool HasInteractions();  // guess
@@ -445,8 +472,10 @@ public:
     virtual bool IsPersonType();  // guess
     virtual bool Unknown39Test();  // guess
     virtual int GetMainTreeVersion();  // guess
+    virtual void Unknown41(int value);  // guess
     virtual int GetInitTreeVersion();  // guess
     virtual bool GetNeedsReset();  // guess
+    virtual short Unknown45();  // guess
     virtual int GetEntryFirst();  // guess
     virtual int GetEntrySecond();  // guess
     virtual bool Query48(void* arg);  // guess
@@ -455,29 +484,47 @@ public:
     virtual bool Query51(void* arg);  // guess
     virtual bool GetNames(cIGZString** out);  // guess
     virtual bool GetNameString(cIGZString& out);  // guess
+    virtual void Unknown55(cIGZUnknown* value);  // guess
+    virtual int Unknown56(int index);  // guess
+    virtual short Unknown57();  // guess
     virtual void SetUnknown76(short value);  // guess
     virtual void SetNeedsReset(bool value);  // guess
+    virtual int Unknown60();  // guess
+    virtual int Unknown61();  // guess
+    virtual void Unknown62(bool value);  // guess
+    virtual bool Unknown63();  // guess
+    virtual void Unknown71(const cGZPersistResourceKey& key, cIGZUnknown* value);  // guess
+    virtual void Unknown74();  // guess
 
     virtual ~cTSObjectSelector();
 
     uint32 mRefCount;          // guess
     cITSObjectFile* mFile;     // guess
-    uint32 mUnknown10[4];
+    tSelectorPtr<cIGZUnknown> mUnknown10;  // guess
+    uint32 mUnknown14;         // guess
+    uint32 mUnknown18;         // guess
+    uint32 mUnknown1C;         // guess
     cRZString mName;           // guess
     cRZString mCatalogName;    // guess
     tSelectorPtr<cITSObjectDefinition> mDefinition;
     tSelectorPtr<cIGZUnknown> mCatalogResource;  // guess
     cITSObjectSelector* mMasterSelector;        // guess
     tSelectorPtr<cIGZUnknown> mBehavior;         // guess
-    uint32 mUnknown70;
-    uint16 mUnknown74;
+    int mUnknown70;            // guess
+    unsigned char mUnknown74;  // guess
+    unsigned char mPad75;      // guess
     short mUnknown76;
     int mMainTreeVersion;      // guess
     int mInitTreeVersion;      // guess
-    uint32 mUnknown80;
+    tSelectorPtr<cIGZUnknown> mUnknown80;  // guess
     uint32 mFlags;             // guess
     uint32 mUnknown88[3];
     int mSaveType;             // guess
+    uint32 mUnknown98;         // guess
+    uint32 mUnknown9C;         // guess
+    uint32 mUnknownA0;         // guess
+    uint32 mUnknownA4;         // guess
+    cTSUnknownMap mUnknownA8;  // guess
 };
 
 bool cTSObjectSelector::QueryInterface(uint32 id, void** out) {
@@ -552,6 +599,50 @@ void cTSObjectSelector::GetStateObject(cITSStateObject** out, uint32 instance) {
 }
 
 void cTSObjectSelector::SetBehavior(cIGZUnknown* behavior) { mBehavior = behavior; }
+
+int cTSObjectSelector::Unknown33(int* out) {
+    if (!mDefinition) return -1;
+    short a = mDefinition->Get(0x45);
+    short b = mDefinition->Get(0x4a);
+    *out = 0x91;
+    switch (a) {
+    case 1:
+        if (b > 0x100) {
+            if (b == 0x200) {
+                *out = 0xc8;
+                return 6;
+            }
+            return -1;
+        }
+        if (b == 0x100) {
+            *out = 0xc8;
+            return 5;
+        }
+        if (b == 8) return 7;
+        return b == 0x20 ? 0xa : -1;
+    case 8:
+        switch (b) {
+        case 1:
+            return 0xb;
+        case 2:
+        case 4:
+            if (mDefinition->Get(0x4b) == 0x93) return 0x22;
+            return 0xc;
+        case 8:
+            return 0xd;
+        case 0x10:
+            *out = 0xc8;
+            return 7;
+        case 0x100:
+            *out = 0xc8;
+            return 8;
+        default:
+            return -1;
+        }
+    default:
+        return -1;
+    }
+}
 
 void cTSObjectSelector::GetCatalogName(cIGZString& out) {
     if (mCatalogName.empty())
@@ -710,5 +801,196 @@ void cTSObjectSelector::SetNeedsReset(bool value) {
     if (value) mFlags |= 2;
 }
 
+void cTSObjectSelector::Unknown41(int value) {
+    mMainTreeVersion = value;
+}
+
+int cTSObjectSelector::Unknown15(cITSObjectDefinition* definition) {
+    if (!definition) return 0x86;
+    short a = definition->Unknown10(0xba, 1);
+    short b = definition->Unknown10(0x3a, 1);
+    switch (a) {
+    case 0:
+        if (b > 0x32) return 0x190;
+        if (b > 0x12) return 0x86;
+        if (b > 0xf) return 0x191;
+        if (b > 2) return 0x192;
+        return (b <= 1) ? 0x194 : 0x193;
+    case 1:
+        if (b > 0x32) return 0x19a;
+        return (b > 0x12) ? 0x195 : 0x197;
+    case 2:
+        if (b > 0x32) return 0x19b;
+        return (b > 0x12) ? 0x199 : 0x197;
+    case 3:
+        if (b > 0x32) return 0x19c;
+        return (b <= 0x12) ? 0x198 : 0x196;
+    default:
+        return 0x86;
+    }
+}
+
+short cTSObjectSelector::Unknown45() {
+    return (short)mSaveType;
+}
+
+void cTSObjectSelector::Unknown55(cIGZUnknown* value) {
+    mUnknown80 = value;
+}
+
+int cTSObjectSelector::Unknown56(int index) {
+    if (!mDefinition) return 0;
+    switch (index) {
+    case 0: return mDefinition->Get(0x52);
+    case 1: return mDefinition->Get(0x53);
+    case 2: return mDefinition->Get(0x54);
+    case 3: return mDefinition->Get(0x55);
+    case 4: return mDefinition->Get(0x56);
+    case 5: return mDefinition->Get(0x57);
+    case 6: return mDefinition->Get(0x67);
+    case 7: return mDefinition->Get(0x68);
+    case 8: return mDefinition->Get(0x58);
+    case 9: return ((uint32)mDefinition->Get(0x59) >> 0) & 1;
+    case 10: return ((uint32)mDefinition->Get(0x59) >> 1) & 1;
+    case 11: return ((uint32)mDefinition->Get(0x59) >> 2) & 1;
+    case 12: return ((uint32)mDefinition->Get(0x59) >> 3) & 1;
+    case 13: return ((uint32)mDefinition->Get(0x59) >> 4) & 1;
+    case 14: return ((uint32)mDefinition->Get(0x59) >> 5) & 1;
+    case 15: return ((uint32)mDefinition->Get(0x59) >> 6) & 1;
+    case 16: return ((uint32)mDefinition->Get(0x11) >> 0) & 1;
+    case 17: return ((uint32)mDefinition->Get(0x11) >> 1) & 1;
+    case 18: return ((uint32)mDefinition->Get(0x11) >> 2) & 1;
+    case 19: return ((uint32)mDefinition->Get(0x11) >> 3) & 1;
+    case 20: return ((uint32)mDefinition->Get(0x11) >> 4) & 1;
+    case 21: return ((uint32)mDefinition->Get(0x11) >> 5) & 1;
+    case 22: return ((uint32)mDefinition->Get(0x59) >> 7) & 1;
+    default: return 0;
+    }
+}
+
+short cTSObjectSelector::Unknown57() {
+    return mUnknown76;
+}
+
+int cTSObjectSelector::Unknown60() {
+    return ++mUnknown70;
+}
+
+int cTSObjectSelector::Unknown61() {
+    mUnknown70--;
+    if (mUnknown70 <= 0 && !mUnknown74) {
+        mUnknown70 = 0;
+        Unknown74();
+    }
+    return mUnknown70;
+}
+
+void cTSObjectSelector::Unknown62(bool value) {
+    mUnknown74 = value;
+    if (mUnknown70 <= 0 && !value) {
+        mUnknown70 = 0;
+        Unknown74();
+    }
+}
+
+bool cTSObjectSelector::Unknown63() {
+    return mUnknown74 || mUnknown70 > 0;
+}
+
+void cTSObjectSelector::Unknown71(const cGZPersistResourceKey& key, cIGZUnknown* value) {
+    mUnknown9C = key.mType;
+    mUnknown10 = value;
+}
+
+void cTSObjectSelector::Unknown74() {
+    if (GetFile()) GetFile()->Unknown28();
+    cITSBehaviorTable* table = GetTreeTable(true);
+    if (table) table->Unknown17();
+    Unknown55(0);
+    SetBehavior(0);
+    mUnknownA8.Clear();
+}
+
 // guess: stands in for a function not yet written that also sets a string from text.
 void SetText(cRZString& string, const char* text) { string.assign(text); }
+
+class cIEdithMTObjectStub : public cIGZUnknown {  // guess
+public:
+    virtual void Stub03(); virtual void Stub04(); virtual void Stub05(); virtual void Stub06();
+    virtual void Stub07(); virtual void Stub08(); virtual void Stub09(); virtual void Stub10();
+    virtual void Stub11(); virtual void Stub12(); virtual void Stub13(); virtual void Stub14();
+    virtual void Stub15(); virtual void Stub16(); virtual void Stub17(); virtual void Stub18();
+    virtual void Stub19(); virtual void Stub20(); virtual void Stub21(); virtual void Stub22();
+    virtual void Stub23(); virtual void Stub24(); virtual void Stub25(); virtual void Stub26();
+    virtual void Stub27(); virtual void Stub28(); virtual void Stub29(); virtual void Stub30();
+    virtual void Stub31(); virtual void Stub32(); virtual void Stub33(); virtual void Stub34();
+    virtual void Stub35(); virtual void Stub36(); virtual void Stub37(); virtual void Stub38();
+    virtual void Stub39(); virtual void Stub40(); virtual void Stub41(); virtual void Stub42();
+    virtual void Stub43(); virtual void Stub44(); virtual void Stub45(); virtual void Stub46();
+    virtual void Stub47(); virtual void Stub48(); virtual void Stub49(); virtual void Stub50();
+    virtual void Stub51(); virtual void Stub52(); virtual void Stub53(); virtual void Stub54();
+    virtual void Stub55(); virtual void Stub56(); virtual void Stub57(); virtual void Stub58();
+    virtual void Stub59(); virtual void Stub60(); virtual void Stub61(); virtual void Stub62();
+    virtual void Stub63(); virtual void Stub64(); virtual void Stub65(); virtual void Stub66();
+    virtual void Stub67(); virtual void Stub68(); virtual void Stub69(); virtual void Stub70();
+    virtual void Stub71(); virtual void Stub72(); virtual void Stub73(); virtual void Stub74();
+    virtual void Stub75(); virtual void Stub76(); virtual void Stub77(); virtual void Stub78();
+    virtual void Stub79(); virtual void Stub80(); virtual void Stub81(); virtual void Stub82();
+    virtual void Stub83(); virtual void Stub84(); virtual void Stub85(); virtual void Stub86();
+    virtual void Stub87(); virtual void Stub88(); virtual void Stub89(); virtual void Stub90();
+    virtual void Stub91(); virtual void Stub92(); virtual void Stub93(); virtual void Stub94();
+    virtual void* Method95();  // guess
+};
+
+class cEdithObjectTestSim : public cIGZUnknown {  // guess
+public:
+    virtual bool Unknown03(int value, cIEdithMTObjectStub* obj, bool a, bool b);  // guess
+    virtual void Unknown04();  // guess
+    virtual void SetSlot5(void* value);  // guess
+
+    char mPad04[4];  // guess
+    int mField08;  // guess
+    int mField0C;  // guess
+    bool mByte10;  // guess
+    bool mByte11;  // guess
+    char mPad12[0x16];  // guess
+    int mField28;  // guess
+};
+
+class cTSInteraction {  // guess
+public:
+    short GetField12();  // guess
+
+    char mPad[0x12];  // guess
+    short mField12;  // guess
+};
+
+short cTSInteraction::GetField12() { return mField12; }
+
+bool cEdithObjectTestSim::Unknown03(int value, cIEdithMTObjectStub* obj, bool a, bool b) {
+    mField08 = value;
+    mByte10 = a;
+    mByte11 = b;
+    mField0C = 0;
+    mField28 = 0;
+    SetSlot5(obj->Method95());
+    return true;
+}
+
+class cVtable7 {  // guess
+public:
+    cVtable7();
+    virtual ~cVtable7();
+    int mField04;
+};
+cVtable7::cVtable7() {}
+cVtable7::~cVtable7() {}
+
+class cVtable8 {  // guess
+public:
+    virtual ~cVtable8();
+    int mField04;
+};
+cVtable8::~cVtable8() {}
+
+cTSObjectSelector::~cTSObjectSelector() {}
