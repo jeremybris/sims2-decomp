@@ -685,8 +685,8 @@ cITSNHoodFloraOccupant* cTSNHoodOccupantManager::CreateFloraOccupant() {
     return new cTSNHoodFloraOccupant;
 }
 
-static const int kDirectionX[4] = {0, 1, 0, -1};  // guess
-static const int kDirectionZ[4] = {-1, 0, 1, 0};  // guess
+static const int kDirectionX[4] = {-1, 0, 1, 0};  // guess: name; values from a0dcbe98
+static const int kDirectionZ[4] = {0, 1, 0, -1};  // guess: name; values from a0dcbea8
 
 // Not matching yet
 void cTSNHoodOccupantManager::GetContainingRoadSegment(cITSNHoodRoadOccupant* road,
