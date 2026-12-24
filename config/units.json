@@ -1,4 +1,42 @@
 {
+ "src/GZ/cGZDBSegmentDirectoryFiles.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcGZDBFileRecord@@@@PAX@std@@@std@@@?$_List_node@V?$cRZAutoRefCount@VcGZDBFileRecord@@@@PAX@std@@SAXAAV?$allocator@U?$_List_node@V?$cRZAutoRefCount@VcGZDBFileRecord@@@@PAX@std@@@1@PAU01@@Z": "a099df40",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcDirectoryFileInfo@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcDirectoryFileInfo@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "??1cDirectoryFileInfo@@QAE@XZ": "a099e7b0",
+   "?AddExtensionAssociation@cGZDBSegmentDirectoryFiles@@UAE_NIABVcIGZString@@@Z": "a099ed70",
+   "?AutoOpen@cGZDBSegmentDirectoryFiles@@UAE_N_N0@Z": "a099f340",
+   "?Close@cGZDBSegmentDirectoryFiles@@UAE_NXZ": "a099f980",
+   "?DoCreateNewRecord@cGZDBSegmentDirectoryFiles@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@@Z": "a099ff20",
+   "?DoGetRecordCount@cGZDBSegmentDirectoryFiles@@UAEIPAVcIGZPersistResourceKeyFilter@@@Z": "a09a0630",
+   "?DoGetResourceKeyList@cGZDBSegmentDirectoryFiles@@UAEIPAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@PAVcIGZPersistResourceKeyFilter@@@Z": "a09a0810",
+   "?DoOpenRecord@cGZDBSegmentDirectoryFiles@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@I@Z": "a09a08e0",
+   "?DoTestForRecord@cGZDBSegmentDirectoryFiles@@UAE_NABUcGZPersistResourceKey@@@Z": "a09a0bf0",
+   "?EnumerateRecordFiles@cGZDBSegmentDirectoryFiles@@UAEIPAPAVcIGZString@@I@Z": "a09a0c80",
+   "?FinalRelease@cGZDBSegmentDirectoryFiles@@UAEXXZ": "a09a0ee0",
+   "?GenerateNewKey@cGZDBSegmentDirectoryFiles@@UAE_NIAAUcGZPersistResourceKey@@@Z": "a09a1100",
+   "?GetDirectory@cGZDBSegmentDirectoryFiles@@UAEXAAVcIGZString@@@Z": "a09a1b70",
+   "?GetFilePathFromKey@cGZDBSegmentDirectoryFiles@@UAE_NABUcGZPersistResourceKey@@AAVcIGZString@@@Z": "a09a1520",
+   "?Init@cGZDBSegmentDirectoryFiles@@UAE_NXZ": "a09a1de0",
+   "?IsFileNameValid@cGZDBSegmentDirectoryFiles@@UAE_NABVcIGZString@@@Z": "a09a1e80",
+   "?IsOpen@cGZDBSegmentDirectoryFiles@@UAE_NXZ": "a01d3df0",
+   "?IsReadWrite@cGZDBSegmentDirectoryFiles@@UAE_NXZ": "a01d3e00",
+   "?QueryInterface@cGZDBSegmentDirectoryFiles@@UAE_NIPAPAX@Z": "a09a2660",
+   "?Release@cGZDBSegmentDirectoryFiles@@UAEIXZ": "a09a27b0",
+   "?SetAllowTextAsKey@cGZDBSegmentDirectoryFiles@@UAEX_N@Z": "a09a28a0",
+   "?SetAllowedIDPositions@cGZDBSegmentDirectoryFiles@@UAEX_N0@Z": "a09a28b0",
+   "?SetDirectory@cGZDBSegmentDirectoryFiles@@UAE_NABVcIGZString@@@Z": "a09a29c0",
+   "?SetFileChangeDetection@cGZDBSegmentDirectoryFiles@@UAE_N_NI@Z": "a09a2920",
+   "?SetFileNameConverter@cGZDBSegmentDirectoryFiles@@UAE_NPAVcIGZFileNameToResKeyConverter@@@Z": "a09a2980",
+   "?SetSegmentID@cGZDBSegmentDirectoryFiles@@UAE_NABI@Z": "a09a2a20",
+   "?SetUnknownFlagB0@cGZDBSegmentDirectoryFiles@@UAEX_N@Z": "a01d3ac0",
+   "?Shutdown@cGZDBSegmentDirectoryFiles@@UAE_NXZ": "a09a2a60",
+   "?clear@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcDirectoryFileInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcDirectoryFileInfo@@@std@@@4@$0A@@std@@@std@@QAEXXZ": "a09a2f30"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDBSegmentPackedFile.cpp": {
   "category": "game",
   "functions": {
