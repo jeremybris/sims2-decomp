@@ -13,13 +13,14 @@ import collections
 import itertools
 import json
 import re
+import struct
 import types
 
 import capstone
 
 import project
 import ts2
-from coff import functions
+from coff import functions, literals
 from game import Game
 
 WORK = project.ROOT / "work"
@@ -51,11 +52,26 @@ def open_functions():
     return by
 
 
+def describe(game, va, names, operand):
+    """Known name, string or float constant at an address."""
+    if va in names:
+        return names[va]
+    if game.text_va <= va < game.text_va + len(game.text):
+        return None
+    text = game.string_at(va)
+    if text and len(text) > 1:
+        return json.dumps(text)
+    raw = game.data_at(va, 8)
+    if "xmm" in operand and len(raw) == 8:
+        return "double %r" % struct.unpack("<d", raw) if "qword" in operand else "float %.9g" % struct.unpack("<f", raw[:4])
+    return None
+
+
 def listing(game, a, size, names):
     code = game.read(a, a + size)
     refs = {a + o: t for o, _, t in game.refs(a, code)}
     for i in MD.disasm(code, a):
-        note = next((names.get(t) for p, t in refs.items() if i.address <= p < i.address + i.size and t in names), None)
+        note = next((describe(game, t, names, i.op_str) for p, t in refs.items() if i.address <= p < i.address + i.size), None)
         yield f"{i.address - a:3x}  {i.mnemonic} {i.op_str}" + (f"   ; {note}" if note else "")
 
 
@@ -79,7 +95,7 @@ def cmd_packet(args):
     print(f"work/{args.cls}.md: {len(rows)} functions, {sum(r[3] for r in rows)} bytes")
 
 
-def conflicts(game, f, base, symbols):
+def conflicts(game, f, base, symbols, text):
     """Names that this function would put at a second address. Learns new names as it goes."""
     actual = {o: t for o, _, t in game.refs(base, game.read(base, base + len(f.code)))}
     out = []
@@ -87,6 +103,10 @@ def conflicts(game, f, base, symbols):
         if r.local or r.fixed is not None or r.offset not in actual:
             continue
         target = actual[r.offset] - r.addend
+        mine = text.get(r.key)
+        if mine is not None and game.data_at(target, len(mine)) != mine:
+            out.append(f"string {mine[:60]!r} is {game.data_at(target, 80).split(bytes(1))[0]!r} in the game")
+            continue
         if symbols.setdefault(r.key, target) != target:
             out.append(f"uses {r.key} for {target:08x}, but that name is {symbols[r.key]:08x}")
     return out
@@ -98,7 +118,8 @@ def cmd_test(args):
     good = total = 0
     for unit in json.load(open(args.manifest)):
         try:
-            built = {f.name: f for f in functions(project.compile_unit(unit["source"], unit))}
+            obj = project.compile_unit(unit["source"], unit)
+            built, text = {f.name: f for f in functions(obj)}, literals(obj)
         except RuntimeError as e:
             print(str(e)[:1500])
             total += len(unit["functions"])
@@ -110,7 +131,7 @@ def cmd_test(args):
                 print(f"MISSING {name}; compiled: {[n for n in built if name[:12] in n] or list(built)[:12]}")
                 continue
             if not ts2.compare(game, f, a) and len(f.code) == index[a][0]:
-                clash = conflicts(game, f, a, symbols)
+                clash = conflicts(game, f, a, symbols, text)
                 good += not clash
                 for c in clash:
                     print(f"CONFLICT {name}: {c}")

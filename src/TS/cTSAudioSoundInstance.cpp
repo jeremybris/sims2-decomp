@@ -358,7 +358,7 @@ void cTSAudioSoundInstance::SetRoomAndLevel(uint32 room, long level) {
 
 void cTSAudioSoundInstance::SetVisible(bool visible) {
     if (mVisible != visible)
-        cLogStream(8, __FILE__, 1996).Printf(gAudioLogCategory, 6, "%p %d", this, visible);
+        cLogStream(8, "C:\\dev\\sims2remaster\\DL\\TS\\TSAudioD\\source\\TSAudioSoundInstance.cpp", 1996).Printf(gAudioLogCategory, 6, "%08x %d\n", this, visible);
     mVisible = visible;
 }
 

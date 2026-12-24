@@ -55,6 +55,19 @@ class Game:
     def read(self, start, end):
         return self.text[start - self.text_va:end - self.text_va]
 
+    def data_at(self, va, size):
+        """Bytes from any section, or b"" if the address isn't stored in the file."""
+        try:
+            o = self._off(va - self.base)
+        except ValueError:
+            return b""
+        return self.data[o:o + size]
+
+    def string_at(self, va):
+        """The printable C string at an address, or None."""
+        t = self.data_at(va, 400).split(b"\0")[0]
+        return t.decode("ascii") if t and all(c in b"\t\r\n" or 32 <= c < 127 for c in t) else None
+
     def u32(self, va):
         return struct.unpack_from("<I", self.text, va - self.text_va)[0]
 

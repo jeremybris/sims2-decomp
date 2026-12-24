@@ -60,3 +60,21 @@ def functions(path):
         code = bytes(code).rstrip(b"\xcc")
         out.append(Func(here[0][0], code, refs, problem))
     return out
+
+
+def literals(path):
+    """Map each string literal symbol in the object file to its bytes."""
+    d = open(path, "rb").read()
+    _, _, _, symoff, nsym, opt, _ = struct.unpack_from("<HHIIIHH", d, 0)
+    strings, out, i = symoff + 18 * nsym, {}, 0
+    while i < nsym:
+        o = symoff + 18 * i
+        value, sec, _, _, aux = struct.unpack_from("<IhHBB", d, o + 8)
+        if d[o:o + 4] == b"\0" * 4 and sec > 0:
+            n = strings + struct.unpack_from("<I", d, o + 4)[0]
+            name = d[n:d.index(b"\0", n)].decode("latin1")
+            if name.startswith("??_C@"):
+                size, ptr = struct.unpack_from("<II", d, 20 + opt + 40 * (sec - 1) + 16)
+                out[name] = d[ptr + value:ptr + size]
+        i += 1 + aux
+    return out
