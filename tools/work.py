@@ -28,17 +28,30 @@ MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 
 
 def owners():
-    """Map each virtual function to the class that most likely defines it."""
-    tables = json.loads((WORK / "vtables.json").read_text())
-    seen = collections.defaultdict(list)
-    for name, off, fs in tables.values():
+    """Map each virtual function to the class that most likely defines it: of all classes that
+    have it in a table, the one the others derive from."""
+    game, tables = Game(), json.loads((WORK / "vtables.json").read_text())
+    seen, lineage = collections.defaultdict(list), {}
+    for raw, off, fs in tables.values():
         for slot, f in enumerate(fs):
-            seen[f].append((len(fs), name, slot, off))
+            seen[f].append((len(fs), raw[4:].rstrip("@"), slot, off))
+    hierarchies = {raw[4:].rstrip("@"): va for va, (raw, _, _) in tables.items()}
+
+    def ancestors(cls):
+        if cls not in lineage:
+            lineage[cls] = {re.sub(r" (at|\().*", "", b).strip() for b in bases(game, cls, hierarchies)}
+        return lineage[cls]
+
     out = {}
     for f, uses in seen.items():
         if len({u[2] for u in uses}) == 1:  # one slot everywhere, so not a merged duplicate
+            names = {u[1] for u in uses}
+            if len(names) > 1:
+                rank = {n: sum(n in ancestors(m) for m in names if m != n) for n in names}
+                best = max(rank.values())
+                uses = [u for u in uses if rank[u[1]] == best]
             _, name, slot, off = min(uses)
-            out[f] = (name[4:].rstrip("@"), slot, off)
+            out[f] = (name, slot, off)
     return out
 
 
@@ -77,11 +90,11 @@ def listing(game, a, size, names):
 
 def cmd_classes(args):
     by = open_functions()
-    rows = sorted(((sum(1 for x in v if 16 < x[3] <= 200), k) for k, v in by.items() if re.match(r"cTS\w+$", k)), reverse=True)
+    rows = sorted(((sum(1 for x in v if 16 < x[3] <= args.max), k) for k, v in by.items() if re.match(args.prefix + r"\w+$", k)), reverse=True)
     print("\n".join(f"{n:4} {k}" for n, k in rows[:args.count]))
 
 
-def bases(game, cls):
+def bases(game, cls, hierarchies=None):
     """Direct and indirect bases of a class, as recorded in the game's type information."""
     def u32(va):
         return struct.unpack("<I", game.data_at(va, 4))[0]
@@ -89,10 +102,9 @@ def bases(game, cls):
     def name(descriptor):
         return re.sub(r"^\.\?A[VU]|@@$", "", game.string_at(descriptor + 8) or "?")
 
-    tables = json.loads((WORK / "vtables.json").read_text())
-    for va, (raw, _, _) in tables.items():
-        if raw[4:].rstrip("@") != cls:
-            continue
+    if hierarchies is None:
+        hierarchies = {raw[4:].rstrip("@"): va for va, (raw, _, _) in json.loads((WORK / "vtables.json").read_text()).items()}
+    for va in [hierarchies[cls]] if cls in hierarchies else []:
         hierarchy = u32(u32(int(va, 16) - 4) + 16)
         count, array = u32(hierarchy + 8), u32(hierarchy + 12)
         out, stack = [], []
@@ -209,6 +221,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(required=True)
     c = s.add_parser("classes"); c.set_defaults(run=cmd_classes); c.add_argument("--count", type=int, default=30)
+    c.add_argument("--prefix", default="c"); c.add_argument("--max", type=int, default=200)
     c = s.add_parser("packet"); c.set_defaults(run=cmd_packet); c.add_argument("cls")
     c.add_argument("--max", type=int, default=200); c.add_argument("--limit", type=int, default=25)
     c = s.add_parser("test"); c.set_defaults(run=cmd_test); c.add_argument("manifest")
