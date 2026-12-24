@@ -5,12 +5,12 @@
    "bytes": 12185770
   },
   "matched": {
-   "functions": 6392,
-   "bytes": 545575
+   "functions": 6395,
+   "bytes": 545632
   },
   "game": {
-   "functions": 5988,
-   "bytes": 459543
+   "functions": 5991,
+   "bytes": 459600
   },
   "library": {
    "functions": 404,
@@ -37,8 +37,8 @@
      "bytes": 620318
     },
     "matched": {
-     "functions": 2607,
-     "bytes": 97720
+     "functions": 2610,
+     "bytes": 97777
     }
    },
    {
