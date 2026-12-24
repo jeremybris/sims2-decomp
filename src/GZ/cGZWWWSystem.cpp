@@ -5,6 +5,7 @@
 #include <utility>
 #include <vector>
 
+#include "cRZHTTPClient.h"
 #include "cRZString.h"
 
 // guess: 8-byte lock object.
@@ -155,19 +156,6 @@ public:
     virtual void Cache10();
     virtual void Cache11();
     virtual bool IsVisitedURL(const cRZString& url);
-};
-
-class cRZHTTPClient {  // guess
-public:
-    virtual void HTTP00();
-    virtual void HTTP01();
-    virtual void HTTP02();
-    virtual void HTTP03();
-    virtual void Init();
-    void Shutdown(bool wait);
-    void SetCacheDirectory(const cRZString& directory);
-    void SetCacheSubdirectory(const cRZString& directory);
-    void CancelRequest(uint32 jobID);
 };
 
 class cRZFTPClient {  // guess
