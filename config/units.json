@@ -695,6 +695,38 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZMessageQueue.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Emplace@ABUcGZMessage@@@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@std@@@std@@QAEPAU?$_List_node@UcGZMessage@@PAX@1@QAU21@ABUcGZMessage@@@Z": "a0c74a4e",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@UcGZMessage@@PAX@std@@@std@@@?$_List_node@UcGZMessage@@PAX@std@@SAXAAV?$allocator@U?$_List_node@UcGZMessage@@PAX@std@@@1@PAU01@@Z": "a022acf0",
+   "??_GcGZMessageQueue@@UAEPAXI@Z": "a0c74e42",
+   "?GetBackMessage@cGZMessageQueue@@UAE_NAAUcGZMessage@@@Z": "a0c75290",
+   "?GetBackMessageBlock@cGZMessageQueue@@UAE_NAAUcGZMessage@@@Z": "a0c752e4",
+   "?GetBackTypeBlock@cGZMessageQueue@@UAEIXZ": "a0c7534d",
+   "?GetFrontMessage@cGZMessageQueue@@UAE_NAAUcGZMessage@@@Z": "a0c75376",
+   "?GetFrontMessageBlock@cGZMessageQueue@@UAE_NAAUcGZMessage@@@Z": "a0c753c8",
+   "?GetFrontTypeBlock@cGZMessageQueue@@UAEIXZ": "a0c75430",
+   "?PeekAnywhereMessage@cGZMessageQueue@@UAE_NABUcGZMessage@@@Z": "a0c75663",
+   "?PeekAnywhereType@cGZMessageQueue@@UAE_NK@Z": "a0c756a8",
+   "?PeekBackMessage@cGZMessageQueue@@UAEPBUcGZMessage@@XZ": "a0c756e4",
+   "?PeekBackType@cGZMessageQueue@@UAEIXZ": "a0c75710",
+   "?PeekFrontMessage@cGZMessageQueue@@UAEPBUcGZMessage@@XZ": "a0c7573c",
+   "?PeekFrontType@cGZMessageQueue@@UAEIXZ": "a0c75767",
+   "?PushBack@cGZMessageQueue@@UAEXABUcGZMessage@@@Z": "a0c75792",
+   "?PushFront@cGZMessageQueue@@UAEXABUcGZMessage@@@Z": "a0c757cb",
+   "?QueryInterface@cGZMessageQueue@@UAE_NIPAPAX@Z": "a0c75806",
+   "?Release@cGZMessageQueue@@UAEIXZ": "a0c75864",
+   "?RemoveAll@cGZMessageQueue@@UAEIXZ": "a0c7587b",
+   "?RemoveAllFound@cGZMessageQueue@@UAEIK@Z": "a0c75909",
+   "?RemoveFirstFound@cGZMessageQueue@@UAE_NK@Z": "a0c7595d",
+   "?_Unchecked_erase@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@std@@@std@@AAEPAU?$_List_node@UcGZMessage@@PAX@2@QAU32@@Z": "a0b267e7",
+   "?clear@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@std@@@std@@QAEXXZ": "a022eaa0",
+   "?erase@?$list@UcGZMessage@@V?$allocator@UcGZMessage@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@UcGZMessage@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@UcGZMessage@@@std@@@std@@@2@@Z": "a0c75c9b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZMessageServer.cpp": {
   "category": "game",
   "functions": {
