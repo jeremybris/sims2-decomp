@@ -3883,6 +3883,7 @@
  "__imp__GetUserDefaultLangID@0": "a0d9a34c",
  "__imp__GetWindowLongA@8": "a0d9a5d8",
  "__imp__ImportedFree": "a0d9a710",
+ "__imp__LeaveCriticalSection@4": "a0d9a15c",
  "__imp__LoadCursorA@8": "a0d9a4c0",
  "__imp__LoadIconA@8": "a0d9a5cc",
  "__imp__MessageBoxA@16": "a0d9a568",
