@@ -5080,6 +5080,38 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSFamilyManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$vector@V?$cAutoPtr@VcITSFamily@@@@V?$allocator@V?$cAutoPtr@VcITSFamily@@@@@std@@@std@@QAE@XZ": "a014c060",
+   "??_GcTSFamilyManager@@UAEPAXI@Z": "a04b4550",
+   "?CanEvictFamilyIntoLot@cTSFamilyManager@@UAEJJJ@Z": "a04b4d40",
+   "?CanMoveFamilyIntoLot@cTSFamilyManager@@UAEJJJ@Z": "a04b4e40",
+   "?GetFamily@cTSFamilyManager@@UAEPAVcITSFamily@@J@Z": "a04b5540",
+   "?GetFamilyIDs@cTSFamilyManager@@UAEXAAV?$vector@FV?$allocator@F@std@@@std@@@Z": "a04b55e0",
+   "?GetFamilyInLot@cTSFamilyManager@@UAEPAVcITSFamily@@J@Z": "a04b5640",
+   "?GetFamilyNetWorth@cTSFamilyManager@@UAEJPAVcITSFamily@@@Z": "a04b5680",
+   "?GetFamilySavedInLot@cTSFamilyManager@@UAEPAVcITSFamily@@J@Z": "a04b56b0",
+   "?GetHomelessFamilyIDs@cTSFamilyManager@@UAEXAAV?$vector@FV?$allocator@F@std@@@std@@@Z": "a04b56f0",
+   "?Init@cTSFamilyManager@@UAE_NXZ": "a04b5770",
+   "?MoveIn@cTSFamilyManager@@UAE_NJJ@Z": "a04b5ef0",
+   "?QueryInterface@cTSFamilyManager@@UAE_NIPAPAX@Z": "a04b5f50",
+   "?Release@cTSFamilyManager@@UAEIXZ": "a04b6880",
+   "?RemoveEmptyFamilies@cTSFamilyManager@@UAEXXZ": "a04b68b0",
+   "?RemoveFromFamily@cTSFamilyManager@@UAEJPAVcITSNeighbor@@PAVcITSFamily@@@Z": "a04b6b10",
+   "?ResetFamilies@cTSFamilyManager@@UAE_NXZ": "a04b6c80",
+   "?Shutdown@cTSFamilyManager@@UAE_NXZ": "a04b6e40",
+   "?Unload@cTSFamilyManager@@UAEXXZ": "a04b6eb0",
+   "?clear@?$vector@V?$cAutoPtr@VcITSFamily@@@@V?$allocator@V?$cAutoPtr@VcITSFamily@@@@@std@@@std@@QAEXXZ": "a0176f00"
+  },
+  "locals": {
+   "__ehhandler$??1?$vector@V?$cAutoPtr@VcITSFamily@@@@V?$allocator@V?$cAutoPtr@VcITSFamily@@@@@std@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$?RemoveFromFamily@cTSFamilyManager@@UAEJPAVcITSNeighbor@@PAVcITSFamily@@@Z": "a0d3ebb8",
+   "__ehhandler$?ResetFamilies@cTSFamilyManager@@UAE_NXZ": "a0d40725",
+   "__ehhandler$?clear@?$vector@V?$cAutoPtr@VcITSFamily@@@@V?$allocator@V?$cAutoPtr@VcITSFamily@@@@@std@@@std@@QAEXXZ": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSFamily_b.cpp": {
   "category": "game",
   "functions": {
