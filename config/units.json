@@ -3417,7 +3417,8 @@
    "?SetValFloat64@cRZVariant@@UAEXN@Z": "a09cb419",
    "?SetValSint64@cRZVariant@@UAEX_J@Z": "a09cb442",
    "?SetValUint64@cRZVariant@@UAEX_K@Z": "a09cb466",
-   "?SetValVoid@cRZVariant@@UAEXPBXK@Z": "a09cb47b"
+   "?SetValVoid@cRZVariant@@UAEXPBXK@Z": "a09cb47b",
+   "?set_val_Float32@cRZVariant@@QAEXM@Z": "a09cb8b3"
   },
   "locals": {},
   "profile": "cpp_size_noeh"

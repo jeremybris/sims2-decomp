@@ -582,6 +582,15 @@ bool cRZVariant::GetValFloat32(float& val) const {
     return result;
 }
 
+void cRZVariant::set_val_Float32(float val) {
+    if (mType != 10) {
+        if (mType != 0)
+            Destroy();
+        mType = 10;
+    }
+    mValue.f32 = val;
+}
+
 void cRZVariant::SetValFloat32(float val) {
     set_val_Float32(val);
 }
