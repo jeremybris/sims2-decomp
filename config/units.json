@@ -6648,6 +6648,7 @@
    "_g_read": "a0c82b80",
    "_g_write": "a0c82d70",
    "_io_clock": "a0c82340",
+   "_io_close": "a0c81810",
    "_io_date": "a0c82370",
    "_io_difftime": "a0c828d0",
    "_io_execute": "a0c82130",

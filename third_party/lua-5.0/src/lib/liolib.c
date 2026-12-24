@@ -158,7 +158,8 @@ static int aux_close (lua_State *L) {
 
 
 static int io_close (lua_State *L) {
-  if (lua_isnone(L, 1)) {
+  /* Only the library closure carries the default file table. */
+  if (lua_isnone(L, 1) && lua_istable(L, lua_upvalueindex(1))) {
     lua_pushstring(L, IO_OUTPUT);
     lua_rawget(L, lua_upvalueindex(1));
   }
