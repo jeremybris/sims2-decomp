@@ -93,6 +93,19 @@ public:
     virtual void Unlock();
 };
 
+class cSndLock {  // guess
+public:
+    cSndLock(cSndMutex* mutex) : mMutex(mutex), mbLocked(false) {
+        mMutex->Lock();
+        mbLocked = true;
+    }
+    ~cSndLock() {
+        if (mbLocked) mMutex->Unlock();
+    }
+    cSndMutex* mMutex;
+    bool mbLocked;
+};
+
 class cIGZSystemService : public cIGZUnknown {
 public:
     virtual void Service03();
@@ -242,6 +255,18 @@ uint32 cGZSndMgr::Release() {
     return cRZSystemService::Release();
 }
 
+bool cGZSndMgr::Init() {
+    cSndLock lock(mMutex);
+    if (mInitialized) return true;
+    mInitialized = true;
+    mSound = ::GetSound();
+    if (!mSound) return false;
+    mSound->RegisterTarget(this, 250);
+    cResourceManagerPtr resourceManager;
+    mResourceManager = resourceManager;
+    return true;
+}
+
 bool cGZSndMgr::Shutdown() {
     cSndMutex* mutex = mMutex;
     mutex->Lock();
@@ -315,6 +340,14 @@ bool cGZSndMgr::GetDefaultSndDataSourcePlayer3DClassId(uint32& classId) {
     return true;
 }
 
+void cGZSndMgr::RegisterSnd(cIGZSnd* snd, uint32 instance, uint32 group) {
+    cSndMutex* mutex = mMutex;
+    mutex->Lock();
+    if (mSnds.find(MakeSndKey(instance, group)) == mSnds.end())
+        mSnds.insert(SndMap::value_type(MakeSndKey(instance, group), snd));
+    mutex->Unlock();
+}
+
 void cGZSndMgr::UnregisterSnd(uint32 instance, uint32 group) {
     cSndMutex* mutex = mMutex;
     mutex->Lock();
@@ -371,6 +404,27 @@ bool cGZSndMgr::RemoveSndCreator(cIGZSoundCreator* creator) {
     return result;
 }
 
+bool cGZSndMgr::GetSound(uint32 instance, uint32 group, uint32 c, cIGZVariant* v, uint32 riid, void** out) {
+    bool result = false;
+    if (mSound->NumRenderers() == 0) return false;
+    {
+        cSndLock lock(mMutex);
+        SndMap::iterator it = mSnds.find(MakeSndKey(instance, group));
+        if (it != mSnds.end()) {
+            cIGZSnd* snd = it->second;
+            return snd ? snd->QueryInterface(riid, out) : false;
+        }
+    }
+    cSndLock lock(mMutex);
+    ++mCreatorsBusy;
+    for (CreatorList::iterator it = mCreators.begin(); it != mCreators.end(); ++it) {
+        result = (*it)->CreateSound(instance, group, c, v, riid, out);
+        if (result) break;
+    }
+    --mCreatorsBusy;
+    return result;
+}
+
 bool cGZSndMgr::GetSound(cIGZString& name, uint32 c, cIGZVariant* v, uint32 riid, void** out) {
     uint32 instance = HashName(name.ToChar(), false) | 0xff000000;
     uint32 group = HashNameHigh(name.ToChar(), true);
@@ -419,6 +473,26 @@ bool cGZSndMgr::SystemSndAutoPlay(uint32 id, uint32 unknown, long volume) {
 bool cGZSndMgr::AddSndToAutoPlayList(cIGZSnd* snd) {
     mAutoPlay.push_back(snd);
     return true;
+}
+
+bool cGZSndMgr::GetSndDataSource(uint32 instance, uint32 group, uint32 c, cIGZVariant* v, uint32 riid, void** out) {
+    bool result = false;
+    {
+        cSndLock lock(mMutex);
+        SourceMap::iterator it = mSources.find(MakeSndKey(instance, group));
+        if (it != mSources.end()) {
+            cIGZSndDataSource* source = it->second;
+            return source ? source->QueryInterface(riid, out) : false;
+        }
+    }
+    cSndLock lock(mMutex);
+    ++mSourceCreatorsBusy;
+    for (SourceCreatorMap::iterator it = mSourceCreators.begin(); it != mSourceCreators.end(); ++it) {
+        result = it->second->CreateSndDataSource(instance, group, c, v, riid, out);
+        if (result) break;
+    }
+    --mSourceCreatorsBusy;
+    return result;
 }
 
 bool cGZSndMgr::RegisterSndDataSourceCreator(cIGZSndDataSourceCreator* creator, uint32 id) {

@@ -254,6 +254,7 @@ bool cGZMessageServer2::AddNotification(cIGZMessageTarget2* target, uint32 id) {
         mChanges.push_back(tNotificationChange(true, tTargetID(target, id)));
     } else {
         ++mDepth;
+        bool found = false;
         tTargetList* list;
         tNotificationMap::iterator it = mNotifications.find(id);
         if (it == mNotifications.end()) {
@@ -262,13 +263,16 @@ bool cGZMessageServer2::AddNotification(cIGZMessageTarget2* target, uint32 id) {
         } else {
             list = it->second;
             for (tTargetList::iterator i = list->begin(); i != list->end(); ++i) {
-                if (target == i->mPtr)
-                    goto done;
+                if (target == i->mPtr) {
+                    found = true;
+                    break;
+                }
             }
         }
-        list->push_back(tTargetPtr());
-        list->back() = target;
-    done:
+        if (!found) {
+            list->push_back(tTargetPtr());
+            list->back() = target;
+        }
         --mDepth;
         DoDelayedNotificationAdditionsAndRemovals();
     }

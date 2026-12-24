@@ -1012,6 +1012,20 @@ int cEdithMTObject::Method113() {
     return mModule ? (uint16)mModule->GetShortValue(0x4c) : 0;
 }
 
+bool cEdithMTObject::Method114() {
+    if (GetType() == 7) return false;
+    if (this != GetInteractionLeader()) return false;
+    cITSTreeTable* table = GetTreeTab(1);
+    if (!table) return false;
+    int count = 0;
+    for (int i = 0; i < table->Count(); i++) {
+        cITSTreeEntry* entry = table->GetEntry(i);
+        if (!entry->IsDisabled() && !entry->IsHidden()) count++;
+    }
+    if (count) return true;
+    return false;
+}
+
 int cEdithMTObject::Method115() {
     return mSelector->GetSelectorData()->GetValues()->GetValue(0x45);
 }

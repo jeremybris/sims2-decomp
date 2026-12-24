@@ -19,10 +19,16 @@ public:
 
 class cRZCriticalSectionLock {  // guess
 public:
-    cRZCriticalSectionLock(cRZCriticalSection& section) : mSection(section) { mSection.Lock(); }
-    ~cRZCriticalSectionLock() { mSection.Unlock(); }
+    cRZCriticalSectionLock(cRZCriticalSection& section) : mSection(section) {
+        mSection.Lock();
+        mbLocked = true;
+    }
+    ~cRZCriticalSectionLock() {
+        if (mbLocked) mSection.Unlock();
+    }
 
     cRZCriticalSection& mSection;
+    bool mbLocked;
 };
 
 class cIGZMessage2 : public cIGZUnknown {
@@ -700,25 +706,14 @@ uint32 cGZWWWSystem::LoadDocument(const cRZString& urlString, cIGZMessageTarget2
 }
 
 long cGZWWWSystem::GetDocumentLoadStatus(uint32 jobID) {
-    long status;
-    mLock.Lock();
+    cRZCriticalSectionLock lock(mLock);
     for (std::list<Job>::iterator it = mJobs.begin(); it != mJobs.end(); ++it) {
-        if (it->mID == jobID) {
-            goto found;
-        }
+        if (it->mID == jobID) return 2;
     }
-    for (std::list<Job>::iterator it2 = mCompletedJobs.begin(); it2 != mCompletedJobs.end(); ++it2) {
-        if (it2->mID == jobID) {
-            goto found;
-        }
+    for (std::list<Job>::iterator it = mCompletedJobs.begin(); it != mCompletedJobs.end(); ++it) {
+        if (it->mID == jobID) return 2;
     }
-    status = 0;
-    goto done;
-found:
-    status = 2;
-done:
-    mLock.Unlock();
-    return status;
+    return 0;
 }
 
 cIGZWWWSystem::Job* cGZWWWSystem::GetJob(uint32 jobID) {

@@ -56,7 +56,7 @@ public:
     virtual void Win25();
     virtual bool IsChildOf(cIGZWin* window);  // guess
     virtual void Win27();
-    virtual void Win28();
+    virtual void BringToFront();  // guess
     virtual void Win29();
     virtual void Win30();
     virtual void Win31();
@@ -105,7 +105,7 @@ public:
     virtual void ScreenToClient(long& x, long& y);  // guess
     virtual void Win75();
     virtual void Win76();
-    virtual void Win77();
+    virtual bool IsPointInside(long x, long y);  // guess
     virtual void Win78();
     virtual void Win79();
     virtual uint32 GetSerial();            // guess
@@ -114,7 +114,7 @@ public:
     virtual void Win83();
     virtual void Win84();
     virtual void Win85();
-    virtual void Win86();
+    virtual bool IsVisible();  // guess
     virtual void Win87();
     virtual bool IsEnabled();  // guess
     virtual void Win89();
@@ -124,7 +124,7 @@ public:
     virtual void Win93();
     virtual void Win94();
     virtual void Win95();
-    virtual void Win96();
+    virtual bool DispatchMouseMessage(cGZMessage& message);  // guess
     virtual void Win97();
     virtual void Win98();
     virtual void Win99();
@@ -607,6 +607,52 @@ void cGZWinMgrBase::ProcessPostedMessages() {
             DecrementBusyCount();
         }
     }
+}
+
+bool cGZWinMgrBase::ProcessMouseMessage(cGZMessage& message) {
+    bool result = false;
+    uint32 type = message.mType;
+    if (type == 0x14) {
+        if (!mCapture)
+            SetCurrentMouseWin(0);
+        return true;
+    }
+    mMouseX = message.mData1;
+    mMouseY = message.mData2;
+    mMouseFlags = static_cast<uint32>(message.mData3) >> 16;
+    if (mCapture) {
+        cRefHolder<cIGZWin> capture(mCapture);
+        if (type == 0xd) {
+            capture->ScreenToClient(message.mData1, message.mData2);
+            SetCurrentMouseWin(capture);
+            result = capture->DoMessage(message);
+        } else if (capture->IsEnabled()) {
+            capture->ScreenToClient(message.mData1, message.mData2);
+            if (type == 7 || type == 8) {
+                capture->BringToFront();
+                GZSetFocus(capture);
+            }
+            SetCurrentMouseWin(capture);
+            result = capture->DoMessage(message);
+        } else if (mMainWindow) {
+            SetCurrentMouseWin(mMainWindow->GetWindowFromPoint(message.mData1, message.mData2));
+        }
+    } else if (mModalWindow) {
+        if (type == 0xd) {
+            if (mModalWindow->IsPointInside(message.mData1, message.mData2) && mModalWindow->IsVisible())
+                result = mModalWindow->DispatchMouseMessage(message);
+            else if (mTrackMouseWindow && mMainWindow)
+                SetCurrentMouseWin(mMainWindow->GetWindowFromPoint(message.mData1, message.mData2));
+        } else {
+            if (mModalWindow->IsPointInside(message.mData1, message.mData2) && mModalWindow->IsVisible() && mModalWindow->IsEnabled())
+                result = mModalWindow->DispatchMouseMessage(message);
+            else if (mTrackMouseWindow && mMainWindow)
+                SetCurrentMouseWin(mMainWindow->GetWindowFromPoint(message.mData1, message.mData2));
+        }
+    } else if (mMainWindow) {
+        result = mMainWindow->DispatchMouseMessage(message);
+    }
+    return result;
 }
 
 bool cGZWinMgrBase::ProcessKeyboardMessage(cGZMessage& message) {

@@ -2,6 +2,7 @@
 #include <list>
 
 struct cGZMessage;
+class cIGZString;
 
 template <class T>
 class cRZGridRefPtr {  // guess
@@ -246,15 +247,12 @@ public:
 
 cIGZUnitProvider* GZUnitProvider();  // guess
 
-struct cGZWinGridRange {  // guess
-    long mLeft = 0;
-    long mTop = 0;
-    long mRight = 0;
-    long mBottom = 0;
-};
-
 class cIGZWinGrid : public cIGZUnknown {
 public:
+    struct CellFormat;
+    struct CellFormatExtra;
+    struct CellData;
+
     struct CellCoordinates {
         long mColumn;
         long mRow;
@@ -292,7 +290,7 @@ public:
     virtual bool GetOutlineColor(cRZColor& color) = 0;
     virtual void Grid33() = 0;
     virtual bool SetOutlineColor(cRZColor color) = 0;
-    virtual void PauseRecalculations(bool pause) = 0;
+    virtual long PauseRecalculations(bool pause) = 0;
     virtual bool ActLikeAListbox(long columns, long selectionRule, bool multiple) = 0;
     virtual bool ScrollCellsVertically(long count) = 0;
     virtual bool ScrollCellsHorizontally(long count) = 0;
@@ -306,14 +304,70 @@ public:
     virtual long GetSelectionCount() = 0;
     virtual bool GetSelection(long& column, long& row) = 0;
     virtual bool GetSelection(CellCoordinates* cells, long& count) = 0;
-    virtual void Grid49() = 0;
-    virtual void Grid50() = 0;
-    virtual void Grid51() = 0;
-    virtual void ClearSelection() = 0;
-    virtual void Grid53() = 0;
-    virtual void Grid54() = 0;
-    virtual void Grid55() = 0;
-    virtual void GetCellVisibleRange(cGZWinGridRange& range) = 0;
+    virtual bool SelectSingleCell(long column, long row) = 0;
+    virtual bool AddCellToSelection(long column, long row, bool select) = 0;
+    virtual bool GetCellIsSelected(long column, long row) = 0;
+    virtual bool ClearSelection() = 0;
+    virtual bool EnableFixedRanges(bool columns, bool rows) = 0;
+    virtual bool SetCellLimits(long columns, long rows) = 0;
+    virtual bool GetCellLimits(long& columns, long& rows) = 0;
+    virtual bool GetCellUsedRange(cRZRect& range) = 0;
+    virtual bool GetCellVisibleRange(cRZRect& range) = 0;
+    virtual bool IsColumnWithinBounds(long column) = 0;
+    virtual bool IsRowWithinBounds(long row) = 0;
+    virtual bool IsCellWithinBounds(long column, long row) = 0;
+    virtual bool GetMostRecentlyAddedCell(long& column, long& row) = 0;
+    virtual bool SetBackgroundColor(uint32 color) = 0;
+    virtual bool SetBackgroundBitmap(cIGZUnknown* buffer) = 0;
+    virtual bool SetGridColors(uint32 first, uint32 second) = 0;
+    virtual void GetGridColors(uint32& first, uint32& second) = 0;
+    virtual bool SetSoundID(long id) = 0;
+    virtual bool SetColumnWrapping(long first, long count, long wrap) = 0;
+    virtual bool SetRowWrapping(long first, long count, long wrap) = 0;
+    virtual long GetSoundID() = 0;
+    virtual void SetExtraData(long data) = 0;
+    virtual bool SetSizeCachedColumns(long first, long count, long size) = 0;
+    virtual void Unknown72() = 0;
+    virtual bool SetSizeCachedRows(long first, long count, long size) = 0;
+    virtual void Unknown74() = 0;
+    virtual void Unknown75() = 0;
+    virtual long GetColumnWidth(long first, long count) = 0;
+    virtual long GetRowHeight(long first, long count) = 0;
+    virtual bool GetColumnHeaderArea(long column, cRZRect& rect) = 0;
+    virtual bool GetRowHeaderArea(long row, cRZRect& rect) = 0;
+    virtual bool EnableHeaders(bool columns, bool rows) = 0;
+    virtual bool GetHeaderSizes(long& column, long& row) = 0;
+    virtual bool SetHeaderSizes(long column, long row) = 0;
+    virtual bool SetHeadingFormat(const CellFormat& format) = 0;
+    virtual bool GetColumnHeading(long column, cIGZString& text) = 0;
+    virtual bool SetColumnHeading(long column, const cIGZString& text) = 0;
+    virtual bool GetRowHeading(long row, cIGZString& text) = 0;
+    virtual bool SetRowHeading(long row, const cIGZString& text) = 0;
+    virtual bool ClearAllRowHeadings() = 0;
+    virtual bool ClearAllColumnHeadings() = 0;
+    virtual bool GetCellFormat(long column, long row, CellFormat& format) = 0;
+    virtual bool SetCellFormat(long column, long row, const CellFormat& format) = 0;
+    virtual bool ClearCellFormat(long column, long row) = 0;
+    virtual bool GetColCellFormatExtra(long column, CellFormatExtra*& format) = 0;
+    virtual bool GetRowCellFormatExtra(long row, CellFormatExtra*& format) = 0;
+    virtual bool GetColRowCellFormatExtra(long column, long row, CellFormatExtra*& format) = 0;
+    virtual bool SetCellFont(long column, long row, cIGZFont* font) = 0;
+    virtual bool SetCellColor(long column, long row, long index, uint32 color) = 0;
+    virtual bool SetCellAlignment(long column, long row, long alignment) = 0;
+    virtual bool SetCellWrapping(long column, long row, long wrapping, long other) = 0;
+    virtual bool SetCellBorder(long column, long row, long border, long color) = 0;
+    virtual bool GetCellExtraData(long column, long row, void*& data) = 0;
+    virtual bool ClearCell(long column, long row) = 0;
+    virtual bool ClearCellRect(long column, long row, long width, long height) = 0;
+    virtual void Grid104() = 0;
+    virtual void Grid105() = 0;
+    virtual void Grid106() = 0;
+    virtual void Grid107() = 0;
+    virtual void Grid108() = 0;
+    virtual void Grid109() = 0;
+    virtual void Grid110() = 0;
+    virtual void Grid111() = 0;
+    virtual bool GetCellRect(long column, long row, cRZRect& rect) = 0;
 };
 
 class cGZWinGrid : public cIGZWinGrid, public cGZWin {
@@ -350,7 +404,7 @@ public:
     virtual void SetOutlineUse(bool use, uint32 color);
     virtual bool GetOutlineColor(cRZColor& color);
     virtual bool SetOutlineColor(cRZColor color);
-    virtual void PauseRecalculations(bool pause);
+    virtual long PauseRecalculations(bool pause);
     virtual bool ActLikeAListbox(long columns, long selectionRule, bool multiple);
     virtual bool ScrollCellsVertically(long count);
     virtual bool ScrollCellsHorizontally(long count);
@@ -364,6 +418,70 @@ public:
     virtual long GetSelectionCount();
     virtual bool GetSelection(long& column, long& row);
     virtual bool GetSelection(CellCoordinates* cells, long& count);
+    virtual bool SelectSingleCell(long column, long row);
+    virtual bool AddCellToSelection(long column, long row, bool select);
+    virtual bool GetCellIsSelected(long column, long row);
+    virtual bool ClearSelection();
+    virtual bool EnableFixedRanges(bool columns, bool rows);
+    virtual bool SetCellLimits(long columns, long rows);
+    virtual bool GetCellLimits(long& columns, long& rows);
+    virtual bool GetCellUsedRange(cRZRect& range);
+    virtual bool GetCellVisibleRange(cRZRect& range);
+    virtual bool IsColumnWithinBounds(long column);
+    virtual bool IsRowWithinBounds(long row);
+    virtual bool IsCellWithinBounds(long column, long row);
+    virtual bool GetMostRecentlyAddedCell(long& column, long& row);
+    virtual bool SetBackgroundColor(uint32 color);
+    virtual bool SetBackgroundBitmap(cIGZUnknown* buffer);
+    virtual bool SetGridColors(uint32 first, uint32 second);
+    virtual void GetGridColors(uint32& first, uint32& second);
+    virtual bool SetSoundID(long id);
+    virtual bool SetColumnWrapping(long first, long count, long wrap);
+    virtual bool SetRowWrapping(long first, long count, long wrap);
+    virtual long GetSoundID();
+    virtual void SetExtraData(long data);
+    virtual bool SetSizeCachedColumns(long first, long count, long size);
+    virtual void Unknown72();
+    virtual bool SetSizeCachedRows(long first, long count, long size);
+    virtual void Unknown74();
+    virtual void Unknown75();
+    virtual long GetColumnWidth(long first, long count);
+    virtual long GetRowHeight(long first, long count);
+    virtual bool GetColumnHeaderArea(long column, cRZRect& rect);
+    virtual bool GetRowHeaderArea(long row, cRZRect& rect);
+    virtual bool EnableHeaders(bool columns, bool rows);
+    virtual bool GetHeaderSizes(long& column, long& row);
+    virtual bool SetHeaderSizes(long column, long row);
+    virtual bool SetHeadingFormat(const CellFormat& format);
+    virtual bool GetColumnHeading(long column, cIGZString& text);
+    virtual bool SetColumnHeading(long column, const cIGZString& text);
+    virtual bool GetRowHeading(long row, cIGZString& text);
+    virtual bool SetRowHeading(long row, const cIGZString& text);
+    virtual bool ClearAllRowHeadings();
+    virtual bool ClearAllColumnHeadings();
+    virtual bool GetCellFormat(long column, long row, CellFormat& format);
+    virtual bool SetCellFormat(long column, long row, const CellFormat& format);
+    virtual bool ClearCellFormat(long column, long row);
+    virtual bool GetColCellFormatExtra(long column, CellFormatExtra*& format);
+    virtual bool GetRowCellFormatExtra(long row, CellFormatExtra*& format);
+    virtual bool GetColRowCellFormatExtra(long column, long row, CellFormatExtra*& format);
+    virtual bool SetCellFont(long column, long row, cIGZFont* font);
+    virtual bool SetCellColor(long column, long row, long index, uint32 color);
+    virtual bool SetCellAlignment(long column, long row, long alignment);
+    virtual bool SetCellWrapping(long column, long row, long wrapping, long other);
+    virtual bool SetCellBorder(long column, long row, long border, long color);
+    virtual bool GetCellExtraData(long column, long row, void*& data);
+    virtual bool ClearCell(long column, long row);
+    virtual bool ClearCellRect(long column, long row, long width, long height);
+    virtual void Grid104();
+    virtual void Grid105();
+    virtual void Grid106();
+    virtual void Grid107();
+    virtual void Grid108();
+    virtual void Grid109();
+    virtual void Grid110();
+    virtual void Grid111();
+    virtual bool GetCellRect(long column, long row, cRZRect& rect);
 
     void FinalRelease();
     void DisposeOfAllCellData();         // guess
@@ -371,6 +489,8 @@ public:
     void RecalculateAll();               // guess
     void SetScrollBarValues();           // guess
     void UpdateScrollBars(bool vertical, bool horizontal);  // guess
+    long GetColumnWidthInternal(long column);
+    long GetRowHeightInternal(long row);
 
     uint32 mFlags;           // guess
     long mUnit;              // guess
@@ -727,4 +847,125 @@ bool cGZWinGrid::GetSelection(long& column, long& row) {
         return true;
     }
     return false;
+}
+
+void cGZWinGrid::SetDefaultFont(cIGZFont* font) {
+    if (font != mFont) {
+        if (font) font->AddRef();
+        if (mFont) mFont->Release();
+        mFont.mPtr = font;
+        mInvalid = true;
+        SetScrollBarValues();
+    }
+}
+
+long cGZWinGrid::PauseRecalculations(bool pause) {
+    return mRecalcState += pause ? 1 : -1;
+}
+
+bool cGZWinGrid::ScrollCellsVertically(long count) {
+    long rows = mRowCount;
+    const long oldRow = mFirstRow;
+    if ((rows != -1 && rows != 0) || !(mFlags & 0x10000)) {
+        if (!(mFlags & 0x10000)) {
+            cRZRect range = {0, 0, 0, 0};
+            GetCellUsedRange(range);
+            rows = range.mBottom + 1;
+        }
+        mFirstRow += count;
+        if (mFirstRow >= rows) mFirstRow = rows - 1;
+        if (mFirstRow < 0) {
+            mFirstRow = 0;
+        }
+        if (mFirstRow > 0) {
+            long height = 0;
+            while (mFirstRow >= 0 && height < mCellHeight) {
+                height = 0;
+                for (long i = mFirstRow; i < rows; i++) {
+                    height += GetRowHeightInternal(i);
+                    if (height >= mCellHeight) break;
+                }
+                if (height < mCellHeight) mFirstRow--;
+            }
+        }
+    } else {
+        mFirstRow += count;
+    }
+    if (mFirstRow < 0) mFirstRow = 0;
+    if (oldRow != mFirstRow) {
+        SetScrollBarValues();
+        mInvalid = true;
+    }
+    return true;
+}
+
+bool cGZWinGrid::ScrollCellsHorizontally(long count) {
+    long columns = mColumnCount;
+    const long oldColumn = mFirstColumn;
+    if ((columns != -1 && columns != 0) || !(mFlags & 0x8000)) {
+        if (!(mFlags & 0x10000)) {
+            cRZRect range = {0, 0, 0, 0};
+            GetCellUsedRange(range);
+            columns = range.mRight + 1;
+        }
+        mFirstColumn += count;
+        if (mFirstColumn >= columns) mFirstColumn = columns - 1;
+        if (mFirstColumn < 0) {
+            mFirstColumn = 0;
+        }
+        if (mFirstColumn > 0) {
+            long width = 0;
+            while (mFirstColumn >= 0 && width < mCellWidth) {
+                width = 0;
+                for (long i = mFirstColumn; i < columns; i++) {
+                    width += GetColumnWidthInternal(i);
+                    if (width >= mCellWidth) break;
+                }
+                if (width < mCellWidth) mFirstColumn--;
+
+            }
+        }
+    } else {
+        mFirstColumn += count;
+    }
+    if (mFirstColumn < 0) mFirstColumn = 0;
+    if (oldColumn != mFirstColumn) {
+        SetScrollBarValues();
+        mInvalid = true;
+    }
+    return true;
+}
+
+bool cGZWinGrid::ScrollToColumn(long column) {
+    if (column != mFirstColumn) {
+        long columns = mColumnCount;
+        if (columns > 0 || !(mFlags & 0x8000)) {
+            if (!(mFlags & 0x8000)) {
+                cRZRect range = {0, 0, 0, 0};
+                GetCellUsedRange(range);
+                columns = range.mRight + 1;
+            }
+            if (column >= columns) column = columns - 1;
+        }
+        mFirstColumn = column;
+        SetScrollBarValues();
+    }
+    return true;
+}
+
+bool cGZWinGrid::ScrollToRow(long row) {
+    if (row != mFirstRow) {
+        long rows = mRowCount;
+        if (rows > 0 || !(mFlags & 0x10000)) {
+            if (!(mFlags & 0x10000)) {
+                cRZRect range = {0, 0, 0, 0};
+                GetCellUsedRange(range);
+                rows = range.mBottom + 1;
+            }
+            if (row >= rows) row = rows - 1;
+        }
+        mFirstRow = row;
+        SetScrollBarValues();
+    }
+    return true;
 }
