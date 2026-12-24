@@ -1093,6 +1093,33 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZPersistBinaryReader.cpp": {
+  "category": "game",
+  "functions": {
+   "?ReadTypeInfo@cGZPersistBinaryReader@@UAE?AUTypeInfo@cIGZPersistReader@@XZ": "a09c0490",
+   "?SReadBool@cGZPersistBinaryReader@@UAE_NXZ": "a09c0510",
+   "?SReadBoolArray@cGZPersistBinaryReader@@UAEXPA_NK@Z": "a09c0530",
+   "?SReadFloat32@cGZPersistBinaryReader@@UAEMXZ": "a09c0570",
+   "?SReadFloat32Array@cGZPersistBinaryReader@@UAEXPAMK@Z": "a09c0590",
+   "?SReadFloat64@cGZPersistBinaryReader@@UAENXZ": "a09c05d0",
+   "?SReadFloat64Array@cGZPersistBinaryReader@@UAEXPANK@Z": "a09c05f0",
+   "?SReadObject@cGZPersistBinaryReader@@UAEXKPAPAX@Z": "a09c0630",
+   "?SReadSint16@cGZPersistBinaryReader@@UAEFXZ": "a09c0740",
+   "?SReadSint16Array@cGZPersistBinaryReader@@UAEXPAFK@Z": "a09c0760",
+   "?SReadSint32@cGZPersistBinaryReader@@UAEJXZ": "a09c07a0",
+   "?SReadSint32Array@cGZPersistBinaryReader@@UAEXPAJK@Z": "a09c07c0",
+   "?SReadSint8@cGZPersistBinaryReader@@UAEDXZ": "a09c0800",
+   "?SReadString@cGZPersistBinaryReader@@UAEXPAVcIGZString@@@Z": "a09c0830",
+   "?SReadUint16@cGZPersistBinaryReader@@UAEGXZ": "a09c0840",
+   "?SReadUint16Array@cGZPersistBinaryReader@@UAEXPAGK@Z": "a09c0860",
+   "?SReadUint32@cGZPersistBinaryReader@@UAEKXZ": "a09c08a0",
+   "?SReadUint32Array@cGZPersistBinaryReader@@UAEXPAKK@Z": "a09c08c0",
+   "?SReadUint8@cGZPersistBinaryReader@@UAEEXZ": "a09c0900",
+   "?SSkipBytes@cGZPersistBinaryReader@@UAEXK@Z": "a09c0920"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZPersistDBSegment.cpp": {
   "category": "game",
   "functions": {
