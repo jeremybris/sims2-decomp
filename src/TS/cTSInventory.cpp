@@ -278,7 +278,7 @@ public:
     virtual tTokenIterator SingularTokenEnd() = 0;
     virtual long SingularTokenCount(short flags, short mask, unsigned short type) = 0;
     virtual void Unknown31() = 0;
-    virtual bool AddCountedToken(long guid, short category, unsigned short flags, short count) = 0;
+    virtual bool AddCountedToken(long guid, short category, short flags, short count) = 0;
     virtual bool AddCountedToken(cITSInventoryToken* token) = 0;
     virtual bool SubtractCountedToken(long guid, short category, short count) = 0;
     virtual bool RemoveCountedToken(long guid, short category) = 0;
@@ -345,7 +345,7 @@ public:
     virtual tTokenIterator SingularTokenEnd();
     virtual long SingularTokenCount(short flags, short mask, unsigned short type);
     virtual void Unknown31();
-    virtual bool AddCountedToken(long guid, short category, unsigned short flags, short count);
+    virtual bool AddCountedToken(long guid, short category, short flags, short count);
     virtual bool AddCountedToken(cITSInventoryToken* token);
     virtual bool SubtractCountedToken(long guid, short category, short count);
     virtual bool RemoveCountedToken(long guid, short category);
@@ -514,11 +514,12 @@ tTokenIterator cTSInventory::FindNextSingularToken(short index, unsigned long fl
                                                    unsigned short type) {
     tTokenIterator it;
     if (reverse) {
-        it = cTSInventory::FindSingularTokenAtIndex(index - 1) - 1;
+        --index;
+        it = cTSInventory::FindSingularTokenAtIndex(index) - 1;
         while (it != mSingularTokens.begin() - 1) {
             unsigned short tokenFlags = (*it)->GetFlags();
-            unsigned short tokenType = (*it)->GetType();
-            if (FlagsMatch(tokenFlags, flags, mask) && tokenType == type) break;
+            short tokenType = (*it)->GetType();
+            if (FlagsMatch(tokenFlags, flags, mask) && tokenType == (short)type) break;
             --it;
         }
         if (it == mSingularTokens.begin() - 1) it = mSingularTokens.end();
@@ -526,8 +527,8 @@ tTokenIterator cTSInventory::FindNextSingularToken(short index, unsigned long fl
         it = cTSInventory::FindSingularTokenAtIndex(index < 0 ? 0 : index);
         while (it != mSingularTokens.end()) {
             unsigned short tokenFlags = (*it)->GetFlags();
-            unsigned short tokenType = (*it)->GetType();
-            if (FlagsMatch(tokenFlags, flags, mask) && tokenType == type) break;
+            short tokenType = (*it)->GetType();
+            if (FlagsMatch(tokenFlags, flags, mask) && tokenType == (short)type) break;
             ++it;
         }
     }
@@ -539,22 +540,25 @@ tTokenIterator cTSInventory::FindNextSingularTokenOfGUID(long guid, short index,
                                                          bool reverse, unsigned short type) {
     tTokenIterator it;
     if (reverse) {
-        it = cTSInventory::FindSingularTokenAtIndex(index - 1) - 1;
-        while (it != mSingularTokens.begin() - 1) {
-            long tokenGuid = (*it)->GetGUID();
-            bool matches = FlagsMatch((*it)->GetFlags(), flags, mask);
-            unsigned short tokenType = (*it)->GetType();
-            if (tokenGuid == guid && matches && tokenType == type) break;
-            --it;
+        --index;
+        cTSItemList::reverse_iterator rit(cTSInventory::FindSingularTokenAtIndex(index));
+        while (rit != mSingularTokens.rend()) {
+            long tokenGuid = (*rit)->GetGUID();
+            unsigned short tokenFlags = (*rit)->GetFlags();
+            bool matches = (tokenFlags & 4) ? false : (short)(flags & mask) == (short)(tokenFlags & mask);
+            short tokenType = (*rit)->GetType();
+            if (tokenGuid == guid && matches && tokenType == (short)type) break;
+            ++rit;
         }
-        if (it == mSingularTokens.begin() - 1) it = mSingularTokens.end();
+        it = rit == mSingularTokens.rend() ? mSingularTokens.end() : rit.base() - 1;
     } else {
         it = cTSInventory::FindSingularTokenAtIndex(index < 0 ? 0 : index);
         while (it != mSingularTokens.end()) {
             long tokenGuid = (*it)->GetGUID();
-            bool matches = FlagsMatch((*it)->GetFlags(), flags, mask);
-            unsigned short tokenType = (*it)->GetType();
-            if (tokenGuid == guid && matches && tokenType == type) break;
+            unsigned short tokenFlags = (*it)->GetFlags();
+            bool matches = (tokenFlags & 4) ? false : (short)(flags & mask) == (short)(tokenFlags & mask);
+            short tokenType = (*it)->GetType();
+            if (tokenGuid == guid && matches && tokenType == (short)type) break;
             ++it;
         }
     }
@@ -612,9 +616,9 @@ bool cTSInventory::AddCountedToken(cITSInventoryToken* token) {
 }
 
 // Not matching yet.
-bool cTSInventory::AddCountedToken(long guid, short category, unsigned short flags, short count) {
-    tTokenIterator it;
+bool cTSInventory::AddCountedToken(long guid, short category, short flags, short count) {
     if (count <= 0) return false;
+    tTokenIterator it;
     it = FindCountedToken(guid, category);
     if (it == mCountedTokens.end()) {
         cAutoPtr<cITSInventoryToken> token;
@@ -728,26 +732,26 @@ bool cTSInventory::CopyCountedToken(cITSInventory* source, short index) {
         if (from != source->CountedTokenEnd()) {
             cAutoPtr<cITSInventoryToken> other = *from;
             if (!other) return false;
-            short count = other->GetValue(0);
-            if (count > 0) {
-                short category = other->GetValue(1);
-                tTokenIterator it;
-                it = FindCountedToken(other->GetGUID(), category);
-                if (it == mCountedTokens.end()) {
-                    cAutoPtr<cITSInventoryToken> token;
-                    GetResourceFactory()->CreateInstance(0x4aba86f3, 0x4aba86dd, token.AsPPVoid());
-                    token->SetGUID(other->GetGUID());
-                    token->SetFlags(other->GetFlags());
-                    token->SetType(other->GetType());
-                    token->AddValue(count);
-                    token->AddValue(category);
-                    mCountedTokens.push_back(token);
-                } else {
-                    int total = (*it)->GetValue(0) + count;
-                    (*it)->SetValue(0, total > 0x7fff ? 0x7fff : total);
-                }
-                SetDirtyCounted(true);
+            unsigned short count = other->GetValue(0);
+            if ((short)count <= 0) return true;
+            short category = other->GetValue(1);
+            tTokenIterator it;
+            it = FindCountedToken(other->GetGUID(), category);
+            if (it == mCountedTokens.end()) {
+                cAutoPtr<cITSInventoryToken> token;
+                GetResourceFactory()->CreateInstance(0x4aba86f3, 0x4aba86dd, token.AsPPVoid());
+                token->SetGUID(other->GetGUID());
+                token->SetFlags(other->GetFlags());
+                token->SetType(other->GetType());
+                token->AddValue(count);
+                token->AddValue(category);
+                mCountedTokens.push_back(token);
+            } else {
+                unsigned short have = (*it)->GetValue(0);
+                int total = (short)count + (short)have;
+                (*it)->SetValue(0, total > 0x7fff ? 0x7fff : total);
             }
+            SetDirtyCounted(true);
             return true;
         }
     }

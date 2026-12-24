@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <map>
 #include <unordered_map>
 #include <unordered_set>
@@ -11,7 +12,7 @@
 template <class T>
 class cRefHolder {  // guess
 public:
-    cRefHolder(T* p) : mPtr(p) {
+    cRefHolder(T* p = 0) : mPtr(p) {
         if (mPtr) mPtr->AddRef();
     }
     cRefHolder(const cRefHolder& other) : mPtr(other.mPtr) {
@@ -20,7 +21,10 @@ public:
     ~cRefHolder() {
         if (mPtr) mPtr->Release();
     }
-    cRefHolder() : mPtr(0) {}
+    cRefHolder& operator=(const cRefHolder& other) {
+        if (&other != this) operator=(other.mPtr);
+        return *this;
+    }
     cRefHolder& operator=(T* p) {
         if (p != mPtr) {
             T* old = mPtr;
@@ -212,7 +216,7 @@ public:
     virtual void ObjectUnknown54();
     virtual void ObjectUnknown55();
     virtual void ObjectUnknown56();
-    virtual void ObjectUnknown57();
+    virtual long GetGroupID();
     virtual void ObjectUnknown58();
     virtual void ObjectUnknown59();
     virtual void ObjectUnknown60();
@@ -355,7 +359,7 @@ public:
     virtual void ObjectUnknown197();
     virtual void ObjectUnknown198();
     virtual void ObjectUnknown199();
-    virtual void ObjectUnknown200();
+    virtual void CleanUp();
     virtual void ObjectUnknown201();
     virtual void ObjectUnknown202();
     virtual void PostLoadFixup();  // guess
@@ -754,13 +758,34 @@ cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
 class cIGZMessageTarget2;
 
+class cTSWantMessage : public cIGZUnknown {  // guess
+public:
+    cTSWantMessage();
+    static void* operator new(size_t size);
+    static void operator delete(void* p);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void MessageUnknown03();
+    virtual void MessageUnknown04();
+    virtual void SetType(uint32 type);  // guess
+    virtual void MessageUnknown06();
+    virtual void MessageUnknown07();
+    virtual void MessageUnknown08();
+    virtual void MessageUnknown09();
+    virtual void MessageUnknown10();
+    virtual void SetData(int data);  // guess
+
+    uint32 mData[10];
+};
+
 class cTSMessageServer {  // guess
 public:
     virtual void ServerUnknown00();
     virtual void ServerUnknown01();
     virtual void ServerUnknown02();
     virtual void ServerUnknown03();
-    virtual void ServerUnknown04();
+    virtual void Post(cTSWantMessage* message, int flags);  // guess
     virtual void AddNotification(cIGZMessageTarget2* target, uint32 message);  // guess
 };
 
@@ -811,12 +836,35 @@ struct cObjectHolderEqual {  // guess
 struct cRoomRecord  // guess
     : public std::unordered_set<cRefHolder<cITSObject>, cObjectHolderHash, cObjectHolderEqual> {};
 
-class cITSObjectGroup : public cIGZUnknown {};  // guess
 
 typedef std::unordered_set<long> tObjectSet;
 typedef std::vector<std::pair<tObjectSet::const_iterator, tObjectSet::const_iterator> > tObjectRanges;
 
 typedef std::vector<cRefHolder<cITSPerson> > tPersonList;
+
+class cITSObjectGroup : public cIGZUnknown {  // guess
+public:
+    virtual void GroupUnknown03();
+    virtual void GroupUnknown04();
+    virtual void GroupUnknown05();
+    virtual void RemoveObject(uint16 id);  // guess
+    virtual void GroupUnknown07();
+    virtual int GetCount();  // guess
+};
+
+class cITSDialog : public cIGZUnknown {  // guess
+public:
+    virtual void DialogUnknown03();
+    virtual void DialogUnknown04();
+    virtual void DialogUnknown05();
+    virtual void DialogUnknown06();
+    virtual void DialogUnknown07();
+    virtual void DialogUnknown08();
+    virtual void Cancel();  // guess
+    virtual void DialogUnknown10();
+    virtual void DialogUnknown11();
+    virtual cITSObject* GetObject();  // guess
+};
 
 class tInstanceList : public std::vector<cRefHolder<cITSObject> > {  // guess
 public:
@@ -857,7 +905,7 @@ public:
     virtual cRoomRecord* GetRoomRecord(int index);
     virtual std::vector<cITSObject*>* GetObjectTable();
     virtual tInstanceList* GetInstances(cITSSelector* selector);
-    virtual void ModuleUnknown035();
+    virtual void UpdateSelectablePeople();
     virtual bool IsAnySimActive();
     virtual bool IsSelectableSimAwakeVisibleAndInWorld();
     virtual bool ShouldLiveModeStop();
@@ -890,8 +938,8 @@ public:
     virtual void ModuleUnknown065();
     virtual void ModuleUnknown066();
     virtual void ModuleUnknown067();
-    virtual void ModuleUnknown068();
-    virtual void ModuleUnknown069();
+    virtual void EnableBuyAndBuild(cITSObject* object);
+    virtual bool IsBuyAndBuildDisabled();
     virtual void ModuleUnknown070();
     virtual void ModuleUnknown071();
     virtual void ModuleUnknown072();
@@ -905,9 +953,9 @@ public:
     virtual void ModuleUnknown080();
     virtual void ModuleUnknown081();
     virtual void ModuleUnknown082();
-    virtual void ModuleUnknown083();
+    virtual cITSObjectGroup* ObjectGroup(long id);
     virtual void Method84();
-    virtual void ModuleUnknown085();
+    virtual void DeleteObjectGroup(long id);
     virtual void ModuleUnknown086();
     virtual void ModuleUnknown087();
     virtual void ModuleUnknown088();
@@ -921,7 +969,7 @@ public:
     virtual void AggregateOnAddObject(cIGZUnknown* object);
     virtual void AggregateOn097(cIGZUnknown* object);
     virtual void AggregateOn098(cIGZUnknown* object);
-    virtual void Method99();
+    virtual void Method99(cIGZUnknown* object);
     virtual bool Method100();
     virtual void Method101();
     virtual void ModuleUnknown102();
@@ -955,6 +1003,7 @@ public:
     virtual bool AggregateAdd(uint32 id, cIEdithObjectModuleAggregate* aggregate);
     virtual bool AggregateFind(uint32 id, uint32 iid, void** out);
     virtual bool AggregateRemove(uint32 id);
+    virtual void AggregateClear();
     virtual short ReadObjectRecord(cITSObject* object, short id);
     virtual void KillObject(short id);
     virtual void FlushKillQueue();
@@ -993,7 +1042,13 @@ public:
     virtual void SubscribeMessage(cITSObject* object, int message, const cIGZString& name);
     virtual void UnsubscribeMessage(cITSObject* object, int message);
 
+    virtual void EnableBuyAndBuild(cITSObject* object);
+    virtual bool IsBuyAndBuildDisabled();
+
     short AddObject(cITSObject* object, short id, bool atEnd);
+    void RemoveObject(cITSObject* object);
+    void RemoveObjectFromObjectsByMotiveAds(cITSObject* object, cITSTreeTable* table);
+    void UnsubscribeMessages(cITSObject* object);
     void AddOrUpdateObjectInObjectsByMotiveAds(cITSObject* object);
 
     tObjectSet mObjectAds[13][16];
@@ -1006,13 +1061,13 @@ public:
     std::list<cITSObject*> mObjectList;                    // 0x1a3c
     std::vector<cRefHolder<cITSObject> > mDisablers;       // 0x1a44
     std::vector<short> mKillQueue;                         // 0x1a50
-    std::vector<uint32> mKillWhenUnusedQueue;               // 0x1a5c
+    std::vector<short> mKillWhenUnusedQueue;               // 0x1a5c
     std::map<long, tInstanceList*> mInstances;  // 0x1a68
     tPersonList mPeople;                                   // 0x1a70
     tPersonList mSelectablePeople;                         // 0x1a7c
     std::vector<cRefHolder<cITSObject> > mList1a88;
     std::vector<long> mList1a94;
-    std::vector<cRefHolder<cIGZUnknown> > mHeld;           // 0x1aa0
+    std::vector<cRefHolder<cITSDialog> > mHeld;           // 0x1aa0
     uint32 mUnknown1aac;
     std::unordered_map<uint32, cRefHolder<cIEdithObjectModuleAggregate> > mAggregates;  // 0x1ab0
     uint32 mRefCount;                                      // 0x1ad0
@@ -1130,6 +1185,10 @@ bool cEdithObjectModule::AggregateRemove(uint32 id) {
     return true;
 }
 
+void cEdithObjectModule::AggregateClear() {
+    mAggregates.clear();
+}
+
 // The object functions whose objects are kept in lists of their own.
 static const int sListedFunctions[18] = {16, 17, 18, 19, 20, 21, 24, 25, 14, 28, 26, 29, 24, 31, 42, 44, 15, 53};
 
@@ -1179,6 +1238,74 @@ short cEdithObjectModule::AddObject(cITSObject* object, short id, bool atEnd) {
     }
     AggregateOn098(object);
     return id;
+}
+
+// Not matching yet: the list of the game gives its nodes back to an allocator of its own.
+void cEdithObjectModule::RemoveObject(cITSObject* object) {
+    cRefHolder<cITSObject> held(object);
+    uint16 id = object->GetID();
+    if (mObjectTable[(short)id - 1] != object) return;
+    mObjectTable[(short)id - 1].AsPPObj();
+    std::vector<short>::iterator queued = std::find(mKillQueue.begin(), mKillQueue.end(), (short)id);
+    if (queued != mKillQueue.end()) mKillQueue.erase(queued);
+    queued = std::find(mKillWhenUnusedQueue.begin(), mKillWhenUnusedQueue.end(), (short)id);
+    if (queued != mKillWhenUnusedQueue.end()) mKillWhenUnusedQueue.erase(queued);
+    mObjectList.remove(object);
+    cRefHolder<cITSPerson> person;
+    object->QueryInterface(0x5a69d3d5, (void**)person.AsPPObj());
+    if (person) {
+        tPersonList::iterator it = std::find(mPeople.begin(), mPeople.end(), person);
+        if (it != mPeople.end()) {
+            mPeople.erase(it);
+            UpdateSelectablePeople();
+        }
+        person.AsPPObj();
+    }
+    int type = object->GetType();
+    if (type == 0x12 || type == 0xd) {
+        std::vector<cRefHolder<cITSObject> >::iterator it = std::find(mList1a88.begin(), mList1a88.end(), object);
+        if (it != mList1a88.end()) mList1a88.erase(it);
+    }
+    RemoveObjectFromObjectsByMotiveAds(object, 0);
+    const int* listed = sListedFunctions;
+    for (int i = 0; i < 18; i++, listed++) {
+        mRooms[*listed].erase(object);
+    }
+    while (std::find(mDisablers.begin(), mDisablers.end(), object) != mDisablers.end()) EnableBuyAndBuild(object);
+    {
+        long guid = object->GetSelector()->GetGUID();
+        std::map<long, tInstanceList*>::iterator found = mInstances.find(guid);
+        if (found != mInstances.end()) {
+            tInstanceList* instances = found->second;
+            tInstanceList::iterator it = std::find(instances->begin(), instances->end(), object);
+            if (it != instances->end()) instances->erase(it);
+        }
+    }
+    object->GetID();
+    for (cRefHolder<cITSDialog>& dialog : mHeld) {
+        if (dialog->GetObject() && dialog->GetObject() == object) dialog->Cancel();
+    }
+    UnsubscribeMessages(object);
+    Method99(object);
+    object->CleanUp();
+    long groupID = object->GetGroupID();
+    if (groupID != -1) {
+        cITSObjectGroup* group = ObjectGroup(groupID);
+        if (group) {
+            group->RemoveObject(object->GetID());
+            if (group->GetCount() == 0) DeleteObjectGroup(groupID);
+        }
+    }
+}
+
+void cEdithObjectModule::EnableBuyAndBuild(cITSObject* object) {
+    std::vector<cRefHolder<cITSObject> >::iterator it = std::find(mDisablers.begin(), mDisablers.end(), object);
+    if (it != mDisablers.end()) mDisablers.erase(it);
+    bool disabled = IsBuyAndBuildDisabled();
+    cRefHolder<cTSWantMessage> message(new cTSWantMessage);
+    message->SetType(0xde);
+    message->SetData(disabled == 0);
+    GetMessageServer()->Post(message, 0);
 }
 
 short cEdithObjectModule::ReadObjectRecord(cITSObject* object, short id) {
