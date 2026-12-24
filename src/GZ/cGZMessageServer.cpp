@@ -43,6 +43,7 @@ cIGZServiceManager* GetServiceManager();
 
 class cRZCriticalSection {
 public:
+    cRZCriticalSection();
     virtual void Unknown00();
     virtual void Lock();  // guess
     virtual void Unlock();  // guess
@@ -67,10 +68,21 @@ public:
 struct cGZMessage {
     cGZMessage() : mType(0), mData1(0), mData2(0), mData3(0) {}
     cGZMessage(const cGZMessage& other) : mType(other.mType), mData1(other.mData1), mData2(other.mData2), mData3(other.mData3) {}
+    bool operator==(const cGZMessage& other) const;
     uint32 mType;
     uint32 mData1;
     uint32 mData2;
     uint32 mData3;
+};
+
+class cRZWaitEvent {  // guess
+public:
+    virtual void Event00();
+    virtual void Signal();
+    virtual void Unknown02();
+    virtual void Wait(uint32 timeout);
+    cRZWaitEvent(int unknown = 0);
+    void* mUnknown04;
 };
 
 class cIGZMessageTarget : public cIGZUnknown {
@@ -86,21 +98,22 @@ public:
     virtual bool RemoveNotification(cIGZMessageTarget* target, uint32 id) = 0;
     virtual void GeneralMessagePostToTarget(const cGZMessage& message, cIGZMessageTarget* target) = 0;
     virtual void CancelGeneralMessagePostsToTarget(cIGZMessageTarget* target) = 0;
-    virtual void Server09() = 0;
+    virtual bool OnTick(uint32 unknown) = 0;
     virtual uint32 GetMessageQueueSize() = 0;
 };
 
 class cRZMessageQueue {  // guess
 public:
+    cRZMessageQueue();
     virtual void Queue00();
     virtual void Queue01();
     virtual void Queue02();
     virtual void Push(const cGZMessage& message);
     virtual void PushFront(const cGZMessage& message);
     virtual void Queue05();
-    virtual void Queue06();
-    virtual void Queue07();
-    virtual void Queue08();
+    virtual bool Queue06(const cGZMessage& message);
+    virtual bool Queue07(const cGZMessage& message);
+    virtual bool Queue08(const cGZMessage& message);
     virtual void Queue09();
     virtual void Queue10();
     virtual void Queue11();
@@ -115,14 +128,35 @@ public:
     virtual void Queue20();
     virtual bool Pop(cGZMessage& message);
     virtual void Queue22();
-    virtual void Queue23();
+    virtual bool Queue23(const cGZMessage& message);
     virtual void Queue24();
     virtual void Queue25();
     virtual void Queue26();
     virtual void Queue27();
     virtual uint32 GetCount();
-    char mUnknown04[0x1c];
+    std::list<cGZMessage> mMessages;
+    cRZCriticalSection mLock;
+    cRZWaitEvent mEvent;
+    uint32 mRefCount;
 };
+
+cRZMessageQueue::cRZMessageQueue() : mRefCount(0) {}
+
+bool cRZMessageQueue::Queue06(const cGZMessage& message) {
+    cRZCriticalSectionLock lock(mLock);
+    for (std::list<cGZMessage>::iterator it = mMessages.begin(), end = mMessages.end(); it != end; ++it) {
+        if (*it == message) {
+            mMessages.erase(it);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool cRZMessageQueue::Queue07(const cGZMessage& message) {
+    cRZCriticalSectionLock lock(mLock);
+    return false;
+}
 
 typedef std::pair<cIGZMessageTarget*, uint32> tTargetID;  // guess
 
@@ -134,15 +168,21 @@ struct cNotificationChange {  // guess
 
 struct cGeneralMessage {  // guess
     cGeneralMessage(cIGZMessageTarget* target, const cGZMessage& message) : mpTarget(target), mMessage(message) {}
+    cGeneralMessage(cGeneralMessage&& other);
+    cGeneralMessage& operator=(const cGeneralMessage& other);
     cIGZMessageTarget* mpTarget;
     cGZMessage mMessage;
 };
+
+cGeneralMessage::cGeneralMessage(cGeneralMessage&& other)
+    : mpTarget(other.mpTarget), mMessage(other.mMessage) {}
 
 typedef std::list<cIGZMessageTarget*> tTargetList;
 typedef std::unordered_map<uint32, tTargetList*> tNotificationMap;
 
 class cGZMessageServer : public cRZSystemService, public cIGZMessageServer {
 public:
+    virtual ~cGZMessageServer();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Init();
     virtual bool Shutdown();
@@ -168,9 +208,55 @@ public:
     bool mbAlwaysClearQueueOnTick;
     std::list<cNotificationChange> mChanges;
     tNotificationMap mNotifications;
-    uint32 mUnknown90;
+    int mUnknown90;
     std::deque<cGeneralMessage> mGeneralMessages;
 };
+
+// Not matching yet.
+cGZMessageServer::~cGZMessageServer() {}  // guess
+
+long GetUnnamedConstant() { return 0x4063236; }  // guess
+
+static bool sDoingDelayedNotificationChanges;  // guess
+
+void cGZMessageServer::DoDelayedNotificationAdditionsAndRemovals() {
+    cRZCriticalSectionLock lock(mNotificationLock);
+    if (!sDoingDelayedNotificationChanges) {
+        sDoingDelayedNotificationChanges = true;
+        if (!mDepth) {
+            while (!mChanges.empty()) {
+                cNotificationChange& change = mChanges.front();
+                if (change.mbAdd) {
+                    AddNotification(change.mTarget.first, change.mTarget.second);
+                    change.mTarget.first->Release();
+                } else {
+                    RemoveNotification(change.mTarget.first, change.mTarget.second);
+                }
+                mChanges.pop_front();
+            }
+        }
+        sDoingDelayedNotificationChanges = false;
+    }
+}
+
+void cGZMessageServer::SendGeneralMessages() {
+    cGeneralMessage generalMessage(0, cGZMessage());
+    mGeneralLock.Lock();
+    if (mUnknown90 <= 0)
+        mUnknown90 = mGeneralMessages.size();
+    while (mUnknown90 > 0) {
+        --mUnknown90;
+        if (!mGeneralMessages.empty()) {
+            generalMessage = mGeneralMessages.front();
+            mGeneralMessages.pop_front();
+            mGeneralLock.Unlock();
+            generalMessage.mpTarget->DoMessage(generalMessage.mMessage);
+            mGeneralLock.Lock();
+        }
+    }
+    --mUnknown90;
+    mGeneralLock.Unlock();
+}
 
 bool cGZMessageServer::QueryInterface(uint32 id, void** out) {
     if (id == 0xc1085722) {
