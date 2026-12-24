@@ -1,15 +1,53 @@
-#include <list>
-#include <map>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
 
-struct cRZStringLessNoCase {  // guess: compares without case, like the game's copy at a0725865
-    bool operator()(const cRZString& a, const cRZString& b) const { return _stricmp(a.c_str(), b.c_str()) < 0; }
+// STLport map<cRZString, uint32>.
+struct sGroupNode {  // guess
+    int mBase[4];
+    int mKey[8];
+    uint32 mValue;
 };
 
-typedef std::map<cRZString, uint32, cRZStringLessNoCase> tGroupMap;
-typedef std::list<int> tFactoryList;
+struct sGroupIterator {  // guess
+    sGroupIterator(sGroupNode* node) : mNode(node) {}
+    bool operator!=(const sGroupIterator& other) const { return mNode != other.mNode; }
+    sGroupNode* mNode;
+};
+
+struct sGroupMap {  // guess
+    sGroupNode* Find(const cRZString& key) throw();
+    sGroupIterator find(const cRZString& key) { return sGroupIterator(Find(key)); }
+    sGroupIterator end() { return sGroupIterator(mHeader); }
+    void clear();
+
+    sGroupNode* mHeader;
+    int mCount;
+};
+
+struct sIntList {  // guess
+    void clear();
+    int mUnknown[3];
+};
+
+// STLport list.
+struct sFactoryNode {  // guess
+    sFactoryNode* mNext;
+    sFactoryNode* mPrev;
+    int mValue;
+};
+
+struct sFactoryIterator {  // guess
+    sFactoryIterator(sFactoryNode* node) : mNode(node) {}
+    sFactoryNode* mNode;
+};
+
+struct sFactoryList {  // guess
+    void clear();
+    sFactoryIterator erase(sFactoryNode* where);
+
+    sFactoryNode* mHead;
+};
 
 struct sResourceKey {  // guess
     sResourceKey() {}
@@ -90,7 +128,8 @@ public:
 class cITSObjectSelector : public cIGZUnknown {
 public:
     virtual void U03(); virtual void U04();
-    virtual void U05(); virtual void U06(); virtual void U07();
+    virtual void U05(uint32& a, uint32& b);  // guess
+    virtual void U06(); virtual void U07();
     virtual class cITSSelectorObject* GetObject();  // guess
 };
 
@@ -152,15 +191,27 @@ public:
     virtual bool Draw(uint32 a, uint32 b);  // guess
 };
 
+class cITSState;  // guess
+
 class cITSStateRegistry {
 public:
-    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04();
+    virtual void U00(); virtual void U01(); virtual void U02();
+    virtual cITSState* GetState();  // guess
+    virtual void U04();
     virtual bool Create(uint32 id, uint32 iid, cITSStateItem** out, int a, int b);  // guess
+};
+
+class cITSState {  // guess
+public:
+    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04();
+    virtual void U05(); virtual void U06(); virtual void U07(); virtual void U08(); virtual void U09();
+    virtual void U10(); virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14();
+    virtual bool Check(const sResourceKey& key);  // guess
 };
 
 cITSStateRegistry* GetStateRegistry();
 
-__forceinline tGroupMap::iterator FindLanguageGroup(tGroupMap& map) {  // guess
+__forceinline sGroupIterator FindLanguageGroup(sGroupMap& map) {  // guess
     cRZString name(GetTSGlobals()->GetLanguage()->GetName());
     return map.find(name);
 }
@@ -192,8 +243,8 @@ void operator delete(void* p, unsigned int size);
 
 class cITSUIService : public cIGZUnknown {
 public:
-    virtual void ServiceUnknown03();
-    virtual void ServiceUnknown04();
+    virtual bool ServiceUnknown03();
+    virtual bool ServiceUnknown04();
     virtual void ServiceUnknown05();
 };
 
@@ -210,8 +261,8 @@ public:
 class cITSUIThumbnailService : public cIGZUnknown {
 public:
     virtual bool RemoveFactory(int factory) = 0;  // guess
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Unknown04(bool value);  // guess
+    virtual bool Unknown05();            // guess
     virtual bool GetThumbnailData(uint32 instance, uint32 a, uint32 b, uint32 c, uint32 d) = 0;  // guess
     virtual bool GetThumbnail(uint32 instance, uint32 iid, void** out) = 0;  // guess
     virtual bool Invalidate(uint32 instance) = 0;  // guess
@@ -243,7 +294,7 @@ public:
     virtual void Unknown34();
     virtual void Unknown35();
     virtual void Unknown36();
-    virtual void Unknown37();
+    virtual bool Unknown37(uint32 a, uint32 b, uint32 c, uint32 d, uint32 e);  // guess
     virtual void Unknown38();
     virtual bool CropLot(uint32 a, uint32 b, uint32 c) = 0;  // guess
     virtual void Unknown40();
@@ -285,6 +336,65 @@ public:
     virtual void ContainerUnknown05();
 };
 
+class cIGZSystemService {  // guess
+public:
+    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03();
+    virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07(const sResourceKey& key);
+    virtual void U08();
+    virtual bool U09(uint32 a, uint32 b, uint32 iid, void** out);  // guess
+};
+
+class cITSStateRenderer {  // guess
+public:
+    virtual void QueryInterface(); virtual void AddRef(); virtual void Release();
+    virtual void U03(); virtual void U04();
+    virtual void U05(); virtual void U06(); virtual void U07(); virtual void U08(); virtual void U09();
+    virtual void U10(); virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14();
+    virtual void U15(uint32 a);  // guess
+    virtual void U16();
+    virtual void U17(uint32 a, uint32 b);  // guess
+    virtual void U18();  // guess
+};
+
+extern const uint32 gStateKeyType;  // guess
+
+struct sStateNode {  // guess
+    char mUnknown00[0xc];
+    cIGZSystemService* mService;
+};
+
+struct sStateIterator {  // guess
+    sStateNode* mNode;
+};
+
+struct sStateMap {  // guess
+    long mUnknown00;
+    void* mEnd;
+    char mUnknown08[0x18];
+
+    sStateIterator Find(const uint32& key) throw();
+};
+
+class cITSResourceFactory {  // guess
+public:
+    virtual void U00(); virtual void U01(); virtual void U02();
+    virtual void CreateInstance(uint32 clsid, uint32 iid, void** out);  // guess
+};
+
+cITSResourceFactory* GetResourceFactory();
+
+class cTerrainMessageRegistration {  // guess
+public:
+    void Attach(cIGZMessageTarget2* target, int value);  // guess
+    void RemoveAll(cIGZMessageTarget2* target, int value);  // guess
+    int mUnknown[2];
+};
+
+class cRendererHolder {  // guess
+public:
+    void Assign(cITSStateRenderer* value);  // guess
+};
+
 class cTSUIThumbnailService : public cTSUIService,
                               public cITSUIThumbnailService,
                               public cIGZMessageTarget2,
@@ -295,6 +405,10 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual void Unknown04(bool value);
+    virtual bool Unknown05();
+    virtual bool ServiceUnknown03();
+    virtual bool ServiceUnknown04();
 
     virtual bool RemoveFactory(int factory);
     virtual bool GetThumbnailData(uint32 instance, uint32 a, uint32 b, uint32 c, uint32 d);
@@ -321,6 +435,7 @@ public:
     virtual bool RenderObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
     virtual bool GetObjectImageCached(bool* cached, cThumbnailObject* obj, uint32 a, void** b, uint32 c);
     virtual bool RenderObjectImage(cThumbnailObject* obj, uint32 a, void** b, uint32 c);
+    virtual bool Unknown37(uint32 a, uint32 b, uint32 c, uint32 d, uint32 e);
     virtual bool CropLot(uint32 a, uint32 b, uint32 c);
     virtual bool GetLotData(uint32 group, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e);
     virtual bool GetLotImage(uint32 group, uint32 a, uint32 iid, void** out);
@@ -352,19 +467,37 @@ public:
     bool GetKeyRecord(const sResourceKey& key, uint32 a, uint32 b, int c, uint32 d, uint32 e);  // guess
     bool HasKey(const sResourceKey& key);  // guess
     bool InvalidateKey(const sResourceKey& key);  // guess
+    void RegisterKey(uint32 a, uint32 b);  // guess
+    void UnregisterKey(uint32 a, uint32 b);  // guess
 
-    int mUnknown14[3];
-    tFactoryList mFactories;
-    int mUnknown28[2];
-    tGroupMap mGroups;
-    tGroupMap mSimGroups;
-    int mUnknown40[11];
+    cITSStateRenderer* mRenderer;
+    cTerrainMessageRegistration mMessageRegistration;
+    sFactoryList mFactories;
+    int mUnknown24[3];
+    sGroupMap mGroups;
+    sGroupMap mSimGroups;
+    sIntList mIntList;
+    sStateMap mStateMap;
     uint32 mLotGroup;
     uint32 mUnknown70;
     uint32 mCustomLotGroup;
     uint32 mCASGroup;
-    int mUnknown7C[2];
+    int mUnknown7C;
+    bool mUnknown80;
+    char mUnknown81[3];
 };
+
+__declspec(noinline) cTSUIService::~cTSUIService() {}
+
+bool cTSUIService::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id == 0xbd09a11) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
 
 cTSUIThumbnailService::cTSUIThumbnailService() {}
 
@@ -384,18 +517,96 @@ bool cTSUIThumbnailService::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
+bool cTSUIThumbnailService::ServiceUnknown03() {
+    mMessageRegistration.Attach(static_cast<cIGZMessageTarget2*>(this), 0);
+    cITSResourceFactory* factory = GetResourceFactory();
+    cITSStateRenderer* old = mRenderer;
+    if (old) {
+        mRenderer = 0;
+        old->Release();
+    }
+    factory->CreateInstance(0x2c323bec, 0x2c323be7, (void**)&mRenderer);
+    RegisterKey(0x6c27daeb, 0x6c27daef);
+    RegisterKey(0x4d4edf8e, 0x4d4ee395);
+    RegisterKey(0x2c3ce109, 0x8c3ce95a);
+    RegisterKey(0x4c2a20a3, 0xac2950c1);
+    RegisterKey(0x6c30cc93, 0xcc30cdf8);
+    RegisterKey(0x2c30e04a, 0x2c30e040);
+    RegisterKey(0x4c31123b, 0x8c31125e);
+    RegisterKey(0x6c31123f, 0x8c311262);
+    RegisterKey(0xcc31269a, 0xec3126c4);
+    RegisterKey(0xac43cc57, 0x2c43cbd4);
+    RegisterKey(0x303d458d, 0xf03d464c);
+    RegisterKey(0x2c44b536, 0xcc44b5ec);
+    RegisterKey(0x6c488af9, 0x2c488bca);
+    RegisterKey(0x8c489e11, 0xcc489e46);
+    RegisterKey(0xac488b45, 0xcc48c51f);
+    RegisterKey(0xc7ea87b, 0xc7e9a76);
+    RegisterKey(0xad533a3c, 0x4d533edd);
+    RegisterKey(0x6f84a1b4, 0x4f84a091);
+    mUnknown24[1] = 0;
+    mUnknown24[2] = 0x1e8480;
+    return true;
+}
+
+bool cTSUIThumbnailService::ServiceUnknown04() {
+    mGroups.clear();
+    mSimGroups.clear();
+    ((cRendererHolder*)&mRenderer)->Assign(0);
+    UnregisterKey(0x6c27daeb, 0x6c27daef);
+    UnregisterKey(0x4d4edf8e, 0x4d4ee395);
+    UnregisterKey(0x2c3ce109, 0x8c3ce95a);
+    UnregisterKey(0x4c2a20a3, 0xac2950c1);
+    UnregisterKey(0x6c30cc93, 0xcc30cdf8);
+    UnregisterKey(0x2c30e04a, 0x2c30e040);
+    UnregisterKey(0x4c31123b, 0x8c31125e);
+    UnregisterKey(0x6c31123f, 0x8c311262);
+    UnregisterKey(0xcc31269a, 0xec3126c4);
+    UnregisterKey(0xac43cc57, 0x2c43cbd4);
+    UnregisterKey(0x303d458d, 0xf03d464c);
+    UnregisterKey(0x2c44b536, 0xcc44b5ec);
+    UnregisterKey(0x6c488af9, 0x2c488bca);
+    UnregisterKey(0x8c489e11, 0xcc489e46);
+    UnregisterKey(0xac488b45, 0xcc48c51f);
+    UnregisterKey(0xc7ea87b, 0xc7e9a76);
+    UnregisterKey(0xad533a3c, 0x4d533edd);
+    UnregisterKey(0x6f84a1b4, 0x4f84a091);
+    mMessageRegistration.RemoveAll(static_cast<cIGZMessageTarget2*>(this), 0);
+    mUnknown24[1] = 0;
+    mFactories.clear();
+    mIntList.clear();
+    return true;
+}
+
 bool cTSUIThumbnailService::RemoveFactory(int factory) {
     if (!factory) {
         mFactories.clear();
     } else {
-        for (tFactoryList::iterator it = mFactories.begin(), end = mFactories.end(); it != end;) {
-            if (*it == factory)
-                it = mFactories.erase(it);
+        sFactoryNode* end = mFactories.mHead;
+        sFactoryNode* node = end->mNext;
+        while (node != end) {
+            if (node->mValue == factory)
+                node = mFactories.erase(node).mNode;
             else
-                ++it;
+                node = node->mNext;
         }
     }
     return true;
+}
+
+void cTSUIThumbnailService::Unknown04(bool value) {
+    mUnknown80 = value;
+}
+
+bool cTSUIThumbnailService::Unknown05() {
+    return mUnknown80;
+}
+
+bool cTSUIThumbnailService::GetRecord(uint32 type, uint32 group, uint32 instance, uint32 high,
+                                      uint32 a, uint32 b, uint32 c, uint32 d) {
+    sResourceKey key(type, group, instance);
+    key.mInstanceHigh = high;
+    return GetKeyRecord(key, a, b, c, d, 0);
 }
 
 bool cTSUIThumbnailService::GetThumbnailData(uint32 instance, uint32 a, uint32 b, uint32 c, uint32 d) {
@@ -406,18 +617,18 @@ bool cTSUIThumbnailService::GetThumbnailData(uint32 instance, uint32 a, uint32 b
 
 bool cTSUIThumbnailService::GetThumbnail(uint32 instance, uint32 iid, void** out) {
     if (GetTSGlobals()) {
-        tGroupMap::iterator it = FindLanguageGroup(mSimGroups);
+        sGroupIterator it = FindLanguageGroup(mSimGroups);
         if (it != mSimGroups.end())
-            return GetRecord(0x8c3ce95a, it->second, instance, 0, iid, (uint32)out, 0, 0);
+            return GetRecord(0x8c3ce95a, it.mNode->mValue, instance, 0, iid, (uint32)out, 0, 0);
     }
     return false;
 }
 
 bool cTSUIThumbnailService::Invalidate(uint32 instance) {
     if (GetTSGlobals()) {
-        tGroupMap::iterator it = FindLanguageGroup(mSimGroups);
+        sGroupIterator it = FindLanguageGroup(mSimGroups);
         if (it != mSimGroups.end())
-            return InvalidateRecord(0x8c3ce95a, it->second, instance, 0);
+            return InvalidateRecord(0x8c3ce95a, it.mNode->mValue, instance, 0);
     }
     return false;
 }
@@ -439,8 +650,8 @@ bool cTSUIThumbnailService::GetObjectThumbnail(cThumbnailObject* obj, uint32 a, 
 
 bool cTSUIThumbnailService::GetGuidImage(uint32 guid, uint32 a, uint32 b, uint32 c) {
     if (GetTSGlobals()) {
-        tGroupMap::iterator it = FindLanguageGroup(mGroups);
-        if (it != mGroups.end()) return GetRecord(0x6c27daef, it->second, guid, 0, a, b, 0, c);
+        sGroupIterator it = FindLanguageGroup(mGroups);
+        if (it != mGroups.end()) return GetRecord(0x6c27daef, it.mNode->mValue, guid, 0, a, b, 0, c);
     }
     return false;
 }
@@ -460,8 +671,8 @@ bool cTSUIThumbnailService::GetObjectImage(cThumbnailObject* obj, uint32 a, void
 
 bool cTSUIThumbnailService::GetGuidImageSimple(uint32 guid, uint32 a, void** b) {
     if (GetTSGlobals()) {
-        tGroupMap::iterator it = FindLanguageGroup(mGroups);
-        if (it != mGroups.end()) return GetRecord(0x6c27daef, it->second, guid, 0, a, (uint32)b, 0, 0);
+        sGroupIterator it = FindLanguageGroup(mGroups);
+        if (it != mGroups.end()) return GetRecord(0x6c27daef, it.mNode->mValue, guid, 0, a, (uint32)b, 0, 0);
     }
     return false;
 }
@@ -488,10 +699,10 @@ bool cTSUIThumbnailService::InvalidateObject(cThumbnailObject* obj) {
 
 bool cTSUIThumbnailService::InvalidateGuid(uint32 guid) {
     if (GetTSGlobals()) {
-        tGroupMap::iterator it = FindLanguageGroup(mGroups);
+        sGroupIterator it = FindLanguageGroup(mGroups);
         if (it != mGroups.end()) {
-            InvalidateRecord(0x6c27daef, it->second, guid, 0);
-            InvalidateRecord(0x4d4ee395, it->second, guid, 0);
+            InvalidateRecord(0x6c27daef, it.mNode->mValue, guid, 0);
+            InvalidateRecord(0x4d4ee395, it.mNode->mValue, guid, 0);
             return true;
         }
     }
@@ -522,8 +733,8 @@ bool cTSUIThumbnailService::GetObjectShadowImage(cThumbnailObject* obj, uint32 a
 
 bool cTSUIThumbnailService::GetGuidShadowImage(uint32 guid, uint32 a, void** b) {
     if (GetTSGlobals()) {
-        tGroupMap::iterator it = FindLanguageGroup(mGroups);
-        if (it != mGroups.end()) return GetRecord(0x4d4ee395, it->second, guid, 0, a, (uint32)b, 0, 0);
+        sGroupIterator it = FindLanguageGroup(mGroups);
+        if (it != mGroups.end()) return GetRecord(0x4d4ee395, it.mNode->mValue, guid, 0, a, (uint32)b, 0, 0);
     }
     return false;
 }
@@ -575,6 +786,21 @@ bool cTSUIThumbnailService::GetLotImage(uint32 group, uint32 a, uint32 iid, void
     }
     key.mInstance = 0x6cd888ed;
     return GetLotKeyImage(&key, a, iid, out);
+}
+
+bool cTSUIThumbnailService::GetLotKeyImage(const sResourceKey* key, uint32 a, uint32 iid, void** out) {
+    cRZAutoRefCount<cIGZUnknown> object;
+    if (GetKeyRecord(*key, 0x20732180, (uint32)object.AsPPObj(), 0, 0, 0))
+        return object->QueryInterface(iid, out);
+    if (a) {
+        uint32 value;
+        ((cITSObjectSelector*)a)->U05(a, value);
+        sResourceKey stateKey(0x856ddbac, 0x499db772, 0xccc9af00 + (a << 4) + value);
+        cRZAutoRefCount<cITSStateItem> item;
+        if (GetKeyRecord(stateKey, 0x6f1568e, (uint32)item.AsPPObj(), 0, 0, 0))
+            return item->Draw(iid, (uint32)out);
+    }
+    return false;
 }
 
 bool cTSUIThumbnailService::GetLotKeyData(uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) {
@@ -653,6 +879,26 @@ bool cTSUIThumbnailService::GetStateThumbnail(uint32 id, uint32 a, uint32 b) {
     return false;
 }
 
+bool cTSUIThumbnailService::GetCachedObjectImage(cThumbnailObject* obj, uint32 a, void** b, uint32 c) {
+    if (obj) {
+        cITSModel* model = obj->GetModel();
+        if (model) {
+            uint32 guid = model->GetGUID();
+            uint32 variant = c;
+            if (!variant) {
+                if (obj->IsPerson() && obj->GetAttributes()) {
+                    variant = obj->GetAttributes()->Get(0x32);
+                    if (!variant) variant = obj->GetAttributes()->Get(0xcc);
+                }
+                if (!variant) variant = 1;
+            }
+            sResourceKey key(0x856ddbac, guid, variant);
+            return GetStateThumbnail((uint32)&key, a, (uint32)b);
+        }
+    }
+    return false;
+}
+
 bool cTSUIThumbnailService::GetCachedObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d,
                                                      uint32 e, uint32 f) {
     if (obj) {
@@ -671,5 +917,21 @@ bool cTSUIThumbnailService::GetCachedObjectThumbnail(cThumbnailObject* obj, uint
             return GetKeyThumbnail(&key, a, b, c, d, f);
         }
     }
+    return false;
+}
+
+bool cTSUIThumbnailService::Unknown37(uint32 a, uint32 b, uint32 c, uint32 d, uint32 e) {
+    if (!mRenderer) return false;
+    sStateIterator it = mStateMap.Find(gStateKeyType);
+    if (it.mNode == (sStateNode*)mStateMap.mEnd) return false;
+    cIGZSystemService* service = it.mNode->mService;
+    cRZString name;
+    mRenderer->U15(a);
+    mRenderer->U17(b * 2, c * 2);
+    cRZAutoRefCount<cIGZBuffer> buffer;
+    bool result = service->U09(0, 0, 0x20732180, (void**)buffer.AsPPObj());
+    mRenderer->U15(0);
+    mRenderer->U18();
+    if (result) return DrawThumbnailImage(buffer, b, c, d, e, 1);
     return false;
 }
