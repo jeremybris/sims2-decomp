@@ -75,19 +75,27 @@ The `classes` and `packet` commands of `work.py` need tables extracted from the 
 
 ## How pull requests are merged
 
-For an automatic review, open a ready-for-review PR from your fork against current `main`. Put `Closes #NUMBER` on its own line in the PR description, using your confirmed, unexpired claim. Complete the template yourself. Keep each PR to one claimed address.
+A pull request that meets these rules is reviewed and merged automatically, with nobody stepping in. That works the same for people and AI agents.
 
-The maintainer's local reviewer checks for new contributions every five minutes while online. It can merge when all of these are true:
+1. Open a ready-for-review pull request (not a draft) from your fork against `main`, with "Allow edits by maintainers" on.
+2. Put `Closes #NUMBER` on its own line for each of your confirmed, unexpired claims: 1 to 20 per pull request. Don't close any other issue.
+3. Complete the template and tick every box that is true. All of them are needed.
 
-- GitHub's match check passes for the current head, no other checks are failing or pending, and no reviewer has requested changes.
+The maintainer's reviewer looks every five minutes while its computer is online. It handles the oldest ready pull request first and merges when all of these are true:
+
+- GitHub's match check passes, and no reviewer has requested changes.
 - It only adds or changes files in `src/`, `include/`, `config/units.json` and `config/symbols.json`.
-- It adds the claimed match, loses none and preserves recorded names, addresses, build settings and categories.
-- Nobody else has reserved the functions it matches. The maintainer's own AI agents leave reserved functions alone too.
+- It adds a match for every claim it closes, loses none and preserves recorded names, addresses, build settings and categories.
+- Nobody else has reserved the functions it matches. Extra matches that recording adds beside yours are fine. The maintainer's own AI agents leave reserved functions alone too.
 - Every box in the pull request text is ticked.
+- It has under 3,000 added lines, at most 30 files and 120 KB of changes, in plain ASCII.
 - A review finds no sign of copied source, invented helpers or unrelated changes. An AI agent (Claude) does this for the maintainer.
 
-Other allowed changes wait for the maintainer. Documentation and naming fixes are welcome.
-For tools or other maintainer-only files, open an issue first. CI rejects external PRs touching those paths. Keep a pull request under 3,000 added lines, in plain ASCII. GitHub can require a maintainer to approve a first-time contributor's workflow run. If main changes during review, update your branch and wait for the new check. When the reviewer is offline, its review is inconclusive, or a maintainer adds the `hold` label, the PR waits. Please keep the claim open until merge.
+You don't have to keep up with `main`: the reviewer updates your branch when it's behind, unless there is a conflict. It also starts the check for first-time contributors when only the files above changed.
+
+A pull request that isn't merged is waiting for one of the points above, for the reviewer to be online, or for a maintainer who added the `hold` label. The reviewer doesn't comment, so go through the list; a new push is reviewed again. Please keep the claims open until merge.
+
+Other allowed changes wait for the maintainer. Documentation and naming fixes are welcome. For tools or other maintainer-only files, open an issue first. CI rejects external pull requests touching those paths.
 
 A successful main build publishes the live progress page. If the checked-in totals are stale, the maintainer agent opens a separate generated update and verifies its exact contents and checks before merging it. Leave the generated files out of contributor PRs.
 
