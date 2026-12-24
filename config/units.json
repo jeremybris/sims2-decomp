@@ -6290,6 +6290,37 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPerson_e.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetControllingObject@cTSPerson@@UAEPAVcITSObject@@XZ": "a0518d40",
+   "?GetInterruptBlockingPrimitive@cTSPerson@@UAE_NXZ": "a0519790",
+   "?GetJobConstant@cTSPerson@@UAEFI@Z": "a051a7d0",
+   "?GetLastFBAIconData@cTSPerson@@UAEXPAJ00@Z": "a0519c00",
+   "?GetLastFBAStackVars@cTSPerson@@UAEPAFXZ": "a0519c30",
+   "?HasObjectReference@cTSPerson@@UAE_NF@Z": "a051b7f0",
+   "?InterruptDecision@cTSPerson@@UAEX_N@Z": "a051bd70",
+   "?Method149@cTSPerson@@UAEXI@Z": "a05126f0",
+   "?Method154@cTSPerson@@UAEHI@Z": "a0512df0",
+   "?Method157@cTSPerson@@UAE_NII@Z": "a0519430",
+   "?Method158@cTSPerson@@UAE_NI@Z": "a0520080",
+   "?Method161@cTSPerson@@UAE_NH@Z": "a051b7e0",
+   "?Method162@cTSPerson@@UAEXHHH@Z": "a0519c40",
+   "?Method163@cTSPerson@@UAE_NH@Z": "a0518d30",
+   "?Method164@cTSPerson@@UAE_NXZ": "a051c030",
+   "?PersonalTimeHourPassed@cTSPerson@@UAEXXZ": "a051e7f0",
+   "?PersonalTimeMinutePassed@cTSPerson@@UAEXXZ": "a051e840",
+   "?SetInterruptBlockingPrimitive@cTSPerson@@UAEX_N@Z": "a0520a00",
+   "?SetReachObjectID@cTSPerson@@UAEXF@Z": "a0520880",
+   "?SetReachSurfaceObjectID@cTSPerson@@UAEXF@Z": "a0520860"
+  },
+  "locals": {
+   "__ehhandler$?GetJobConstant@cTSPerson@@UAEFI@Z": "a0d1e5fd",
+   "__ehhandler$?InterruptDecision@cTSPerson@@UAEX_N@Z": "a0d2077d",
+   "__ehhandler$?Method149@cTSPerson@@UAEXI@Z": "a0d239ad"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPiecewiseFunction.cpp": {
   "category": "game",
   "functions": {
