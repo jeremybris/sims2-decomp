@@ -7657,6 +7657,43 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSWebService.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@QAE@QBD@Z": "a01bec0e",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?CancelCurrentJob@cTSWebService@@UAEXXZ": "a01cc3dc",
+   "?CheckConnectionAsync@cTSWebService@@UAE_NXZ": "a01ce9ab",
+   "?CheckScriptPathsAsync@cTSWebService@@UAE_NXZ": "a01cefb0",
+   "?GenerateTransactionId@cTSWebService@@UAEXXZ": "a01cc60d",
+   "?GetScriptPath@cTSWebService@@UAEABVcIGZString@@H@Z": "a01cc677",
+   "?GetServerPath@cTSWebService@@UAEABVcIGZString@@_N@Z": "a01cc69c",
+   "?IsTransportInProgress@cTSWebService@@UAE_NXZ": "a01cf765",
+   "?QueryInterface@cTSWebService@@UAE_NIPAPAX@Z": "a01cd3ce",
+   "?SetAutoLogin@cTSWebService@@UAEX_N@Z": "a01cd8ca",
+   "?SetLoginDialogGZCLSID@cTSWebService@@UAEXI@Z": "a01cdbab",
+   "?SetLoginInfo@cTSWebService@@UAE_NABVcIGZString@@0@Z": "a01cf7bd",
+   "?SetTimeoutSeconds@cTSWebService@@UAEXJ@Z": "a01cdbc5",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "___local_stdio_printf_options": "a0144845",
+   "__vsnprintf_l": "a014484b",
+   "_sprintf": "a014487d"
+  },
+  "locals": {
+   "__ehhandler$?CheckConnectionAsync@cTSWebService@@UAE_NXZ": "a0d1ba9d",
+   "__ehhandler$?SetAutoLogin@cTSWebService@@UAEX_N@Z": "a0d1b87d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSWinListBox.cpp": {
   "category": "game",
   "functions": {
