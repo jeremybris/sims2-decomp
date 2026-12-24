@@ -1,0 +1,49 @@
+{
+ "src/GZ/cGZCommandParameterSet.cpp": {
+  "invented helper": 1
+ },
+ "src/GZ/cGZDrawSystem.cpp": {
+  "invented helper": 1
+ },
+ "src/GZ/cGZWWWSystem.cpp": {
+  "noinline": 2
+ },
+ "src/GZ/cGZWinGen.cpp": {
+  "noinline": 1
+ },
+ "src/GZ/cGZWinTextEdit.cpp": {
+  "invented helper": 1
+ },
+ "src/GZ/cRZCmdLine.cpp": {
+  "invented helper": 1
+ },
+ "src/GZ/cRZString_b.cpp": {
+  "invented helper": 1
+ },
+ "src/GZ/cRZWinKeyAccelerator.cpp": {
+  "invented helper": 1
+ },
+ "src/TS/cEdithMTObject_b.cpp": {
+  "goto": 1
+ },
+ "src/TS/cTSObjectFolder.cpp": {
+  "invented helper": 1,
+  "noinline": 1
+ },
+ "src/TS/cTSObjectSelector.cpp": {
+  "invented helper": 1
+ },
+ "src/TS/cTSObject_b.cpp": {
+  "throw()": 2
+ },
+ "src/TS/cTSRouteManager_b.cpp": {
+  "invented helper": 1
+ },
+ "src/TS/cTSWinListBox_c.cpp": {
+  "invented helper": 1
+ },
+ "src/TSUI/cTSUIThumbnailService.cpp": {
+  "noinline": 1,
+  "throw()": 2
+ }
+}
