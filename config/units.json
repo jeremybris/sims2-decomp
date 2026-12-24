@@ -129,6 +129,35 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDrawSystem.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Guess_median_unchecked@PAPAUcTransientEntry@@UcTransientCompare@@@std@@YAXPAPAUcTransientEntry@@00UcTransientCompare@@@Z": "a08c0c90",
+   "??$_Pop_heap_hole_by_index@PAPAUcTransientEntry@@PAU1@UcTransientCompare@@@std@@YAXPAPAUcTransientEntry@@HH$$QAPAU1@UcTransientCompare@@@Z": "a08c0e00",
+   "??$_Sort_unchecked@PAPAUcTransientEntry@@UcTransientCompare@@@std@@YAXPAPAUcTransientEntry@@0HUcTransientCompare@@@Z": "a08c0eb0",
+   "?AddEngine@cGZDrawSystem@@UAEXPAVcIGZDrawContextEngineFactory@@@Z": "a08c0080",
+   "?AddRef@cGZDrawSystem@@UAEIXZ": "a08bff90",
+   "?Blt@cGZDrawSystem@@UAE_NPAXHW4eColorType@cGZBufferColorType@@PBXH1KKPBK@Z": "a08c0280",
+   "?CreateEngine@cGZDrawSystem@@UAE_NPAVcIGZUnknown@@PAPAVcIGZDrawContextEngine@@@Z": "a08c00f0",
+   "?CreatePrivateBuffer@cGZDrawSystem@@UAE_NPAPAVcIGZBuffer@@JJW4eColorType@cGZBufferColorType@@@Z": "a08c0130",
+   "?FlushBufferCaches@cGZDrawSystem@@UAEXXZ": "a08c06c0",
+   "?FlushOldBufferCaches@cGZDrawSystem@@UAEXK@Z": "a08c0470",
+   "?GetTransientBufferStatus@cGZDrawSystem@@UAEXAAK00@Z": "a08c07e0",
+   "?Init@cGZDrawSystem@@UAE_NXZ": "a08bffe0",
+   "?OnTick@cGZDrawSystem@@UAE_NI@Z": "a08c08f0",
+   "?QueryInterface@cGZDrawSystem@@UAE_NIPAPAX@Z": "a08bffb0",
+   "?RegisterBufferCache@cGZDrawSystem@@UAEXPAVcIGZBufferHardwareCache@@@Z": "a08c03e0",
+   "?RegisterTransientBuffer@cGZDrawSystem@@UAEXPAVcIGZTransientBuffer@@@Z": "a08c02e0",
+   "?Release@cGZDrawSystem@@UAEIXZ": "a08bffa0",
+   "?SetAlphaBlendPreferred@cGZDrawSystem@@UAEX_N@Z": "a08c08d0",
+   "?SetBufferWorkingSetLimit@cGZDrawSystem@@UAEXK@Z": "a08c02c0",
+   "?Shutdown@cGZDrawSystem@@UAE_NXZ": "a08c0060",
+   "?UnregisterBufferCache@cGZDrawSystem@@UAEXPAVcIGZBufferHardwareCache@@@Z": "a08c0430",
+   "?UnregisterTransientBuffer@cGZDrawSystem@@UAEXPAVcIGZTransientBuffer@@@Z": "a08c0380"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZFileSystem.cpp": {
   "category": "game",
   "functions": {
