@@ -107,6 +107,24 @@ def bases(game, cls):
     return []
 
 
+def known_methods(game, cls):
+    """{(table offset, slot): signature} from work/sc4.json, if you have made one: published
+    interface headers of an older game on the same engine. Evidence, not proof."""
+    path = WORK / "sc4.json"
+    if not path.exists():
+        return {}
+    known, out = json.loads(path.read_text()), {}
+    lengths = {off: len(fs) for raw, off, fs in json.loads((WORK / "vtables.json").read_text()).values()
+               if raw[4:].rstrip("@") == cls}
+    for line in bases(game, cls):
+        m = re.match(r"\s*(\w+) at \+(0x[0-9a-f]+)", line)
+        if m and m[1] in known and lengths.get(int(m[2], 16), 0) >= len(known[m[1]]):
+            sure = "same slot count" if lengths[int(m[2], 16)] == len(known[m[1]]) else "table is longer here, order may shift"
+            for slot, sig in enumerate(known[m[1]]):
+                out.setdefault((int(m[2], 16), slot), f"{m[1]}: {sig}  [{sure}]")
+    return out
+
+
 def is_thunk(game, a, size):
     """A compiler-made stub that only adjusts `this` and jumps on."""
     code = game.read(a, a + size)
@@ -117,13 +135,15 @@ def cmd_packet(args):
     game, by = Game(), open_functions()
     names = {int(v, 16): k for k, v in project.load("symbols.json").items()}
     rows = [r for r in sorted(by[args.cls]) if 5 < r[3] <= args.max and not is_thunk(game, r[2], r[3])][:args.limit]
+    hints = known_methods(game, args.cls)
     mac = sorted({m for m in re.findall(r"_ZNK?%d%s(\d+\w+)" % (len(args.cls), args.cls), (WORK / "mac.sym").read_text(errors="replace"))})
     out = [f"# {args.cls}", "", "Method names in the Mac version (order unknown): " + (", ".join(mac) or "none"), "",
            "Base classes, in declaration order (from the game itself, not a guess; indented = base of the base):",
            "```", *bases(game, args.cls), "```", ""]
     for off, slot, a, size in rows:
         out += [f"## {a:08x}  {size} bytes, vtable at offset {off}, slot {slot}, profile "
-                + ("cpp_size" if a % 16 else "cpp (or cpp_size)"), "```", *listing(game, a, size, names), "```", ""]
+                + ("cpp_size" if a % 16 else "cpp (or cpp_size)"), *([f"Likely name (SimCity 4 interface): {hints[off, slot]}"] if (off, slot) in hints else []),
+                "```", *listing(game, a, size, names), "```", ""]
     WORK.mkdir(exist_ok=True)
     (WORK / f"{args.cls}.md").write_text("\n".join(out), encoding="utf8")
     print(f"work/{args.cls}.md: {len(rows)} functions, {sum(r[3] for r in rows)} bytes")
