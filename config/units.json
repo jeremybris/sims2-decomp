@@ -535,6 +535,37 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZDrawContextAsBuffer.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cGZDrawContextAsBuffer@@UAEIXZ": "a08c14d0",
+   "?Blt@cGZDrawContextAsBuffer@@UAE_NPAVcIGZBuffer@@ABUcRZRect@@1PBU3@@Z": "a08c1ea0",
+   "?ConvertNativeValueToRGB@cGZDrawContextAsBuffer@@UAE_NIAAE00@Z": "a08c2040",
+   "?ConvertRGBValueToNative@cGZDrawContextAsBuffer@@UAEIEEE@Z": "a08c1f60",
+   "?DrawLine@cGZDrawContextAsBuffer@@UAE_NJJJJJI@Z": "a08c1ca0",
+   "?Fill@cGZDrawContextAsBuffer@@UAE_NIABUcRZRect@@PBU2@@Z": "a08c1990",
+   "?Fill@cGZDrawContextAsBuffer@@UAE_NIJJJJPBUcRZRect@@@Z": "a08c19f0",
+   "?Fill@cGZDrawContextAsBuffer@@UAE_NIPBUcRZRect@@@Z": "a08c1a30",
+   "?GetBitsPerPixel@cGZDrawContextAsBuffer@@UAEIXZ": "a08c1970",
+   "?GetBufferArea@cGZDrawContextAsBuffer@@UAEXAAUcRZRect@@@Z": "a08c1900",
+   "?GetColorFormat@cGZDrawContextAsBuffer@@UAE?AUcGZColorFormat@@XZ": "a08c1920",
+   "?GetColorFormat@cGZDrawContextAsBuffer@@UAEXAAUcGZColorFormat@@@Z": "a08c1940",
+   "?GetPixel@cGZDrawContextAsBuffer@@UAEIII@Z": "a08c1a90",
+   "?GetTransparentColor@cGZDrawContextAsBuffer@@UAE_NAAI@Z": "a08c1c80",
+   "?Height@cGZDrawContextAsBuffer@@UAEIXZ": "a08c18e0",
+   "?IsLocked@cGZDrawContextAsBuffer@@UAE_NXZ": "a08c18c0",
+   "?IsPixelTransparent@cGZDrawContextAsBuffer@@UAE_NII@Z": "a08c1bc0",
+   "?QueryInterface@cGZDrawContextAsBuffer@@UAE_NIPAPAX@Z": "a08c14f0",
+   "?Release@cGZDrawContextAsBuffer@@UAEIXZ": "a08c14e0",
+   "?RemoveTransparency@cGZDrawContextAsBuffer@@UAEXXZ": "a08c1c90",
+   "?SetPixel@cGZDrawContextAsBuffer@@UAEXIII@Z": "a08c1b60",
+   "?SetTransparency@cGZDrawContextAsBuffer@@UAEXI@Z": "a08c1ba0",
+   "?Unlock@cGZDrawContextAsBuffer@@UAE_NI@Z": "a08c1890",
+   "?Width@cGZDrawContextAsBuffer@@UAEIXZ": "a08c18d0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDrawSystem.cpp": {
   "category": "game",
   "functions": {
