@@ -10,6 +10,39 @@ struct cGZMessage {  // guess
     uint32 mData3;
 };
 
+class cIGZMessageSink : public cIGZUnknown {  // guess
+public:
+    virtual void Sink3();
+    virtual void Sink4();
+    virtual void Sink5();
+    virtual void Sink6();
+    virtual void Sink7();
+    virtual void Sink8();
+    virtual void Sink9();
+    virtual void Sink10();
+    virtual void Sink11();
+    virtual void Send(void* context, uint32 type, long data1, long data2, uint32 data3);
+};
+
+cIGZMessageSink* GetGZMessageSink();  // guess
+
+class cTSSound : public cIGZUnknown {  // guess
+public:
+    virtual void Sound3();
+    virtual void Sound4();
+    virtual void Sound5();
+    virtual void Sound6();
+    virtual void Sound7();
+    virtual void Sound8();
+    virtual void Sound9();
+    virtual void Sound10();
+    virtual void Sound11();
+    virtual bool PlayObject(cIGZUnknown* obj);  // guess
+    virtual bool CreateChannel(uint32 a, uint32 b, cIGZUnknown*& out, uint32 id, long c, long d, long e);  // guess
+};
+
+cTSSound* GetSound();  // guess
+
 class cRZColor {
 public:
     cRZColor() : mColor(0xff000000) {}
@@ -33,7 +66,22 @@ struct cRZRect {  // guess
 
 class cIGZBuffer : public cIGZUnknown {};
 
-class cIGZFont : public cIGZUnknown {};
+class cIGZFont : public cIGZUnknown {  // guess
+public:
+    virtual void Font3(); virtual void Font4(); virtual void Font5(); virtual void Font6();
+    virtual void Font7(); virtual void Font8(); virtual void Font9(); virtual void Font10();
+    virtual void Font11(); virtual void Font12(); virtual void Font13(); virtual void Font14();
+    virtual void Font15(); virtual void Font16(); virtual void Font17(); virtual void Font18();
+    virtual void Font19(); virtual void Font20(); virtual void Font21(); virtual void Font22();
+    virtual void Font23(); virtual void Font24(); virtual void Font25(); virtual void Font26();
+    virtual void Font27(); virtual void Font28(); virtual void Font29(); virtual void Font30();
+    virtual void Font31(); virtual void Font32(); virtual void Font33(); virtual void Font34();
+    virtual void Font35(); virtual void Font36(); virtual void Font37(); virtual void Font38();
+    virtual void Font39(); virtual void Font40(); virtual void Font41(); virtual void Font42();
+    virtual void Font43(); virtual void Font44(); virtual void Font45(); virtual void Font46();
+    virtual void Font47(); virtual void Font48();
+    virtual long GetStringWidth(const void* text, unsigned long length);  // guess
+};
 
 class cIGZFontSys : public cIGZUnknown {  // guess
 public:
@@ -52,12 +100,14 @@ public:
     virtual void Source6();
     virtual void Source7();
     virtual void Source8();
-    virtual uint32 GetCursor(long type, long index);  // guess
+    virtual uint32 GetCursor(long type);  // guess
 };
+
+class cIGZWin;
 
 class cIGZWinScrollbar : public cIGZUnknown {
 public:
-    virtual void Bar3();
+    virtual cIGZWin* AsWin();  // guess
     virtual void Bar4();
     virtual void Bar5();
     virtual long GetPosition();  // guess
@@ -65,7 +115,7 @@ public:
 
 class cIGZWinScrollbar2 : public cIGZUnknown {
 public:
-    virtual void Bar3();
+    virtual cIGZWin* AsWin();  // guess
     virtual void Bar4();
     virtual void Bar5();
     virtual void Bar6();
@@ -106,11 +156,16 @@ int GetInputMethodType();
 uint32 GetCharacterCount(const char* text, uint32 length, int inputType);                      // guess
 uint32 GetComposedCharacterCount(const char* text, uint32 length, int inputType);              // guess
 uint16 GetFirstCharacter(const char* text, uint32& length, int inputType);                     // guess
+uint32 GetPreviousCharacter(const char* text, uint32& length, int inputType);                 // guess
+bool IsValidInputChar(char c, int inputType);                                                  // guess
+uint32 GetCharLength(uint32 character, int inputType);                                        // guess
+long CanCombineCharacters(uint32 first, uint32 second, int mode);                              // guess
 bool IsCombiningCharacter(uint16 character);                                                   // guess
 uint32 GetCharacterCountForLength(const char* text, uint32 length, uint32 maxLength, int inputType);  // guess
 uint32 GetCharacterCountForWidth(const char* text, uint32 length, uint32 maxWidth, int inputType);   // guess
 uint32 GetNextCharacterLength(const char* text, uint32 length, int inputType);                       // guess
 uint32 GetPreviousCharacterLength(const char* text, uint32 length, int inputType);                   // guess
+uint32 GetPreviousCharacterLength2(const char* text, uint32 length, int inputType);                  // guess
 
 class cIGZWin : public cIGZUnknown {
 public:
@@ -132,7 +187,7 @@ public:
     virtual void Win18();
     virtual void Win19();
     virtual void Win20();
-    virtual void Win21();
+    virtual void Win21(cIGZWin* child);  // guess
     virtual void Win22();
     virtual void Win23();
     virtual void Win24();
@@ -160,7 +215,7 @@ public:
     virtual void Win46();
     virtual void Win47();
     virtual void Win48();
-    virtual void Win49();
+    virtual long Win49();  // guess
     virtual long GetH();  // guess
     virtual void Win51();
     virtual void Win52();
@@ -175,7 +230,7 @@ public:
     virtual void SetH(long height);  // guess
     virtual void Win62();
     virtual void Win63();
-    virtual void Win64();
+    virtual void Win64(long a, long b, long c, long d);  // guess
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -195,13 +250,13 @@ public:
     virtual void Win81();
     virtual bool GetFlag(uint32 flag);  // guess
     virtual void Win83();
-    virtual void Win84();
+    virtual void Win84(uint32 arg);  // guess
     virtual void Win85();
     virtual bool IsEnabled();  // guess
     virtual void Win87();
     virtual void Win88();
     virtual void Win89();
-    virtual void Win90();
+    virtual bool Win90(const cIGZString& text);  // guess
     virtual void Win91();
     virtual void Win92();
     virtual void Win93();
@@ -209,7 +264,7 @@ public:
     virtual void Win95();
     virtual void Win96();
     virtual void Win97();
-    virtual void SetCursor(uint32 cursor);  // guess
+    virtual void SetCursor(uint32 cursor, long param);  // guess
     virtual void Win99();
     virtual void Win100();
     virtual void Win101();
@@ -230,7 +285,7 @@ public:
     virtual void Win116();
     virtual void Win117();
     virtual void Win118();
-    virtual void Win119();
+    virtual void Win119(uint32 arg);  // guess
     virtual void Win120();
     virtual void Win121();
     virtual void Win122();
@@ -261,7 +316,7 @@ public:
     virtual void Win147();
     virtual void Win148();
     virtual void Win149();
-    virtual void Win150();
+    virtual bool Win150(unsigned char arg);  // guess
     virtual void Win151();
     virtual void Win152();
     virtual void Win153();
@@ -270,7 +325,7 @@ public:
     virtual void Win156();
     virtual void Win157();
     virtual void Win158();
-    virtual void Win159();
+    virtual void Win159(long a, long b, long c);  // guess
     virtual void Win160();
     virtual void Win161();
     virtual void Win162();
@@ -285,18 +340,18 @@ public:
     virtual void Win171();
     virtual void Win172();
     virtual void Win173();
-    virtual void Win174();
-    virtual void Win175();
+    virtual bool Win174();  // guess
+    virtual bool Win175();  // guess
     virtual void Win176();
-    virtual void GZPlaySound(long id);  // guess
+    virtual bool GZPlaySound(long id);  // guess
 };
 
 class cIGZWinTextEdit : public cIGZUnknown {
 public:
-    virtual void Edit3();
-    virtual void Edit4();
+    virtual bool Init();  // guess
+    virtual bool Shutdown();  // guess
     virtual void Edit5();
-    virtual void Edit6();
+    virtual void Win64(long a, long b, long c, long d);  // guess
     virtual void GetTextArea(cRZRect& rect);
     virtual void Edit8();
     virtual void SetFont(cIGZFont* font);
@@ -322,7 +377,7 @@ public:
     virtual bool ScrollToEnd();
     virtual bool ScrollPageUp();
     virtual bool ScrollPageDown();
-    virtual void Edit32();
+    virtual uint32 Edit32();  // guess
     virtual void SetMaxLength(uint32 length);  // guess
     virtual void Edit34();
     virtual void SetMaxPixelWidth(uint32 width);  // guess
@@ -351,30 +406,63 @@ public:
     virtual long GZFindText(const char* text, uint32 pos, uint32 length, bool matchCase);
     virtual bool HasPrompt();
     virtual void Edit60();
-    virtual void Edit61();
+    virtual void Edit61(const cIGZString& text, bool reset);  // guess
     virtual void ResetPrompt();
     virtual void Edit63();
-    virtual void Edit64();
+    virtual void Edit64(uint32 line, uint32& length, uint32 maxWidth);  // guess
     virtual void Edit65();
     virtual void Edit66();
     virtual void GetLineAndColumnFromIndex(uint32& line, uint32& column, uint32 index);
     virtual void GetIndexFromLineAndColumn(uint32 line, uint32 column, uint32& index);
-    virtual void Edit69();
-    virtual void Edit70();
+    virtual uint32 Edit69(uint32 line);  // guess
+    virtual bool Edit70(bool value);  // guess
     virtual void Edit71();
     virtual void Edit72();
     virtual void Edit73();
     virtual void Edit74();
     virtual void Edit75();
     virtual void IncrementInsertionPositionByComposedCharacter(long count);
-    virtual void Edit77();
-    virtual void Edit78();
-    virtual void Edit79();
-    virtual void Edit80();
-    virtual void Edit81();
-    virtual void Edit82();
-    virtual void Edit83();
+    virtual void Edit77(long count);  // guess
+    virtual bool Edit78(uint32 value);  // guess
+    virtual bool Edit79(uint32& value);  // guess
+    virtual bool Edit80(uint32& line, uint32& column);  // guess
+    virtual bool Edit81(uint32 index, uint32 selection);  // guess
+    virtual void Edit82(long flag);  // guess
+    virtual void Edit83(uint32 flags);  // guess
     virtual void ClearFlag(long flag);  // guess
+    virtual void Extra85();  // guess
+    virtual void Extra86();  // guess
+    virtual void Extra87(uint32 value);  // guess
+    virtual void Extra88();  // guess
+    virtual void Extra89();  // guess
+    virtual void Extra90();  // guess
+    virtual void Extra91();  // guess
+    virtual void Extra92();  // guess
+    virtual void Extra93();  // guess
+    virtual void Extra94();  // guess
+    virtual void Extra95();  // guess
+    virtual void Extra96();  // guess
+    virtual void Extra97();  // guess
+    virtual void Extra98();  // guess
+    virtual bool Extra99(long index, uint32 value);  // guess
+};
+
+class cIGZWinPos : public cIGZUnknown {  // guess
+public:
+    virtual void Pos3(); virtual void Pos4(); virtual void Pos5(); virtual void Pos6();
+    virtual void Pos7(); virtual void Pos8(); virtual void Pos9(); virtual void Pos10();
+    virtual void Pos11(); virtual void Pos12(); virtual void Pos13(); virtual void Pos14();
+    virtual void Pos15(); virtual void Pos16(); virtual void Pos17(); virtual void Pos18();
+    virtual void Pos19(); virtual void Pos20(); virtual void Pos21(); virtual void Pos22();
+    virtual void Pos23(); virtual void Pos24(); virtual void Pos25(); virtual void Pos26();
+    virtual void Pos27(); virtual void Pos28(); virtual void Pos29(); virtual void Pos30();
+    virtual void Pos31(); virtual void Pos32(); virtual void Pos33(); virtual void Pos34();
+    virtual void GetPosition(cIGZWin* win, long& x, long& y);
+};
+
+class cIGZWinField08 : public cIGZUnknown {  // guess
+public:
+    virtual void Field3(long value);
 };
 
 class cGZWin : public cIGZWin {
@@ -383,10 +471,15 @@ public:
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void Win84(uint32 arg);
+    virtual void Win119(uint32 arg);
     bool IsVisible();
+    bool IsOnTop();  // guess
     cIGZCursorSource* GetCursorSource();  // guess
 
-    char mUnknown04[0x54];
+    cIGZWinPos* mUnknown04;  // guess
+    cIGZWinField08* mUnknown08;  // guess
+    char mUnknown0C[0x4c];
     cIGZWin* mParent;  // guess
     uint32 mID;        // guess
     char mUnknown60[0x98];
@@ -394,12 +487,20 @@ public:
 
 class cGZWinTextEdit : public cGZWin, public cIGZWinTextEdit {
 public:
+    cGZWinTextEdit();  // guess: makes the compiler emit the class's tables
+
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void Win84(uint32 arg);
+    virtual void Win119(uint32 arg);
+    virtual void Win64(long a, long b, long c, long d);
+    virtual bool Win150(unsigned char arg);
+    virtual bool Win174();
+    virtual bool Win175();
 
     virtual void GetTextArea(cRZRect& rect);
     virtual void SetFont(cIGZFont* font);
@@ -442,16 +543,38 @@ public:
     virtual uint32 RemoveText(uint32 line1, uint32 column1, uint32 line2, uint32 column2, cIGZString* removed);
     virtual long GZFindText(const char* text, uint32 pos, uint32 length, bool matchCase);
     virtual bool HasPrompt();
+    virtual void Edit61(const cIGZString& text, bool reset);
     virtual void ResetPrompt();
+    virtual bool Win90(const cIGZString& text);  // guess
+    virtual bool GZPlaySound(long id);  // guess
     virtual void GetLineAndColumnFromIndex(uint32& line, uint32& column, uint32 index);
     virtual void GetIndexFromLineAndColumn(uint32 line, uint32 column, uint32& index);
     virtual void IncrementInsertionPositionByComposedCharacter(long count);
     virtual void ClearFlag(long flag);
+    virtual uint32 Edit32();
+    virtual void Edit64(uint32 line, uint32& length, uint32 maxWidth);
+    virtual uint32 Edit69(uint32 line);
+    virtual bool Edit70(bool value);
+    virtual void Edit77(long count);
+    virtual bool Edit78(uint32 value);
+    virtual bool Edit79(uint32& value);
+    virtual bool Edit80(uint32& line, uint32& column);
+    virtual bool Edit81(uint32 index, uint32 selection);
+    virtual void Edit83(uint32 flags);
+    virtual void Extra87(uint32 value);
+    virtual bool Extra99(long index, uint32 value);
 
     long CalculateVisibleWidth();
+    long CalculateMaxLineWidth(bool allLines);  // guess
+    bool SelectWordAtCaret();  // guess
+    long GetScrollX();  // guess
+    void ClampPositions();  // guess
+    void UpdateLayout();  // guess
+    void CommitComposition(const cRZString& text);  // guess
     void RecalculateAll();
     void SetScrollBarValues(bool value);
     void PutInsertionPositionInView();
+    void RemoveScrollBars(bool vertical, bool horizontal);  // guess
     void UpdateScrollBarsAndWindowPosition();
     void TestForPossibleScrollBarAdditionOrRemoval();
     void CalculateAllLineLengths(uint32 line);
@@ -461,6 +584,7 @@ public:
     void CaretTimerCallback();   // guess
     void ScrollTimerCallback();  // guess
     uint32 RemoveBadCharacters(cRZString& text);
+    uint32 RemoveBadCharactersInternal(char* data, uint32& length);  // guess
     uint32 FixBadCharacterComposition(cRZString& text, const cRZString& existing, uint32 index);
 
     cRZString mText;  // guess
@@ -473,7 +597,8 @@ public:
     uint32 mSelectionColumn;  // guess
     uint32 mFlags;         // guess
     int mInputType;        // guess
-    char mUnknown168[0x40];
+    cRZString mComposition;  // guess
+    char mUnknown188[0x20];
     cRZString mPrompt;     // guess
     uint32 mGutterX;       // guess
     uint32 mGutterY;       // guess
@@ -500,16 +625,20 @@ public:
     cIGZWinScrollbar* mScrollbarHorizontal;  // guess
     cIGZUnknown* mImageVertical;             // guess
     cIGZUnknown* mImageHorizontal;           // guess
-    char mUnknown258[0x44];
+    char mUnknown258[0x3c];
+    uint32 mUnknown294;  // guess
+    char mUnknown298[4];  // guess
     cRZTimer mCaretTimer;   // guess
     cRZTimer mScrollTimer;  // guess
-    char mUnknown2EC[0x10];
+    uint32 mUnknown2EC[4];  // guess
     cIGZUnknown* mInputContext;  // guess
     cRZAutoRefCount<cIGZWinScrollbar2> mScrollbar2Vertical;    // guess
     cRZAutoRefCount<cIGZWinScrollbar2> mScrollbar2Horizontal;  // guess
     cRZAutoRefCount<cIGZUnknown> mScrollbarImage2Vertical;     // guess
     cRZAutoRefCount<cIGZUnknown> mScrollbarImage2Horizontal;   // guess
 };
+
+cGZWinTextEdit::cGZWinTextEdit() {}  // guess: stands in for a function not yet written
 
 bool cGZWinTextEdit::QueryInterface(uint32 id, void** out) {
     if (id == 0x231a1c57) {
@@ -598,7 +727,7 @@ bool cGZWinTextEdit::Init() {
         }
         mLineLengths.reserve(16);
         mVisibleWidth = CalculateVisibleWidth();
-        if (mFlags & 1) SetCursor(GetCursorSource()->GetCursor(3, 0));
+        if (mFlags & 1) SetCursor(GetCursorSource()->GetCursor(3), 0);
         if (IsEnabled() && (mFlags & 0x41) == 0x41) StartCaretTimer(true);
         mInputType = GetInputMethodType();
         if (!mInputContext) {
@@ -1028,4 +1157,570 @@ long cGZWinTextEdit::GZFindText(const char* text, uint32 length, uint32 pos, boo
 
 bool cGZWinTextEdit::HasPrompt() {
     return !mPrompt.IsEmpty();
+}
+
+void cGZWinTextEdit::ClearFlag(long flag) {
+    if (mFlags & flag) Edit83(mFlags & ~flag);
+}
+
+uint32 cGZWinTextEdit::Edit32() {
+    return mMaxLength;
+}
+
+// Not matching yet
+uint32 cGZWinTextEdit::Edit69(uint32 line) {
+    if (mText.size() == 0) return 0;
+    uint32 count = mLineLengths.size();
+    if (line < count - 1) return mLineLengths[line + 1] - mLineLengths[line];
+    return mText.size() - mLineLengths[count - 1];
+}
+
+bool cGZWinTextEdit::Edit70(bool value) {
+    mFlags = value ? (mFlags & ~0x4000) : (mFlags | 0x4000);
+    return true;
+}
+
+bool cGZWinTextEdit::Edit79(uint32& value) {
+    value = mUnknown294;
+    return true;
+}
+
+bool cGZWinTextEdit::Edit80(uint32& line, uint32& column) {
+    line = mSelectionLine;
+    column = mSelectionColumn;
+    return true;
+}
+
+void cGZWinTextEdit::Extra87(uint32 value) {
+    mUnknown1F4 = value;
+}
+
+bool cGZWinTextEdit::Extra99(long index, uint32 value) {
+    if (index < 4) {
+        mUnknown2EC[index] = value;
+        return true;
+    }
+    return false;
+}
+
+void cGZWinTextEdit::Edit61(const cIGZString& text, bool reset) {
+    mPrompt = text;
+    if (reset) ResetPrompt();
+}
+
+void cGZWinTextEdit::ResetPrompt() {
+    if (HasPrompt()) {
+        uint32 oldLength = mMaxLength;
+        mMaxLength = 0xffffffff;
+        uint32 oldWidth = mMaxPixelWidth;
+        mMaxPixelWidth = 0;
+        SetText(mPrompt, false);
+        Edit82(0x40000);
+        mMaxLength = oldLength;
+        mMaxPixelWidth = oldWidth;
+    }
+}
+
+bool cGZWinTextEdit::Win90(const cIGZString& text) {
+    return SetText(text, false);
+}
+
+void cGZWinTextEdit::Win84(uint32 arg) {
+    UpdateScrollBarsAndWindowPosition();
+    cGZWin::Win84(arg);
+}
+
+void cGZWinTextEdit::Win119(uint32 arg) {
+    cGZWin::Win119(arg);
+    if (mFlags & 0x20) Invalidate();
+}
+
+bool cGZWinTextEdit::Edit78(uint32 value) {
+    mUnknown294 = value;
+    if (mUnknown294 < 250)
+        mUnknown294 = 250;
+    else if (mUnknown294 > 10000)
+        mUnknown294 = 10000;
+    if (IsVisible() && (mFlags & 0x40)) {
+        ClearFlag(0x40);
+        Edit82(0x40);
+    }
+    return true;
+}
+
+bool cGZWinTextEdit::Edit81(uint32 index, uint32 selection) {
+    uint32 size = mText.size();
+    if (index > size) index = size;
+    if (selection > size) selection = size;
+    mSelectionLine = index;
+    mSelectionColumn = selection;
+    mIndex = selection;
+    GetLineAndColumnFromIndex(mLine, mColumn, selection);
+    Invalidate();
+    return true;
+}
+
+void GZScrollTimerProc(void* context) {  // guess
+    cIGZMessageSink* sink = GetGZMessageSink();
+    if (sink) sink->Send(context, 0x631b56cd, 0, 0, 0);
+}
+
+// Not matching yet
+bool cGZWinTextEdit::GZPlaySound(long id) {
+    if (!mUnknown2EC[id]) return false;
+    cTSSound* sound = GetSound();
+    if (!sound) return false;
+    cIGZUnknown* obj = 0;
+    if (sound->CreateChannel(5, 0x5b523ba4, obj, mUnknown2EC[id], 0, 0, 0)) {
+        bool result = sound->PlayObject(obj);
+        if (obj) obj->Release();
+        return result;
+    }
+    if (obj) obj->Release();
+    return false;
+}
+
+bool cGZWinTextEdit::Win174() {
+    if (mFlags & 0x200) {
+        if (mScrollColumn > 0) {
+            uint32 step = GetPreviousCharacterLength2(mText.c_str() + mScrollColumn, mScrollColumn, mInputType);
+            mScrollColumn -= step;
+        }
+    } else {
+        if (!mScrollbarHorizontal && !mScrollbar2Horizontal && (mFlags & 2)) return true;
+        mScrollPixel = mScrollPixel > mLineHeight ? mScrollPixel - mLineHeight : 0;
+        SetScrollBarValues(false);
+    }
+    Invalidate();
+    return true;
+}
+
+// Not matching yet
+bool cGZWinTextEdit::Win175() {
+    if (mFlags & 0x200) {
+        uint32 size = mText.size();
+        if (mIndex < size && mScrollColumn < size) {
+            mScrollColumn += GetNextCharacterLength(mText.c_str() + mScrollColumn, size - mScrollColumn, mInputType);
+        } else {
+            return true;
+        }
+    } else {
+        if (mScrollbarHorizontal || mScrollbar2Horizontal || !(mFlags & 2)) {
+            if (mScrollPixel <= mVisibleWidth) {
+                mScrollPixel += mLineHeight;
+                if (mScrollPixel > mVisibleWidth) mScrollPixel = mVisibleWidth;
+            } else {
+                mScrollPixel = mVisibleWidth;
+            }
+            SetScrollBarValues(false);
+        } else {
+            return true;
+        }
+    }
+    Invalidate();
+    return true;
+}
+
+long cGZWinTextEdit::GetScrollX() {
+    if (mFlags & 0x200) {
+        return mFont->GetStringWidth(mText.c_str(), mScrollColumn);
+    }
+    return mScrollPixel;
+}
+
+void cGZWinTextEdit::ClampPositions() {
+    if (!mText.size()) {
+        mSelectionLine = 0;
+        mIndex = 0;
+        mColumn = 0;
+        mLine = 0;
+        mSelectionColumn = 0;
+    } else {
+        if (mIndex > mText.size()) mIndex = mText.size();
+        GetLineAndColumnFromIndex(mLine, mColumn, mIndex);
+        if (mSelectionColumn > mText.size()) mSelectionColumn = mText.size();
+    }
+}
+
+// Not matching yet
+void cGZWinTextEdit::Edit64(uint32 line, uint32& length, uint32 maxWidth) {
+    long maxX = GetScrollX();
+    maxX -= mGutterX;
+    maxX += maxWidth;
+    if (mLineLengths.empty() || maxX <= 0) {
+        length = 0;
+        return;
+    }
+    length = 0;
+    uint32 lineLength = Edit69(line);
+    const char* start = mText.c_str() + mLineLengths[line];
+    const char* end = mText.c_str() + mText.size();
+    while (length < lineLength) {
+        uint32 step = GetNextCharacterLength(start + length, end - start - length, mInputType);
+        if (maxX <= mFont->GetStringWidth(start, length + step))
+            return;
+        length += step;
+    }
+    length = lineLength;
+}
+
+void cGZWinTextEdit::IncrementInsertionPositionByComposedCharacter(long count) {
+    if (mInputType == 8 || mInputType == 100) {
+        if (count > 0) {
+            while (count > 0) {
+                mIndex += GetNextCharacterLength(mText.c_str() + mIndex, mText.size() - mIndex, mInputType);
+                count--;
+            }
+        } else if (count < 0) {
+            count = -count;
+            do {
+                mIndex -= GetPreviousCharacterLength2(mText.c_str() + mIndex, mIndex, mInputType);
+            } while (--count);
+        }
+    } else {
+        mIndex += count;
+    }
+    if ((long)mIndex < 0)
+        mIndex = 0;
+    else if (mIndex > mText.size())
+        mIndex = mText.size();
+    GetLineAndColumnFromIndex(mLine, mColumn, mIndex);
+}
+
+uint32 GetCharacterCount(const char* text, uint32 length, int inputType) {
+    uint32 offset = 0;
+    uint32 count = 0;
+    while (offset < length) {
+        uint32 step = GetPreviousCharacterLength(text + offset, length - offset, inputType);
+        if (!step) break;
+        offset += step;
+        count++;
+    }
+    return count;
+}
+
+uint32 GetCharacterCountForLength(const char* text, uint32 length, uint32 maxLength, int inputType) {
+    uint32 offset = 0;
+    if (length <= maxLength)
+        return length;
+    if (length) {
+        while (offset < length) {
+            uint32 step = GetNextCharacterLength(text + offset, length - offset, inputType);
+            if (!step) break;
+            offset += step;
+        }
+    }
+    return offset;
+}
+
+uint32 GetCharacterCountForWidth(const char* text, uint32 length, uint32 maxWidth, int inputType) {
+    uint32 offset = 0;
+    if (length > 0) {
+        long count = maxWidth;
+        while (offset < length && count > 0) {
+            uint32 step = GetPreviousCharacterLength(text + offset, length - offset, inputType);
+            if (!step) break;
+            offset += step;
+            count--;
+        }
+    }
+    return offset;
+}
+
+// Not matching yet
+void cGZWinTextEdit::RemoveScrollBars(bool vertical, bool horizontal) {
+    bool changed = false;
+    if (vertical) {
+        if (mScrollbarVertical) {
+            changed = true;
+            Win21(mScrollbarVertical->AsWin());
+            mScrollbarVertical->Release();
+            mScrollbarVertical = 0;
+        }
+        if (mScrollbar2Vertical) {
+            changed = true;
+            mScrollbar2Vertical->AsWin()->Win85();
+            mScrollbar2Vertical = 0;
+        }
+    }
+    if (horizontal) {
+        if (mScrollbarHorizontal) {
+            changed = true;
+            Win21(mScrollbarHorizontal->AsWin());
+            mScrollbarHorizontal->Release();
+            mScrollbarHorizontal = 0;
+        }
+        if (mScrollbar2Horizontal) {
+            mScrollbar2Horizontal->AsWin()->Win85();
+            mScrollbar2Horizontal = 0;
+        }
+        changed = true;
+    }
+    if (changed) RecalculateAll();
+}
+
+void cGZWinTextEdit::Edit83(uint32 flags) {
+    if (flags == mFlags) return;
+    uint32 changed = mFlags ^ flags;
+    mFlags = flags;
+    if (mFlags & 0x2000) {
+        mFlags |= 0x200;
+        mFlags &= ~6;
+    }
+    if (mFlags & 0x200)
+        mFlags &= ~6;
+    if (mFlags & 2)
+        mFlags &= ~4;
+    if (IsVisible()) {
+        if (changed & 0x41) {
+            if (IsEnabled() && (mFlags & 0x41) == 0x41)
+                StartCaretTimer(true);
+            else
+                StartCaretTimer(false);
+        }
+        if (changed & 0xb) {
+            RecalculateAll();
+            Invalidate();
+            if (flags & 1)
+                SetCursor(GetCursorSource()->GetCursor(3), 0);
+            else
+                SetCursor(0, 0);
+        }
+    }
+}
+
+void cGZWinTextEdit::Win64(long a, long b, long c, long d) {
+    cGZWin::Win64(a, b, c, d);
+    mVisibleWidth = CalculateVisibleWidth();
+    RecalculateAll();
+    UpdateLayout();
+    SetScrollBarValues(true);
+    Invalidate();
+}
+
+void cGZWinTextEdit::CaretTimerCallback() {
+    if (!IsOnTop()) return;
+    long width = Win49();
+    long height = GetH();
+    long x, y;
+    mUnknown04->GetPosition(this, x, y);
+    if (y < -2) {
+        if (ScrollLineUp()) Win159(x, mLineHeight / 2, 0);
+    } else if (y >= height + 2) {
+        if (ScrollLineDown()) Win159(x, height - mLineHeight / 2, 0);
+    } else if (x < -2) {
+        if (Win174()) Win159(0, y, 0);
+    } else if (x >= width + 2) {
+        if (Win175()) Win159(Win49(), y, 0);
+    }
+    TestForPossibleScrollBarAdditionOrRemoval();
+}
+
+bool cGZWinTextEdit::Win150(unsigned char c) {
+    mUnknown08->Field3(0x11);
+    mUnknown08->Field3(0x12);
+    if (mFlags & 1) {
+        if (c == '\r') c = '\n';
+        if (c < 0x20 && c != '\n') return true;
+        if (mInputType == 8 || mInputType >= 100) {
+            if (!mComposition.size() && IsValidInputChar((char)c, mInputType)) {
+                mComposition.push_back((char)c);
+                return true;
+            }
+            mComposition.push_back((char)c);
+            if (mComposition.size() < GetCharLength((unsigned char)mComposition[0], mInputType) + 1)
+                return true;
+        } else {
+            static_cast<std::string&>(mComposition) = (char)c;
+        }
+        if (!IsOnTop()) CommitComposition(mComposition);
+    }
+    mComposition.erase(0);
+    return false;
+}
+
+// Not matching yet
+void cGZWinTextEdit::Edit77(long count) {
+    if (!mText.size()) return;
+    if (count == 0) return;
+    if (count > 0) {
+        uint32 words = 0;
+        uint32 last = mText.size() - 1;
+        for (;;) {
+            if ((long)mIndex >= (long)last) {
+                mIndex = mText.size();
+                break;
+            }
+            uint32 pos = mIndex;
+            while (pos < last) {
+                char c = mText[pos];
+                if (c == ' ' || c == '\n') {
+                    char c2 = mText[pos + 1];
+                    if (c2 != ' ' && c2 != '\n') break;
+                }
+                pos++;
+            }
+            if (pos >= last) {
+                mIndex = mText.size();
+                break;
+            }
+            mIndex = pos + 1;
+            words++;
+            if (words >= (uint32)count) break;
+        }
+    } else {
+        long words = 0;
+        for (;;) {
+            long pos = (long)mIndex - 1;
+            if (pos <= 0) {
+                mIndex = 0;
+                break;
+            }
+            while (pos > 0) {
+                char c = mText[pos - 1];
+                if (c == ' ' || c == '\n') {
+                    char c2 = mText[pos];
+                    if (c2 != ' ' && c2 != '\n') break;
+                }
+                pos--;
+            }
+            if (pos <= 0) {
+                mIndex = 0;
+                break;
+            }
+            mIndex = pos;
+            words--;
+            if (words <= count) break;
+        }
+    }
+    long index = (long)mIndex;
+    if (index < 0) {
+        mIndex = 0;
+        index = 0;
+    } else if (index > (long)mText.size()) {
+        mIndex = mText.size();
+        index = mIndex;
+    }
+    GetLineAndColumnFromIndex(mLine, mColumn, index);
+}
+
+uint32 cGZWinTextEdit::RemoveBadCharacters(cRZString& text) {
+    uint32 length = text.size();
+    uint32 removed = RemoveBadCharactersInternal(&text[0], length);
+    if (length != text.size())
+        text.resize(length, 0);
+    return removed;
+}
+
+uint32 cGZWinTextEdit::RemoveBadCharactersInternal(char* data, uint32& length) {
+    uint32 removed = 0;
+    if (mFlags & 0x200) {
+        uint32 offset = 0;
+        uint32 total = length;
+        cRZString clean;
+        while (offset < total) {
+            uint32 step = GetNextCharacterLength(data + offset, total - offset, mInputType);
+            if ((unsigned char)data[offset] <= 0x1f)
+                removed += step;
+            else
+                clean.append(data + offset, step);
+            offset += step;
+        }
+        if (removed) {
+            strncpy(data, clean.c_str(), length);
+            length = clean.size();
+        }
+    }
+    return removed;
+}
+
+uint32 cGZWinTextEdit::FixBadCharacterComposition(cRZString& text, const cRZString& existing, uint32 index) {
+    uint32 removed = 0;
+    uint32 offset;
+    uint32 indexLength = index;
+    uint16 existingChar = (uint16)GetPreviousCharacter(existing.c_str() + index, indexLength, mInputType);
+    offset = 0;
+    if (text.size()) {
+        while (offset < text.size()) {
+            uint32 length = text.size() - offset;
+            uint16 c = GetFirstCharacter(text.c_str() + offset, length, mInputType);
+            if (length > 0) {
+                if (!CanCombineCharacters(c, existingChar, 0)) {
+                    removed += length;
+                    text.erase(offset, length);
+                } else {
+                    offset += length;
+                    existingChar = c;
+                }
+            } else {
+                length = text.size() - offset;
+                removed += length;
+                text.erase(offset, length);
+            }
+        }
+    }
+    return removed;
+}
+
+long cGZWinTextEdit::CalculateMaxLineWidth(bool allLines) {
+    long maxWidth = 0;
+    uint32 line;
+    uint32 end;
+    if (allLines) {
+        line = 0;
+        end = mLineLengths.size();
+    } else {
+        line = mFirstLine;
+        end = mVisibleLines + line;
+    }
+    while (line < end) {
+        const char* text = mText.c_str() + mLineLengths[line];
+        uint32 length = Edit69(line);
+        uint32 width = mFont->GetStringWidth(text, length);
+        if (width > maxWidth) maxWidth = width;
+        line++;
+    }
+    return maxWidth;
+}
+
+// Not matching yet
+bool cGZWinTextEdit::SelectWordAtCaret() {
+    if (mText.size()) {
+        char c = mText[mIndex];
+        bool selected = false;
+        if (c == ' ' || c == '\n') {
+            if (mIndex != 0) {
+                char prev = mText[mIndex - 1];
+                if (prev != ' ' && prev != '\n') {
+                    mIndex--;
+                    mSelectionColumn = mIndex;
+                    mSelectionLine = mIndex;
+                    selected = true;
+                }
+            }
+        } else {
+            selected = true;
+        }
+        if (selected) {
+            uint32 start = mSelectionLine;
+            while (start > 0) {
+                char prev = mText[start - 1];
+                if (prev == ' ' || prev == '\n') break;
+                start--;
+                mSelectionLine = start;
+            }
+            uint32 end = mSelectionColumn;
+            while (end < mText.size()) {
+                char next = mText[end];
+                if (next == ' ' || next == '\n') break;
+                end++;
+                mSelectionColumn = end;
+                mIndex = end;
+            }
+            ClampPositions();
+        }
+        TestForPossibleScrollBarAdditionOrRemoval();
+        return true;
+    }
+    return false;
 }
