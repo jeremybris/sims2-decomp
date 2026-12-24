@@ -1,0 +1,419 @@
+#include <algorithm>
+#include <map>
+
+#include "IGZUnknown.h"
+#include "cRZString.h"
+
+class cIGZClipboardData;
+
+class cIGZClipboard : public cIGZUnknown {
+public:
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual uint32 GetID();  // guess
+    virtual void SetID(uint32 id);  // guess
+    virtual void Clipboard07();
+    virtual void Clipboard08();
+    virtual void Clipboard09();
+    virtual bool IsDataTypeAvailable(uint32 dataType);  // guess
+    virtual uint32 GetAvailableDataTypes(uint32* dataTypes, uint32& count);  // guess
+    virtual bool GetData(uint32 dataType, uint32 unknown, void** data);  // guess
+    virtual void Clipboard13();
+    virtual bool SetData(cIGZClipboardData* data, unsigned char flag);  // guess
+    virtual void Clear(uint32 dataType);  // guess
+    virtual bool GetText(cIGZString& text);  // guess
+    virtual bool GetText(void* buffer, uint32& length, uint32 unknown);  // guess
+    virtual bool SetText(const cIGZString& text, unsigned char flag);  // guess
+    virtual bool SetText(void* buffer, uint32 length, uint32 unknown, unsigned char flag);  // guess
+};
+
+class cRZClipboard : public cIGZClipboard {  // guess
+public:
+    cRZClipboard();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    char mUnknown04[0x28];
+};
+
+class cIGZClipboardManager : public cIGZUnknown {
+public:
+    virtual bool Init() = 0;
+    virtual bool Shutdown() = 0;
+    virtual uint32 GetClipboardCount() = 0;
+    virtual cIGZClipboard* GetClipboard(uint32 clipboardID) = 0;
+    virtual uint32 GetClipboards(cIGZClipboard** clipboards, uint32& count) = 0;
+    virtual bool AddClipboard(cIGZClipboard* clipboard) = 0;
+    virtual bool RemoveClipboard(cIGZClipboard* clipboard) = 0;
+    virtual bool RemoveClipboard(uint32 clipboardID) = 0;
+    virtual bool IsClipboardDataTypeAvailable(uint32 dataType, uint32 clipboardID) = 0;
+    virtual uint32 GetAvailableClipboardDataTypes(uint32* dataTypes, uint32& count, uint32 clipboardID) = 0;
+    virtual uint32 GetClipboardWithDataTypeAvailable(uint32 dataType) = 0;
+    virtual bool GetClipboardData(uint32 dataType, uint32 unknown, void** data, uint32 clipboardID) = 0;
+    virtual bool SetClipboardData(cIGZClipboardData* data, unsigned char flag, uint32 clipboardID) = 0;
+    virtual bool ClearClipboard(uint32 dataType, uint32 clipboardID) = 0;
+    virtual bool GetClipboardText(cIGZString& text, uint32 clipboardID) = 0;
+    virtual bool GetClipboardText(void* buffer, uint32& length, uint32 unknown, uint32 clipboardID) = 0;
+    virtual bool SetClipboardText(const cIGZString& text, unsigned char flag, uint32 clipboardID) = 0;
+    virtual bool SetClipboardText(void* buffer, uint32 length, uint32 unknown, unsigned char flag, uint32 clipboardID) = 0;
+};
+
+class cIGZSystemService : public cIGZUnknown {};
+
+class cRZUnknownMT : public cIGZUnknown {
+public:
+    virtual ~cRZUnknownMT();
+    char mUnknown04[0x14];
+};
+
+class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+class cRZCriticalSection {
+public:
+    virtual void Unknown00();
+    virtual void Lock();  // guess
+    virtual void Unlock();  // guess
+
+    void* mUnknown04;
+};
+
+class cRZCriticalSectionLock {  // guess
+public:
+    cRZCriticalSectionLock(cRZCriticalSection& section) : mSection(section) {
+        mSection.Lock();
+        mbLocked = true;
+    }
+    ~cRZCriticalSectionLock() {
+        if (mbLocked)
+            mSection.Unlock();
+    }
+    cRZCriticalSection& mSection;
+    bool mbLocked;
+};
+
+typedef std::map<uint32, cIGZClipboard*> tClipboardMap;
+
+class cGZClipboardManager : public cIGZClipboardManager, public cRZSystemService {
+public:
+    cGZClipboardManager();
+    virtual ~cGZClipboardManager();
+
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual uint32 GetClipboardCount();
+    virtual cIGZClipboard* GetClipboard(uint32 clipboardID);
+    virtual uint32 GetClipboards(cIGZClipboard** clipboards, uint32& count);
+    virtual bool AddClipboard(cIGZClipboard* clipboard);
+    virtual bool RemoveClipboard(cIGZClipboard* clipboard);
+    virtual bool RemoveClipboard(uint32 clipboardID);
+    virtual bool IsClipboardDataTypeAvailable(uint32 dataType, uint32 clipboardID);
+    virtual uint32 GetAvailableClipboardDataTypes(uint32* dataTypes, uint32& count, uint32 clipboardID);
+    virtual uint32 GetClipboardWithDataTypeAvailable(uint32 dataType);
+    virtual bool GetClipboardData(uint32 dataType, uint32 unknown, void** data, uint32 clipboardID);
+    virtual bool SetClipboardData(cIGZClipboardData* data, unsigned char flag, uint32 clipboardID);
+    virtual bool ClearClipboard(uint32 dataType, uint32 clipboardID);
+    virtual bool GetClipboardText(cIGZString& text, uint32 clipboardID);
+    virtual bool GetClipboardText(void* buffer, uint32& length, uint32 unknown, uint32 clipboardID);
+    virtual bool SetClipboardText(const cIGZString& text, unsigned char flag, uint32 clipboardID);
+    virtual bool SetClipboardText(void* buffer, uint32 length, uint32 unknown, unsigned char flag, uint32 clipboardID);
+
+    void PreDelete();  // guess
+
+    bool mbInitialized;  // guess
+    uint32 mRefCount;
+    tClipboardMap mClipboards;
+    cRZCriticalSection mLock;
+};
+
+cGZClipboardManager::cGZClipboardManager() {}  // guess: stands in for a function not yet written
+cGZClipboardManager::~cGZClipboardManager() {}
+
+bool cGZClipboardManager::QueryInterface(uint32 id, void** out) {
+    cRZCriticalSectionLock lock(mLock);
+    bool result;
+    if (id != 0x7ec0010) {
+        result = cRZSystemService::QueryInterface(id, out);
+    } else {
+        *out = this;
+        AddRef();
+        result = true;
+    }
+    return result;
+}
+
+uint32 cGZClipboardManager::AddRef() {
+    cRZCriticalSectionLock lock(mLock);
+    return ++mRefCount;
+}
+
+uint32 cGZClipboardManager::Release() {
+    mLock.Lock();
+    if (mRefCount > 1) {
+        uint32 count = --mRefCount;
+        mLock.Unlock();
+        return count;
+    }
+    mLock.Unlock();
+    PreDelete();
+    delete this;
+    return 0;
+}
+
+bool cGZClipboardManager::Init() {
+    cRZCriticalSectionLock lock(mLock);
+    if (!mbInitialized) {
+        mbInitialized = true;
+        cRZClipboard* clipboard = new cRZClipboard;
+        std::pair<uint32, cIGZClipboard*> entry(0, clipboard);
+        clipboard->AddRef();
+        clipboard->SetID(0);
+        clipboard->Init();
+        mClipboards.insert(entry);
+    }
+    return true;
+}
+
+bool cGZClipboardManager::Shutdown() {
+    cRZCriticalSectionLock lock(mLock);
+    if (mbInitialized) {
+        mbInitialized = false;
+        RemoveClipboard((uint32)-1);
+    }
+    return true;
+}
+
+uint32 cGZClipboardManager::GetClipboardCount() {
+    cRZCriticalSectionLock lock(mLock);
+    return mClipboards.size();
+}
+
+cIGZClipboard* cGZClipboardManager::GetClipboard(uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    tClipboardMap::iterator it = mClipboards.find(clipboardID);
+    if (it != mClipboards.end())
+        return it->second;
+    return 0;
+}
+
+uint32 cGZClipboardManager::GetClipboards(cIGZClipboard** clipboards, uint32& count) {
+    cRZCriticalSectionLock lock(mLock);
+    uint32 size = mClipboards.size();
+    if (clipboards) {
+        tClipboardMap::iterator it = mClipboards.begin();
+        count = std::min(size, count);
+        for (uint32 i = 0; i < count; ++i, ++it) {
+            cIGZClipboard* clipboard = it->second;
+            clipboard->AddRef();
+            clipboards[i] = clipboard;
+        }
+    } else {
+        count = size;
+    }
+    return count;
+}
+
+bool cGZClipboardManager::AddClipboard(cIGZClipboard* clipboard) {
+    cRZCriticalSectionLock lock(mLock);
+    uint32 id = clipboard->GetID();
+    RemoveClipboard(id);
+    std::pair<uint32, cIGZClipboard*> entry(id, clipboard);
+    clipboard->AddRef();
+    clipboard->Init();
+    mClipboards.insert(entry);
+    return true;
+}
+
+bool cGZClipboardManager::RemoveClipboard(uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    if (clipboardID == (uint32)-1) {
+        tClipboardMap::iterator it, end;
+        for (it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+            cIGZClipboard* clipboard = it->second;
+            clipboard->Shutdown();
+            clipboard->Release();
+        }
+        mClipboards.clear();
+        return true;
+    } else {
+        tClipboardMap::iterator it = mClipboards.find(clipboardID);
+        if (it != mClipboards.end()) {
+            cIGZClipboard* clipboard = it->second;
+            clipboard->Shutdown();
+            clipboard->Release();
+            mClipboards.erase(it);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool cGZClipboardManager::RemoveClipboard(cIGZClipboard* clipboard) {
+    cRZCriticalSectionLock lock(mLock);
+    for (tClipboardMap::iterator it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+        cIGZClipboard* current = it->second;
+        if (current == clipboard) {
+            current->Shutdown();
+            current->Release();
+            mClipboards.erase(it);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool cGZClipboardManager::IsClipboardDataTypeAvailable(uint32 dataType, uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    if (clipboardID == (uint32)-2) {
+        for (tClipboardMap::iterator it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+            if (it->second->IsDataTypeAvailable(dataType))
+                return true;
+        }
+    } else {
+        cIGZClipboard* clipboard = GetClipboard(clipboardID);
+        if (clipboard)
+            return clipboard->IsDataTypeAvailable(dataType);
+    }
+    return false;
+}
+
+uint32 cGZClipboardManager::GetAvailableClipboardDataTypes(uint32* dataTypes, uint32& count, uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    if (clipboardID == (uint32)-1) {
+        tClipboardMap::iterator it, end;
+        it = mClipboards.begin();
+        end = mClipboards.end();
+        uint32 total = 0;
+        while (total < count && it != end) {
+            cIGZClipboard* clipboard = it->second;
+            uint32 remaining = count - total;
+            total += clipboard->GetAvailableDataTypes(dataTypes + total, remaining);
+            ++it;
+        }
+        count = total;
+    } else {
+        cIGZClipboard* clipboard = GetClipboard(clipboardID);
+        if (clipboard)
+            return clipboard->GetAvailableDataTypes(dataTypes, count);
+    }
+    return count;
+}
+
+uint32 cGZClipboardManager::GetClipboardWithDataTypeAvailable(uint32 dataType) {
+    cRZCriticalSectionLock lock(mLock);
+    tClipboardMap::iterator it, end;
+    for (it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+        if (it->second->IsDataTypeAvailable(dataType))
+            return it->first;
+    }
+    return (uint32)-3;
+}
+
+bool cGZClipboardManager::GetClipboardData(uint32 dataType, uint32 unknown, void** data, uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    if (clipboardID == (uint32)-2) {
+        for (tClipboardMap::iterator it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+            if (it->second->GetData(dataType, unknown, data))
+                return true;
+        }
+    } else {
+        cIGZClipboard* clipboard = GetClipboard(clipboardID);
+        if (clipboard)
+            return clipboard->GetData(dataType, unknown, data);
+    }
+    return false;
+}
+
+bool cGZClipboardManager::SetClipboardData(cIGZClipboardData* data, unsigned char flag, uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    if (clipboardID == (uint32)-1) {
+        for (tClipboardMap::iterator it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+            it->second->SetData(data, flag);
+        }
+    } else {
+        cIGZClipboard* clipboard = GetClipboard(clipboardID);
+        if (clipboard)
+            return clipboard->SetData(data, flag);
+    }
+    return false;
+}
+
+bool cGZClipboardManager::ClearClipboard(uint32 dataType, uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    if (clipboardID == (uint32)-1) {
+        for (tClipboardMap::iterator it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+            it->second->Clear(dataType);
+        }
+    } else {
+        cIGZClipboard* clipboard = GetClipboard(clipboardID);
+        if (clipboard)
+        {
+            clipboard->Clear(dataType);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool cGZClipboardManager::GetClipboardText(void* buffer, uint32& length, uint32 unknown, uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    if (clipboardID == (uint32)-2) {
+        for (tClipboardMap::iterator it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+            if (it->second->GetText(buffer, length, unknown))
+                return true;
+        }
+    } else {
+        cIGZClipboard* clipboard = GetClipboard(clipboardID);
+        if (clipboard)
+            return clipboard->GetText(buffer, length, unknown);
+    }
+    return false;
+}
+
+bool cGZClipboardManager::GetClipboardText(cIGZString& text, uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    if (clipboardID == (uint32)-2) {
+        for (tClipboardMap::iterator it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+            if (it->second->GetText(text))
+                return true;
+        }
+    } else {
+        cIGZClipboard* clipboard = GetClipboard(clipboardID);
+        if (clipboard)
+            return clipboard->GetText(text);
+    }
+    return false;
+}
+
+bool cGZClipboardManager::SetClipboardText(void* buffer, uint32 length, uint32 unknown, unsigned char flag, uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    if (clipboardID == (uint32)-1) {
+        for (tClipboardMap::iterator it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+            it->second->SetText(buffer, length, unknown, 1);
+        }
+    } else {
+        cIGZClipboard* clipboard = GetClipboard(clipboardID);
+        if (clipboard)
+            return clipboard->SetText(buffer, length, unknown, 1);
+    }
+    return false;
+}
+
+bool cGZClipboardManager::SetClipboardText(const cIGZString& text, unsigned char flag, uint32 clipboardID) {
+    cRZCriticalSectionLock lock(mLock);
+    if (clipboardID == (uint32)-1) {
+        for (tClipboardMap::iterator it = mClipboards.begin(), end = mClipboards.end(); it != end; ++it) {
+            it->second->SetText(text, flag);
+        }
+    } else {
+        cIGZClipboard* clipboard = GetClipboard(clipboardID);
+        if (clipboard)
+            return clipboard->SetText(text, flag);
+    }
+    return false;
+}
