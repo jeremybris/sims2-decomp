@@ -148,12 +148,17 @@ public:
 
 class cIGZSnd;
 
+class cIHitSegment : public cIGZUnknown {  // guess
+public:
+    virtual unsigned char* GetData();  // guess
+};
+
 class cIHitMan : public cIGZUnknown {  // guess
 public:
     virtual void Man03(); virtual void Man04(); virtual void Man05(); virtual void Man06(); virtual void Man07();
     virtual void Man08(); virtual void Man09(); virtual void Man10(); virtual void Man11(); virtual void Man12();
     virtual void Man13();
-    virtual bool FindSegment(uint32 id, cIGZUnknown** segment, uint32* offset);  // guess
+    virtual bool FindSegment(uint32 id, cIHitSegment** segment, uint32* offset);  // guess
     virtual void Man15(); virtual void Man16();
     virtual bool GetResource(uint32 instance, uint32 high, uint32 riid, void** out);  // guess
     virtual void Man18(); virtual void Man19(); virtual void Man20(); virtual void Man21(); virtual void Man22();
@@ -339,7 +344,7 @@ public:
     bool mbLoaded;                            // guess
     long mPlayState;                          // guess
     uint32 mUnknown6C[2];
-    uint32 mEntryPoint;                       // guess
+    unsigned char* mSegmentData;              // guess
     unsigned char* mCurrent;                        // guess
     unsigned char* mStart;                          // guess
     unsigned char* mLoop;                           // guess
@@ -578,6 +583,21 @@ bool cHitTrackPlayer::Track25(long a, long b) {
     return false;
 }
 
+bool cHitTrackPlayer::SetTrackDataEntryPoint(uint32 id) {
+    cHitManRef hitMan;
+    bool result = false;
+    uint32 offset = 0;
+    cIHitSegment* segment = 0;
+    if (hitMan->FindSegment(id, &segment, &offset)) {
+        mSegmentData = segment->GetData();
+        mCurrent = mSegmentData + offset;
+        mStart = mCurrent;
+        mLoop = mCurrent;
+        result = true;
+    }
+    return result;
+}
+
 bool cHitTrackPlayer::StopPatch() {
     if (mChannel && mPatchSound->IsPlaying())
         mPatchSound->Stop();
@@ -762,6 +782,27 @@ bool cHitTrackPlayer::IsPlaying() {
             return true;
     }
     return false;
+}
+
+bool cHitTrackPlayer::Idle() {
+    for (std::list<cSndRef<cIGZSnd> >::iterator it = mSourceList.begin(); it != mSourceList.end(); ++it)
+        (*it)->Idle();
+    if (!IsPlaying())
+        return true;
+    if (mChannel && mPatchSound->IsPlaying() && !mPatchSound->IsPaused() && GetRegisterValue(0xff595ffd)
+        && !GetRegisterValue(0xff0ad592)) {
+        SetRegisterValue(0xff47f685, 0xff53dbf3, true);
+        SetRegisterValue(0xff2d16f2, 0, true);
+        uint32 rate = GetRegisterValue(0xff595ffd);
+        uint32 length = GetRegisterValue(0xff53dbf3) * 1000 / rate;
+        SetRegisterValue(0xffd1c82f, length, true);
+        if (GetRegisterValue(0xffd1c82f))
+            SetRegisterValue(0xff0ad592, 1, false);
+        mbUnknownD5 = true;
+        return true;
+    }
+    Stop();
+    return true;
 }
 
 bool cHitTrackPlayer::Stop() {

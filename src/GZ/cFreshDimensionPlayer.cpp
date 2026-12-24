@@ -5,6 +5,17 @@
 #include "cRZAutoRefCount.h"
 
 template <class T>
+cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
+    if (other != mPtr) {
+        T* old = mPtr;
+        if (other) other->AddRef();
+        mPtr = other;
+        if (old) old->Release();
+    }
+    return *this;
+}
+
+template <class T>
 class cFreshRef : public cRZAutoRefCount<T> {  // guess
 public:
     cFreshRef() {}
@@ -234,6 +245,33 @@ uint32 cFreshDimensionPlayer::Release() {
         return 0;
     }
     return --mRefCount;
+}
+
+bool cFreshDimensionPlayer::SetScoreEnabled(uint32 id, bool enabled) {
+    mEnabled[id] = enabled;
+    if (!enabled) {
+        ScoreMap::iterator it = mScores.find(id);
+        if (it != mScores.end()) {
+            cFreshRef<cIFreshScorePlayer> player;
+            player = it->second;
+            if (player) {
+                player->GetScore(0);
+                long firstRow = player->GetFirstSelectableRow();
+                long lastRow = player->GetLastSelectableRow();
+                long firstColumn = player->GetFirstSelectableColumn();
+                long lastColumn = player->GetLastSelectableColumn();
+                for (long row = firstRow; row <= lastRow; row++) {
+                    for (long column = firstColumn; column <= lastColumn; column++) {
+                        cFreshCellPlayer* cellPlayer = player->GetCellPlayer(row, column, 0);
+                        if (cellPlayer)
+                            cellPlayer->Stop();
+                    }
+                }
+            }
+        }
+    }
+    UpdateCellPlayerMap();
+    return true;
 }
 
 bool cFreshDimensionPlayer::SetUnknown134(long value) {

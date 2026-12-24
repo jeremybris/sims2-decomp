@@ -661,6 +661,31 @@ void cGZWinCombo::RemoveAllStrings() {
     mbDirty = true;
 }
 
+bool cGZWinCombo::InsertString(const cIGZString& text, long index, unsigned long id) {
+    if (index == 0) {
+        mEntries.push_front(cListEntry(text, id));
+        mCount++;
+        mbDirty = true;
+        return true;
+    }
+    if (index >= mCount || index == -2) {
+        mEntries.push_back(cListEntry(text, id));
+        mCount++;
+        mbDirty = true;
+        return true;
+    }
+    long i = 0;
+    for (tEntryList::iterator it = mEntries.begin(); it != mEntries.end(); ++it, ++i) {
+        if (i == index) {
+            mEntries.insert(it, cListEntry(text, id));
+            mCount++;
+            mbDirty = true;
+            return true;
+        }
+    }
+    return false;
+}
+
 bool cGZWinCombo::SetSelection(long index, bool notify) {
     if (index < 0 || index >= mCount) return false;
     mSelection = index;

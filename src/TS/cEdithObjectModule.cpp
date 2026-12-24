@@ -20,6 +20,24 @@ public:
     ~cRefHolder() {
         if (mPtr) mPtr->Release();
     }
+    cRefHolder() : mPtr(0) {}
+    cRefHolder& operator=(T* p) {
+        if (p != mPtr) {
+            T* old = mPtr;
+            if (p) p->AddRef();
+            mPtr = p;
+            if (old) old->Release();
+        }
+        return *this;
+    }
+    T** AsPPObj() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return &mPtr;
+    }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
 
@@ -112,6 +130,32 @@ public:
                          short* params, int b, int c);  // guess
 };
 
+class cITSObjectFunction {  // guess
+public:
+    virtual void FunctionUnknown00();
+    virtual void FunctionUnknown01();
+    virtual void FunctionUnknown02();
+    virtual void FunctionUnknown03();
+    virtual void FunctionUnknown04();
+    virtual void FunctionUnknown05();
+    virtual uint16 GetActionTree();  // guess
+    virtual void FunctionUnknown07();
+    virtual uint16 GetGuardTree();  // guess
+};
+
+class cITSObjectFunctionTable : public cIGZUnknown {  // guess
+public:
+    virtual void FunctionTableUnknown03();
+    virtual void FunctionTableUnknown04();
+    virtual void FunctionTableUnknown05();
+    virtual void FunctionTableUnknown06();
+    virtual void FunctionTableUnknown07();
+    virtual void FunctionTableUnknown08();
+    virtual void FunctionTableUnknown09();
+    virtual void FunctionTableUnknown10();
+    virtual cITSObjectFunction* GetFunction(int index);  // guess
+};
+
 class cITSObject : public cIGZUnknown {  // guess
 public:
     virtual void ObjectUnknown03();
@@ -159,7 +203,7 @@ public:
     virtual void ObjectUnknown45();
     virtual void ObjectUnknown46();
     virtual short GetID();  // guess
-    virtual void ObjectUnknown48();
+    virtual void SetID(short id);  // guess
     virtual void ObjectUnknown49();
     virtual void ObjectUnknown50();
     virtual void ObjectUnknown51();
@@ -202,14 +246,14 @@ public:
     virtual void ObjectUnknown88();
     virtual cITSTreeTable* GetTreeTable();  // guess
     virtual void ObjectUnknown90();
-    virtual void ObjectUnknown91();
+    virtual cITSObjectFunctionTable* GetFunctionTable();  // guess
     virtual void ObjectUnknown92();
     virtual void ObjectUnknown93();
     virtual void ObjectUnknown94();
     virtual void ObjectUnknown95();
     virtual void ObjectUnknown96();
     virtual void ObjectUnknown97();
-    virtual void ObjectUnknown98();
+    virtual int GetType();  // guess
     virtual void ObjectUnknown99();
     virtual void ObjectUnknown100();
     virtual void ObjectUnknown101();
@@ -730,7 +774,7 @@ public:
     void RemoveAll(cIGZMessageTarget2* target);
     bool NeedsNotification(uint32 message);  // guess
 
-    uint32 mData[4];
+    uint32 mData[2];
 };
 
 class cIGZMessage2;
@@ -755,12 +799,24 @@ public:
     uint32 mData[3];
 };
 
-struct cRoomRecord {  // guess
-    long mData[8];
+struct cObjectHolderHash {  // guess
+    size_t operator()(const cRefHolder<cITSObject>& object) const { return (size_t)object.mPtr; }
 };
+
+struct cObjectHolderEqual {  // guess
+    bool operator()(const cRefHolder<cITSObject>& a, const cRefHolder<cITSObject>& b) const { return a.mPtr == b.mPtr; }
+};
+
+// The objects that offer one entry of the object function table.
+struct cRoomRecord  // guess
+    : public std::unordered_set<cRefHolder<cITSObject>, cObjectHolderHash, cObjectHolderEqual> {};
+
+class cITSObjectGroup : public cIGZUnknown {};  // guess
 
 typedef std::unordered_set<long> tObjectSet;
 typedef std::vector<std::pair<tObjectSet::const_iterator, tObjectSet::const_iterator> > tObjectRanges;
+
+typedef std::vector<cRefHolder<cITSPerson> > tPersonList;
 
 class tInstanceList : public std::vector<cRefHolder<cITSObject> > {  // guess
 public:
@@ -780,7 +836,7 @@ public:
     virtual bool AggregateAdd(uint32 id, cIEdithObjectModuleAggregate* aggregate);
     virtual bool AggregateFind(uint32 id, uint32 iid, void** out);
     virtual bool AggregateRemove(uint32 id);
-    virtual bool ReadObjectRecord(int a, int b);
+    virtual short ReadObjectRecord(cITSObject* object, short id);
     virtual void ModuleUnknown015();
     virtual void ModuleUnknown016();
     virtual void RemoveObjectByID(short id);
@@ -860,11 +916,11 @@ public:
     virtual void ModuleUnknown091();
     virtual void ModuleUnknown092();
     virtual void SharedInit();
-    virtual void ClearObjectGroups();
+    virtual void AggregateClear();
     virtual bool ConstructObject(uint32 clsid, void** out, cITSSelector* selector, cIGZUnknown* unknown);
-    virtual void AddObject(cIGZUnknown* object);
-    virtual void ModuleUnknown097();
-    virtual void ModuleUnknown098();
+    virtual void AggregateOnAddObject(cIGZUnknown* object);
+    virtual void AggregateOn097(cIGZUnknown* object);
+    virtual void AggregateOn098(cIGZUnknown* object);
     virtual void Method99();
     virtual bool Method100();
     virtual void Method101();
@@ -899,7 +955,7 @@ public:
     virtual bool AggregateAdd(uint32 id, cIEdithObjectModuleAggregate* aggregate);
     virtual bool AggregateFind(uint32 id, uint32 iid, void** out);
     virtual bool AggregateRemove(uint32 id);
-    virtual bool ReadObjectRecord(int a, int b);
+    virtual short ReadObjectRecord(cITSObject* object, short id);
     virtual void KillObject(short id);
     virtual void FlushKillQueue();
     virtual bool HasObjectWithSelector(long guid);
@@ -937,29 +993,31 @@ public:
     virtual void SubscribeMessage(cITSObject* object, int message, const cIGZString& name);
     virtual void UnsubscribeMessage(cITSObject* object, int message);
 
-    bool ReadRecord(int a, int b, int c);  // guess
+    short AddObject(cITSObject* object, short id, bool atEnd);
+    void AddOrUpdateObjectInObjectsByMotiveAds(cITSObject* object);
 
     tObjectSet mObjectAds[13][16];
     bool mbInitialized;
     uint32 mUnknown1a0c[2];
     cIGZUnknown* mDialog;                                  // 0x1a14
     cPendingDialogs mPendingDialogs;                       // 0x1a18
-    std::vector<cITSObject*> mObjectTable;                 // 0x1a24
+    std::vector<cRefHolder<cITSObject> > mObjectTable;     // 0x1a24
     std::vector<long> mFreeIDs;                            // 0x1a30
     std::list<cITSObject*> mObjectList;                    // 0x1a3c
-    uint32 mUnknown1a44[3];
+    std::vector<cRefHolder<cITSObject> > mDisablers;       // 0x1a44
     std::vector<short> mKillQueue;                         // 0x1a50
     std::vector<uint32> mKillWhenUnusedQueue;               // 0x1a5c
     std::map<long, tInstanceList*> mInstances;  // 0x1a68
-    std::vector<cITSPerson*> mPeople;                      // 0x1a70
-    std::vector<cITSPerson*> mSelectablePeople;            // 0x1a7c
-    std::vector<long> mList1a88;
+    tPersonList mPeople;                                   // 0x1a70
+    tPersonList mSelectablePeople;                         // 0x1a7c
+    std::vector<cRefHolder<cITSObject> > mList1a88;
     std::vector<long> mList1a94;
     std::vector<cRefHolder<cIGZUnknown> > mHeld;           // 0x1aa0
     uint32 mUnknown1aac;
     std::unordered_map<uint32, cRefHolder<cIEdithObjectModuleAggregate> > mAggregates;  // 0x1ab0
     uint32 mRefCount;                                      // 0x1ad0
     cTerrainMessageRegistration mMessageRegistration;      // 0x1ad4
+    std::map<long, cRefHolder<cITSObjectGroup> > mGroups;  // 0x1adc
     std::vector<cRoomRecord> mRooms;                       // 0x1ae4
     std::unordered_map<int, std::unordered_set<uint32> > mSubscriptions;           // 0x1af0
     std::unordered_map<uint32, std::unordered_map<int, cRZString> > mSubscribers;  // 0x1b10
@@ -1072,8 +1130,59 @@ bool cEdithObjectModule::AggregateRemove(uint32 id) {
     return true;
 }
 
-bool cEdithObjectModule::ReadObjectRecord(int a, int b) {
-    return ReadRecord(a, b, 0);
+// The object functions whose objects are kept in lists of their own.
+static const int sListedFunctions[18] = {16, 17, 18, 19, 20, 21, 24, 25, 14, 28, 26, 29, 24, 31, 42, 44, 15, 53};
+
+short cEdithObjectModule::AddObject(cITSObject* object, short id, bool atEnd) {
+    GetNeighborhoodSystem();
+    if (id == 0) {
+        id = 1;
+        size_t size = mObjectTable.size();
+        while (id <= size && mObjectTable[id - 1]) id++;
+    }
+    if (id < 1) return 0;
+    while (mObjectTable.size() < (uint16)id) {
+        mObjectTable.push_back(cRefHolder<cITSObject>());
+        mFreeIDs.push_back(0);
+    }
+    if (mObjectTable[(uint16)id - 1]) return 0;
+    if (object->GetID() != 0) object->GetID();
+    mObjectTable[(uint16)id - 1] = object;
+    mFreeIDs[(uint16)id - 1] = 0xffff;
+    object->SetID(id);
+    if (atEnd) {
+        mObjectList.push_back(object);
+    } else {
+        mObjectList.push_front(object);
+    }
+    cRefHolder<cITSPerson> person;
+    if (object->QueryInterface(0x5a69d3d5, (void**)person.AsPPObj())) mPeople.push_back(person);
+    int type = object->GetType();
+    if (type == 0x12 || type == 0xd) mList1a88.push_back(object);
+    {
+        long guid = object->GetSelector()->GetGUID();
+        std::map<long, tInstanceList*>::iterator it = mInstances.find(guid);
+        if (it != mInstances.end()) {
+            it->second->push_back(object);
+        } else {
+            tInstanceList* instances = new tInstanceList;
+            instances->push_back(object);
+            mInstances[guid] = instances;
+        }
+    }
+    AddOrUpdateObjectInObjectsByMotiveAds(object);
+    const int* listed = sListedFunctions;
+    for (int i = 0; i < 18; i++, listed++) {
+        int index = *listed;
+        cITSObjectFunction* function = object->GetFunctionTable()->GetFunction(index);
+        if (function && (function->GetActionTree() || function->GetGuardTree())) mRooms[index].insert(object);
+    }
+    AggregateOn098(object);
+    return id;
+}
+
+short cEdithObjectModule::ReadObjectRecord(cITSObject* object, short id) {
+    return AddObject(object, id, false);
 }
 
 bool cEdithObjectModule::PostSim(bool skipKillQueue) {
@@ -1154,10 +1263,9 @@ cRoomRecord* cEdithObjectModule::GetRoomRecord(int index) {
 }
 
 std::vector<cITSObject*>* cEdithObjectModule::GetObjectTable() {
-    return &mObjectTable;
+    return (std::vector<cITSObject*>*)&mObjectTable;
 }
 
-// Not matching yet: the game calls map::operator[] here, which is inlined until AddObject is written.
 tInstanceList* cEdithObjectModule::GetInstances(cITSSelector* selector) {
     long guid = selector->GetGUID();
     std::map<long, tInstanceList*>::iterator it = mInstances.find(guid);
@@ -1168,7 +1276,7 @@ tInstanceList* cEdithObjectModule::GetInstances(cITSSelector* selector) {
 }
 
 bool cEdithObjectModule::IsAnySimActive() {
-    for (std::vector<cITSPerson*>::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
+    for (tPersonList::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
         if ((*it)->IsAsleep() && !(*it)->IsHidden() && !(*it)->IsOffLot() && (*it)->AsObject()->IsSelectable())
             return true;
     }
@@ -1176,7 +1284,7 @@ bool cEdithObjectModule::IsAnySimActive() {
 }
 
 bool cEdithObjectModule::IsSelectableSimAwakeVisibleAndInWorld() {
-    for (std::vector<cITSPerson*>::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
+    for (tPersonList::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
         if ((*it)->IsAsleep()) return false;
         if ((*it)->AsObject()->GetData(0x22) == 0 && (*it)->AsObject()->IsSelectable() &&
             ((*it)->GetMotive(0x9f, 1) & 1))
@@ -1190,7 +1298,7 @@ bool cEdithObjectModule::ShouldLiveModeStop() {
 }
 
 cITSPerson* cEdithObjectModule::GetSelectedPerson() {
-    for (std::vector<cITSPerson*>::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
+    for (tPersonList::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
         cITSPerson* p = *it;
         if (p && p->AsObject()->GetSelector() && (p->AsObject()->GetRoomFlags() & 2))
             return p;
@@ -1201,14 +1309,14 @@ cITSPerson* cEdithObjectModule::GetSelectedPerson() {
 cITSPerson* cEdithObjectModule::AdvanceSelectedPerson() {
     if (!mSelectablePeople.empty()) {
         cITSPerson* next = 0;
-        std::vector<cITSPerson*>::iterator it = mSelectablePeople.begin();
-        std::vector<cITSPerson*>::iterator end = mSelectablePeople.end();
+        tPersonList::iterator it = mSelectablePeople.begin();
+        tPersonList::iterator end = mSelectablePeople.end();
         while (it != end) {
             if ((*it++)->IsSelected()) break;
         }
         if (it == end) it = mSelectablePeople.begin();
         if (it != end) {
-            std::vector<cITSPerson*>::iterator current = it;
+            tPersonList::iterator current = it;
             do {
                 if (!(*current)->IsHidden()) {
                     next = *current;
@@ -1234,7 +1342,7 @@ cITSObject* cEdithObjectModule::GetObjectByGUID(long guid) {
 }
 
 cITSPerson* cEdithObjectModule::GetPersonByGUID(long guid) {
-    for (std::vector<cITSPerson*>::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
+    for (tPersonList::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
         if ((*it)->AsObject()->GetSelector()->GetGUID() == guid) return *it;
     }
     return 0;
@@ -1245,11 +1353,11 @@ int cEdithObjectModule::GetNumObjects() {
 }
 
 std::vector<cITSPerson*>* cEdithObjectModule::GetPeople() {
-    return &mPeople;
+    return (std::vector<cITSPerson*>*)&mPeople;
 }
 
 std::vector<cITSPerson*>* cEdithObjectModule::GetSelectablePeople() {
-    return &mSelectablePeople;
+    return (std::vector<cITSPerson*>*)&mSelectablePeople;
 }
 
 void* cEdithObjectModule::GetList1a88() {
@@ -1278,7 +1386,7 @@ void cEdithObjectModule::FillInMotiveArrayWithObjectsWithAds(long* counts, long 
 }
 
 void cEdithObjectModule::CleanUpContainedObjectsFor(cITSObject* object) {
-    for (std::vector<cITSPerson*>::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
+    for (tPersonList::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
         if ((*it)->AsObject() != object) (*it)->AsObject()->ResetInteractions(object, 0);
     }
 }

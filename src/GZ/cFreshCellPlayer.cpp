@@ -252,6 +252,14 @@ bool cFreshCellPlayer::SetUnknown2D(bool value) {
     return true;
 }
 
+bool cFreshCellPlayer::SetUnknown30(long a, long b, long c) {
+    mbUnknown2C = true;
+    mUnknown30 = a;
+    mUnknown34 = b;
+    mUnknown38 = c;
+    return true;
+}
+
 bool cFreshCellPlayer::SetUnknown3C(long a, long b) {
     mUnknown3C = a;
     mUnknown40 = b;

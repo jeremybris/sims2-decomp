@@ -678,11 +678,11 @@ public:
     virtual void Unknown237();
     virtual bool Method238(int type, int a, const void* data, int b, int c);  // guess
     virtual bool Method239(const char* name, bool flag);  // guess
-    virtual bool Method240(cITSObjectDefinition* definition, int a, int id, const void* data, int x, int b, bool c);  // guess
+    virtual bool Method240(cITSObjectDefinition* definition, int a, uint16 id, const void* data, int x, int b, bool c);  // guess
     virtual bool Method241(cITSObjectDefinition* definition, int a, const char* name, const void* data, int x, int b, bool c);  // guess
     virtual bool Method242(int value);  // guess
     virtual bool Method243(int type, int a, const void* data, int b, bool c);  // guess
-    virtual void Method244(int a, int b, int c, int d);  // guess
+    virtual void BroadcastMessage(const cIGZString& message, bool a, bool b, short* c);
     virtual void Method245(int value);  // guess
     virtual void Unknown246();
     virtual void Unknown247();
@@ -1011,7 +1011,7 @@ public:
     virtual bool Tree12(cITSObjectDefinition* definition, int a, int x, int zero, uint16 self, int id, int last);  // guess
     virtual int Tree13(cITSRoomItem* item, int value);  // guess
     virtual void TreeUnknown14();
-    virtual bool Tree15(cITSObjectDefinition* definition, int a, int id, uint16 self, int one, const void* data, int x, int b);  // guess
+    virtual bool Tree15(cITSObjectDefinition* definition, int a, uint16 id, uint16 self, int one, const void* data, int x, int b);  // guess
     virtual void TreeUnknown16();
     virtual void TreeUnknown17();
     virtual void TreeUnknown18();
@@ -1238,6 +1238,7 @@ public:
     void Part5456c0(int value);  // guess
     void Part546620();  // guess
     void Part5455d0(int value);  // guess
+    void BroadcastMessageToPart(const cIGZString& message, bool a, bool b, short* c);  // guess
     bool Part5aacf0();  // guess
     bool Part5aacd0();  // guess
     bool Part5ae8d0(int a, int b);  // guess
@@ -1425,11 +1426,11 @@ public:
     virtual bool Method236();
     virtual bool Method238(int type, int a, const void* data, int b, bool c);
     virtual bool Method239(const char* name, bool flag);
-    virtual bool Method240(cITSObjectDefinition* definition, int a, int id, const void* data, int x, int b, bool c);
+    virtual bool Method240(cITSObjectDefinition* definition, int a, uint16 id, const void* data, int x, int b, bool c);
     virtual bool Method241(cITSObjectDefinition* definition, int a, const char* name, const void* data, int x, int b, bool c);
     virtual bool Method242(int value);
     virtual bool Method243(int type, int a, const void* data, int b, bool c);
-    virtual void Method244(int a, int b, int c, int d);
+    virtual void BroadcastMessage(const cIGZString& message, bool a, bool b, short* c);
     virtual void Method245(int value);
     virtual int Method250();
     virtual uint16 Method231(cITSActionItem* item);  // guess
@@ -2045,7 +2046,7 @@ bool cEdithMTObject::Method239(const char* name, bool flag) {
     return Method241(GetDefinition(), 0, name, 0, flag, 0, 0);
 }
 
-bool cEdithMTObject::Method240(cITSObjectDefinition* definition, int a, int id, const void* data, int x, int b, bool c) {
+bool cEdithMTObject::Method240(cITSObjectDefinition* definition, int a, uint16 id, const void* data, int x, int b, bool c) {
     if (c) {
         long saved[8];
         for (int i = 0; i < 8; i++) saved[i] = GetTemp(i);
@@ -2056,6 +2057,12 @@ bool cEdithMTObject::Method240(cITSObjectDefinition* definition, int a, int id, 
     return Tree15(definition, a, id, m1CC, 1, data, x, b);
 }
 
+bool cEdithMTObject::Method241(cITSObjectDefinition* definition, int a, const char* name, const void* data, int x, int b, bool c) {
+    cRZString string(name);
+    uint16 id = definition->Find(string, 0, 0);
+    return id ? Method240(definition, a, id, data, x, b, c) : false;
+}
+
 bool cEdithMTObject::Method242(int value) {
     return Method091()->GetSlot9(value) != 0;
 }
@@ -2064,6 +2071,12 @@ bool cEdithMTObject::Method243(int type, int a, const void* data, int b, bool c)
     uint16 id = Method091()->GetSlot9(type);
     if (!id) return false;
     return Method240(GetDefinition(), a, id, data, 0, b, c);
+}
+
+void cEdithMTObject::BroadcastMessage(const cIGZString& message, bool a, bool b, short* c) {
+    for (cIEdithMTObject* part = GetLeader(); part; part = part->GetNextMTO()) {
+        part->AsTSObjectImp()->BroadcastMessageToPart(message, a, b, c);
+    }
 }
 
 void cEdithMTObject::Method245(int value) {

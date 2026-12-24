@@ -1,10 +1,11 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include <algorithm>
 #include <iterator>
 #include <list>
 
 struct cRZRect {  // guess
-    bool IsEmpty() const;  // guess
+    bool IsEmpty() const { return mRight <= mLeft || mBottom <= mTop; }
     void Offset(long x, long y) {
         mLeft += x;
         mTop += y;
@@ -809,6 +810,16 @@ bool cGZWinListBox::ScrollToEnd() {
     return true;
 }
 
+bool cGZWinListBox::ScrollPageUp() {
+    if (GetLineCount() > 0) {
+        long line = mTopLine - mVisibleLines + 1;
+        if (line < 0) line = 0;
+        SetIndexOfTopLine(line);
+        SetSelection(line, false);
+    }
+    return true;
+}
+
 bool cGZWinListBox::ScrollPageDown() {
     long line = mTopLine;
     long total = GetLineCount();
@@ -852,6 +863,18 @@ void cGZWinListBox::SetIndexOfTopLine(long index) {
     if (mTopLine < 0) mTopLine = 0;
     SetScrollBarValue();
     Invalidate();
+}
+
+long cGZWinListBox::GetItemIndexFromCursorPosition(long x, long y, bool clamp) {
+    long total = GetLineCount();
+    if (total) {
+        if (y < 0 && clamp) y = 0;
+        if (y >= GetH() && clamp) y = GetH() - 1;
+        long index = (y - mTextGutterY) / mLineHeight + mTopLine;
+        if (index < total) return index;
+        if (clamp) return total - 1;
+    }
+    return -1;
 }
 
 bool cGZWinListBox::EnableScrollBar(bool vertical, bool horizontal) {
@@ -1032,6 +1055,24 @@ bool cGZWinListBox::SetMinimumLineHeight(unsigned char height) {
     mMinimumLineHeight = height;
     CalculateAllMetrics();
     Invalidate();
+    return true;
+}
+
+bool cGZWinListBox::SetScrollBarImageVertical(cIGZBuffer* buffer, const cRZRect& rect) {
+    if (buffer) buffer->AddRef();
+    if (mpScrollBarImageVertical) mpScrollBarImageVertical->Release();
+    mpScrollBarImageVertical = buffer;
+    mScrollBarRectVertical = rect;
+    cIGZWinScrollbar* scrollbar = get_scrollbar_v();
+    if (scrollbar) {
+        cIGZBuffer* image = mpScrollBarImageVertical;
+        if (image) {
+            if (mScrollBarRectVertical.IsEmpty())
+                scrollbar->SetImage(image->GetRect(), image, 0);
+            else
+                scrollbar->SetImage(mScrollBarRectVertical, image, 0);
+        }
+    }
     return true;
 }
 

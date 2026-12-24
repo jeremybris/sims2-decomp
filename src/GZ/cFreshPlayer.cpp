@@ -182,7 +182,7 @@ class cIExternalSoundSystem : public cIGZUnknown {};
 class cIFreshPlayer : public cIGZUnknown {
 public:
     // Overloads are listed in reverse slot order.
-    virtual bool Init(const cIGZString& path, const cIGZString& unused) = 0;
+    virtual bool Init(const cIGZString& path, uint32 unused) = 0;
     virtual bool Init() = 0;
     virtual bool Init(const cGZPersistResourceKey& key) = 0;
     virtual cFreshScore* GetScore(long unused) = 0;  // guess
@@ -253,7 +253,7 @@ public:
     virtual void SetExternalSoundSystemInterface(cIExternalSoundSystem* system, long unknown);
     virtual ~cFreshPlayer();
     // Overrides sit after the destructor so the new overloads take slots behind it.
-    virtual bool Init(const cIGZString& path, const cIGZString& unused);
+    virtual bool Init(const cIGZString& path, uint32 unused);
     virtual bool Init();
     virtual bool Init(const cGZPersistResourceKey& key);
     // Overloads are listed in reverse slot order.
@@ -377,7 +377,7 @@ bool cFreshPlayer::Init(const cGZPersistResourceKey& key) {
     return result;
 }
 
-bool cFreshPlayer::Init(const cIGZString& path, const cIGZString& unused) {
+bool cFreshPlayer::Init(const cIGZString& path, uint32 unused) {
     cRZString pathString(path);
     return Init(pathString);
 }

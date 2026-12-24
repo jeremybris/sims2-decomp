@@ -1029,7 +1029,7 @@ public:
     virtual bool AggregateAdd(uint32 id, cIEdithObjectModuleAggregate* aggregate);
     virtual bool AggregateFind(uint32 id, uint32 iid, void** out);
     virtual bool AggregateRemove(uint32 id);
-    virtual bool ReadObjectRecord(int a, int b);
+    virtual short ReadObjectRecord(cITSObject* object, short id);
     virtual void ModuleUnknown015();
     virtual void ModuleUnknown016();
     virtual void RemoveObjectByID(short id);
@@ -1148,7 +1148,7 @@ public:
     virtual bool AggregateAdd(uint32 id, cIEdithObjectModuleAggregate* aggregate);
     virtual bool AggregateFind(uint32 id, uint32 iid, void** out);
     virtual bool AggregateRemove(uint32 id);
-    virtual bool ReadObjectRecord(int a, int b);
+    virtual short ReadObjectRecord(cITSObject* object, short id);
     virtual void KillObject(short id);
     virtual void FlushKillQueue();
     virtual bool HasObjectWithSelector(long guid);
