@@ -1,0 +1,1292 @@
+#include <map>
+#include <unordered_map>
+#include <unordered_set>
+#include <utility>
+#include <vector>
+#include <list>
+#include "cRZAutoRefCount.h"
+#include "cRZString.h"
+
+// Reference holder with inline construction.
+template <class T>
+class cRefHolder {  // guess
+public:
+    cRefHolder(T* p) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
+    cRefHolder(const cRefHolder& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+
+    T* mPtr;
+};
+
+class cIGZPersistRecord;
+
+class cITSObjectFileRef : public cIGZUnknown {  // guess
+};
+
+class cITSSelector : public cIGZUnknown {  // guess
+public:
+    virtual void SelUnknown03();
+    virtual void SelUnknown04();
+    virtual void SelUnknown05();
+    virtual void SelUnknown06();
+    virtual void SelUnknown07();
+    virtual void SelUnknown08();
+    virtual void SelUnknown09();
+    virtual void SelUnknown10();
+    virtual void SelUnknown11();
+    virtual void SelUnknown12();
+    virtual void SelUnknown13();
+    virtual void SelUnknown14();
+    virtual void SelUnknown15();
+    virtual void SelUnknown16();
+    virtual void SelUnknown17();
+    virtual void SelUnknown18();
+    virtual void SelUnknown19();
+    virtual void SelUnknown20();
+    virtual void SelUnknown21();
+    virtual void SelUnknown22();
+    virtual void SelUnknown23();
+    virtual void SelUnknown24();
+    virtual void SelUnknown25();
+    virtual void SelUnknown26();
+    virtual void SelUnknown27();
+    virtual long GetGUID();  // guess
+};
+
+class cITSTreeTable : public cIGZUnknown {  // guess
+public:
+    virtual void TableUnknown03();
+    virtual void TableUnknown04();
+    virtual void TableUnknown05();
+    virtual void TableUnknown06();
+    virtual void TableUnknown07();
+    virtual void TableUnknown08();
+    virtual void TableUnknown09();
+    virtual void TableUnknown10();
+    virtual void TableUnknown11();
+    virtual void TableUnknown12();
+    virtual void TableUnknown13();
+    virtual void TableUnknown14();
+    virtual void TableUnknown15();
+    virtual void TableUnknown16();
+    virtual void TableUnknown17();
+    virtual void TableUnknown18();
+    virtual void TableUnknown19();
+    virtual void TableUnknown20();
+    virtual void TableUnknown21();
+    virtual void TableUnknown22();
+    virtual void TableUnknown23();
+    virtual void TableUnknown24();
+    virtual void TableUnknown25();
+    virtual void TableUnknown26();
+    virtual void TableUnknown27();
+    virtual void TableUnknown28();
+    virtual void TableUnknown29();
+    virtual void TableUnknown30();
+    virtual uint16 FindTree(const cIGZString& name, int a, int b);  // guess
+};
+
+class cITSTreeSim : public cIGZUnknown {  // guess
+public:
+    virtual void TreeUnknown03();
+    virtual void TreeUnknown04();
+    virtual void TreeUnknown05();
+    virtual void TreeUnknown06();
+    virtual void TreeUnknown07();
+    virtual void TreeUnknown08();
+    virtual void TreeUnknown09();
+    virtual void TreeUnknown10();
+    virtual void TreeUnknown11();
+    virtual void TreeUnknown12();
+    virtual void TreeUnknown13();
+    virtual void TreeUnknown14();
+    virtual void RunTree(cITSTreeTable* table, int a, int tree, int id, int count,
+                         short* params, int b, int c);  // guess
+};
+
+class cITSObject : public cIGZUnknown {  // guess
+public:
+    virtual void ObjectUnknown03();
+    virtual void ObjectUnknown04();
+    virtual void ObjectUnknown05();
+    virtual cITSTreeSim* GetTreeSim();  // guess
+    virtual void ObjectUnknown07();
+    virtual void ObjectUnknown08();
+    virtual void ObjectUnknown09();
+    virtual void ObjectUnknown10();
+    virtual void ObjectUnknown11();
+    virtual void ObjectUnknown12();
+    virtual short GetData(int index);  // guess
+    virtual void ObjectUnknown14();
+    virtual void ObjectUnknown15();
+    virtual void ObjectUnknown16();
+    virtual void ObjectUnknown17();
+    virtual void ObjectUnknown18();
+    virtual void ObjectUnknown19();
+    virtual void ObjectUnknown20();
+    virtual void ObjectUnknown21();
+    virtual void ObjectUnknown22();
+    virtual void ObjectUnknown23();
+    virtual void ObjectUnknown24();
+    virtual bool GetFlag(int flag);  // guess
+    virtual void ObjectUnknown26();
+    virtual void ObjectUnknown27();
+    virtual void ObjectUnknown28();
+    virtual bool Method29(int a);  // guess
+    virtual void Method30(int a, int b);  // guess
+    virtual void ObjectUnknown31();
+    virtual int GetRoomFlags();  // guess
+    virtual void ObjectUnknown33();
+    virtual void ObjectUnknown34();
+    virtual void ObjectUnknown35();
+    virtual void ObjectUnknown36();
+    virtual void ObjectUnknown37();
+    virtual void ObjectUnknown38();
+    virtual void ObjectUnknown39();
+    virtual void ObjectUnknown40();
+    virtual void ObjectUnknown41();
+    virtual void ObjectUnknown42();
+    virtual void ObjectUnknown43();
+    virtual void ObjectUnknown44();
+    virtual void ObjectUnknown45();
+    virtual void ObjectUnknown46();
+    virtual short GetID();  // guess
+    virtual void ObjectUnknown48();
+    virtual void ObjectUnknown49();
+    virtual void ObjectUnknown50();
+    virtual void ObjectUnknown51();
+    virtual void ObjectUnknown52();
+    virtual void ObjectUnknown53();
+    virtual void ObjectUnknown54();
+    virtual void ObjectUnknown55();
+    virtual void ObjectUnknown56();
+    virtual void ObjectUnknown57();
+    virtual void ObjectUnknown58();
+    virtual void ObjectUnknown59();
+    virtual void ObjectUnknown60();
+    virtual cITSSelector* GetSelector();  // guess
+    virtual void ObjectUnknown62();
+    virtual void ObjectUnknown63();
+    virtual void ObjectUnknown64();
+    virtual void ObjectUnknown65();
+    virtual void ObjectUnknown66();
+    virtual void ObjectUnknown67();
+    virtual void ObjectUnknown68();
+    virtual void ObjectUnknown69();
+    virtual void ObjectUnknown70();
+    virtual void ObjectUnknown71();
+    virtual void ObjectUnknown72();
+    virtual void ObjectUnknown73();
+    virtual void ObjectUnknown74();
+    virtual void ObjectUnknown75();
+    virtual void ObjectUnknown76();
+    virtual void ObjectUnknown77();
+    virtual void ObjectUnknown78();
+    virtual void ObjectUnknown79();
+    virtual void ObjectUnknown80();
+    virtual void ObjectUnknown81();
+    virtual void ObjectUnknown82();
+    virtual void ObjectUnknown83();
+    virtual void ObjectUnknown84();
+    virtual void ObjectUnknown85();
+    virtual void ObjectUnknown86();
+    virtual void ObjectUnknown87();
+    virtual void ObjectUnknown88();
+    virtual cITSTreeTable* GetTreeTable();  // guess
+    virtual void ObjectUnknown90();
+    virtual void ObjectUnknown91();
+    virtual void ObjectUnknown92();
+    virtual void ObjectUnknown93();
+    virtual void ObjectUnknown94();
+    virtual void ObjectUnknown95();
+    virtual void ObjectUnknown96();
+    virtual void ObjectUnknown97();
+    virtual void ObjectUnknown98();
+    virtual void ObjectUnknown99();
+    virtual void ObjectUnknown100();
+    virtual void ObjectUnknown101();
+    virtual void ObjectUnknown102();
+    virtual void ObjectUnknown103();
+    virtual bool IsPerson();  // guess
+    virtual void ObjectUnknown105();
+    virtual void ObjectUnknown106();
+    virtual void ObjectUnknown107();
+    virtual void ObjectUnknown108();
+    virtual void ObjectUnknown109();
+    virtual void ObjectUnknown110();
+    virtual void ObjectUnknown111();
+    virtual void ObjectUnknown112();
+    virtual void ObjectUnknown113();
+    virtual void ObjectUnknown114();
+    virtual void ObjectUnknown115();
+    virtual void ObjectUnknown116();
+    virtual void ObjectUnknown117();
+    virtual void ObjectUnknown118();
+    virtual void ObjectUnknown119();
+    virtual void ObjectUnknown120();
+    virtual bool IsInUse();  // guess
+    virtual void ObjectUnknown122();
+    virtual void ObjectUnknown123();
+    virtual void ObjectUnknown124();
+    virtual void ObjectUnknown125();
+    virtual void ObjectUnknown126();
+    virtual void ObjectUnknown127();
+    virtual void ObjectUnknown128();
+    virtual void ObjectUnknown129();
+    virtual void ObjectUnknown130();
+    virtual void ObjectUnknown131();
+    virtual void ObjectUnknown132();
+    virtual void ObjectUnknown133();
+    virtual void ObjectUnknown134();
+    virtual void ObjectUnknown135();
+    virtual void ObjectUnknown136();
+    virtual void ObjectUnknown137();
+    virtual void ObjectUnknown138();
+    virtual void ObjectUnknown139();
+    virtual void ObjectUnknown140();
+    virtual void ObjectUnknown141();
+    virtual void ObjectUnknown142();
+    virtual void ObjectUnknown143();
+    virtual void ObjectUnknown144();
+    virtual void ObjectUnknown145();
+    virtual void ObjectUnknown146();
+    virtual void ObjectUnknown147();
+    virtual void ObjectUnknown148();
+    virtual void ObjectUnknown149();
+    virtual void ObjectUnknown150();
+    virtual void ObjectUnknown151();
+    virtual void ObjectUnknown152();
+    virtual void ObjectUnknown153();
+    virtual void ObjectUnknown154();
+    virtual void ObjectUnknown155();
+    virtual void ObjectUnknown156();
+    virtual void ObjectUnknown157();
+    virtual void ObjectUnknown158();
+    virtual void ObjectUnknown159();
+    virtual void ObjectUnknown160();
+    virtual void ObjectUnknown161();
+    virtual void ObjectUnknown162();
+    virtual void ObjectUnknown163();
+    virtual void ObjectUnknown164();
+    virtual void ObjectUnknown165();
+    virtual void ObjectUnknown166();
+    virtual void ObjectUnknown167();
+    virtual void ObjectUnknown168();
+    virtual void ObjectUnknown169();
+    virtual void ObjectUnknown170();
+    virtual void ObjectUnknown171();
+    virtual void ObjectUnknown172();
+    virtual void ObjectUnknown173();
+    virtual void ObjectUnknown174();
+    virtual void ObjectUnknown175();
+    virtual void ObjectUnknown176();
+    virtual void ObjectUnknown177();
+    virtual void ObjectUnknown178();
+    virtual void ObjectUnknown179();
+    virtual void ObjectUnknown180();
+    virtual void ObjectUnknown181();
+    virtual void ObjectUnknown182();
+    virtual void ObjectUnknown183();
+    virtual void ObjectUnknown184();
+    virtual void ObjectUnknown185();
+    virtual void ObjectUnknown186();
+    virtual void ObjectUnknown187();
+    virtual bool IsSelectable();  // guess
+    virtual void ObjectUnknown189();
+    virtual void ObjectUnknown190();
+    virtual void ObjectUnknown191();
+    virtual void ObjectUnknown192();
+    virtual void ObjectUnknown193();
+    virtual void ObjectUnknown194();
+    virtual void ObjectUnknown195();
+    virtual void ObjectUnknown196();
+    virtual void ObjectUnknown197();
+    virtual void ObjectUnknown198();
+    virtual void ObjectUnknown199();
+    virtual void ObjectUnknown200();
+    virtual void ObjectUnknown201();
+    virtual void ObjectUnknown202();
+    virtual void PostLoadFixup();  // guess
+    virtual void ResetInteractions(cITSObject* other, int a);  // guess
+    virtual void ObjectUnknown205();
+    virtual void ObjectUnknown206();
+    virtual void ObjectUnknown207();
+    virtual void ObjectUnknown208();
+    virtual void ObjectUnknown209();
+    virtual void ObjectUnknown210();
+    virtual void ObjectUnknown211();
+    virtual void ObjectUnknown212();
+    virtual void ObjectUnknown213();
+    virtual void ObjectUnknown214();
+    virtual void ObjectUnknown215();
+    virtual void ObjectUnknown216();
+    virtual void ObjectUnknown217();
+    virtual void ObjectUnknown218();
+    virtual void ObjectUnknown219();
+    virtual void ObjectUnknown220();
+    virtual void ObjectUnknown221();
+    virtual void ObjectUnknown222();
+    virtual void ObjectUnknown223();
+    virtual void ObjectUnknown224();
+    virtual void ObjectUnknown225();
+    virtual void ObjectUnknown226();
+    virtual void ObjectUnknown227();
+    virtual void ObjectUnknown228();
+    virtual void ObjectUnknown229();
+    virtual void ObjectUnknown230();
+    virtual void ObjectUnknown231();
+    virtual void ObjectUnknown232();
+    virtual void ObjectUnknown233();
+    virtual void ObjectUnknown234();
+    virtual void ObjectUnknown235();
+    virtual void ObjectUnknown236();
+    virtual void ObjectUnknown237();
+    virtual void SendEvent(int a, int b, int c, int d, int e);  // guess
+    virtual void ObjectUnknown239();
+    virtual void ObjectUnknown240();
+    virtual void ObjectUnknown241();
+    virtual void ObjectUnknown242();
+    virtual void ObjectUnknown243();
+    virtual void ObjectUnknown244();
+    virtual void ObjectUnknown245();
+    virtual void ObjectUnknown246();
+    virtual void ObjectUnknown247();
+    virtual void ObjectUnknown248();
+    virtual void ObjectUnknown249();
+    virtual void ObjectUnknown250();
+    virtual void ObjectUnknown251();
+    virtual void ObjectUnknown252();
+    virtual void ObjectUnknown253();
+    virtual void ObjectUnknown254();
+    virtual void ObjectUnknown255();
+    virtual void ObjectUnknown256();
+    virtual void ObjectUnknown257();
+    virtual void ObjectUnknown258();
+    virtual void OnLeaveLiveMode();  // guess
+};
+
+class cITSPerson : public cIGZUnknown {  // guess
+public:
+    virtual void PersonUnknown03();
+    virtual void PersonUnknown04();
+    virtual void PersonUnknown05();
+    virtual void PersonUnknown06();
+    virtual void PersonUnknown07();
+    virtual cITSObject* AsObject();  // guess
+    virtual void PersonUnknown09();
+    virtual int GetMotive(int motive, int b);  // guess
+    virtual void PersonUnknown11();
+    virtual void PersonUnknown12();
+    virtual void PersonUnknown13();
+    virtual void PersonUnknown14();
+    virtual bool IsLeaving();  // guess
+    virtual void PersonUnknown16();
+    virtual void Leave();  // guess
+    virtual void PersonUnknown18();
+    virtual void PersonUnknown19();
+    virtual void PersonUnknown20();
+    virtual void PersonUnknown21();
+    virtual void PersonUnknown22();
+    virtual void PersonUnknown23();
+    virtual void PersonUnknown24();
+    virtual void PersonUnknown25();
+    virtual void PersonUnknown26();
+    virtual void PersonUnknown27();
+    virtual void PersonUnknown28();
+    virtual void PersonUnknown29();
+    virtual void PersonUnknown30();
+    virtual bool IsAsleep();  // guess
+    virtual bool IsHidden();  // guess
+    virtual void PersonUnknown33();
+    virtual void PersonUnknown34();
+    virtual void PersonUnknown35();
+    virtual void PersonUnknown36();
+    virtual void PersonUnknown37();
+    virtual void PersonUnknown38();
+    virtual void PersonUnknown39();
+    virtual void PersonUnknown40();
+    virtual void PersonUnknown41();
+    virtual void PersonUnknown42();
+    virtual void PersonUnknown43();
+    virtual void PersonUnknown44();
+    virtual void PersonUnknown45();
+    virtual void PersonUnknown46();
+    virtual void PersonUnknown47();
+    virtual void PersonUnknown48();
+    virtual void PersonUnknown49();
+    virtual void PersonUnknown50();
+    virtual bool IsOffLot();  // guess
+    virtual void PersonUnknown52();
+    virtual void PersonUnknown53();
+    virtual bool IsUnselectable();  // guess
+    virtual void PersonUnknown55();
+    virtual void PersonUnknown56();
+    virtual void PersonUnknown57();
+    virtual void PersonUnknown58();
+    virtual void PersonUnknown59();
+    virtual void PersonUnknown60();
+    virtual void PersonUnknown61();
+    virtual void PersonUnknown62();
+    virtual void PersonUnknown63();
+    virtual void PersonUnknown64();
+    virtual void PersonUnknown65();
+    virtual void PersonUnknown66();
+    virtual void PersonUnknown67();
+    virtual void PersonUnknown68();
+    virtual void PersonUnknown69();
+    virtual void PersonUnknown70();
+    virtual void PersonUnknown71();
+    virtual void PersonUnknown72();
+    virtual void PersonUnknown73();
+    virtual void PersonUnknown74();
+    virtual void PersonUnknown75();
+    virtual void PersonUnknown76();
+    virtual void PersonUnknown77();
+    virtual void PersonUnknown78();
+    virtual void PersonUnknown79();
+    virtual void PersonUnknown80();
+    virtual void PersonUnknown81();
+    virtual void PersonUnknown82();
+    virtual void PersonUnknown83();
+    virtual void PersonUnknown84();
+    virtual void PersonUnknown85();
+    virtual void PersonUnknown86();
+    virtual void PersonUnknown87();
+    virtual void PersonUnknown88();
+    virtual void PersonUnknown89();
+    virtual void PersonUnknown90();
+    virtual void PersonUnknown91();
+    virtual void PersonUnknown92();
+    virtual void PersonUnknown93();
+    virtual void PersonUnknown94();
+    virtual void PersonUnknown95();
+    virtual void PersonUnknown96();
+    virtual void PersonUnknown97();
+    virtual void PersonUnknown98();
+    virtual void PersonUnknown99();
+    virtual void PersonUnknown100();
+    virtual void PersonUnknown101();
+    virtual void PersonUnknown102();
+    virtual void PersonUnknown103();
+    virtual void PersonUnknown104();
+    virtual void PersonUnknown105();
+    virtual void PersonUnknown106();
+    virtual void PersonUnknown107();
+    virtual void PersonUnknown108();
+    virtual void PersonUnknown109();
+    virtual void PersonUnknown110();
+    virtual void PersonUnknown111();
+    virtual void PersonUnknown112();
+    virtual void PersonUnknown113();
+    virtual void PersonUnknown114();
+    virtual void PersonUnknown115();
+    virtual void PersonUnknown116();
+    virtual void PersonUnknown117();
+    virtual void PersonUnknown118();
+    virtual void PersonUnknown119();
+    virtual void PersonUnknown120();
+    virtual void PersonUnknown121();
+    virtual void PersonUnknown122();
+    virtual void PersonUnknown123();
+    virtual void PersonUnknown124();
+    virtual void PersonUnknown125();
+    virtual void PersonUnknown126();
+    virtual void PersonUnknown127();
+    virtual void PersonUnknown128();
+    virtual void PersonUnknown129();
+    virtual void PersonUnknown130();
+    virtual void PersonUnknown131();
+    virtual void PersonUnknown132();
+    virtual void PersonUnknown133();
+    virtual void PersonUnknown134();
+    virtual void PersonUnknown135();
+    virtual void PersonUnknown136();
+    virtual void PersonUnknown137();
+    virtual void PersonUnknown138();
+    virtual void PersonUnknown139();
+    virtual void PersonUnknown140();
+    virtual void PersonUnknown141();
+    virtual void PersonUnknown142();
+    virtual void PersonUnknown143();
+    virtual void PersonUnknown144();
+    virtual void PersonUnknown145();
+    virtual void PersonUnknown146();
+    virtual void PersonUnknown147();
+    virtual void PersonUnknown148();
+    virtual void PersonUnknown149();
+    virtual void PersonUnknown150();
+    virtual void PersonUnknown151();
+    virtual void PersonUnknown152();
+    virtual void PersonUnknown153();
+    virtual void PersonUnknown154();
+    virtual void PersonUnknown155();
+    virtual void PersonUnknown156();
+    virtual void PersonUnknown157();
+    virtual void PersonUnknown158();
+    virtual void OnEnteringLive();  // guess
+    virtual void OnLeavingLive();  // guess
+};
+
+class cIGZSerializableSystem : public cIGZUnknown {  // guess
+public:
+    virtual uint32 GetSystemID();  // guess
+};
+
+class cITSStateRegistry : public cIGZUnknown {  // guess
+public:
+    virtual void RegistryUnknown03();
+    virtual void RegistryUnknown04();
+    virtual void RegistryUnknown05();
+    virtual void RegistryUnknown06();
+    virtual void RegistryUnknown07();
+    virtual void RegistryUnknown08();
+    virtual void RegistryUnknown09();
+    virtual void RegistryUnknown10();
+    virtual void RegistryUnknown11();
+    virtual void RegistryUnknown12();
+    virtual void RegistryUnknown13();
+    virtual void RegistryUnknown14();
+    virtual void RegistryUnknown15();
+    virtual void RegistryUnknown16();
+    virtual void RegistryUnknown17();
+    virtual void RegistryUnknown18();
+    virtual void RegistryUnknown19();
+    virtual void RegistryUnknown20();
+    virtual void RegistryUnknown21();
+    virtual void RegistryUnknown22();
+    virtual void RegistryUnknown23();
+    virtual void RegistryUnknown24();
+    virtual void RegistryUnknown25();
+    virtual void RegistryUnknown26();
+    virtual void RegistryUnknown27();
+    virtual void RegistryUnknown28();
+    virtual void RegistryUnknown29();
+    virtual void RegistryUnknown30();
+    virtual void RegistryUnknown31();
+    virtual void RegistryUnknown32();
+    virtual void RegistryUnknown33();
+    virtual void RegistryUnknown34();
+    virtual void RegistryUnknown35();
+    virtual void RegistryUnknown36();
+    virtual void RegistryUnknown37();
+    virtual void RegistryUnknown38();
+    virtual void RegistryUnknown39();
+    virtual void RegistryUnknown40();
+    virtual void RegistryUnknown41();
+    virtual void RegistryUnknown42();
+    virtual void RegistryUnknown43();
+    virtual void RegistryUnknown44();
+    virtual void RegistryUnknown45();
+    virtual void RegistryUnknown46();
+    virtual void RegistryUnknown47();
+    virtual void RegistryUnknown48();
+    virtual void RegistryUnknown49();
+    virtual void RegistryUnknown50();
+    virtual void RegistryUnknown51();
+    virtual void RegistryUnknown52();
+    virtual void RegistryUnknown53();
+    virtual void RegistryUnknown54();
+    virtual void RegistryUnknown55();
+    virtual void RegistryUnknown56();
+    virtual void RegistryUnknown57();
+    virtual void RegistryUnknown58();
+    virtual void RegistryUnknown59();
+    virtual void RegistryUnknown60();
+    virtual void RegistryUnknown61();
+    virtual void RegistryUnknown62();
+    virtual void RegistryUnknown63();
+    virtual void RegistryUnknown64();
+    virtual void RegistryUnknown65();
+    virtual void RegistryUnknown66();
+    virtual void RegistryUnknown67();
+    virtual void RegistryUnknown68();
+    virtual void RegistryUnknown69();
+    virtual bool GetSystem(uint32 id, cIGZSerializableSystem** out);  // guess
+    virtual void SerializeSystem(cITSObjectFileRef* file, cIGZSerializableSystem* system,
+                                 uint32 type, int instance, int flags);  // guess
+};
+
+cITSStateRegistry* GetStateRegistry();
+
+class cITSObjectFileSystem : public cIGZUnknown {  // guess
+public:
+    virtual void FileUnknown03();
+    virtual void FileUnknown04();
+    virtual void FileUnknown05();
+    virtual void FileUnknown06();
+    virtual void FileUnknown07();
+    virtual void FileUnknown08();
+    virtual void FileUnknown09();
+    virtual void FileUnknown10();
+    virtual void FileUnknown11();
+    virtual void FileUnknown12();
+    virtual void FileUnknown13();
+    virtual cITSSelector* GetSelectorByGUID(long guid);  // guess
+    virtual void FileUnknown15();
+    virtual void FileUnknown16();
+    virtual void FileUnknown17();
+    virtual void FileUnknown18();
+    virtual void FileUnknown19();
+    virtual void FileUnknown20();
+    virtual void FileUnknown21();
+    virtual void FileUnknown22();
+    virtual void FileUnknown23();
+    virtual void FileUnknown24();
+    virtual void FileUnknown25();
+    virtual void FileUnknown26();
+    virtual void FileUnknown27();
+    virtual void FileUnknown28();
+    virtual void FileUnknown29();
+    virtual void FileUnknown30();
+    virtual void FileUnknown31();
+    virtual void FileUnknown32();
+    virtual void LoadFile(cITSObjectFileRef* file);  // guess
+    virtual void FinishLoad();  // guess
+};
+
+class cITSNeighborhoodInfo : public cIGZUnknown {  // guess
+public:
+    virtual void InfoUnknown03();
+    virtual void InfoUnknown04();
+    virtual void InfoUnknown05();
+    virtual void InfoUnknown06();
+    virtual void InfoUnknown07();
+    virtual void InfoUnknown08();
+    virtual void InfoUnknown09();
+    virtual void InfoUnknown10();
+    virtual void InfoUnknown11();
+    virtual void InfoUnknown12();
+    virtual void InfoUnknown13();
+    virtual void InfoUnknown14();
+    virtual void InfoUnknown15();
+    virtual void InfoUnknown16();
+    virtual void InfoUnknown17();
+    virtual void InfoUnknown18();
+    virtual bool IsHidden();  // guess
+};
+
+class cITSNeighborhoodSystem : public cIGZUnknown {
+public:
+    virtual void HoodUnknown03();
+    virtual void HoodUnknown04();
+    virtual void HoodUnknown05();
+    virtual void HoodUnknown06();
+    virtual void HoodUnknown07();
+    virtual void HoodUnknown08();
+    virtual void HoodUnknown09();
+    virtual void HoodUnknown10();
+    virtual void HoodUnknown11();
+    virtual void HoodUnknown12();
+    virtual void HoodUnknown13();
+    virtual void HoodUnknown14();
+    virtual void HoodUnknown15();
+    virtual void HoodUnknown16();
+    virtual void HoodUnknown17();
+    virtual void HoodUnknown18();
+    virtual void HoodUnknown19();
+    virtual void HoodUnknown20();
+    virtual void HoodUnknown21();
+    virtual void HoodUnknown22();
+    virtual cITSNeighborhoodInfo* GetNeighborhoodInfo();  // guess
+    virtual cITSObjectFileSystem* GetObjectFolder();  // guess
+    virtual void HoodUnknown25();
+    virtual void HoodUnknown26();
+    virtual void HoodUnknown27();
+    virtual void HoodUnknown28();
+    virtual void HoodUnknown29();
+    virtual void HoodUnknown30();
+    virtual bool IsLotLoaded();  // guess
+};
+
+cITSNeighborhoodSystem* GetNeighborhoodSystem();
+
+class cIGZMessageTarget2;
+
+class cTSMessageServer {  // guess
+public:
+    virtual void ServerUnknown00();
+    virtual void ServerUnknown01();
+    virtual void ServerUnknown02();
+    virtual void ServerUnknown03();
+    virtual void ServerUnknown04();
+    virtual void AddNotification(cIGZMessageTarget2* target, uint32 message);  // guess
+};
+
+cTSMessageServer* GetMessageServer();
+
+class cTSSimulator;
+
+class cTerrainMessageRegistration {
+public:
+    void Attach(cIGZMessageTarget2* target, int flags);
+    void RemoveAll(cIGZMessageTarget2* target);
+    bool NeedsNotification(uint32 message);  // guess
+
+    uint32 mData[4];
+};
+
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cIGZMessage2* message);
+};
+
+class cIEdithObjectModuleAggregate : public cIGZUnknown {};
+
+void LoadResourceString(uint32 group, cIGZString& out, int id, int a, int language);  // guess
+void DeleteTreeFile(cIGZString& name);  // guess
+
+extern const char* sBroadcastName0;  // guess
+extern const char* sBroadcastName1;  // guess
+extern const char* sBroadcastName2;  // guess
+
+class cPendingDialogs {  // guess
+public:
+    void Clear();
+    uint32 mData[3];
+};
+
+struct cRoomRecord {  // guess
+    long mData[8];
+};
+
+typedef std::unordered_set<long> tObjectSet;
+typedef std::vector<std::pair<tObjectSet::const_iterator, tObjectSet::const_iterator> > tObjectRanges;
+
+class cIEdithObjectModule : public cIGZUnknown {
+public:
+    virtual bool Init();
+    virtual void Shutdown();
+    virtual int Load(cITSObjectFileRef* file);
+    virtual int PostLoad(long version);
+    virtual bool LoadStep(long version, bool* done);
+    virtual void ModuleUnknown008();
+    virtual bool InitForNewLot();
+    virtual void ModuleUnknown010();
+    virtual bool AggregateAdd(uint32 id, cIEdithObjectModuleAggregate* aggregate);
+    virtual bool AggregateFind(uint32 id, uint32 iid, void** out);
+    virtual bool AggregateRemove(uint32 id);
+    virtual bool ReadObjectRecord(int a, int b);
+    virtual void ModuleUnknown015();
+    virtual void ModuleUnknown016();
+    virtual void RemoveObjectByID(short id);
+    virtual void KillObjectNow(short id, bool now);
+    virtual void KillObject(short id);
+    virtual void ModuleUnknown020();
+    virtual void FlushKillQueue();
+    virtual bool HasObjectWithSelector(long guid);
+    virtual void ModuleUnknown023();
+    virtual void DeleteAllObjects();
+    virtual bool PostSim(bool skipKillQueue);
+    virtual void OnEnteringLiveMode();
+    virtual void OnLeavingLiveMode();
+    virtual void NotifyLeaveLiveMode();
+    virtual cITSObject* GetObjectFromID(long id);
+    virtual cITSObject* GetValidatedObjectFromID(long id);
+    virtual std::list<cITSObject*>* GetObjectList();
+    virtual cRoomRecord* GetRoomRecord(int index);
+    virtual std::vector<cITSObject*>* GetObjectTable();
+    virtual std::vector<cITSObject*>* GetInstances(cITSSelector* selector);
+    virtual void ModuleUnknown035();
+    virtual bool IsAnySimActive();
+    virtual bool IsSelectableSimAwakeVisibleAndInWorld();
+    virtual bool ShouldLiveModeStop();
+    virtual cITSPerson* GetSelectedPerson();
+    virtual void SetSelectedPerson(cITSPerson* person);
+    virtual cITSPerson* AdvanceSelectedPerson();
+    virtual cITSObject* GetObjectByGUID(long guid);
+    virtual cITSPerson* GetPersonByGUID(long guid);
+    virtual int GetNumObjects();
+    virtual std::vector<cITSPerson*>* GetPeople();
+    virtual std::vector<cITSPerson*>* GetSelectablePeople();
+    virtual void* GetList1a88();
+    virtual int GetObjectsWithAdsForMotiveSet(uint32 mask, long motive, tObjectRanges& out);
+    virtual void FillInMotiveArrayWithObjectsWithAds(long* counts, long motive);
+    virtual void CleanUpContainedObjectsFor(cITSObject* object);
+    virtual void UpdateSimObjects();
+    virtual void* GetList1a94();
+    virtual int GetIdleState();
+    virtual void BroadcastMessage(int type, int a, int b, int c, int d);
+    virtual void BroadcastMessage(const cIGZString& name, int a, int b, int c, int d);
+    virtual void BroadcastToInventory(int type, int a, int b, int c, int d);
+    virtual void BroadcastToInventory(const cIGZString& name, int a, int b, int c, int d);
+    virtual void SubscribeMessage(cITSObject* object, int message, const cIGZString& name);
+    virtual void UnsubscribeMessage(cITSObject* object, int message);
+    virtual void ModuleUnknown060();
+    virtual void ModuleUnknown061();
+    virtual void ModuleUnknown062();
+    virtual void ModuleUnknown063();
+    virtual void ModuleUnknown064();
+    virtual void ModuleUnknown065();
+    virtual void ModuleUnknown066();
+    virtual void ModuleUnknown067();
+    virtual void ModuleUnknown068();
+    virtual void ModuleUnknown069();
+    virtual void ModuleUnknown070();
+    virtual void ModuleUnknown071();
+    virtual void ModuleUnknown072();
+    virtual void ModuleUnknown073();
+    virtual void ModuleUnknown074();
+    virtual void ModuleUnknown075();
+    virtual void ModuleUnknown076();
+    virtual void ModuleUnknown077();
+    virtual void ModuleUnknown078();
+    virtual void ModuleUnknown079();
+    virtual void ModuleUnknown080();
+    virtual void ModuleUnknown081();
+    virtual void ModuleUnknown082();
+    virtual void ModuleUnknown083();
+    virtual void Method84();
+    virtual void ModuleUnknown085();
+    virtual void ModuleUnknown086();
+    virtual void ModuleUnknown087();
+    virtual void ModuleUnknown088();
+    virtual void ModuleUnknown089();
+    virtual void ModuleUnknown090();
+    virtual void ModuleUnknown091();
+    virtual void ModuleUnknown092();
+    virtual void SharedInit();
+    virtual void ClearObjectGroups();
+    virtual bool ConstructObject(uint32 clsid, void** out, cITSSelector* selector, cIGZUnknown* unknown);
+    virtual void AddObject(cIGZUnknown* object);
+    virtual void ModuleUnknown097();
+    virtual void ModuleUnknown098();
+    virtual void Method99();
+    virtual bool Method100();
+    virtual void Method101();
+    virtual void ModuleUnknown102();
+    virtual void ReadPreObject(cITSObjectFileRef* file);
+    virtual void ReadPostObject(cITSObjectFileRef* file);
+    virtual void Method105();
+    virtual void ModuleUnknown106();
+    virtual bool Method107();
+    virtual ~cIEdithObjectModule() {}
+    virtual void ModuleUnknown109();
+    virtual void ModuleUnknown110();
+    virtual void SetSystemA(uint32 id);
+    virtual void LoadObjects(cITSObjectFileRef* file);
+    virtual void ModuleUnknown113();
+    virtual void SetSystemB(uint32 id);
+    virtual void ModuleUnknown115();
+    virtual void SetSystemC(uint32 id);
+    virtual void Method117();
+};
+
+class cEdithObjectModule : public cIEdithObjectModule, public cIGZMessageTarget2 {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Init();
+    virtual void Shutdown();
+    virtual int Load(cITSObjectFileRef* file);
+    virtual int PostLoad(long version);
+    virtual bool InitForNewLot();
+    virtual bool AggregateAdd(uint32 id, cIEdithObjectModuleAggregate* aggregate);
+    virtual bool AggregateFind(uint32 id, uint32 iid, void** out);
+    virtual bool AggregateRemove(uint32 id);
+    virtual bool ReadObjectRecord(int a, int b);
+    virtual void KillObject(short id);
+    virtual void FlushKillQueue();
+    virtual bool HasObjectWithSelector(long guid);
+    virtual bool PostSim(bool skipKillQueue);
+    virtual void OnEnteringLiveMode();
+    virtual void OnLeavingLiveMode();
+    virtual void NotifyLeaveLiveMode();
+    virtual cITSObject* GetObjectFromID(long id);
+    virtual cITSObject* GetValidatedObjectFromID(long id);
+    virtual std::list<cITSObject*>* GetObjectList();
+    virtual cRoomRecord* GetRoomRecord(int index);
+    virtual std::vector<cITSObject*>* GetObjectTable();
+    virtual std::vector<cITSObject*>* GetInstances(cITSSelector* selector);
+    virtual bool IsAnySimActive();
+    virtual bool IsSelectableSimAwakeVisibleAndInWorld();
+    virtual bool ShouldLiveModeStop();
+    virtual cITSPerson* GetSelectedPerson();
+    virtual cITSPerson* AdvanceSelectedPerson();
+    virtual cITSObject* GetObjectByGUID(long guid);
+    virtual cITSPerson* GetPersonByGUID(long guid);
+    virtual int GetNumObjects();
+    virtual std::vector<cITSPerson*>* GetPeople();
+    virtual std::vector<cITSPerson*>* GetSelectablePeople();
+    virtual void* GetList1a88();
+    virtual int GetObjectsWithAdsForMotiveSet(uint32 mask, long motive, tObjectRanges& out);
+    virtual void FillInMotiveArrayWithObjectsWithAds(long* counts, long motive);
+    virtual void CleanUpContainedObjectsFor(cITSObject* object);
+    virtual void UpdateSimObjects();
+    virtual void* GetList1a94();
+    virtual int GetIdleState();
+    virtual void BroadcastMessage(int type, int a, int b, int c, int d);
+    virtual void BroadcastMessage(const cIGZString& name, int a, int b, int c, int d);
+    virtual void BroadcastToInventory(int type, int a, int b, int c, int d);
+    virtual void BroadcastToInventory(const cIGZString& name, int a, int b, int c, int d);
+    virtual void SubscribeMessage(cITSObject* object, int message, const cIGZString& name);
+    virtual void UnsubscribeMessage(cITSObject* object, int message);
+
+    bool ReadRecord(int a, int b, int c);  // guess
+
+    tObjectSet mObjectAds[13][16];
+    bool mbInitialized;
+    uint32 mUnknown1a0c[2];
+    cIGZUnknown* mDialog;                                  // 0x1a14
+    cPendingDialogs mPendingDialogs;                       // 0x1a18
+    std::vector<cITSObject*> mObjectTable;                 // 0x1a24
+    std::vector<long> mFreeIDs;                            // 0x1a30
+    std::list<cITSObject*> mObjectList;                    // 0x1a3c
+    uint32 mUnknown1a44[3];
+    std::vector<short> mKillQueue;                         // 0x1a50
+    std::vector<uint32> mKillWhenUnusedQueue;               // 0x1a5c
+    std::map<long, std::vector<cITSObject*>*> mInstances;  // 0x1a68
+    std::vector<cITSPerson*> mPeople;                      // 0x1a70
+    std::vector<cITSPerson*> mSelectablePeople;            // 0x1a7c
+    std::vector<long> mList1a88;
+    std::vector<long> mList1a94;
+    std::vector<cRefHolder<cIGZUnknown> > mHeld;           // 0x1aa0
+    uint32 mUnknown1aac;
+    std::unordered_map<uint32, cRefHolder<cIEdithObjectModuleAggregate> > mAggregates;  // 0x1ab0
+    uint32 mRefCount;                                      // 0x1ad0
+    cTerrainMessageRegistration mMessageRegistration;      // 0x1ad4
+    std::vector<cRoomRecord> mRooms;                       // 0x1ae4
+    std::unordered_map<int, std::unordered_set<uint32> > mSubscriptions;           // 0x1af0
+    std::unordered_map<uint32, std::unordered_map<int, cRZString> > mSubscribers;  // 0x1b10
+    int mIdleState;                                        // 0x1b30
+};
+
+
+bool cEdithObjectModule::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+    case 0x9b3648f8:
+        *out = static_cast<cIEdithObjectModule*>(this);
+        AddRef();
+        return true;
+    case 1:
+    case 0x452294aa:
+        *out = static_cast<cIGZMessageTarget2*>(this);
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+uint32 cEdithObjectModule::AddRef() {
+    return ++mRefCount;
+}
+
+uint32 cEdithObjectModule::Release() {
+    mRefCount -= 1;
+    if (mRefCount == 0) {
+        delete this;
+        return 0;
+    }
+    return mRefCount;
+}
+
+bool cEdithObjectModule::Init() {
+    if (!mbInitialized) {
+        mMessageRegistration.Attach(this, 0);
+        SharedInit();
+        mbInitialized = true;
+    }
+    {
+        if (GetNeighborhoodSystem()->IsLotLoaded()) {
+            cRZString name;
+            LoadResourceString(0x4d4896ba, name, 1, 0, -1);
+            name.append("OETreeDelete.xls");
+            DeleteTreeFile(name);
+        }
+    }
+    return true;
+}
+
+int cEdithObjectModule::Load(cITSObjectFileRef* file) {
+    Method105();
+    FlushKillQueue();
+    cITSObjectFileSystem* folder = GetNeighborhoodSystem()->GetObjectFolder();
+    folder->LoadFile(file);
+    for (cITSObject* o : mObjectList) {
+        o->PostLoadFixup();
+    }
+    cITSStateRegistry* registry = GetStateRegistry();
+    cRZAutoRefCount<cIGZSerializableSystem> first;
+    registry->GetSystem(0x3b2271c0, first.AsPPObj());
+    SetSystemA(first->GetSystemID());
+    ReadPreObject(file);
+    LoadObjects(file);
+    SetSystemB(first->GetSystemID());
+    registry->SerializeSystem(file, first, 0x4f626a4d, 1, 0);
+    ReadPostObject(file);
+    cRZAutoRefCount<cIGZSerializableSystem> second;
+    registry->GetSystem(0x3b2271c0, second.AsPPObj());
+    SetSystemC(second->GetSystemID());
+    registry->SerializeSystem(file, second, 0x4f626a4d, 2, 0);
+    folder->FinishLoad();
+    return 0;
+}
+
+int cEdithObjectModule::PostLoad(long version) {
+    bool result = true;
+    bool done = false;
+    while (!done && result) {
+        result = LoadStep(version, &done);
+    }
+    return result;
+}
+
+bool cEdithObjectModule::InitForNewLot() {
+    DeleteAllObjects();
+    SharedInit();
+    return true;
+}
+
+// Not matching yet; kept because it decides how the container helpers are inlined here.
+bool cEdithObjectModule::AggregateAdd(uint32 id, cIEdithObjectModuleAggregate* aggregate) {
+    std::unordered_map<uint32, cRefHolder<cIEdithObjectModuleAggregate> >::iterator it = mAggregates.find(id);
+    if (it != mAggregates.end()) return false;
+    mAggregates.insert(std::make_pair(id, cRefHolder<cIEdithObjectModuleAggregate>(aggregate)));
+    return true;
+}
+
+bool cEdithObjectModule::AggregateFind(uint32 id, uint32 iid, void** out) {
+    std::unordered_map<uint32, cRefHolder<cIEdithObjectModuleAggregate> >::iterator it = mAggregates.find(id);
+    if (it == mAggregates.end()) return false;
+    return it->second->QueryInterface(iid, out);
+}
+
+bool cEdithObjectModule::AggregateRemove(uint32 id) {
+    std::unordered_map<uint32, cRefHolder<cIEdithObjectModuleAggregate> >::iterator it = mAggregates.find(id);
+    if (it == mAggregates.end()) return false;
+    mAggregates.erase(it);
+    return true;
+}
+
+bool cEdithObjectModule::ReadObjectRecord(int a, int b) {
+    return ReadRecord(a, b, 0);
+}
+
+bool cEdithObjectModule::PostSim(bool skipKillQueue) {
+    GetNeighborhoodSystem();
+    bool result = Method107();
+    if (Method100()) result = true;
+    if (!skipKillQueue) {
+        Method105();
+        FlushKillQueue();
+    }
+    cITSPerson* person = GetSelectedPerson();
+    if (!person) {
+        AdvanceSelectedPerson();
+    } else if (!person->IsAsleep() || person->IsHidden()) {
+        AdvanceSelectedPerson();
+    }
+    return result;
+}
+
+void cEdithObjectModule::FlushKillQueue() {
+    while (mKillQueue.size() != 0) {
+        short id = *mKillQueue.begin();
+        mKillQueue.erase(mKillQueue.begin());
+        cITSObject* object = GetObjectFromID(id);
+        if (object && object->GetFlag(0x10000)) {
+            if (object->IsPerson()) {
+                cRZAutoRefCount<cITSPerson> person;
+                object->QueryInterface(0x5a6216f6, (void**)person.AsPPObj());
+                if (person && person->IsLeaving()) person->Leave();
+            }
+            RemoveObjectByID(id);
+        }
+    }
+}
+
+bool cEdithObjectModule::HasObjectWithSelector(long guid) {
+    std::map<long, std::vector<cITSObject*>*>::iterator it = mInstances.find(guid);
+    if (it != mInstances.end()) return !it->second->empty();
+    return false;
+}
+
+void cEdithObjectModule::OnEnteringLiveMode() {
+    for (cITSPerson* p : mPeople) {
+        p->OnEnteringLive();
+    }
+}
+
+void cEdithObjectModule::OnLeavingLiveMode() {
+    for (cITSPerson* p : mSelectablePeople) {
+        p->OnLeavingLive();
+    }
+}
+
+void cEdithObjectModule::NotifyLeaveLiveMode() {
+    for (cITSObject* o : mObjectList) {
+        o->OnLeaveLiveMode();
+    }
+}
+
+cITSObject* cEdithObjectModule::GetObjectFromID(long id) {
+    if (id < 1 || id > (int)mObjectTable.size()) return 0;
+    return mObjectTable[id - 1];
+}
+
+cITSObject* cEdithObjectModule::GetValidatedObjectFromID(long id) {
+    if (id < 1 || id > mObjectTable.size()) return 0;
+    cRefHolder<cITSObject> object(mObjectTable[id - 1]);
+    if (object && !object->GetFlag(0x10000) && !object->GetFlag(0x20000)) return object;
+    return 0;
+}
+
+std::list<cITSObject*>* cEdithObjectModule::GetObjectList() {
+    return &mObjectList;
+}
+
+cRoomRecord* cEdithObjectModule::GetRoomRecord(int index) {
+    return &mRooms[index];
+}
+
+std::vector<cITSObject*>* cEdithObjectModule::GetObjectTable() {
+    return &mObjectTable;
+}
+
+// Not matching yet; kept because it decides how the container helpers are inlined here.
+std::vector<cITSObject*>* cEdithObjectModule::GetInstances(cITSSelector* selector) {
+    long guid = selector->GetGUID();
+    std::map<long, std::vector<cITSObject*>*>::iterator it = mInstances.find(guid);
+    if (it != mInstances.end()) return it->second;
+    std::vector<cITSObject*>* instances = new std::vector<cITSObject*>;
+    mInstances[guid] = instances;
+    return instances;
+}
+
+bool cEdithObjectModule::IsAnySimActive() {
+    for (std::vector<cITSPerson*>::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
+        if ((*it)->IsAsleep() && !(*it)->IsHidden() && !(*it)->IsOffLot() && (*it)->AsObject()->IsSelectable())
+            return true;
+    }
+    return false;
+}
+
+bool cEdithObjectModule::IsSelectableSimAwakeVisibleAndInWorld() {
+    for (std::vector<cITSPerson*>::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
+        if ((*it)->IsAsleep()) return false;
+        if ((*it)->AsObject()->GetData(0x22) == 0 && (*it)->AsObject()->IsSelectable() &&
+            ((*it)->GetMotive(0x9f, 1) & 1))
+            return false;
+    }
+    return true;
+}
+
+bool cEdithObjectModule::ShouldLiveModeStop() {
+    return GetNeighborhoodSystem()->GetNeighborhoodInfo()->IsHidden();
+}
+
+cITSPerson* cEdithObjectModule::GetSelectedPerson() {
+    for (std::vector<cITSPerson*>::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
+        cITSPerson* p = *it;
+        if (p && p->AsObject()->GetSelector() && (p->AsObject()->GetRoomFlags() & 2))
+            return p;
+    }
+    return 0;
+}
+
+cITSObject* cEdithObjectModule::GetObjectByGUID(long guid) {
+    cITSSelector* selector = GetNeighborhoodSystem()->GetObjectFolder()->GetSelectorByGUID(guid);
+    if (selector) {
+        std::vector<cITSObject*>* instances = GetInstances(selector);
+        if (!instances->empty()) return instances->front();
+    }
+    return 0;
+}
+
+cITSPerson* cEdithObjectModule::GetPersonByGUID(long guid) {
+    for (std::vector<cITSPerson*>::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
+        if ((*it)->AsObject()->GetSelector()->GetGUID() == guid) return *it;
+    }
+    return 0;
+}
+
+int cEdithObjectModule::GetNumObjects() {
+    return mObjectTable.size();
+}
+
+std::vector<cITSPerson*>* cEdithObjectModule::GetPeople() {
+    return &mPeople;
+}
+
+std::vector<cITSPerson*>* cEdithObjectModule::GetSelectablePeople() {
+    return &mSelectablePeople;
+}
+
+void* cEdithObjectModule::GetList1a88() {
+    return &mList1a88;
+}
+
+void cEdithObjectModule::FillInMotiveArrayWithObjectsWithAds(long* counts, long motive) {
+    for (int i = 0; i < 16; i++) {
+        counts[i] = mObjectAds[motive][i].size();
+    }
+}
+
+void cEdithObjectModule::CleanUpContainedObjectsFor(cITSObject* object) {
+    for (std::vector<cITSPerson*>::iterator it = mPeople.begin(), end = mPeople.end(); it != end; ++it) {
+        if ((*it)->AsObject() != object) (*it)->AsObject()->ResetInteractions(object, 0);
+    }
+}
+
+void cEdithObjectModule::UpdateSimObjects() {
+    for (cITSObject* o : mObjectList) {
+        o->SendEvent(0xd, 0, 0, 0, 0);
+    }
+}
+
+void* cEdithObjectModule::GetList1a94() {
+    return &mList1a94;
+}
+
+int cEdithObjectModule::GetIdleState() {
+    return mIdleState;
+}
+
+void cEdithObjectModule::BroadcastMessage(int type, int a, int b, int c, int d) {
+    switch (type) {
+    case 0:
+        BroadcastMessage(cRZString(sBroadcastName0), a, b, c, d);
+        break;
+    case 1:
+        BroadcastMessage(cRZString(sBroadcastName1), a, b, c, d);
+        break;
+    case 2:
+        BroadcastMessage(cRZString(sBroadcastName2), a, b, c, d);
+        break;
+    }
+}
+
+void cEdithObjectModule::BroadcastToInventory(int type, int a, int b, int c, int d) {
+    switch (type) {
+    case 0:
+        BroadcastToInventory(cRZString(sBroadcastName0), a, b, c, d);
+        break;
+    case 1:
+        BroadcastToInventory(cRZString(sBroadcastName1), a, b, c, d);
+        break;
+    case 2:
+        BroadcastToInventory(cRZString(sBroadcastName2), a, b, c, d);
+        break;
+    }
+}
+
+void cEdithObjectModule::SubscribeMessage(cITSObject* object, int message, const cIGZString& name) {
+    if (mMessageRegistration.NeedsNotification(message)) {
+        GetMessageServer()->AddNotification(this, message);
+    }
+    std::unordered_map<int, cRZString>& names = mSubscribers[message];
+    static_cast<cIGZString&>(names[object->GetID()]).operator=(name);
+    std::unordered_set<uint32>& messages = mSubscriptions[object->GetID()];
+    messages.insert(message);
+}
+
