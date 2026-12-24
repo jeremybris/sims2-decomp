@@ -383,6 +383,39 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinText.cpp": {
+  "category": "game",
+  "functions": {
+   "?ClearTextColor@cGZWinText@@UAE_NI@Z": "a0949fb9",
+   "?ClearTextColor@cGZWinText@@UAE_NXZ": "a0949ff5",
+   "?DoMessage@cGZWinText@@UAE_NAAUcGZMessage@@@Z": "a0949ffd",
+   "?FitWindowToText@cGZWinText@@UAE_N_N0@Z": "a094a064",
+   "?GetAlignment@cGZWinText@@UAE_NAAI@Z": "a094a22e",
+   "?GetFontStyle@cGZWinText@@UAE_NAAI@Z": "a094a23c",
+   "?GetGutters@cGZWinText@@UAE_NAAC0@Z": "a094a252",
+   "?GetOutlineUse@cGZWinText@@UAEXAA_NAAI@Z": "a094a269",
+   "?GetTextColor@cGZWinText@@UAE_NAAI@Z": "a094a284",
+   "?GetTextColor@cGZWinText@@UAE_NIAAI@Z": "a094a292",
+   "?GetTextColor@cGZWinText@@UAE_NIAAVcRZColor@@@Z": "a094a2d1",
+   "?GetTextOffsets@cGZWinText@@UAE_NAAC0@Z": "a094a2fe",
+   "?Init@cGZWinText@@UAE_NXZ": "a094a315",
+   "?IsBackgroundOpaque@cGZWinText@@UAE_NXZ": "a094a37a",
+   "?QueryInterface@cGZWinText@@UAE_NIPAPAX@Z": "a094a382",
+   "?SetAlignment@cGZWinText@@UAE_NI@Z": "a094a3bb",
+   "?SetBackgroundOpaque@cGZWinText@@UAE_N_N@Z": "a094a492",
+   "?SetFont@cGZWinText@@UAE_NPAVcIGZFont@@@Z": "a094a4e6",
+   "?SetFontStyle@cGZWinText@@UAE_NI@Z": "a094a576",
+   "?SetGutters@cGZWinText@@UAE_NCC@Z": "a094a5bd",
+   "?SetOutlineUse@cGZWinText@@UAEX_NI@Z": "a094a5db",
+   "?SetTextColor@cGZWinText@@UAE_NI@Z": "a094a5fb",
+   "?SetTextColor@cGZWinText@@UAE_NII@Z": "a094a609",
+   "?SetTextOffsets@cGZWinText@@UAE_NCC@Z": "a094a6da",
+   "?SetWinTextFlag@cGZWinText@@UAE_NJ_N@Z": "a094a6ed",
+   "?Shutdown@cGZWinText@@UAE_NXZ": "a094a784"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZLanguageManager.cpp": {
   "category": "game",
   "functions": {
