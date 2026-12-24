@@ -1,4 +1,5 @@
 #include <math.h>
+#include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
@@ -18,6 +19,20 @@ struct cVector3 {
     float x, y, z;
     cVector3() {}
     cVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+};
+
+struct cTSPackedTile {  // guess
+    unsigned char a, b, c;
+};
+
+struct cTSObjectPartData {  // guess
+    int m00;
+    int m04;
+    int m08;
+    int m0C;
+    int m10;
+    short m14;
+    short mShorts[8];
 };
 
 cVector2 TileToPosition(const FTilePt& tile);  // guess
@@ -147,9 +162,32 @@ public:
     virtual bool GetError();               // guess
 };
 
+class cIGZString;
+class cIGZUnknown;
 class cIEdithObject;
 class cITSObject;
 class cTSObject;
+
+class cTSResourceString : public cRZString {  // guess
+public:
+    cTSResourceString(uint32 set, int index, int group);
+    virtual ~cTSResourceString();
+    cRZString& Assign(const cRZString& other);  // guess
+
+    int mUnknown20[5];  // guess
+};
+
+class cTSOldPortalReader : public cIGZUnknown {  // guess
+public:
+    virtual uint32 Release();
+    virtual void ReaderUnknown03();
+    virtual void ReaderUnknown04();
+    virtual void ReaderUnknown05();
+    virtual void ReaderUnknown06(int value);
+
+    char mPad04[4];
+    uint32 mRefCount;
+};
 
 class cITSObjectValues : public cIGZUnknown {  // guess
 public:
@@ -159,6 +197,8 @@ public:
     virtual void ValuesUnknown06();
     virtual void ValuesUnknown07();
     virtual short GetOtherValue(int index);  // guess
+    virtual short GetSlot9(int index);  // guess
+    virtual void GetFootprintSize(long& x, long& y);  // guess
 };
 
 typedef cITSObjectValues cITSObjectModule;  // guess
@@ -180,6 +220,32 @@ public:
     virtual void DefUnknown09();
     virtual void DefUnknown10();
     virtual int GetValue(int index, uint32 id);  // guess
+    virtual void DefUnknown12();
+    virtual void DefUnknown13();
+    virtual void DefUnknown14();
+    virtual void DefUnknown15();
+    virtual void DefUnknown16();
+    virtual void DefUnknown17();
+    virtual void DefUnknown18();
+    virtual void DefUnknown19();
+    virtual void DefUnknown20();
+    virtual void DefUnknown21();
+    virtual void DefUnknown22();
+    virtual void DefUnknown23();
+    virtual void DefUnknown24();
+    virtual void DefUnknown25();
+    virtual void DefUnknown26();
+    virtual void DefUnknown27();
+    virtual void DefUnknown28();
+    virtual void DefUnknown29();
+    virtual void DefUnknown30();
+    virtual uint16 Find(const cIGZString& name, int a, int b);  // guess
+};
+
+class cITSObjectSlot : public cIGZUnknown {
+public:
+    virtual void* GetSlot();  // guess
+    virtual short GetContainedID();  // guess
 };
 
 class cITSObjectSelector : public cIGZUnknown {
@@ -203,12 +269,22 @@ public:
     virtual void SelUnknown19();
     virtual void SelUnknown20();
     virtual void SelUnknown21();
-    virtual void SelUnknown22();
+    virtual cITSObjectModule* SelUnknown22();  // guess
     virtual void SelUnknown23();
     virtual void SelUnknown24();
     virtual void SelUnknown25();
     virtual void SelUnknown26();
     virtual cITSSelectorData* GetSelectorData();  // guess
+    virtual void SelUnknown28(); virtual void SelUnknown29(); virtual void SelUnknown30(); virtual void SelUnknown31();
+    virtual void SelUnknown32(); virtual void SelUnknown33(); virtual void SelUnknown34(); virtual void SelUnknown35();
+    virtual void SelUnknown36(); virtual void SelUnknown37(); virtual void SelUnknown38(); virtual void SelUnknown39();
+    virtual void SelUnknown40(); virtual void SelUnknown41(); virtual void SelUnknown42(); virtual uint16 SelUnknown43();  // guess
+    virtual void SelUnknown44(); virtual void SelUnknown45(); virtual void SelUnknown46(); virtual void SelUnknown47();
+    virtual void SelUnknown48(); virtual void SelUnknown49(); virtual void SelUnknown50(); virtual void SelUnknown51();
+    virtual void SelUnknown52(); virtual void SelUnknown53(); virtual void SelUnknown54(); virtual void SelUnknown55();
+    virtual void SelUnknown56(); virtual void SelUnknown57(); virtual void SelUnknown58(); virtual void SelUnknown59();
+    virtual void SelUnknown60(); virtual void SelUnknown61(); virtual void SelUnknown62(); virtual void SelUnknown63();
+    virtual void SelUnknown64(); virtual void SelUnknown65(); virtual void SelUnknown66(); virtual void SelUnknown67();
 };
 
 class cITSTreeEntry : public cIGZUnknown {  // guess
@@ -287,24 +363,24 @@ public:
     virtual void Unknown011();
     virtual bool Method012(int a, int b, int c);  // guess
     virtual short GetData(short index);  // guess
-    virtual void Unknown014();
+    virtual void Method014(int index, short value);  // guess
     virtual void Unknown015();
     virtual void Unknown016();
     virtual void Unknown017();
     virtual void Unknown018();
-    virtual void Unknown019();
-    virtual void Unknown020();
+    virtual short GetTemp(short index);  // guess
+    virtual void SetTemp(short index, short value);  // guess
     virtual void Unknown021();
     virtual void Unknown022();
     virtual void Unknown023();
-    virtual void Unknown024();
+    virtual void Unknown024(bool value);  // guess
     virtual void Unknown025();
     virtual void Unknown026();
     virtual void Unknown027();
     virtual void Unknown028();
     virtual void Unknown029();
     virtual void Unknown030();
-    virtual void Unknown031();
+    virtual void SetLevelBits(uint32 value);  // guess
     virtual void Unknown032();
     virtual FTilePt* GetTile();  // guess
     virtual void Unknown034();
@@ -320,7 +396,7 @@ public:
     virtual void Unknown044();
     virtual void Unknown045();
     virtual void Unknown046();
-    virtual short GetID();  // guess
+    virtual uint16 GetID();  // guess
     virtual void Unknown048();
     virtual void Unknown049();
     virtual void Unknown050();
@@ -339,10 +415,10 @@ public:
     virtual void Unknown063();
     virtual cITSObjectModule* GetModule();  // guess
     virtual void Unknown065();
-    virtual void Unknown066();
+    virtual int NumObjectSlots();  // guess
     virtual void Unknown067();
-    virtual void Unknown068();
-    virtual void Unknown069();
+    virtual cITSObjectSlot* GetObjectSlot(int index);  // guess
+    virtual cITSObject* Method069(int index);  // guess
     virtual void Unknown070();
     virtual void Unknown071();
     virtual void Unknown072();
@@ -366,15 +442,15 @@ public:
     virtual void Unknown090();
     virtual cITSObjectModule* Method091();  // guess
     virtual void Unknown092();
-    virtual void Unknown093();
-    virtual void Unknown094();
+    virtual short Unknown093(int index);  // guess
+    virtual short Unknown094(int index);  // guess
     virtual cITSObject* GetInteractionLeader();  // guess
     virtual cITSObject* Method096();  // guess
     virtual void Unknown097();
     virtual int GetType();  // guess
-    virtual void Unknown099();
-    virtual void Unknown100();
-    virtual void Unknown101();
+    virtual bool Unknown099();  // guess
+    virtual bool Unknown100();  // guess
+    virtual cTSPackedTile GetPackedTile();  // guess
     virtual void Unknown102();
     virtual void Unknown103();
     virtual bool Method104();  // guess
@@ -471,13 +547,13 @@ public:
     virtual void Unknown195();
     virtual void Unknown196();
     virtual void Unknown197();
-    virtual void Unknown198();
+    virtual void Method198(int value);  // guess
     virtual void Method199();  // guess
     virtual void Unknown200();
     virtual void Unknown201();
     virtual void Unknown202();
     virtual void Unknown203();
-    virtual void Unknown204();
+    virtual void Method204(int a, int b);  // guess
     virtual void Unknown205();
     virtual void Unknown206();
     virtual void Unknown207();
@@ -488,10 +564,10 @@ public:
     virtual void Unknown212();
     virtual void Unknown213();
     virtual void Unknown214();
-    virtual void Unknown215();
-    virtual void Unknown216();
-    virtual void Unknown217();
-    virtual void Unknown218();
+    virtual void Method215();  // guess
+    virtual void Method216();  // guess
+    virtual void Method217();  // guess
+    virtual void Method218();  // guess
     virtual void Unknown219();
     virtual void Unknown220();
     virtual void Unknown221();
@@ -517,14 +593,14 @@ public:
     virtual void Unknown241();
     virtual void Unknown242();
     virtual void Unknown243();
-    virtual void Unknown244();
+    virtual void BroadcastMessage(const cIGZString& message, bool a, bool b, short* c);  // guess
     virtual void Unknown245();
     virtual void Unknown246();
     virtual void Unknown247();
     virtual void Unknown248();
     virtual void Unknown249();
-    virtual void Unknown250();
-    virtual void Unknown251();
+    virtual int Method250();  // guess
+    virtual cIGZUnknown* Method251(int index);  // guess
     virtual void Unknown252();
     virtual void Unknown253();
     virtual void Unknown254();
@@ -563,18 +639,18 @@ public:
     virtual void Unknown287();
     virtual void Unknown288();
     virtual void Unknown289();
-    virtual void Unknown290();
-    virtual void Unknown291();
+    virtual bool Unknown290(cITSObject* obj);  // guess
+    virtual uint32 Unknown291();  // guess
     virtual void Unknown292();
-    virtual void Unknown293();
-    virtual void Unknown294();
+    virtual cITSObject* Unknown293(int index);  // guess
+    virtual bool Unknown294(cITSObject* obj);  // guess
     virtual void Unknown295();
-    virtual void Unknown296();
+    virtual void Unknown296(bool flag);  // guess
     virtual void Unknown297();
     virtual void Unknown298();
     virtual void Unknown299();
     virtual void Unknown300();
-    virtual void Unknown301();
+    virtual int Unknown301(int a, int b, int c, short d, int count, short* shorts);  // guess
     virtual void Unknown302();
     virtual void Unknown303();
     virtual void Unknown304();
@@ -584,12 +660,12 @@ public:
     virtual void Unknown308();
     virtual bool Method309();  // guess
     virtual void Unknown310();
-    virtual void Unknown311();
+    virtual bool Unknown311(uint32 id, void** out);  // guess
     virtual void Unknown312();
     virtual void Unknown313();
     virtual void Unknown314();
-    virtual void Unknown315();
-    virtual void Unknown316();
+    virtual cVector3* Unknown315(cVector3* out, int a, float b);  // guess
+    virtual void Unknown316(int arg);  // guess
     virtual void Unknown317();
     virtual void Unknown318();
     virtual void Unknown319();
@@ -600,6 +676,35 @@ public:
     virtual void Unknown324();
     virtual void Unknown325();
     virtual bool Method326();  // guess
+    virtual void Unknown327();
+    virtual bool Method328();
+    virtual void Unknown329();
+    virtual void Method330();
+    virtual void Method331();
+    virtual void Unknown332();
+    virtual void Unknown333();
+    virtual void Unknown334();
+    virtual void Unknown335();
+    virtual void Method336();
+    virtual void Unknown337();
+    virtual void Unknown338();
+    virtual void Unknown339();
+    virtual void Unknown340();
+    virtual void Method341();
+    virtual void Unknown342();
+    virtual void Unknown343();
+    virtual void Unknown344();
+    virtual void Method345(cITSObject* object, int value);
+    virtual bool Unknown346();  // guess
+    virtual void Unknown347();
+    virtual void Unknown348();
+    virtual void Method349(int value, int id);
+    virtual void Unknown350();
+    virtual void Unknown351();
+    virtual short Unknown352();  // guess
+    virtual void Unknown353();
+    virtual void Unknown354();
+    virtual void Method355();
 };
 
 class cITSTreeSim : public cIGZUnknown {
@@ -616,7 +721,7 @@ public:
     virtual void TreeUnknown12();
     virtual void TreeUnknown13();
     virtual void TreeUnknown14();
-    virtual void TreeUnknown15();
+    virtual bool TreeUnknown15(cITSObjectDefinition* def, int a, int b, int c, int d, short* e, int f, int g);  // guess
     virtual void TreeUnknown16();
     virtual void TreeUnknown17();
     virtual void TreeUnknown18();
@@ -721,8 +826,13 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool TreeUnknown15(cITSObjectDefinition* def, int a, int b, int c, int d, short* e, int f, int g);  // guess
 
-    char mPad10[0x30];
+    char mPad10[0x1c];  // guess
+    int mField2C;  // guess
+    char mPad30[0xc];
+    short m38;  // guess
+    char mPad3A[2];
     cITSSimulatorHost* mHost;  // guess (+0x40)
     char mPad44[0x30];
 };
@@ -732,6 +842,7 @@ public:
     virtual void EdithUnknown03();
     virtual void EdithUnknown04();
     virtual bool Method05(int a, int b, int c);  // guess
+    virtual bool AggregateFindFirst(uint32 id, void** out);  // guess
 };
 
 class cEdithObject : public cTSTreeSim, public cIEdithObject {
@@ -739,22 +850,13 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-};
+    virtual bool TreeUnknown15(cITSObjectDefinition* def, int a, int b, int c, int d, short* e, int f, int g);  // guess
 
-class cTSObject : public cITSObject, public cEdithObject {
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual bool Write(cIGZOStream& stream);
-    virtual bool Read(cIGZIStream& stream);
-    virtual bool Method127();  // guess
-
-    bool Method533c20();  // guess
-    bool Method533bd0();  // guess
-    bool Method531250();  // guess
-
-    char mPad78[0x3e];
+    char mPad78[0xc];  // guess
+    short mCount84;  // guess
+    char mPad86[0x10];
+    short mTemp[8];  // guess (+0x96)
+    char mPadA6[0x10];
     short mFlagsB6;  // guess
     char mPadB8[0xc];
     short mC4;  // guess
@@ -773,7 +875,11 @@ public:
     char mPad16B[0xd];
     short m178;  // guess
     uint16 mFlags17A;  // guess
-    char mPad17C[0x5c];
+    char mPad17C[0x4c];  // guess
+    char mPad1C8[4];
+    uint16 m1CC;  // guess
+    char mPad1CE[2];
+    FTilePt mTile;  // guess (+0x1d0)
     int mLevel;  // guess (+0x1d8)
     char mPad1DC[6];
     bool mBeingHeld;  // guess (+0x1e2)
@@ -781,9 +887,46 @@ public:
     cITSObjectModule* mModule;  // guess (+0x238)
     char mPad23C[4];
     cITSObjectSelector* mSelector;  // guess (+0x240)
-    char mPad244[0x50];
+    char mPad244[0x28];
+    short m26C[8];  // guess (+0x26c)
+    int m27C;  // guess
+    bool m280;  // guess
+    char mPad281[0x13];
     int m294;  // guess
-    char mPad298[0x58];
+    int m298;  // guess
+    bool m29C;  // guess
+    char mPad29D[0x27];
+    char mPad2C4[4];
+    cITSObjectSelector* m2C8;  // guess
+    std::vector<cTSObjectPartData> m2CC;  // guess
+    char mPad2D8[0x18];
+};
+
+class cTSObject : public cITSObject, public cEdithObject {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual bool Method127();  // guess
+    virtual bool Method112(cRZString& name);  // guess
+    virtual short GetTemp(short index);  // guess
+    virtual void SetTemp(short index, short value);  // guess
+    virtual void SetLevelBits(uint32 value);  // guess
+    virtual void Method215();  // guess
+    virtual void Method216();  // guess
+    virtual bool Unknown294(cITSObject* obj);  // guess
+    virtual int Unknown301(int a, int b, int c, short d, int count, short* shorts);  // guess
+
+    bool Method533c20();  // guess
+    bool Method533bd0();  // guess
+    bool Method531250();  // guess
+    bool Part5aacd0();  // guess
+    void Part5cd0(int arg);  // guess
+    void Part5f60(cVector3* out, int a, float b);  // guess
+    void ResetPosition(int value);  // guess
+    void BroadcastMessageToPart(const cIGZString& message, bool a, bool b, short* c);  // guess
 };
 
 class cIEdithMTObject : public cIGZSerializable {
@@ -797,7 +940,7 @@ public:
     virtual cTSObject* AsTSObjectImp();  // guess
     virtual void MtUnknown13();
     virtual void MtUnknown14();
-    virtual void MtUnknown15();
+    virtual bool MtUnknown15();  // guess
     virtual void MtUnknown16();
     virtual void MtUnknown17();
     virtual void AddToList(cIEdithMTObject* object, bool value);  // guess
@@ -807,6 +950,7 @@ public:
 
 class cEdithMTObject : public cTSObject, public cIEdithMTObject {
 public:
+    cEdithMTObject();  // guess (emits the class tables/thunks)
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -859,7 +1003,47 @@ public:
     virtual bool Method145();  // guess
     virtual bool Method146();  // guess
     virtual bool Method147();  // guess
+    virtual cITSObjectDefinition* GetDefinition();  // guess
+    virtual bool Unknown100();  // guess
+    virtual cTSPackedTile GetPackedTile();  // guess
+    virtual bool Method309();  // guess
+    virtual bool Unknown311(uint32 id, void** out);  // guess
+    virtual cVector3* Unknown315(cVector3* out, int a, float b);  // guess
+    virtual void Unknown316(int arg);  // guess
+    virtual bool Unknown346();  // guess
+    virtual short Unknown352();  // guess
+    virtual void Unknown329();  // guess
+    virtual void Unknown090();  // guess
+    virtual cITSObjectModule* Method091();  // guess
+    virtual void Unknown092();  // guess
+    virtual short Unknown093(int index);  // guess
+    virtual short Unknown094(int index);  // guess
+    virtual int GetType();  // guess
+    virtual bool Unknown099();  // guess
+    virtual bool Method104();  // guess
+    virtual void Unknown102();  // guess
+    virtual void Unknown103();  // guess
+    virtual cIEdithMTObject* GetLeader();  // guess
+    virtual void GetOffset(long& x, long& y, long& z);  // guess
+    virtual void GetNormalizedOffset(long& x, long& y, long& z);  // guess
+    virtual bool MtUnknown15();  // guess
+    virtual bool IsLeader();  // guess
+    virtual void SetField2F8(int value);  // guess
+    virtual void SetLevelMask(short value);  // guess
+    virtual FTilePt* GetAverageTile(FTilePt* out);  // guess
+    virtual void Method198(int value);  // guess
+
+    cIEdithMTObject* mLeader;  // guess (+0x2f4)
+    int m2F8;  // guess
+    long mOffsetX;  // guess
+    long mOffsetY;  // guess
+    long mOffsetZ;  // guess
+    long mNormalizedX;  // guess
+    long mNormalizedY;  // guess
+    long mNormalizedZ;  // guess
 };
+
+cEdithMTObject::cEdithMTObject() {}  // guess
 
 bool cEdithMTObject::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -1196,4 +1380,322 @@ bool cEdithMTObject::Method146() {
 bool cEdithMTObject::Method147() {
     uint32 flags = mFlagsF6;
     return (flags >> 6) & 1;
+}
+
+cITSObjectDefinition* cEdithMTObject::GetDefinition() {
+    return mSelector->GetDefinition();
+}
+
+bool cEdithMTObject::Unknown100() {
+    return (mFlagsB6 & 1) || (mFlagsF6 & 0x1000);
+}
+
+cTSPackedTile cEdithMTObject::GetPackedTile() {
+    cTSPackedTile tile;
+    tile.a = (unsigned char)(mTile.y >> 16);
+    tile.b = (unsigned char)(mTile.x >> 16);
+    tile.c = (unsigned char)mLevel;
+    return tile;
+}
+
+bool cEdithMTObject::Method309() {
+    if (GetType() == 8) {
+        if ((Method153() & 0x50) != 0) {
+            return true;
+        }
+        return false;
+    }
+    return false;
+}
+
+cIEdithMTObject* cEdithMTObject::GetLeader() {
+    if (mLeader) return mLeader;
+    return this ? static_cast<cIEdithMTObject*>(this) : 0;
+}
+
+void cEdithMTObject::GetOffset(long& x, long& y, long& z) {
+    x = mOffsetX;
+    y = mOffsetY;
+    z = mOffsetZ;
+}
+
+void cEdithMTObject::GetNormalizedOffset(long& x, long& y, long& z) {
+    x = mNormalizedX;
+    y = mNormalizedY;
+    z = mNormalizedZ;
+}
+
+bool cEdithMTObject::MtUnknown15() {
+    return Unknown093(8) != 0;
+}
+
+bool cEdithMTObject::IsLeader() {
+    return GetLeader() == static_cast<cIEdithMTObject*>(this);
+}
+
+void cEdithMTObject::SetField2F8(int value) {
+    m2F8 = value;
+}
+
+void cEdithMTObject::SetLevelMask(short value) {
+    if (MtUnknown15()) {
+        cTSObject::SetLevelBits(value);
+        return;
+    }
+    value &= 0x1f;
+    cIEdithMTObject* part = static_cast<cIEdithMTObject*>(this);
+    while (part) {
+        part->AsTSObjectImp()->cTSObject::SetLevelBits(value);
+        part = part->GetNextMTO();
+    }
+}
+
+FTilePt* cEdithMTObject::GetAverageTile(FTilePt* out) {
+    out->y = 0;
+    out->x = 0;
+    int count = 0;
+    for (cIEdithMTObject* part = GetLeader(); part; part = part->GetNextMTO()) {
+        FTilePt tile = *part->AsITSObject()->GetTile();
+        out->x += tile.x;
+        out->y += tile.y;
+        count++;
+    }
+    out->y = (int)((float)out->y / (float)count);
+    out->x = (int)((float)out->x / (float)count);
+    return out;
+}
+
+void cEdithMTObject::Method198(int value) {
+    Method215();
+    ResetPosition(value);
+    long x, y;
+    GetModule()->GetFootprintSize(x, y);
+    int size = GetModule()->GetValue(0x38);
+    SetOffset(x, y, size);
+    uint16 id;
+    if (mLeader) id = mLeader->AsITSObject()->GetID();
+    else id = AsITSObject()->GetID();
+    AsITSObject()->Method014(0x13, id);
+    Method216();
+}
+
+bool cEdithMTObject::Unknown311(uint32 id, void** out) {
+    for (cIEdithMTObject* part = GetLeader(); part; part = part->GetNextMTO()) {
+        if (part->AsITSObject()->AsEdithObject()->AggregateFindFirst(id, out)) return true;
+    }
+    return false;
+}
+
+void cEdithMTObject::Unknown316(int arg) {
+    GetLeader()->AsTSObjectImp()->Part5cd0(arg);
+}
+
+bool cEdithMTObject::Unknown346() {
+    for (cIEdithMTObject* part = GetLeader(); part; part = part->GetNextMTO()) {
+        if (part->AsTSObjectImp()->Part5aacd0()) return true;
+    }
+    return false;
+}
+
+short cEdithMTObject::Unknown352() {
+    return GetSelector()->GetSelectorData()->GetValues()->GetShortValue(0x2d);
+}
+
+cVector3* cEdithMTObject::Unknown315(cVector3* out, int a, float b) {
+    GetLeader()->AsTSObjectImp()->Part5f60(out, a, b);
+    cVector3 offset = GetLocalOffsetFromLeader();
+    out->x -= offset.x;
+    out->y -= offset.y;
+    out->z -= offset.z;
+    return out;
+}
+
+void cEdithMTObject::Unknown329() {
+    if (GetType() == 0xa || GetType() == 8 || GetType() == 0xb || GetType() == 0xc) {
+        if (Method250() > 0) {
+            cITSObject* state = static_cast<cITSObject*>(Method251(1));
+            if (state) state->Unknown024(true);
+        }
+    }
+}
+
+void cEdithMTObject::Unknown090() {
+    mSelector->SelUnknown67();
+}
+
+cITSObjectModule* cEdithMTObject::Method091() {
+    return mSelector->SelUnknown22();
+}
+
+void cEdithMTObject::Unknown092() {
+    mSelector->SelUnknown08();
+}
+
+short cEdithMTObject::Unknown093(int index) {
+    return Method091()->GetOtherValue(index);
+}
+
+short cEdithMTObject::Unknown094(int index) {
+    return Method091()->GetSlot9(index);
+}
+
+int cEdithMTObject::GetType() {
+    if (mModule) return mModule->GetShortValue(9);
+    return 0;
+}
+
+bool cEdithMTObject::Unknown099() {
+    int type = GetType();
+    return type == 8 || type == 9;
+}
+
+bool cEdithMTObject::Method104() {
+    return mModule && mModule->GetValue(0xa);
+}
+
+short cTSObject::GetTemp(short index) {
+    if ((uint16)index <= 7) return mTemp[index];
+    return 0;
+}
+
+void cTSObject::SetTemp(short index, short value) {
+    if ((uint16)index <= 7) mTemp[index] = value;
+}
+
+void cTSObject::Method215() {
+    if (!mCount84) {
+        Method217();
+        int count = NumObjectSlots();
+        for (int i = 0; i < count; i++) {
+            cITSObject* part = Method069(i);
+            if (part && part != this) {
+                part->Method215();
+            }
+        }
+    }
+    mCount84++;
+}
+
+void cTSObject::Method216() {
+    if (mCount84 <= 0) return;
+    mCount84--;
+    if (mCount84 != 0) return;
+    int count = NumObjectSlots();
+    for (int i = 0; i < count; i++) {
+        cITSObject* part = Method069(i);
+        if (part && part != this) {
+            part->Method216();
+        }
+    }
+    Method218();
+}
+
+bool cTSObject::Unknown294(cITSObject* obj) {
+    if (obj) {
+        bool result = true;
+        for (uint32 i = 0; i < obj->Unknown291(); i++) {
+            result &= Unknown290(obj->Unknown293(i));
+        }
+        if (result) Unknown296(true);
+        return result;
+    }
+    return false;
+}
+
+int cTSObject::Unknown301(int a, int b, int c, short d, int count, short* shorts) {
+    cTSObjectPartData data;
+    data.m04 = b;
+    data.m14 = d;
+    data.m0C = c;
+    data.m00 = a;
+    data.m08 = a;
+    data.m10 = m2C8->SelUnknown43();
+    int n = count >= 8 ? 8 : count;
+    for (int i = 0; i < n; i++) {
+        data.mShorts[i] = shorts[i];
+    }
+    m2CC.push_back(data);
+    return data.m10;
+}
+
+void cTSObject::BroadcastMessageToPart(const cIGZString& message, bool a, bool b, short* c) {
+    if (a) {
+        cITSObjectDefinition* definition = GetDefinition();
+        uint16 id = definition->Find(message, 0, 0);
+        if (id) {
+            static_cast<cEdithObject&>(*this).TreeUnknown15(definition, 0, id, m1CC, 4, c, 0, 0);
+        }
+    }
+    if (b) {
+        int count = NumObjectSlots();
+        for (int i = 0; i < count; i++) {
+            cITSObjectSlot* slot = GetObjectSlot(i);
+            if (slot && slot->GetContainedID()) {
+                cITSObjectTable* table = mHost->GetObjectTable();
+                cITSObject* object = static_cast<cITSObject*>(table->GetObject(slot->GetContainedID()));
+                if (object) {
+                    object->BroadcastMessage(message, true, true, c);
+                }
+            }
+        }
+    }
+}
+
+bool cEdithObject::TreeUnknown15(cITSObjectDefinition* def, int a, int b, int c, int d, short* e, int f, int g) {
+    bool result = cTSTreeSim::TreeUnknown15(def, a, b, c, d, e, f, g);
+    if (m29C && m38 == 0) {
+        m29C = false;
+        reinterpret_cast<cITSObject*>(reinterpret_cast<char*>(this) - 4)->Method204(0, 0);
+    }
+    return result;
+}
+
+bool cTSObject::Method112(cRZString& name) {
+    if (GetType() == 0x13) {
+        switch (GetData(0x3b)) {
+            case 0x68: name.assign("cment", 5); break;
+            case 0x6d: name.assign("lino", 4); break;
+            default: name.assign("cpet", 4); break;
+        }
+        return true;
+    }
+    if ((mFlags16A & 1) && GetSelector() && GetSelector()->GetDefinition()) {
+        cTSResourceString names(0x94, 1, GetSelector()->GetDefinition()->GetValue(1, 0x2026960b));
+        if (!names.empty()) {
+            static_cast<cTSResourceString&>(name).Assign(names);
+            return true;
+        }
+    }
+    return false;
+}
+
+uint32 cTSOldPortalReader::Release() {
+    uint32 count = mRefCount;
+    if (count <= 1) {
+        ReaderUnknown06(1);
+        return 0;
+    }
+    count--;
+    mRefCount = count;
+    return count;
+}
+
+void cEdithMTObject::Unknown102() {
+    if (!m280) {
+        m280 = true;
+        for (int i = 0; i < 8; i++) {
+            m26C[i] = cTSObject::GetTemp(i);
+        }
+        m27C = mField2C;
+    }
+}
+
+void cEdithMTObject::Unknown103() {
+    if (m280) {
+        mField2C = m27C;
+        for (int i = 0; i < 8; i++) {
+            cTSObject::SetTemp(i, m26C[i]);
+        }
+        m280 = false;
+    }
 }
