@@ -5,8 +5,35 @@
 #include <utility>
 #include <vector>
 #include <list>
+#include <set>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+
+class cIGZAllocator : public cIGZUnknown {  // guess
+public:
+    virtual void* Allocate(size_t size);  // guess
+    virtual void Free(void* ptr);  // guess
+};
+
+cIGZAllocator* GetAllocator();  // guess
+
+__forceinline cIGZAllocator* Allocator() {  // guess
+    static cIGZAllocator* sAllocator = GetAllocator();
+    return sAllocator;
+}
+
+template <class T>
+class cRZAllocator {  // guess
+public:
+    typedef T value_type;
+    cRZAllocator() {}
+    template <class U>
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count, int extra = 0) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
+    void deallocate(T* ptr, size_t count);
+    bool operator==(const cRZAllocator&) const { return true; }
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
 
 // Reference holder with inline construction.
 template <class T>
@@ -160,6 +187,17 @@ public:
     virtual cITSObjectFunction* GetFunction(int index);  // guess
 };
 
+class cITSObjectLink : public cIGZUnknown {  // guess
+public:
+    virtual void LinkUnknown03();
+    virtual short GetLinkID();  // guess
+};
+
+class cITSObjectCheck : public cIGZUnknown {  // guess
+public:
+    virtual int Check(int value);  // guess
+};
+
 class cITSObject : public cIGZUnknown {  // guess
 public:
     virtual void ObjectUnknown03();
@@ -185,7 +223,7 @@ public:
     virtual void ObjectUnknown23();
     virtual void ObjectUnknown24();
     virtual bool GetFlag(int flag);  // guess
-    virtual void ObjectUnknown26();
+    virtual void ObjectUnknown26(int flag, bool value);  // guess
     virtual void ObjectUnknown27();
     virtual void ObjectUnknown28();
     virtual bool Method29(int a);  // guess
@@ -223,12 +261,12 @@ public:
     virtual cITSSelector* GetSelector();  // guess
     virtual void ObjectUnknown62();
     virtual void ObjectUnknown63();
-    virtual void ObjectUnknown64();
+    virtual cITSObjectCheck* ObjectUnknown64();  // guess
     virtual void ObjectUnknown65();
-    virtual void ObjectUnknown66();
+    virtual int ObjectUnknown66();  // guess
     virtual void ObjectUnknown67();
-    virtual void ObjectUnknown68();
-    virtual void ObjectUnknown69();
+    virtual cITSObjectLink* ObjectUnknown68(int index);  // guess
+    virtual cITSObject* ObjectUnknown69(int index);  // guess
     virtual void ObjectUnknown70();
     virtual void ObjectUnknown71();
     virtual void ObjectUnknown72();
@@ -252,7 +290,7 @@ public:
     virtual void ObjectUnknown90();
     virtual cITSObjectFunctionTable* GetFunctionTable();  // guess
     virtual void ObjectUnknown92();
-    virtual void ObjectUnknown93();
+    virtual short ObjectUnknown93(int value);  // guess
     virtual void ObjectUnknown94();
     virtual void ObjectUnknown95();
     virtual void ObjectUnknown96();
@@ -421,13 +459,26 @@ public:
     virtual void OnLeaveLiveMode();  // guess
 };
 
+class cITSPersonNode : public cIGZUnknown {  // guess
+public:
+    virtual void NodeUnknown03();
+    virtual void NodeUnknown04();
+    virtual void NodeUnknown05();
+    virtual void NodeUnknown06();
+    virtual cITSPersonNode* NodeUnknown07();  // guess
+    virtual void NodeUnknown08();
+    virtual void NodeUnknown09();
+    virtual void NodeUnknown10();
+    virtual cITSObject* NodeUnknown11();  // guess
+};
+
 class cITSPerson : public cIGZUnknown {  // guess
 public:
     virtual void PersonUnknown03();
     virtual void PersonUnknown04();
     virtual void PersonUnknown05();
-    virtual void PersonUnknown06();
-    virtual void PersonUnknown07();
+    virtual cITSPerson* PersonUnknown06();  // guess
+    virtual cITSPersonNode* PersonUnknown07();  // guess
     virtual cITSObject* AsObject();  // guess
     virtual void PersonUnknown09();
     virtual int GetMotive(int motive, int b);  // guess
@@ -756,6 +807,68 @@ public:
 
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
+struct cCustomResourceKey {  // guess
+    uint32 mType;
+    uint32 mGroup;
+    uint32 mInstance;
+    uint32 mInstanceHigh;
+};
+
+class cCustomResourceKeyList {  // guess
+public:
+    virtual void Add(const cCustomResourceKey& key);  // guess
+    std::vector<cCustomResourceKey> mKeys;  // guess
+};
+
+void cCustomResourceKeyList::Add(const cCustomResourceKey& key) {
+    mKeys.push_back(key);
+}
+
+struct cRoomConnectivityHole {  // guess
+    int mOffset;  // guess
+    int mLength;  // guess
+    bool operator<(const cRoomConnectivityHole& other) const { return mOffset < other.mOffset; }
+};
+
+struct cRoomConnectivityItem {  // guess
+    int mData[8];
+};
+
+struct cRoomConnectivityEntry {  // guess
+    std::vector<cRoomConnectivityItem> mValues;
+    int mPadding[3];
+};
+
+class cEdithObjectRoomConnectivityGraph {  // guess
+public:
+    ~cEdithObjectRoomConnectivityGraph();  // guess
+    void Clear();  // guess
+    uint32 mUnknown00[3];  // guess
+    std::vector<cRoomConnectivityEntry> mEntries;  // guess
+    std::set<cRoomConnectivityHole> mHoles;  // guess
+};
+
+// Not matching yet
+cEdithObjectRoomConnectivityGraph::~cEdithObjectRoomConnectivityGraph() {}
+
+void cEdithObjectRoomConnectivityGraph::Clear() {
+    mEntries.clear();
+    mHoles.clear();
+}
+
+class cObjectVectorHolder {  // guess
+public:
+    ~cObjectVectorHolder();  // guess
+    cRefHolder<cITSObject> mObject;  // guess
+    std::vector<int, cRZAllocator<int> > mValues;  // guess
+};
+
+cObjectVectorHolder::~cObjectVectorHolder() {}
+
+void ForceAllocHash(std::unordered_set<int, std::hash<int>, std::equal_to<int>, cRZAllocator<int> >& values, int value) {  // guess
+    values.insert(value);
+}
+
 class cIGZMessageTarget2;
 
 class cTSWantMessage : public cIGZUnknown {  // guess
@@ -784,7 +897,7 @@ public:
     virtual void ServerUnknown00();
     virtual void ServerUnknown01();
     virtual void ServerUnknown02();
-    virtual void ServerUnknown03();
+    virtual void PostMessage(cTSWantMessage* message);  // guess
     virtual void Post(cTSWantMessage* message, int flags);  // guess
     virtual void AddNotification(cIGZMessageTarget2* target, uint32 message);  // guess
 };
@@ -976,7 +1089,7 @@ public:
     virtual void ReadPreObject(cITSObjectFileRef* file);
     virtual void ReadPostObject(cITSObjectFileRef* file);
     virtual void Method105();
-    virtual void ModuleUnknown106();
+    virtual void ModuleUnknown106(cITSObject* object);  // guess
     virtual bool Method107();
     virtual ~cIEdithObjectModule() {}
     virtual void ModuleUnknown109();
@@ -995,6 +1108,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cEdithObjectModule();  // guess
     virtual bool Init();
     virtual void Shutdown();
     virtual int Load(cITSObjectFileRef* file);
@@ -1042,9 +1156,12 @@ public:
     virtual void SubscribeMessage(cITSObject* object, int message, const cIGZString& name);
     virtual void UnsubscribeMessage(cITSObject* object, int message);
 
+    virtual void ModuleUnknown106(cITSObject* object);  // guess
+    virtual void Method118(cITSObject* object);  // guess
     virtual void EnableBuyAndBuild(cITSObject* object);
     virtual bool IsBuyAndBuildDisabled();
 
+    void KillObjectNowHelper(cITSObject* object, bool flag);  // guess
     short AddObject(cITSObject* object, short id, bool atEnd);
     void RemoveObject(cITSObject* object);
     void RemoveObjectFromObjectsByMotiveAds(cITSObject* object, cITSTreeTable* table);
@@ -1079,6 +1196,9 @@ public:
     int mIdleState;                                        // 0x1b30
 };
 
+
+// Not matching yet: required for the deleting destructor and secondary-base thunks.
+cEdithObjectModule::~cEdithObjectModule() {}
 
 bool cEdithObjectModule::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -1581,5 +1701,109 @@ void cEdithObjectModule::SubscribeMessage(cITSObject* object, int message, const
     static_cast<cIGZString&>(names[object->GetID()]).operator=(name);
     std::unordered_set<uint32>& messages = mSubscriptions[object->GetID()];
     messages.insert(message);
+}
+
+void cEdithObjectModule::UnsubscribeMessage(cITSObject* object, int message) {
+    uint32 id = object->GetID();
+    std::unordered_map<uint32, std::unordered_map<int, cRZString> >::iterator it = mSubscribers.find(id);
+    if (it != mSubscribers.end()) {
+        it->second.erase(message);
+        if (it->second.empty()) mSubscribers.erase(it);
+    }
+    std::unordered_map<int, std::unordered_set<uint32> >::iterator it2 = mSubscriptions.find(id);
+    if (it2 != mSubscriptions.end()) {
+        it2->second.erase(message);
+        if (it2->second.empty()) mSubscriptions.erase(it2);
+    }
+}
+
+void cEdithObjectModule::ModuleUnknown106(cITSObject* object) {
+    if (!object) return;
+    if (!mSelectablePeople.empty()) return;
+    if (!IsSelectableSimAwakeVisibleAndInWorld()) return;
+    if (!GetMessageServer()) return;
+    cRefHolder<cTSWantMessage> message(new cTSWantMessage);
+    if (message) {
+        message->SetType(0x96);
+        GetMessageServer()->PostMessage(message);
+    }
+}
+
+void* FillWords(uint32* dest, uint32 count, const uint32* value, void* unused) {  // guess
+    uint32 zero = 0;
+    if (memcmp(value, &zero, sizeof(zero)) == 0) {
+        memset(dest, 0, count * 4);
+        return dest + count;
+    }
+    uint32 n = count;
+    uint32* p = dest;
+    while (n != 0) {
+        *p = *value;
+        p++;
+        n--;
+    }
+    return p;
+}
+
+void cEdithObjectModule::KillObjectNowHelper(cITSObject* object, bool flag) {
+    if (!object) return;
+    if (!flag) {
+        if (object->GetFlag(0x10000)) return;
+    }
+    if (object->IsPerson()) {
+        cRZAutoRefCount<cITSPerson> person;
+        object->QueryInterface(0x5a6216f6, (void**)person.AsPPObj());
+        if (!person) return;
+        cITSPerson* p = person->PersonUnknown06();
+        if (p == person.mPtr) {
+            cITSPersonNode* node = p->PersonUnknown07();
+            while (node) {
+                KillObjectNowHelper(node->NodeUnknown11(), flag);
+                node = node->NodeUnknown07();
+            }
+        }
+    }
+    object->ObjectUnknown26(0x10000, true);
+    int count = object->ObjectUnknown66();
+    for (int i = 0; i < count; i++) {
+        cITSObject* child = object->ObjectUnknown69(i);
+        if (!child || child == object) continue;
+        cITSObjectCheck* check = child->ObjectUnknown64();
+        if (check->Check(9) == 2) continue;
+        KillObjectNowHelper(child, false);
+    }
+}
+
+void cEdithObjectModule::Method118(cITSObject* object) {
+    if (!object) return;
+    int count = object->ObjectUnknown66();
+    std::vector<short> ids;
+    for (int i = 0; i < count; i++) {
+        cITSObjectLink* link = object->ObjectUnknown68(i);
+        short id = link->GetLinkID();
+        if (id) ids.push_back(id);
+    }
+    for (std::vector<short>::iterator it = ids.begin(); it != ids.end(); ++it) {
+        cITSObject* other = GetObjectFromID(*it);
+        if (!other) continue;
+        if (other->GetFlag(0x10000)) continue;
+        if (other->GetFlag(0x20000)) continue;
+        if (other->ObjectUnknown93(3) == 0) continue;
+        other->SendEvent(3, 0, 0, 0, 0);
+    }
+}
+
+void cEdithObjectModule::KillObject(short id) {
+    cITSObject* object = GetObjectFromID(id);
+    if (!object) return;
+    if (object->GetFlag(0x10000)) return;
+    if (object->Method29(1)) return;
+    if (object->IsInUse()) {
+        object->Method30(1, 1);
+        short objectId = object->GetID();
+        mKillWhenUnusedQueue.push_back(objectId);
+    } else {
+        KillObjectNow(id, true);
+    }
 }
 
