@@ -7673,6 +7673,31 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcPopup.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcPopup@@UAEPAXI@Z": "a0748e86",
+   "?AddHoverArea@cTSWinProcPopup@@UAEXABUcRZRect@@@Z": "a0748ea8",
+   "?AlignToWindow@cTSWinProcPopup@@UAEXPAVcIGZWin@@@Z": "a0748eeb",
+   "?Create@cTSWinProcPopup@@UAE_NXZ": "a0748f02",
+   "?Destroy@cTSWinProcPopup@@UAE_NXZ": "a0748f39",
+   "?DoWinProcMessage@cTSWinProcPopup@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0748f64",
+   "?GetBackgroundLeaderExtraHeight@cTSWinProcPopup@@UAEHXZ": "a0748f8d",
+   "?Hide@cTSWinProcPopup@@UAEXXZ": "a0748fa8",
+   "?IsVisible@cTSWinProcPopup@@UAE_NXZ": "a0748ffe",
+   "?QueryInterface@cTSWinProcPopup@@UAE_NIPAPAX@Z": "a0749010",
+   "?SetAnchorPoint@cTSWinProcPopup@@UAEXJJI@Z": "a074955a",
+   "?SetBackgroundLeaderExtraHeight@cTSWinProcPopup@@UAEXJ@Z": "a074957a",
+   "?SetBackgroundLeaderID@cTSWinProcPopup@@UAEXI_N@Z": "a0749596",
+   "?SetHoverArea@cTSWinProcPopup@@UAEXABUcRZRect@@@Z": "a07495a7",
+   "?SetHoverAreaAsAnchor@cTSWinProcPopup@@UAEX_NI@Z": "a07495b9",
+   "?SetSibling@cTSWinProcPopup@@UAEXPAVcIGZWin@@@Z": "a07495d2",
+   "?Show@cTSWinProcPopup@@UAEXXZ": "a07495da",
+   "?Shutdown@cTSWinProcPopup@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0749879"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "third_party/lua-5.0/src/lapi.c": {
   "category": "library",
   "functions": {
