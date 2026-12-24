@@ -7,6 +7,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/RZGetFramework.cpp": {
+  "category": "game",
+  "functions": {
+   "?RZGetFramework@@YAPAVcIGZFramework@@XZ": "a0211051"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/SetEnvironmentValue.cpp": {
   "category": "game",
   "functions": {
@@ -2647,6 +2655,7 @@
    "?GetRowUserData@cGZWinGrid@@UAEPAXJ@Z": "a0945805",
    "?GetVisibleColumnAndRowCount@cGZWinGrid@@UAE_NAAM0@Z": "a0945aec",
    "?IsCellVisible@cGZWinGrid@@UAE_NJJ@Z": "a0945ea0",
+   "?IsOnTop@cGZWin@@QAE_NXZ": "a0930f07",
    "?IsWindowACellWindow@cGZWinGrid@@UAE_NPAVcIGZWin@@IPAJ1@Z": "a0945f74",
    "?MakeCellVisible@cGZWinGrid@@UAE_NJJ@Z": "a0945fdd",
    "?SetBackgroundImage@cGZWinGrid@@UAE_NPAVcIGZUnknown@@@Z": "a09489d9",
@@ -4580,6 +4589,7 @@
    "??$emplace@U?$pair@IUcGZMessage@@@std@@@?$_Tree@V?$_Tmap_traits@IUcGZMessage@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcGZMessage@@@std@@@3@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcGZMessage@@@std@@@std@@@std@@@std@@_N@1@$$QAU?$pair@IUcGZMessage@@@1@@Z": "a096ef62",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcGZMessage@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
    "??_GcRZWinKeyAccelerator@@UAEPAXI@Z": "a096efb6",
+   "?FinalRelease@cRZWinKeyAccelerator@@QAEXXZ": "a096efd5",
    "?GetKeysForAccelerator@cRZWinKeyAccelerator@@UAEIIPAIAAI@Z": "a096efe8",
    "?Init@cRZWinKeyAccelerator@@UAE_NXZ": "a096f04f",
    "?IsAcceleratorPresent@cRZWinKeyAccelerator@@UAE_NI_N0@Z": "a096f084",
