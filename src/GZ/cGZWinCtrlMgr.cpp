@@ -1063,3 +1063,12 @@ long cGZWinCtrlMgr::GetFontMappingID(const cIGZString* mapping) {
 void cGZWinCtrlMgr::SetDoubleClickTimeMilliseconds(uint32 time) {
     mDoubleClickTime = time;
 }
+
+bool cGZWinCtrlMgr::QueryInterface(uint32 id, void** out) {
+    if (id == 0x22c2eb1f) {
+        *out = static_cast<cIGZWinCtrlMgr*>(this);
+        AddRef();
+        return true;
+    }
+    return cRZSystemService::QueryInterface(id, out);
+}

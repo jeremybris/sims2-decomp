@@ -1,8 +1,7 @@
-class cTSWinListBox {
+#include "IGZUnknown.h"
+
+class cITSWinListBox : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -49,8 +48,33 @@ public:
     virtual void Unknown46();
     virtual void Unknown47();
     virtual void SetOverride(int value, bool enable);  // guess
+};
 
-    char mUnknown04[0x15c];
+class cGZMessage;
+
+class cIGZMessageTarget : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cGZMessage& message);
+};
+
+class cIGZWin : public cIGZMessageTarget {
+public:
+    virtual void WinUnknown04();
+    virtual void WinUnknown05();
+    virtual void WinUnknown06();
+    virtual void WinUnknown07();
+};
+
+class cGZWin : public cIGZWin {
+public:
+    char mUnknown04[0x44];  // guess
+};
+
+class cTSWinListBox : public cITSWinListBox, public cGZWin {
+public:
+    virtual void SetOverride(int value, bool enable);  // guess
+
+    char mUnknown4c[0x114];
     bool mOverrideEnabled;
     int mOverride;
 };

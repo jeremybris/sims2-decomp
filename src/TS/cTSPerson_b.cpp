@@ -1,10 +1,7 @@
 #include "IGZUnknown.h"
 
-class cTSMotives {
+class cITSMotives : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -19,6 +16,13 @@ public:
     virtual void Unknown14();
     virtual void LoadEffects();  // guess
     virtual void Method16();  // guess
+};
+
+class cTSMotives : public cITSMotives {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
 };
 
 class cTSPersonGlobals {
@@ -103,12 +107,19 @@ public:
 cTSPersonGlobals* GetPersonGlobals();  // guess
 
 // Primary base of cTSPerson.
-class cTSPersonBase0 : public cIGZUnknown {
+class cIGZIStream;
+class cIGZOStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
-    virtual void Unknown06();
+};
+
+class cITSObject : public cIGZSerializable {
+public:
+    virtual void Shared09();
     virtual void Unknown07();
     virtual void Unknown08();
     virtual void Unknown09();
@@ -138,8 +149,8 @@ public:
     virtual void Unknown33();
     virtual void Unknown34();
     virtual void Unknown35();
-    virtual short Method36();
-    virtual void Method37(short value);
+    virtual short GetLevel();
+    virtual void SetLevel(short value);
     virtual void Unknown38();
     virtual void Unknown39();
     virtual void Unknown40();
@@ -170,62 +181,104 @@ public:
     virtual void Method65(int a, int b);
 };
 
-class cTSPersonBase4 : public cIGZUnknown {
+class cITSTreeSim : public cIGZUnknown {
 public:
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
-    virtual void Unknown23();
-    virtual void Unknown24();
-    virtual void Unknown25();
-    virtual void Unknown26();
-    virtual void Unknown27();
-    virtual void Unknown28();
-    virtual void Unknown29();
-    virtual void Unknown30();
-    virtual void Unknown31();
-    virtual void Unknown32();
-    virtual void Unknown33();
-    virtual void Unknown34();
-    virtual void Unknown35();
+    virtual void TreeUnknown03();
+    virtual void TreeUnknown04();
+    virtual void TreeUnknown05();
+    virtual void TreeUnknown06();
+    virtual void TreeUnknown07();
+    virtual void TreeUnknown08();
+    virtual void TreeUnknown09();
+    virtual void TreeUnknown10();
+    virtual void TreeUnknown11();
+    virtual void TreeUnknown12();
+    virtual void TreeUnknown13();
+    virtual void TreeUnknown14();
+    virtual void TreeUnknown15();
+    virtual void TreeUnknown16();
+    virtual void TreeUnknown17();
+    virtual void TreeUnknown18();
+    virtual void TreeUnknown19();
+    virtual void TreeUnknown20();
+    virtual void TreeUnknown21();
+    virtual void TreeUnknown22();
+    virtual void TreeUnknown23();
+    virtual void TreeUnknown24();
+    virtual void TreeUnknown25();
+    virtual void TreeUnknown26();
+    virtual void TreeUnknown27();
+    virtual void TreeUnknown28();
+    virtual void TreeUnknown29();
+    virtual void TreeUnknown30();
+    virtual void TreeUnknown31();
+    virtual void TreeUnknown32();
+    virtual void TreeUnknown33();
+    virtual void TreeUnknown34();
+    virtual void TreeUnknown35();
     virtual void Method4_36(int a, int b, int c);
+    virtual void TreeUnknown37();
 };
 
-class cTSPersonBase8 : public cIGZUnknown {
+class cRZUnknown : public cIGZUnknown {
 public:
-    char mUnknown004[0x68];
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual ~cRZUnknown();
+
+    uint32 mRefCount;  // guess
 };
 
-class cTSPersonBase74 : public cIGZUnknown {
+class cTSTreeSim : public cITSTreeSim, public cRZUnknown {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
+    char mUnknown010[0x64];
+};
+
+class cIEdithObject : public cIGZUnknown {
+public:
+    virtual void Shared09();
+    virtual void EdithUnknown04();
+    virtual void EdithUnknown05();
+    virtual void EdithUnknown06();
+    virtual void EdithUnknown07();
+    virtual void EdithUnknown08();
+    virtual void EdithUnknown09();
+    virtual void EdithUnknown10();
+    virtual void EdithUnknown11();
+    virtual void EdithUnknown12();
+    virtual void EdithUnknown13();
+};
+
+class cEdithObject : public cTSTreeSim, public cIEdithObject {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+};
+
+class cTSObject : public cITSObject, public cEdithObject {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual uint32 GetGZCLSID();
+    virtual void SetLevel(short value);
+    virtual void Method65(int a, int b);
+    virtual void Method4_36(int a, int b, int c);
+
     char mUnknown078[0x21b];
     bool mFlag293;  // guess
     char mUnknown294[0x5c];
 };
 
 // Interface of cTSPerson at offset 752.
-class cITSPerson : public cIGZUnknown {
+class cITSPerson : public cIGZSerializable {
 public:
-    virtual void Shared03();
-    virtual void Shared04();
-    virtual uint32 GetGZCLSID();
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
@@ -364,16 +417,15 @@ public:
     virtual void Method141(bool value);
 };
 
-class cTSPerson : public cTSPersonBase0, public cTSPersonBase4, public cTSPersonBase8,
-                  public cTSPersonBase74, public cITSPerson {
+class cTSPerson : public cTSObject, public cITSPerson {
 public:
     cTSPerson();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 GetGZCLSID();
-    virtual void Shared03();
-    virtual void Shared04();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
     virtual void Shared09();
-    virtual void Method37(short value);
+    virtual void SetLevel(short value);
     virtual void Method65(int a, int b);
     virtual void Method4_36(int a, int b, int c);
     virtual short GetPersonData(int index, bool flag);
@@ -414,20 +466,20 @@ bool cTSPerson::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0x5a69d3d5:
         *out = static_cast<cITSPerson*>(this);
-        static_cast<cTSPersonBase0*>(this)->AddRef();
+        static_cast<cTSObject*>(this)->AddRef();
         return true;
     case 0x99c7f5b:
         *out = this;
-        static_cast<cTSPersonBase0*>(this)->AddRef();
+        static_cast<cTSObject*>(this)->AddRef();
         return true;
     }
-    return cTSPersonBase0::QueryInterface(id, out);
+    return cTSObject::QueryInterface(id, out);
 }
 
 uint32 cTSPerson::GetGZCLSID() { return 0x50455253; }
 
-void cTSPerson::Method37(short value) {
-    if (value != Method36()) cTSPersonBase0::Method37(value);
+void cTSPerson::SetLevel(short value) {
+    if (value != GetLevel()) cTSObject::SetLevel(value);
 }
 
 void cTSPerson::Method65(int a, int b) {
@@ -435,12 +487,12 @@ void cTSPerson::Method65(int a, int b) {
         mLast49 = GetPersonData(0x49, true);
         mFlag293 = false;
     }
-    cTSPersonBase0::Method65(a, b);
+    cTSObject::Method65(a, b);
 }
 
 void cTSPerson::Method4_36(int a, int b, int c) {
     Method141(true);
-    cTSPersonBase4::Method4_36(a, b, c);
+    cTSObject::Method4_36(a, b, c);
 }
 
 short cTSPerson::GetPersonData(int index, bool flag) { return mPersonData[index]; }

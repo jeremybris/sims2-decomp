@@ -12,32 +12,31 @@ inline It FindValue(It first, It last, const int& value) {  // guess
     return first;
 }
 
-class cIGZString {
+class cIGZString : public cIGZUnknown {
 public:
-    virtual void Unknown00();
+    virtual void StringUnknown03();
+    virtual void StringUnknown04();
+    virtual void StringUnknown05();
+    virtual void StringUnknown06();
+    virtual void StringUnknown07();
+    virtual void StringUnknown08();
+    virtual void StringUnknown09();
+    virtual void StringUnknown10();
+    virtual void StringUnknown11();
+    virtual void StringUnknown12();
+    virtual void StringUnknown13();
+    virtual void StringUnknown14();
+    virtual void StringUnknown15();
+    virtual void StringUnknown16();
+    virtual void Copy(const cIGZString& other);  // guess
 };
 
-class cRZString : public cIGZString {  // guess
+class cRZString : public std::string, public cIGZString {
 public:
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Copy(const cIGZString& other);  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
 
-    std::string mData;
     uint32 mUnknown1C;
 };
 
@@ -140,14 +139,18 @@ public:
     virtual cTSPersonDescription* GetDescription();  // guess
 };
 
-class cITSPerson {
+class cIGZIStream;
+class cIGZOStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSPerson : public cIGZSerializable {
+public:
     virtual void Unknown06();
     virtual void Unknown07();
     virtual cTSPersonObject* AsObject();  // guess
@@ -156,11 +159,8 @@ public:
 int GetPersonData(int guid, int field);  // guess
 int CountPersonExtra(int guid);          // guess
 
-class cITSFamily : public cIGZUnknown {
+class cITSFamily : public cIGZSerializable {
 public:
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual uint32 GetGZCLSID();
     virtual bool Init(int instance);
     virtual void AddMember(int guid);
     virtual void RemoveMember(int guid);
@@ -234,15 +234,26 @@ public:
     virtual void Unknown76();
 };
 
-class IGZPersistResource {  // guess
+struct cGZPersistResourceKey;
+
+class cIGZPersistResource : public cIGZUnknown {
 public:
-    virtual void Unknown00();
+    virtual void GetKey(cGZPersistResourceKey& key) const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual uint32 GetType() const;
+    virtual uint32 GetGroup() const;
+    virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
+    virtual uint32 GetRefCount() const;
 };
 
-class cTSFamily : public cITSFamily, public IGZPersistResource {
+class cTSFamily : public cITSFamily, public cIGZPersistResource {
 public:
     virtual ~cTSFamily();
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
     virtual uint32 Release();
     virtual uint32 GetGZCLSID();
     virtual bool Init(int instance);
@@ -273,7 +284,7 @@ public:
 bool cTSFamily::QueryInterface(uint32 id, void** out) {
     switch (id) {
         case 0x456b8f1d:
-            *out = static_cast<IGZPersistResource*>(this);
+            *out = static_cast<cIGZPersistResource*>(this);
             AddRef();
             return true;
         case 1:
@@ -301,8 +312,8 @@ uint32 cTSFamily::GetGZCLSID() {
 
 bool cTSFamily::Init(int instance) {
     mInstance = instance;
-    mName.mData.clear();
-    mBio.mData.clear();
+    mName.clear();
+    mBio.clear();
     mDirty = true;
     return true;
 }

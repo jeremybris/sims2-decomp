@@ -63,12 +63,14 @@ public:
     bool operator!=(const cRZAllocator&) const { return false; }
 };
 
-class cRZMutex {  // guess
+class cIGZMutex {  // guess
 public:
     virtual void Unknown00();
     virtual void Lock();    // guess
     virtual void Unlock();  // guess
 };
+
+class cRZMutex : public cIGZMutex {};
 
 class cRZAutoLock {  // guess
 public:
@@ -222,11 +224,8 @@ public:
     virtual bool CreateInstance(cIGZPersistDBRecord* record, uint32 id, cIGZPersistResource** out, uint32 flags, cIGZUnknown* owner);  // guess
 };
 
-class cITSObjectFileRef {
+class cITSObjectFileRef : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -329,20 +328,21 @@ public:
     virtual void SS06();
     virtual void SS07();
     virtual void SS08();
-    virtual bool PostAppShutdown();     // guess
+    virtual bool Shutdown();
     virtual bool OnIdle(uint32 ticks);  // guess
     virtual bool OnTick(uint32 ticks);  // guess
     virtual void SS12();
 };
 
-class cIGZMessageTarget : public cIGZUnknown {
+class cRZUnknownMT : public cIGZUnknown {
 public:
-    virtual void MT03();
-    virtual void MT04();
-    virtual void MT05();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual ~cRZUnknownMT();
 };
 
-class cRZSystemService : public cIGZSystemService, public cIGZMessageTarget {
+class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -369,7 +369,7 @@ public:
     virtual bool SaveResource(const cGZPersistResourceKey& key, uint32 a, uint32 b);
     virtual bool CopyRecord(const cGZPersistResourceKey& key, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e);  // guess
     virtual bool ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, cIGZUnknown* owner);
-    virtual bool PostAppShutdown();
+    virtual bool Shutdown();
     virtual bool OnTick(uint32 ticks);
 
     uint32 mUnknown1C[19];
@@ -395,17 +395,25 @@ public:
     virtual uint16 GetProductID(uint32 group) = 0;
 };
 
-class cITSPersistSystemPart2 {  // guess
+class cIGZFrameWorkHooks : public cIGZUnknown {
 public:
-    virtual void P200();
-    virtual void P201();
+    virtual bool PreFrameWorkInit();
+    virtual bool PreAppInit();
+    virtual bool PostAppInit();
+    virtual bool PreAppShutdown();
+    virtual bool PostAppShutdown();
+    virtual bool PostSystemServiceShutdown();
+    virtual bool AbortiveQuit();
+    virtual bool OnInstall();
 };
 
-class cITSPersistSystemPart3 {  // guess
+namespace nRZSceneGraph {
+class cGroupNameTranslationProvider {
 public:
-    virtual void P300();
-    virtual void P301();
+    virtual uint32 GetGroupId(const char* name);  // guess
+    virtual uint32 Release();                     // guess
 };
+}
 
 class cITSPreloadQueue : public cIGZUnknown {  // guess
 public:
@@ -507,8 +515,8 @@ void ShutdownObjectFiles();  // guess
 
 class cTSPersistSystem : public cGZPersistResourceManager,
                          public cITSPersistSystem,
-                         public cITSPersistSystemPart2,
-                         public cITSPersistSystemPart3 {
+                         public cIGZFrameWorkHooks,
+                         public nRZSceneGraph::cGroupNameTranslationProvider {
 public:
     enum tProfileEvent {  // guess
         kShutdown = 1,
@@ -537,11 +545,11 @@ public:
     virtual bool ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, cIGZUnknown* owner);
     virtual void FlushPreloadQueue();
     virtual void TS55();
-    virtual bool AbortiveQuit();
+    virtual bool RequestQuit();  // guess
     virtual void ClearSegmentsAtPath(const cIGZString& path);
 
     virtual uint32 GetServiceID();
-    virtual bool PostAppShutdown();
+    virtual bool Shutdown();
     virtual bool OnIdle(uint32 ticks);
     virtual bool OnTick(uint32 ticks);
 
@@ -602,12 +610,12 @@ bool cTSPersistSystem::QueryInterface(uint32 id, void** out) {
         return true;
     }
     if (id == 0x03fa40bf) {
-        *out = static_cast<cITSPersistSystemPart2*>(this);
+        *out = static_cast<cIGZFrameWorkHooks*>(this);
         AddRef();
         return true;
     }
     if (id == 0x2efe1873) {
-        *out = static_cast<cITSPersistSystemPart3*>(this);
+        *out = static_cast<nRZSceneGraph::cGroupNameTranslationProvider*>(this);
         AddRef();
         return true;
     }
@@ -753,7 +761,7 @@ void cTSPersistSystem::FlushPreloadQueue() {
     if (mPreloadQueue) mPreloadQueue->Flush();
 }
 
-bool cTSPersistSystem::AbortiveQuit() {
+bool cTSPersistSystem::RequestQuit() {
     GetServiceManager()->QuitNow();
     return true;
 }
@@ -775,7 +783,7 @@ uint32 cTSPersistSystem::GetServiceID() {
     return 0x1ab3f1;
 }
 
-bool cTSPersistSystem::PostAppShutdown() {
+bool cTSPersistSystem::Shutdown() {
     SaveGroupMapCache();
     mFlushTimer.Stop();
     DispatchProfilingEvent(kShutdown, cGZPersistResourceKey());
@@ -796,8 +804,8 @@ bool cTSPersistSystem::PostAppShutdown() {
         delete mMonitor;
         mMonitor = 0;
     }
-    CachedServiceManager()->RemoveService(reinterpret_cast<cIGZUnknown*>(static_cast<cITSPersistSystemPart2*>(this)));
-    return cGZPersistResourceManager::PostAppShutdown();
+    CachedServiceManager()->RemoveService(reinterpret_cast<cIGZUnknown*>(static_cast<cIGZFrameWorkHooks*>(this)));
+    return cGZPersistResourceManager::Shutdown();
 }
 
 bool cTSPersistSystem::OnIdle(uint32 ticks) {

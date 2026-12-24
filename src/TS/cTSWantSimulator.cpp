@@ -4,11 +4,8 @@
 
 extern const float kScoreDivisor;  // guess
 
-class cITSWantInstance {
+class cITSWantInstance : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -23,14 +20,15 @@ public:
     virtual int GetFlags();  // guess
 };
 
-class cITSPerson {
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
+};
+
+class cITSPerson : public cIGZSerializable {
+public:
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
@@ -401,13 +399,21 @@ public:
     virtual void Unknown61();
 };
 
-class cTSWantInterfaceB : public cIGZUnknown {
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cIGZMessage2* message);
 };
 
-class cTSWantInterfaceC : public cIGZUnknown {
+class cITSDataContainer : public cIGZUnknown {
+public:
+    virtual void ContainerUnknown03();
+    virtual void ContainerUnknown04();
+    virtual void ContainerUnknown05();
 };
 
-class cTSWantSimulator : public cITSWantSimulator, public cTSWantInterfaceB, public cTSWantInterfaceC {
+class cTSWantSimulator : public cITSWantSimulator, public cIGZMessageTarget2, public cITSDataContainer {
 public:
     cTSWantSimulator();
     bool QueryInterface(uint32 id, void** out);
@@ -508,7 +514,7 @@ void cTSWantSimulator::StoreValue(int key, int value) {
 bool cTSWantSimulator::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0x8db5bf48:
-        *out = static_cast<cTSWantInterfaceC*>(this);
+        *out = static_cast<cITSDataContainer*>(this);
         AddRef();
         return true;
     case 1:

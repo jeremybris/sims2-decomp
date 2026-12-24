@@ -1,20 +1,9 @@
+#include <string>
 #include "cRZAutoRefCount.h"
 
 class cITSObjectSelector;
 
 // Standard string layout; assign is out of line in the game.
-struct tStringData {  // guess
-    void Assign(const char* text);
-    const char* c_str() const { return mCapacity > 15 ? mPointer : mBuffer; }
-    bool empty() const { return mSize == 0; }
-    union {
-        char mBuffer[16];
-        char* mPointer;
-    };
-    uint32 mSize;
-    uint32 mCapacity;
-    uint32 mAllocator;
-};
 
 class cIGZString : public cIGZUnknown {
 public:
@@ -35,13 +24,13 @@ public:
     virtual void Copy(const cIGZString& other);  // guess
 };
 
-class cRZString : public cIGZString {  // guess
+class cRZString : public std::string, public cIGZString {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
 
-    tStringData mString;
+    uint32 mUnknown1C;
 };
 
 class cITSObjectDefinition : public cIGZUnknown {
@@ -410,7 +399,22 @@ public:
     virtual ~cITSObjectSelector() {}
 };
 
-class cTSObjectSelector : public cITSObjectSelector {
+struct cGZPersistResourceKey;
+
+class cIGZPersistResource : public cIGZUnknown {
+public:
+    virtual void GetKey(cGZPersistResourceKey& key) const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual uint32 GetType() const;
+    virtual uint32 GetGroup() const;
+    virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
+    virtual uint32 GetRefCount() const;
+};
+
+class cTSObjectSelector : public cITSObjectSelector, public cIGZPersistResource {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -456,7 +460,6 @@ public:
 
     virtual ~cTSObjectSelector();
 
-    uint32 mUnknown04;
     uint32 mRefCount;          // guess
     cITSObjectFile* mFile;     // guess
     uint32 mUnknown10[4];
@@ -480,7 +483,7 @@ public:
 bool cTSObjectSelector::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 1:
-        *out = static_cast<cIGZUnknown*>(this);
+        *out = static_cast<cITSObjectSelector*>(this);
         break;
     case 0x5b12bf88:
         *out = this;
@@ -514,10 +517,10 @@ void cTSObjectSelector::SetDefinition(cITSObjectDefinition* definition) {
 
 void cTSObjectSelector::SetSaveType(short type) { mSaveType = type; }
 
-const char* cTSObjectSelector::GetObjectName() { return mName.mString.c_str(); }
+const char* cTSObjectSelector::GetObjectName() { return mName.c_str(); }
 
 void cTSObjectSelector::SetObjectName(const char* name) {
-    mName.mString.Assign(name);
+    mName.assign(name);
     if (mDefinition) mDefinition->SetName(mName);
 }
 
@@ -551,7 +554,7 @@ void cTSObjectSelector::GetStateObject(cITSStateObject** out, uint32 instance) {
 void cTSObjectSelector::SetBehavior(cIGZUnknown* behavior) { mBehavior = behavior; }
 
 void cTSObjectSelector::GetCatalogName(cIGZString& out) {
-    if (mCatalogName.mString.empty())
+    if (mCatalogName.empty())
         mFile->GetCatalogName(out);
     else
         out.Copy(mCatalogName);
@@ -706,3 +709,6 @@ void cTSObjectSelector::SetNeedsReset(bool value) {
     mFlags &= ~2;
     if (value) mFlags |= 2;
 }
+
+// guess: stands in for a function not yet written that also sets a string from text.
+void SetText(cRZString& string, const char* text) { string.assign(text); }

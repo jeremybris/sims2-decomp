@@ -42,7 +42,7 @@ public:
     virtual uint32 GetHeight();  // guess
 };
 
-class ITSWinListBox : public cIGZUnknown {
+class cITSWinListBox : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual bool SetVisibleRows(uint32 count);        // guess
@@ -73,10 +73,15 @@ public:
     virtual bool SetRowColors(uint32 row, cRZColor* colors);  // guess
 };
 
-class cGZWin : public cIGZUnknown {  // guess
+struct cGZMessage;
+
+class cIGZMessageTarget : public cIGZUnknown {
 public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual void Unknown03();
+    virtual bool DoMessage(cGZMessage& message);
+};
+
+class cIGZWin : public cIGZMessageTarget {
+public:
     virtual void Unknown04();
     virtual void Unknown05();
     virtual void Unknown06();
@@ -179,6 +184,13 @@ public:
     virtual void Unknown103();
     virtual void Unknown104();
     virtual void Invalidate();  // guess
+};
+
+class cGZWin : public cIGZWin {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual void Unknown03();
+    virtual void Invalidate();  // guess
     bool IsVisible();           // guess
 
     char mUnknown04[0xf4];
@@ -206,7 +218,7 @@ struct ListBoxArray {  // guess
     T* mCapacity;
 };
 
-class cTSWinListBox : public ITSWinListBox, public cGZWin {
+class cTSWinListBox : public cITSWinListBox, public cGZWin {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -257,7 +269,7 @@ bool cTSWinListBox::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {
     case 0xac17ce2e:
-        *out = static_cast<ITSWinListBox*>(this);
+        *out = static_cast<cITSWinListBox*>(this);
         AddRef();
         return true;
     default:

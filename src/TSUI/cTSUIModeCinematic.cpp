@@ -1,4 +1,9 @@
-class cTSUIModeCinematic {
+class cITSUIModeObject {
+public:
+    virtual ~cITSUIModeObject() {}
+};
+
+class cTSUIModeCinematic : public cITSUIModeObject {
 public:
     cTSUIModeCinematic();
     virtual ~cTSUIModeCinematic();

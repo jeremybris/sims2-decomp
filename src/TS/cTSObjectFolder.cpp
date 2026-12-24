@@ -20,11 +20,8 @@ public:
     virtual void SetValue(const void* value);
 };
 
-class cITSBehavior {
+class cITSBehavior : public cIGZUnknown {
 public:
-    virtual void Data00();
-    virtual void Data01();
-    virtual void Data02();
     virtual void Data03();
     virtual void Data04();
     virtual void Data05();
@@ -41,11 +38,8 @@ public:
     virtual int GetNameIndex();
 };
 
-class cITSObjectDefinition {
+class cITSObjectDefinition : public cIGZUnknown {
 public:
-    virtual void Def00();
-    virtual void Def01();
-    virtual void Def02();
     virtual int GetData(int index);
     virtual void Def04();
     virtual void Def05();
@@ -57,11 +51,8 @@ public:
     virtual short GetSubIndex(int x, int y);
 };
 
-class cITSObjectSelector {
+class cITSObjectSelector : public cIGZUnknown {
 public:
-    virtual void Sel00();
-    virtual void Sel01();
-    virtual void Sel02();
     virtual void Sel03();
     virtual cITSObjectDefinition* GetDefinition();
     virtual void Sel05();
@@ -380,14 +371,15 @@ public:
     virtual const unsigned int& GetVersion();
 };
 
-class cITSObject {
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Obj00();
-    virtual void Obj01();
-    virtual void Obj02();
     virtual void Obj03();
     virtual cITSObjectDefinition* GetDefinition();
     virtual void SetRecord(void* record);
+};
+
+class cITSObject : public cIGZSerializable {
+public:
     virtual void Obj06();
     virtual void Obj07();
     virtual void Obj08();
@@ -584,14 +576,16 @@ public:
     T* mPtr;
 };
 
-class cTerrainMessageTarget {
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {
 public:
-    virtual void Terrain00();
+    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cTerrainMessageRegistration {
 public:
-    void Remove(cTerrainMessageTarget* target, int flags);
+    void Remove(cIGZMessageTarget2* target, int flags);
     char mData[0xc];
 };
 
@@ -674,7 +668,7 @@ public:
     virtual cITSObjectSelector* GetGoHere47();
 };
 
-class cTSObjectFolder : public cITSBehaviorFinder, public cITSObjectFolder, public cTerrainMessageTarget {
+class cTSObjectFolder : public cITSBehaviorFinder, public cITSObjectFolder, public cIGZMessageTarget2 {
 public:
     cTSObjectFolder();
     virtual bool QueryInterface(uint32 id, void** out);

@@ -1,6 +1,6 @@
 #include "IGZUnknown.h"
 
-struct cGUID {
+struct cGZPersistResourceKey {
     unsigned int a, b, c, d;
 };
 
@@ -11,11 +11,8 @@ struct cTSResourceKey {  // guess
     uint32 extra;
 };
 
-class cIGZOStream {
+class cIGZOStream : public cIGZUnknown {
 public:
-    virtual void Stream00();
-    virtual void Stream01();
-    virtual void Stream02();
     virtual void Stream03();
     virtual void Stream04();
     virtual bool WriteUint8(unsigned char v);  // guess
@@ -128,18 +125,26 @@ public:
     virtual void SetDirtyFlag(bool dirty);
 };
 
-class cITSDataTables : public cIGZUnknown {
+class cIGZPersistResource : public cIGZUnknown {
 public:
-    virtual void Table03();
-    virtual void Table04();
-    virtual void Table05();
-    virtual void Table06();
-    virtual void Table07();
-    virtual void Table08();
-    virtual void Table09();
-    virtual void Table10();
-    virtual void Table11();
-    virtual void Table12();
+    virtual cGZPersistResourceKey GetKey() const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual uint32 GetType() const;
+    virtual uint32 GetGroup() const;
+    virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
+    virtual uint32 GetRefCount() const;
+};
+
+class cITSPersistResource : public cIGZPersistResource {
+public:
+    virtual void TableUnknown12();
+};
+
+class cITSDataTables : public cITSPersistResource {
+public:
     virtual void Table13();
     virtual void Table14();
     virtual void SetOwner(void* owner);  // guess
@@ -335,14 +340,17 @@ public:
     virtual cTSTokenIterator End();  // guess
 };
 
-class cITSNeighborManager {  // guess
+class cIGZIStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Manager00();
-    virtual void Manager01();
-    virtual void Manager02();
-    virtual void Manager03();
-    virtual void Manager04();
-    virtual void Manager05();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSNeighborManager : public cIGZSerializable {  // guess
+public:
     virtual void Manager06();
     virtual void Manager07();
     virtual void Manager08();
@@ -435,24 +443,13 @@ public:
     T* mPtr;
 };
 
-class cTSNeighborResource : public cIGZUnknown {  // guess
-public:
-    virtual cGUID GetGUID() const;  // guess
-};
-
 struct cTSPersonData {  // guess
     short v[0xe7];
     short& operator[](int i) { return v[i]; }
 };
 
-class cTSNeighbor : public cIGZUnknown, public cTSNeighborResource {
+class cITSNeighbor : public cIGZSerializable {
 public:
-    bool QueryInterface(uint32 id, void** out);
-    uint32 AddRef();
-    uint32 Release();
-    virtual bool Write(cIGZOStream& stream);
-    virtual void Unknown04();
-    virtual uint32 GetType();
     virtual bool Init(uint16 id, cITSObjectSelector* selector);
     virtual void Shutdown();
     virtual uint16 GetNeighborID();
@@ -500,8 +497,50 @@ public:
     virtual void WriteAttributes(int a, int b, int c);  // guess
     virtual uint32 GetNeighborVacationValue(int which);  // guess
     virtual void SetNeighborVacationValue(int which, uint32 value);  // guess
+};
+
+class cTSNeighbor : public cITSNeighbor, public cIGZPersistResource {
+public:
+    bool QueryInterface(uint32 id, void** out);
+    uint32 AddRef();
+    uint32 Release();
+    virtual bool Write(cIGZOStream& stream);
+    virtual uint32 GetGZCLSID();
+    virtual bool Init(uint16 id, cITSObjectSelector* selector);
+    virtual void Shutdown();
+    virtual uint16 GetNeighborID();
+    virtual cITSObjectSelector* GetSelector();
+    virtual cITSDataTables* GetDataTables(bool create);
+    virtual short GetPersonData(int index);
+    virtual void SetPersonData(int index, short value);
+    virtual short* GetPersonDataArray(bool readOnly);
+    virtual int GetSESpeciesFlag();
+    virtual int GetSEGenderFlag();
+    virtual int GetSEAgeFlag();
+    virtual bool IsHuman();
+    virtual bool IsAnimal();
+    virtual bool IsFemale();  // guess
+    virtual bool IsMale();  // guess
+    virtual bool IsBabyHuman();
+    virtual bool IsToddlerHuman();
+    virtual bool IsChildHuman();
+    virtual bool IsTeenHuman();
+    virtual bool IsYoungAdultHuman();
+    virtual bool IsAdultHuman();
+    virtual bool IsElderHuman();
+    virtual int GetSimAge();
+    virtual bool IsCharacter();  // guess
+    virtual bool IsUnlinked();
+    virtual bool IsDirty();
+    virtual void SetDirtyFlag(bool dirty);
+    virtual uint16 GetOutfitProperty(uint16 a, uint16 b);
+    virtual bool GetRatioA(short id, float* out);  // guess
+    virtual bool GetRatioB(short id, float* out);  // guess
+    virtual void WriteAttributes(int a, int b, int c);  // guess
+    virtual uint32 GetNeighborVacationValue(int which);  // guess
+    virtual void SetNeighborVacationValue(int which, uint32 value);  // guess
     virtual ~cTSNeighbor();
-    cGUID GetGUID() const;
+    cGZPersistResourceKey GetKey() const;
     cTSNeighbor();
 
     uint32 mRefCount;
@@ -515,7 +554,7 @@ public:
     int mUnknown24;
     int mVersion;
     cTSPersonData mData;
-    cGUID mGUID;
+    cGZPersistResourceKey mGUID;
     uint32 mVacationA;  // guess
     uint32 mVacationB;  // guess
 };
@@ -523,11 +562,11 @@ public:
 bool cTSNeighbor::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 1:
-        *out = static_cast<cIGZUnknown*>(static_cast<cTSNeighbor*>(this));
+        *out = static_cast<cITSNeighbor*>(this);
         AddRef();
         return true;
     case 0x456b8f1d:
-        *out = static_cast<cTSNeighborResource*>(this);
+        *out = static_cast<cIGZPersistResource*>(this);
         AddRef();
         return true;
     case 0x3b43bf8a:
@@ -565,7 +604,7 @@ bool cTSNeighbor::Write(cIGZOStream& stream) {
     return !stream.GetError();
 }
 
-uint32 cTSNeighbor::GetType() {
+uint32 cTSNeighbor::GetGZCLSID() {
     return 0xaace2efb;
 }
 
@@ -752,7 +791,7 @@ cTSNeighbor::~cTSNeighbor() {
     Shutdown();
 }
 
-cGUID cTSNeighbor::GetGUID() const {
+cGZPersistResourceKey cTSNeighbor::GetKey() const {
     return mGUID;
 }
 

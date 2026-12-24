@@ -96,7 +96,7 @@ public:
     virtual void Assign(const cRZString& other);  // guess
 };
 
-class cRZString : public cIGZString, public std::string {
+class cRZString : public std::string, public cIGZString {
 public:
     cRZString() : mUnknown1C(0) {}
     virtual ~cRZString() {}
@@ -323,37 +323,24 @@ public:
 };
 
 // Interface at offset 4.
-class cTSObjectPart4 : public cIGZUnknown {
-public:
-    bool QueryInterface(uint32 id, void** out);
-    uint32 AddRef();
-    uint32 Release();
-
-    char mPad08[0x38];
-    cITSObjectDefinition* mDef;  // guess
-    char mPad44[0x30];
-};
 
 // Part at offset 0x74.
-class cTSObjectPart74 {
+
+class cIEdithObject;
+class cIGZIStream;
+class cIGZOStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    void Method08();  // guess
-    bool Method09();  // guess
-    void Method10();  // guess
-    void Method11();  // guess
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
 };
 
-class cTSObject : public cIGZUnknown, public cTSObjectPart4, public cTSObjectPart74 {
+class cITSObject : public cIGZSerializable {
 public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual uint32 GetGZCLSID();  // guess
     virtual void Unknown06();
-    virtual cTSObjectPart74* AsPart74();  // guess
+    virtual cIEdithObject* AsEdithObject();  // guess
     virtual void Forward08();  // guess
     virtual bool Forward09();  // guess
     virtual void Forward10();  // guess
@@ -657,6 +644,182 @@ public:
     virtual void Unknown308();
     virtual void Unknown309();
     virtual void Unknown310();
+};
+
+class cITSTreeSim : public cIGZUnknown {
+public:
+    virtual void TreeUnknown03();
+    virtual void TreeUnknown04();
+    virtual void TreeUnknown05();
+    virtual void TreeUnknown06();
+    virtual void TreeUnknown07();
+    virtual void TreeUnknown08();
+    virtual void TreeUnknown09();
+    virtual void TreeUnknown10();
+    virtual void TreeUnknown11();
+    virtual void TreeUnknown12();
+    virtual void TreeUnknown13();
+    virtual void TreeUnknown14();
+    virtual void TreeUnknown15();
+    virtual void TreeUnknown16();
+    virtual void TreeUnknown17();
+    virtual void TreeUnknown18();
+    virtual void TreeUnknown19();
+    virtual void TreeUnknown20();
+    virtual void TreeUnknown21();
+    virtual void TreeUnknown22();
+    virtual void TreeUnknown23();
+    virtual void TreeUnknown24();
+    virtual void TreeUnknown25();
+    virtual void TreeUnknown26();
+    virtual void TreeUnknown27();
+    virtual void TreeUnknown28();
+    virtual void TreeUnknown29();
+    virtual void TreeUnknown30();
+    virtual void TreeUnknown31();
+    virtual void TreeUnknown32();
+    virtual void TreeUnknown33();
+    virtual void TreeUnknown34();
+    virtual void TreeUnknown35();
+    virtual void TreeUnknown36();
+    virtual void TreeUnknown37();
+};
+
+class cRZUnknown : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual ~cRZUnknown();
+
+    uint32 mRefCount;  // guess
+};
+
+class cTSTreeSim : public cITSTreeSim, public cRZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
+    char mPad10[0x30];
+    cITSObjectDefinition* mDef;  // guess
+    char mPad44[0x30];
+};
+
+class cIEdithObject : public cIGZUnknown {
+public:
+    virtual void Unknown06();
+    virtual void Forward08();  // guess
+    virtual bool Forward09();  // guess
+    virtual void EdithUnknown06();
+    virtual void Forward10();  // guess
+    virtual void Forward11();  // guess
+    virtual void EdithUnknown09();
+    virtual void EdithUnknown10();
+    virtual void EdithUnknown11();
+    virtual void EdithUnknown12();
+    virtual void EdithUnknown13();
+};
+
+class cEdithObject : public cTSTreeSim, public cIEdithObject {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Forward08();  // guess
+    virtual bool Forward09();  // guess
+    virtual void Forward10();  // guess
+    virtual void Forward11();  // guess
+};
+
+class cTSObject : public cITSObject, public cEdithObject {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual uint32 GetGZCLSID();  // guess
+    virtual cIEdithObject* AsEdithObject();  // guess
+    virtual void Forward08();  // guess
+    virtual bool Forward09();  // guess
+    virtual void Forward10();  // guess
+    virtual void Forward11();  // guess
+    virtual bool Forward12();  // guess
+    virtual short GetData(short index);  // guess
+    virtual void SetData(short index, short value);  // guess
+    virtual short GetAttr(short index);  // guess
+    virtual void SetAttr(short index, short value);  // guess
+    virtual short GetSemiAttr(short index);  // guess
+    virtual void SetSemiAttr(short index, short value);  // guess
+    virtual short GetTemp(short index);  // guess
+    virtual void SetTemp(short index, short value);  // guess
+    virtual short GetNumAttr();  // guess
+    virtual void SetNumAttr(short count);  // guess
+    virtual void SetNumSemiAttr(short count);  // guess
+    virtual bool GetMiscFlag(uint32 mask);  // guess
+    virtual void SetMiscFlag(uint32 mask, bool on);  // guess
+    virtual void SetMiscFlags(uint32 flags);  // guess
+    virtual uint32 GetMiscFlags();  // guess
+    virtual bool GetPersistantFlag(uint16 mask);  // guess
+    virtual void SetPersistantFlag(uint16 mask, bool on);  // guess
+    virtual void SetLevelBits(uint32 bits);  // guess
+    virtual uint32 GetLevelBits();  // guess
+    virtual FTilePt* GetTile();  // guess
+    virtual void CopyTile(FTilePt* out);  // guess
+    virtual FTilePt GetTileCopy();  // guess
+    virtual short GetLevel();  // guess
+    virtual void SetLevel(short level);  // guess
+    virtual void SetRoom(short room, int value, bool parts);  // guess
+    virtual void SetBeingHeld(bool held);  // guess
+    virtual cVector3 WorldPosition();  // guess
+    virtual cTSLocation WorldLocation();  // guess
+    virtual cTSLocation GetPosition();  // guess
+    virtual int GetDirectionValue();  // guess
+    virtual float GetFloat21C();  // guess
+    virtual float GetFloat224();  // guess
+    virtual float GetFloat220();  // guess
+    virtual short GetID();  // guess
+    virtual void SetID(short id);  // guess
+    virtual void SetDebugValue(bool on, int value);  // guess
+    virtual bool GetDebugValue(int* value);  // guess
+    virtual int GetStackSize();  // guess
+    virtual int GetScriptValue1();  // guess
+    virtual int GetScriptValue2();  // guess
+    virtual short UpdateRoom();  // guess
+    virtual short UpdateEnvScoreRoom();  // guess
+    virtual void OnEnvScoreRoomChanged();  // guess
+    virtual void SetObjectGroupID(int id);  // guess
+    virtual cITSResource* GetResource();  // guess
+    virtual void SetResource(cITSResource* resource);  // guess
+    virtual cITSObjectSelector* GetSelector();  // guess
+    virtual void SetSelector(cITSObjectSelector* selector);  // guess
+    virtual cITSObjectModule* GetModule();  // guess
+    virtual int NumObjectSlots();  // guess
+    virtual cITSObjectSlot* GetObjectSlot(int index);  // guess
+    virtual cTSObject* GetContainedObject(int index);  // guess
+    virtual float GetSlotHeight(int index);  // guess
+    virtual cTSObject* GetContainer();  // guess
+    virtual bool IsContained();  // guess
+    virtual short GetContainerID();  // guess
+    virtual short GetContainedSlotNum();  // guess
+    virtual cVector3 ObjectSlotOffset(uint32 index);  // guess
+    virtual cVector3 RoutingSlotOffset(uint32 index, float distance);  // guess
+    virtual cVector3 TargetSlotOffset(uint32 index);  // guess
+    virtual cVector3 TotalObjectSlotOffsetFromContainer(uint32 index);  // guess
+    virtual cVector3 TotalRoutingSlotOffsetFromContainer(uint32 index, float distance);  // guess
+    virtual cVector3 TotalTargetSlotOffsetFromContainer(uint32 index);  // guess
+    virtual int NumModelBones(cITSSlot* slot, bool throwErrors);  // guess
+    virtual bool ModelBoneName(cITSSlot* slot, uint32 index, cIGZString& name, bool throwErrors);  // guess
+    virtual cVector3 SlotOffsetFromContainer(cITSSlot* slot, uint32 index, float distance);  // guess
+    virtual int SlotDirectionFromContainer(cITSSlot* slot, uint32 index);  // guess
+    virtual cVector3 SlotDisplacement();  // guess
+    virtual cVector3 TransactionDisplayPosition();  // guess
+    virtual int GetTreeTab(int index);  // guess
+    virtual cITSObjectDefinition* GetDefinition();  // guess
+    virtual int NumRoutingSlots();  // guess
+    virtual cITSRoutingSlot* GetRoutingSlot(uint32 index);  // guess
+    virtual int NumTargetSlots();  // guess
+    virtual cITSTargetSlot* GetTargetSlot(uint32 index);  // guess
+    virtual cTSObject* AsObject();  // guess
     virtual void Unknown311();
     virtual void Unknown312();
     virtual void Unknown313();

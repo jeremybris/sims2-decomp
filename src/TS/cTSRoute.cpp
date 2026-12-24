@@ -204,11 +204,8 @@ public:
 
 bool GoalLess(const cTSRouteGoal& a, const cTSRouteGoal& b);
 
-class cTSRoute : public cIGZUnknown {
+class cITSRoute : public cIGZUnknown {
 public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
     virtual bool Init(void* a, void* b, void* c, void* d, bool e, bool f, bool g);  // guess
     virtual void Unknown04();
     virtual void SetStartedFrom(short a, short b, short c, short d);
@@ -329,6 +326,48 @@ public:
     virtual void Unknown120();
     virtual void Unknown121();
     virtual void Unknown122();
+    virtual void Destroy(bool b);  // guess
+};
+
+class cTSRoute : public cITSRoute {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Init(void* a, void* b, void* c, void* d, bool e, bool f, bool g);  // guess
+    virtual void SetStartedFrom(short a, short b, short c, short d);
+    virtual void GetStartedFrom(short& a, short& b, short& c, short& d);
+    virtual void SortGoals();
+    virtual bool FindPath(const cITSObject* object);
+    virtual bool FindPathWithObstacles(const cITSObject* object, cIPathObstacleInfo** info);  // guess
+    virtual void ClearPath();
+    virtual float TotalPathLength();
+    virtual float EstimatePathLengthRemaining();
+    virtual bool IsThereMorePathToTraverse(uint32 n);
+    virtual bool IsNextPathNodeAStairStart(int n);
+    virtual bool IsNextPathNodeAStairEnd();
+    virtual bool DoesPathStartFromContainment();
+    virtual bool IsNodeFlag1(int n);  // guess
+    virtual bool IsNodeFlag2(int n);  // guess
+    virtual bool GetNodeData(cPathNodeData& out);  // guess
+    virtual bool DoAlongRouteCheckTest(short a, float b, bool force);
+    virtual bool GetNextPathSection(uint32* start, uint32* end, bool commit);
+    virtual short Get126();  // guess
+    virtual short Get128();  // guess
+    virtual void SetWalkingStyle(short v);  // guess
+    virtual void SetE4(float v);  // guess
+    virtual void SetEC(float v);  // guess
+    virtual void SetF0(float v);  // guess
+    virtual void SetF4(float v);  // guess
+    virtual void SetF8(float v);  // guess
+    virtual void SetFC(float v);  // guess
+    virtual float Get100();  // guess
+    virtual void Set100(float v);  // guess
+    virtual float Get104();  // guess
+    virtual void Set104(float v);  // guess
+    virtual float Get108();  // guess
+    virtual void Set108(float v);  // guess
+    virtual float Get10C();  // guess
     virtual void Destroy(bool b);  // guess
 
     void Construct(void* a, void* b, void* c, void* d, bool e, bool f, bool g);

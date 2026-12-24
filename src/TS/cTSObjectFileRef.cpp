@@ -1,3 +1,5 @@
+#include "IGZUnknown.h"
+
 class cTSObjectFile;
 
 class ITSObjectFileManager {
@@ -14,11 +16,8 @@ public:
 
 extern ITSObjectFileManager* gObjectFileManager;  // guess
 
-class cTSObjectFileRef {
+class cITSObjectFileRef : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -47,6 +46,10 @@ public:
     virtual void Unknown28();
     virtual void Unknown29();
     virtual void Unknown30();
+};
+
+class cTSObjectFileRef : public cITSObjectFileRef {
+public:
     cTSObjectFileRef();
     virtual ~cTSObjectFileRef() {
         if (mFile && gObjectFileManager) gObjectFileManager->ReleaseFile(mFile);

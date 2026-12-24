@@ -12,11 +12,15 @@ class cIPathObstacleInfo;
 struct cPathNodeData;
 struct cGoalLocation;
 
-class cITSObject : public cIGZUnknown {
+class cIGZSerializable : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
+};
+
+class cITSObject : public cIGZSerializable {
+public:
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
@@ -549,17 +553,20 @@ public:
 typedef cServicePtr<cITSSimSystem, 0x9a353ce8, 0xfa353cdb> tSimSystemPtr;
 typedef cServicePtr<cITSWorldSystem, 0x4a037ee3, 0x49ff7d6f> tWorldSystemPtr;
 
-class cRZString {
+class cIGZString : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual const char* ToChar();
-    virtual ~cRZString() {}
+    virtual void StringUnknown03();
+    virtual void StringUnknown04();
+    virtual const char* ToChar() const;
+};
 
-    std::string mString;
+class cRZString : public std::string, public cIGZString {
+public:
+    virtual ~cRZString() {}
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
     int mUnknown1C;
 };
 
@@ -616,14 +623,15 @@ static inline void FlipDirection(float& direction) {  // guess
     }
 }
 
-class cTSRouteManager : public cIGZUnknown {
-public:
-    cTSRouteManager();
+class cIGZMessage2;
 
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual void Unknown03();
+class cIGZMessageTarget2 : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cIGZMessage2* message);
+};
+
+class cITSRouteManager : public cIGZMessageTarget2 {
+public:
     virtual void Shutdown();
     virtual void Unknown05();
     virtual void OnPreSimulate();
@@ -663,6 +671,43 @@ public:
     virtual void SetStackElementDataAtError(uint16 index, short a, short b, short c, short d);
     virtual void Unknown37();
     virtual void Unknown38();
+    virtual const char* GetExtraErrorText();
+};
+
+class cTSRouteManager : public cITSRouteManager {
+public:
+    cTSRouteManager();
+
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Shutdown();
+    virtual void OnPreSimulate();
+    virtual bool HasReachedRoutingTimeLimit();
+    virtual void BeginTimingRouting(short id);
+    virtual void EndTimingRouting(short id);
+    virtual void SetTuningConstant(int which, float value);
+    virtual float GetTuningConstant(int which);
+    virtual void AddObjectWithDirtyFootprint(short id);
+    virtual void RemoveObjectWithDirtyFootprint(short id);
+    virtual bool AddObjectRectangle(uint32 id, float x1, float y1, float x2, float y2, int room, float cost, ePassabilityState state, void* callback, void* data, bool flag);
+    virtual bool HasObjectRectangle(uint32 id);
+    virtual bool RemoveObjectRectangle(uint32 id);
+    virtual int AddDoorPortal(uint32 id, float x1, float y1, const cPathNodeData& from, float x2, float y2, const cPathNodeData& to, float cost, void* callback, void* external, void* doorCallback, int room);
+    virtual bool AddDoorRect(uint32 id, float x1, float y1, float x2, float y2, int room, float cost, ePassabilityState state);
+    virtual bool AddDoorBlockerRect(uint32 id, float x1, float y1, float x2, float y2, int room, float cost, ePassabilityState state);
+    virtual bool RemoveDoor(uint32 id);
+    virtual bool AddBlockerRectangle(uint32 id, float x1, float y1, float x2, float y2, int room, float cost, ePassabilityState state);
+    virtual bool HasBlockerRectangle(uint32 id);
+    virtual bool RemoveBlockerRectangles(uint32 id);
+    virtual bool AddPortal(short id, short fromObject, float x1, float y1, int room1, float dir1, int fromSlot,
+                           const cPathNodeData& from, short toObject, float x2, float y2, int room2, float dir2,
+                           int toSlot, const cPathNodeData& to, float cost, bool flagA, bool flagB, void* callback);
+    virtual bool RemovePortal(uint32 id);
+    virtual bool PlanPath(cExternalContext* context, const std::vector<cStartLocation>& starts, const cLocation& a,
+                          const std::vector<cGoalLocation>& goals, cIPath** path, int* goal, const int* rooms, uint32 flags,
+                          cIPathObstacleInfo** info);
+    virtual void SetStackElementDataAtError(uint16 index, short a, short b, short c, short d);
     virtual const char* GetExtraErrorText();
     virtual ~cTSRouteManager();
     virtual void UpdateFloors();  // guess

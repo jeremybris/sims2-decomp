@@ -1,16 +1,22 @@
+#include "IGZUnknown.h"
+
 struct cVector3 {
     float x, y, z;
     cVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 };
 
-class cTSObject {
+class cIGZIStream;
+class cIGZOStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSObject : public cIGZSerializable {
+public:
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
@@ -90,6 +96,91 @@ public:
     virtual void Unknown82();
     virtual void Unknown83();
     virtual void Unknown84();
+    virtual cVector3 GetZeroOffset();  // guess
+};
+
+class cITSTreeSim : public cIGZUnknown {
+public:
+    virtual void TreeUnknown03();
+    virtual void TreeUnknown04();
+    virtual void TreeUnknown05();
+    virtual void TreeUnknown06();
+    virtual void TreeUnknown07();
+    virtual void TreeUnknown08();
+    virtual void TreeUnknown09();
+    virtual void TreeUnknown10();
+    virtual void TreeUnknown11();
+    virtual void TreeUnknown12();
+    virtual void TreeUnknown13();
+    virtual void TreeUnknown14();
+    virtual void TreeUnknown15();
+    virtual void TreeUnknown16();
+    virtual void TreeUnknown17();
+    virtual void TreeUnknown18();
+    virtual void TreeUnknown19();
+    virtual void TreeUnknown20();
+    virtual void TreeUnknown21();
+    virtual void TreeUnknown22();
+    virtual void TreeUnknown23();
+    virtual void TreeUnknown24();
+    virtual void TreeUnknown25();
+    virtual void TreeUnknown26();
+    virtual void TreeUnknown27();
+    virtual void TreeUnknown28();
+    virtual void TreeUnknown29();
+    virtual void TreeUnknown30();
+    virtual void TreeUnknown31();
+    virtual void TreeUnknown32();
+    virtual void TreeUnknown33();
+    virtual void TreeUnknown34();
+    virtual void TreeUnknown35();
+    virtual void TreeUnknown36();
+    virtual void TreeUnknown37();
+};
+
+class cRZUnknown : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual ~cRZUnknown();
+
+    uint32 mRefCount;  // guess
+};
+
+class cTSTreeSim : public cITSTreeSim, public cRZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
+    char mPad10[0x64];
+};
+
+class cIEdithObject : public cIGZUnknown {
+public:
+    virtual void EdithUnknown03();
+    virtual void EdithUnknown04();
+    virtual void EdithUnknown05();
+    virtual void EdithUnknown06();
+    virtual void EdithUnknown07();
+    virtual void EdithUnknown08();
+    virtual void EdithUnknown09();
+    virtual void EdithUnknown10();
+    virtual void EdithUnknown11();
+    virtual void EdithUnknown12();
+    virtual void EdithUnknown13();
+};
+
+class cEdithObject : public cTSTreeSim, public cIEdithObject {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+};
+
+class cTSObject : public cITSObject, public cEdithObject {
+public:
     virtual cVector3 GetZeroOffset();  // guess
 };
 

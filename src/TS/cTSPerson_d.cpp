@@ -29,7 +29,7 @@ public:
     virtual void Assign(const cRZString& other);  // guess
 };
 
-class cRZString : public cIGZString, public std::string {
+class cRZString : public std::string, public cIGZString {
 public:
     cRZString() : mUnknown1C(0) {}
     virtual ~cRZString() {}
@@ -102,7 +102,7 @@ public:
     const char* mText;
 };
 
-class cITSOutStream : public cIGZUnknown {
+class cIGZOStream : public cIGZUnknown {
 public:
     virtual void Stream003();
     virtual void Stream004();
@@ -272,11 +272,17 @@ public:
     virtual cTSJobProvider* GetProvider();  // guess
 };
 
-class cTSInteraction : public cIGZUnknown {
+class cIGZIStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Write(cITSOutStream* stream);  // guess
-    virtual void Interaction004();
-    virtual void Interaction005();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSInteraction : public cIGZSerializable {
+public:
     virtual void Interaction006();
     virtual void Interaction007();
     virtual void Interaction008();
@@ -296,6 +302,13 @@ public:
     virtual int GetPriority();  // guess
 };
 
+class cTSInteraction : public cITSInteraction {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+};
+
 struct cTSFixedPosition {  // guess
     int x, y;
 };
@@ -305,66 +318,63 @@ inline float FixedToFloat(int value) { return value * (1.0f / 65536.0f); }
 float DirectionToRadians(uint16 direction);  // guess
 
 // Primary base of cTSPerson.
-class cTSPersonPrimary : public cIGZUnknown {
+class cITSObject : public cIGZSerializable {
 public:
-    virtual bool Write(cITSOutStream* stream);  // guess
-    virtual void Primary004();
-    virtual void Primary005();
-    virtual void Primary006();
-    virtual void Primary007();
-    virtual void Primary008();
-    virtual void Primary009();
-    virtual void Primary010();
-    virtual void Primary011();
-    virtual void Primary012();
-    virtual void Primary013();
-    virtual void Primary014();
-    virtual void Primary015();
-    virtual void Primary016();
-    virtual void Primary017();
-    virtual void Primary018();
-    virtual void Primary019();
-    virtual void Primary020();
-    virtual void Primary021();
-    virtual void Primary022();
-    virtual void Primary023();
-    virtual void Primary024();
+    virtual void Object006();
+    virtual void Object007();
+    virtual void Object008();
+    virtual void Object009();
+    virtual void Object010();
+    virtual void Object011();
+    virtual void Object012();
+    virtual void Object013();
+    virtual void Object014();
+    virtual void Object015();
+    virtual void Object016();
+    virtual void Object017();
+    virtual void Object018();
+    virtual void Object019();
+    virtual void Object020();
+    virtual void Object021();
+    virtual void Object022();
+    virtual void Object023();
+    virtual void Object024();
     virtual bool HasFlag(int flag);  // guess
-    virtual void Primary026();
-    virtual void Primary027();
-    virtual void Primary028();
-    virtual void Primary029();
-    virtual void Primary030();
-    virtual void Primary031();
-    virtual void Primary032();
+    virtual void Object026();
+    virtual void Object027();
+    virtual void Object028();
+    virtual void Object029();
+    virtual void Object030();
+    virtual void Object031();
+    virtual void Object032();
     virtual const cTSFixedPosition& GetFixedPosition();  // guess
-    virtual void Primary034();
-    virtual void Primary035();
-    virtual void Primary036();
-    virtual void Primary037();
-    virtual void Primary038();
-    virtual void Primary039();
-    virtual void Primary040();
-    virtual void Primary041();
-    virtual void Primary042();
-    virtual void Primary043();
-    virtual void Primary044();
-    virtual void Primary045();
-    virtual void Primary046();
-    virtual void Primary047();
-    virtual void Primary048();
-    virtual void Primary049();
-    virtual void Primary050();
-    virtual void Primary051();
-    virtual void Primary052();
-    virtual void Primary053();
-    virtual void Primary054();
-    virtual void Primary055();
-    virtual void Primary056();
-    virtual void Primary057();
-    virtual void Primary058();
-    virtual void Primary059();
-    virtual void Primary060();
+    virtual void Object034();
+    virtual void Object035();
+    virtual void Object036();
+    virtual void Object037();
+    virtual void Object038();
+    virtual void Object039();
+    virtual void Object040();
+    virtual void Object041();
+    virtual void Object042();
+    virtual void Object043();
+    virtual void Object044();
+    virtual void Object045();
+    virtual void Object046();
+    virtual void Object047();
+    virtual void Object048();
+    virtual void Object049();
+    virtual void Object050();
+    virtual void Object051();
+    virtual void Object052();
+    virtual void Object053();
+    virtual void Object054();
+    virtual void Object055();
+    virtual void Object056();
+    virtual void Object057();
+    virtual void Object058();
+    virtual void Object059();
+    virtual void Object060();
     virtual cTSPersonObject* GetObject();  // guess
 };
 
@@ -396,7 +406,7 @@ public:
     virtual void Catalog026();
     virtual void Catalog027();
     virtual void Catalog028();
-    virtual cTSPersonPrimary* GetInstance(int id);  // guess
+    virtual cITSObject* GetInstance(int id);  // guess
     virtual void Catalog030();
     virtual void Catalog031();
     virtual void Catalog032();
@@ -653,21 +663,105 @@ public:
     virtual int GetCount();  // guess
 };
 
-class cTSPersonTreeSim : public cIGZUnknown {  // guess
+class cITSTreeSim : public cIGZUnknown {
 public:
     virtual cTSStack* GetStack();  // guess
+    virtual void TreeUnknown04();
+    virtual void TreeUnknown05();
+    virtual void TreeUnknown06();
+    virtual void TreeUnknown07();
+    virtual void TreeUnknown08();
+    virtual void TreeUnknown09();
+    virtual void TreeUnknown10();
+    virtual void TreeUnknown11();
+    virtual void TreeUnknown12();
+    virtual void TreeUnknown13();
+    virtual void TreeUnknown14();
+    virtual void TreeUnknown15();
+    virtual void TreeUnknown16();
+    virtual void TreeUnknown17();
+    virtual void TreeUnknown18();
+    virtual void TreeUnknown19();
+    virtual void TreeUnknown20();
+    virtual void TreeUnknown21();
+    virtual void TreeUnknown22();
+    virtual void TreeUnknown23();
+    virtual void TreeUnknown24();
+    virtual void TreeUnknown25();
+    virtual void TreeUnknown26();
+    virtual void TreeUnknown27();
+    virtual void TreeUnknown28();
+    virtual void TreeUnknown29();
+    virtual void TreeUnknown30();
+    virtual void TreeUnknown31();
+    virtual void TreeUnknown32();
+    virtual void TreeUnknown33();
+    virtual void TreeUnknown34();
+    virtual void TreeUnknown35();
+    virtual void TreeUnknown36();
+    virtual void TreeUnknown37();
+};
 
-    char mUnknown008[0x38];
+class cRZUnknown : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual ~cRZUnknown();
+
+    uint32 mRefCount;  // guess
+};
+
+class cTSTreeSim : public cITSTreeSim, public cRZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
+    char mUnknown010[0x30];
     cTSPersonContext* mContext;  // guess
-    char mUnknown044[0x2ac];
+    char mUnknown044[0x30];
+};
+
+class cIEdithObject : public cIGZUnknown {
+public:
+    virtual void Unknown06();
+    virtual void Forward08();  // guess
+    virtual bool Forward09();  // guess
+    virtual void EdithUnknown06();
+    virtual void Forward10();  // guess
+    virtual void Forward11();  // guess
+    virtual void EdithUnknown09();
+    virtual void EdithUnknown10();
+    virtual void EdithUnknown11();
+    virtual void EdithUnknown12();
+    virtual void EdithUnknown13();
+};
+
+class cEdithObject : public cTSTreeSim, public cIEdithObject {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Forward08();  // guess
+    virtual bool Forward09();  // guess
+    virtual void Forward10();  // guess
+    virtual void Forward11();  // guess
+};
+
+class cTSObject : public cITSObject, public cEdithObject {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Write(cIGZOStream& stream);
+
+    char mUnknown078[0x278];
 };
 
 // Interface of cTSPerson at offset 752.
-class cITSPersonD : public cIGZUnknown {
+class cITSPerson : public cIGZSerializable {
 public:
-    virtual void Person003();
-    virtual void Person004();
-    virtual void Person005();
     virtual void Person006();
     virtual cTSHeadingSource* Slot007();  // guess
     virtual void Person008();
@@ -802,23 +896,23 @@ public:
 };
 
 struct cTSObjectReference {  // guess
-    virtual void Write(cITSOutStream* stream);
+    virtual void Write(cIGZOStream& stream);
 
     int mObject;
     short mFrame;
 };
 
 struct cTSPersonRecord {  // guess
-    virtual void Write(cITSOutStream* stream);
+    virtual void Write(cIGZOStream& stream);
 
     int mUnknown04[3];
 };
 
 typedef std::deque<cTSInteraction*> tInteractionQueue;
 
-class cTSPerson : public cTSPersonPrimary, public cTSPersonTreeSim, public cITSPersonD {
+class cTSPerson : public cTSObject, public cITSPerson {
 public:
-    virtual bool Write(cITSOutStream* stream);
+    virtual bool Write(cIGZOStream& stream);
     virtual bool GetNextClosePerson(short* id, float* distance, float* angle);
     virtual short Method64();
     virtual const char* Method69();
@@ -875,7 +969,6 @@ public:
 
     short Method101a(int id);                         // guess
     short GetCollegeConstant(uint32 id, long index);      // guess
-    void WriteBase(cITSOutStream* stream);            // guess
 
     char mUnknown2f4[0x2a0];
     tInteractionQueue mActions;          // 594, guess
@@ -910,57 +1003,57 @@ public:
     int mUnknown908;
 };
 
-bool cTSPerson::Write(cITSOutStream* stream) {
-    WriteBase(stream);
-    stream->WriteInt(0xdeadbeef);
-    stream->WriteInt(2);
+bool cTSPerson::Write(cIGZOStream& stream) {
+    cTSObject::Write(stream);
+    stream.WriteInt(0xdeadbeef);
+    stream.WriteInt(2);
     for (int i = 0; i < 16; i++) {
         float motive = GetMotiveRef(i);
-        stream->WriteFloat(motive);
+        stream.WriteFloat(motive);
     }
     for (int i = 0; i < 16; i++) {
         float motive = GetOldMotiveRef(i);
-        stream->WriteFloat(motive);
+        stream.WriteFloat(motive);
     }
     for (int i = 0; i < 0xe7; i++) {
         short data = GetPersonData(i, true);
-        stream->WriteShort(data);
+        stream.WriteShort(data);
     }
-    stream->WriteInt(0);
+    stream.WriteInt(0);
     mUnknown5bc->Write(stream);
     mUnknown5c0->Write(stream);
     int count = mActions.size();
-    stream->WriteInt(count);
+    stream.WriteInt(count);
     for (int i = 0; i < count; i++) mActions[i]->Write(stream);
     count = mReferences.size();
-    stream->WriteInt(count);
+    stream.WriteInt(count);
     for (int i = 0; i < count; i++) mReferences[i].Write(stream);
     count = mRecords.size();
-    stream->WriteInt(count);
+    stream.WriteInt(count);
     for (int i = 0; i < count; i++) mRecords[i].Write(stream);
-    stream->WriteWord(mUnknown618);
-    stream->WriteWord(mUnknown61a);
+    stream.WriteWord(mUnknown618);
+    stream.WriteWord(mUnknown61a);
     if (mUnknown5c4) {
-        stream->WriteInt(1);
+        stream.WriteInt(1);
         mUnknown5c4->Write(stream);
     } else {
-        stream->WriteInt(0);
+        stream.WriteInt(0);
     }
     count = mSubActions.size();
-    stream->WriteInt(count);
+    stream.WriteInt(count);
     for (int i = 0; i < count; i++) mSubActions[i]->Write(stream);
-    stream->WriteString(mUnknown8b8);
-    stream->WriteInt(mUnknown8d8);
-    stream->WriteInt(mUnknown8dc);
-    stream->WriteInt(mUnknown8e0);
-    for (int i = 0; i < 8; i++) stream->WriteShort(mUnknown8e4[i]);
-    stream->WriteInt(mUnknown8fc);
+    stream.WriteString(mUnknown8b8);
+    stream.WriteInt(mUnknown8d8);
+    stream.WriteInt(mUnknown8dc);
+    stream.WriteInt(mUnknown8e0);
+    for (int i = 0; i < 8; i++) stream.WriteShort(mUnknown8e4[i]);
+    stream.WriteInt(mUnknown8fc);
     count = mUnknown5c8.size();
-    stream->WriteInt(count);
+    stream.WriteInt(count);
     for (int i = 0; i < count; i++) mUnknown5c8[i]->Write(stream);
-    stream->WriteLong(mUnknown904);
-    stream->WriteLong(mUnknown908);
-    return !stream->HasError();
+    stream.WriteLong(mUnknown904);
+    stream.WriteLong(mUnknown908);
+    return !stream.HasError();
 }
 
 bool cTSPerson::GetNextClosePerson(short* id, float* distance, float* angle) {
@@ -975,7 +1068,7 @@ bool cTSPerson::GetNextClosePerson(short* id, float* distance, float* angle) {
             if (it == end) return false;
             do {
                 *id = *it;
-                cTSPersonPrimary* other = catalog->GetInstance(*id);
+                cITSObject* other = catalog->GetInstance(*id);
                 if (!other) return false;
                 if (!other->HasFlag(0x10000)) {
             if (distance) {

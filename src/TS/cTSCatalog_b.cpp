@@ -64,12 +64,32 @@ public:
     bool operator!=(const cRZAllocator&) const { return false; }
 };
 
-class cRZString {
+class cIGZString : public cIGZUnknown {
+public:
+    virtual void StringUnknown03();
+    virtual void StringUnknown04();
+    virtual void StringUnknown05();
+    virtual void StringUnknown06();
+    virtual void StringUnknown07();
+    virtual void StringUnknown08();
+    virtual void StringUnknown09();
+    virtual void StringUnknown10();
+    virtual void StringUnknown11();
+    virtual void StringUnknown12();
+    virtual void StringUnknown13();
+    virtual void StringUnknown14();
+    virtual void StringUnknown15();
+    virtual void StringUnknown16();
+};
+
+class cRZString : public std::string, public cIGZString {
 public:
     cRZString();
     virtual ~cRZString() {}
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
 
-    std::string mString;
     int mUnknown1C;
 };
 
@@ -241,11 +261,8 @@ public:
 
 ITSStateRegistry* GetStateRegistry();
 
-class cITSObjectSelector {
+class cITSObjectSelector : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -362,148 +379,192 @@ public:
 };
 
 // Product known by a text name.
-class cITSNamedProduct {  // guess
+class cITSProductStringID : public virtual cITSProduct {
 public:
-    virtual void Unknown00();
+    virtual void StringIDUnknown00();
     virtual void SetName(const char* name);  // guess
     virtual const char* GetName();           // guess
-    virtual void Unknown03();
+    virtual void StringIDUnknown03();
     virtual bool HasName();  // guess
 };
 
 // Product known by a number.
-class cITSNumberedProduct {  // guess
+class cITSProduct32BitGUID : public virtual cITSProduct {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
+    virtual void GuidUnknown00();
+    virtual void GuidUnknown01();
     virtual uint32 GetID();  // guess
+    virtual void GuidUnknown03();
+    virtual void GuidUnknown04();
 };
 
-class cITSStyledProduct {  // guess
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
-    virtual uint32 GetStyle();  // guess
-};
-
-class cITSProductObject : public virtual cIGZUnknown, public virtual cITSProduct {
+class cITSProductObject : public virtual cITSProduct {
 public:
     virtual void SetSelector(cITSObjectSelector* selector);  // guess
     virtual cITSObjectSelector* GetSelector();               // guess
 };
 
-class cTSProductObject : public virtual cITSProductObject {
+class cTSProduct : public virtual cITSProduct {
 public:
-    cTSProductObject();
+    cTSProduct();
     virtual void Reserved00();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
 
-    char mUnknown08[0x100];
+    char mUnknown08[0xf8];
 };
 
-class cITSProductWall : public cIGZUnknown {
+class cTSProductObject : public cTSProduct, public virtual cITSProductObject {
 public:
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
+    cTSProductObject();
+    virtual void SetSelector(cITSObjectSelector* selector);  // guess
+    virtual cITSObjectSelector* GetSelector();               // guess
+
+    int mUnknown100;
+};
+
+class cITSProductPartition : public virtual cITSProduct32BitGUID {
+public:
+    virtual void PartitionUnknown00();
+    virtual void PartitionUnknown01();
+    virtual void PartitionUnknown02();
+    virtual void PartitionUnknown03();
+    virtual void PartitionUnknown04();
+    virtual void PartitionUnknown05();
+    virtual void PartitionUnknown06();
+    virtual void PartitionUnknown07();
+    virtual void PartitionUnknown08();
+    virtual void PartitionUnknown09();
+    virtual void PartitionUnknown10();
+    virtual void PartitionUnknown11();
+    virtual void PartitionUnknown12();
+    virtual void PartitionUnknown13();
+    virtual void PartitionUnknown14();
+    virtual void PartitionUnknown15();
+    virtual void PartitionUnknown16();
+    virtual void PartitionUnknown17();
+    virtual void PartitionUnknown18();
+    virtual void PartitionUnknown19();
+    virtual void PartitionUnknown20();
+    virtual void PartitionUnknown21();
+    virtual void PartitionUnknown22();
     virtual uint32 GetStyle();  // guess
+    virtual void PartitionUnknown24();
+    virtual void PartitionUnknown25();
+    virtual void PartitionUnknown26();
+    virtual void PartitionUnknown27();
+    virtual void PartitionUnknown28();
+    virtual void PartitionUnknown29();
+    virtual void PartitionUnknown30();
+    virtual void PartitionUnknown31();
+    virtual void PartitionUnknown32();
+    virtual void PartitionUnknown33();
+    virtual void PartitionUnknown34();
+    virtual void PartitionUnknown35();
+    virtual void PartitionUnknown36();
+    virtual void PartitionUnknown37();
+    virtual void PartitionUnknown38();
+    virtual void PartitionUnknown39();
+    virtual void PartitionUnknown40();
+    virtual void PartitionUnknown41();
+    virtual void PartitionUnknown42();
+    virtual void PartitionUnknown43();
 };
 
-class cITSProductAwning : public cIGZUnknown {  // guess
+class cITSProductWall : public virtual cITSProductPartition {
 public:
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
+    virtual void WallUnknown00();
+    virtual void WallUnknown01();
+    virtual void WallUnknown02();
+    virtual void WallUnknown03();
+};
+
+class cITSProductAwning : public virtual cITSProduct32BitGUID {
+public:
+    virtual void AwningUnknown00();
+    virtual void AwningUnknown01();
+    virtual void AwningUnknown02();
+    virtual void AwningUnknown03();
+    virtual void AwningUnknown04();
+    virtual void AwningUnknown05();
+    virtual void AwningUnknown06();
+    virtual void AwningUnknown07();
+    virtual void AwningUnknown08();
+    virtual void AwningUnknown09();
+    virtual void AwningUnknown10();
+    virtual void AwningUnknown11();
+    virtual void AwningUnknown12();
     virtual uint32 GetStyle();  // guess
+    virtual void AwningUnknown14();
+    virtual void AwningUnknown15();
+    virtual void AwningUnknown16();
+    virtual void AwningUnknown17();
+    virtual void AwningUnknown18();
+    virtual void AwningUnknown19();
+    virtual void AwningUnknown20();
+    virtual void AwningUnknown21();
+    virtual void AwningUnknown22();
+    virtual void AwningUnknown23();
+    virtual void AwningUnknown24();
+    virtual void AwningUnknown25();
+    virtual void AwningUnknown26();
 };
 
-class cITSProductFence : public virtual cIGZUnknown,
-                         public virtual cITSProduct,
-                         public virtual cITSNumberedProduct,
-                         public virtual cITSStyledProduct {
+class cITSProductFence : public virtual cITSProductPartition {
 public:
-    virtual void Reserved00();
+    virtual void FenceUnknown00();
+    virtual void FenceUnknown01();
+    virtual void FenceUnknown02();
+    virtual void FenceUnknown03();
+    virtual void FenceUnknown04();
+    virtual void FenceUnknown05();
+    virtual void FenceUnknown06();
+    virtual void FenceUnknown07();
+    virtual void FenceUnknown08();
+    virtual void FenceUnknown09();
+    virtual void FenceUnknown10();
+    virtual void FenceUnknown11();
 };
 
-// Wall-like product: partitions and fence arches.
-class cITSProductPartition : public virtual cIGZUnknown,
-                         public virtual cITSProduct,
-                         public virtual cITSNumberedProduct,
-                         public virtual cITSStyledProduct {  // guess
+class cITSProductFenceArch : public virtual cITSProductPartition {
 public:
-    virtual void ReservedPartition00();
+    virtual void ArchUnknown00();
+    virtual void ArchUnknown01();
+    virtual void ArchUnknown02();
+    virtual void ArchUnknown03();
+    virtual void ArchUnknown04();
+    virtual void ArchUnknown05();
+    virtual void ArchUnknown06();
+    virtual void ArchUnknown07();
 };
 
-class cITSProductPattern : public virtual cIGZUnknown,
-                           public virtual cITSProduct,
-                           public virtual cITSNamedProduct {
+class cITSProductPattern : public virtual cITSProductStringID {
 public:
-    virtual void Reserved00();
-    virtual void Reserved01();
-    virtual void Reserved02();
-    virtual void Reserved03();
-    virtual void Reserved04();
-    virtual void Reserved05();
+    virtual void PatternUnknown00();
+    virtual void PatternUnknown01();
+    virtual void PatternUnknown02();
+    virtual void PatternUnknown03();
+    virtual void PatternUnknown04();
+    virtual void PatternUnknown05();
     virtual tProductPatternType GetType();  // guess
-    virtual void Reserved07();
-    virtual void Reserved08();
-    virtual void Reserved09();
-    virtual void Reserved10();
+    virtual void PatternUnknown07();
+    virtual void PatternUnknown08();
+    virtual void PatternUnknown09();
+    virtual void PatternUnknown10();
     virtual const char* GetSortName();  // guess
 };
 
-class cITSProductTerrainPaint : public virtual cIGZUnknown,
-                                public virtual cITSProduct,
-                                public virtual cITSNamedProduct {
+class cITSProductTerrainPaint : public virtual cITSProductStringID {
 public:
-    virtual void Reserved00();
+    virtual void PaintUnknown00();
+    virtual void PaintUnknown01();
+    virtual void PaintUnknown02();
+    virtual void PaintUnknown03();
+    virtual void PaintUnknown04();
+    virtual void PaintUnknown05();
+    virtual void PaintUnknown06();
+    virtual void PaintUnknown07();
 };
 
 class cGZMessage : public cIGZUnknown {  // guess
@@ -556,11 +617,8 @@ public:
 
 cIGZMessageServer* GetMessageServer();  // guess
 
-class cTSCatalog : public cIGZUnknown {
+class cITSCatalog : public cIGZUnknown {
 public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
     virtual void Init();
     virtual void Shutdown();
     virtual void Unknown05();
@@ -576,12 +634,12 @@ public:
     virtual bool DeleteObjectProduct(cITSProductObject* product);
     virtual void Unknown16();
     virtual void Unknown17();
-    virtual cITSProductWall* WallProduct(uint32 id);
-    virtual cITSProductWall* WallProductOfStyle(uint32 style);
+    virtual cITSProductPartition* PartitionProduct(uint32 id);
+    virtual cITSProductPartition* PartitionProductOfStyle(uint32 style);
     virtual void Unknown20();
     virtual void Unknown21();
-    virtual cITSProductPartition* PartitionProduct(uint32 id);  // guess
-    virtual cITSProductPartition* PartitionProductOfStyle(uint32 style);  // guess
+    virtual cITSProductWall* WallProduct(uint32 id);  // guess
+    virtual cITSProductWall* WallProductOfStyle(uint32 style);  // guess
     virtual int NumFenceProducts();
     virtual cITSProductFence* FenceProductAtIndex(long index);
     virtual cITSProductFence* FenceProductOfStyle(uint32 style, bool useDefault);
@@ -591,9 +649,9 @@ public:
     virtual cITSProductFence* HalfWallProductAtIndex(long index);  // guess
     virtual cITSProductFence* HalfWallProductOfStyle(uint32 style);  // guess
     virtual int NumFenceArchProducts();
-    virtual cITSProductPartition* FenceArchProductAtIndex(long index);
-    virtual cITSProductPartition* FenceArchProductOfStyle(uint32 style, bool useDefault);
-    virtual cITSProductPartition* DefaultFenceArchProduct();
+    virtual cITSProductFenceArch* FenceArchProductAtIndex(long index);
+    virtual cITSProductFenceArch* FenceArchProductOfStyle(uint32 style, bool useDefault);
+    virtual cITSProductFenceArch* DefaultFenceArchProduct();
     virtual void Unknown36();
     virtual cITSProductAwning* AwningProductAtIndex(long index);  // guess
     virtual cITSProductAwning* AwningProduct(uint32 id);  // guess
@@ -639,19 +697,67 @@ public:
     virtual void Unknown78();
     virtual void Unknown79();
     virtual void Unknown80();
+};
+
+class cTSCatalog : public cITSCatalog {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Init();
+    virtual void Shutdown();
+    virtual void Clear();
+    virtual void AddProductsInSegment(cIGZPersistDBSegment* segment);
+    virtual bool IsCustomProduct(const cITSProduct* product);
+    virtual bool GetSegmentIfCustomProduct(const cITSProduct* product, cIGZPersistDBSegment** out);
+    virtual void AddPatternProduct(tProductPatternType type, cITSProductPattern* pattern);
+    virtual bool AddObjectProduct(cITSObjectSelector* selector);
+    virtual cITSProductObject* ObjectProduct(cITSObjectSelector* selector);
+    virtual bool DeleteObjectProduct(cITSProductObject* product);
+    virtual cITSProductPartition* PartitionProduct(uint32 id);
+    virtual cITSProductPartition* PartitionProductOfStyle(uint32 style);
+    virtual cITSProductWall* WallProduct(uint32 id);  // guess
+    virtual cITSProductWall* WallProductOfStyle(uint32 style);  // guess
+    virtual int NumFenceProducts();
+    virtual cITSProductFence* FenceProductAtIndex(long index);
+    virtual cITSProductFence* FenceProductOfStyle(uint32 style, bool useDefault);
+    virtual cITSProductFence* DefaultFenceProduct();
+    virtual bool DeleteFenceProduct(cITSProductFence* product);
+    virtual int NumHalfWallProducts();  // guess
+    virtual cITSProductFence* HalfWallProductAtIndex(long index);  // guess
+    virtual cITSProductFence* HalfWallProductOfStyle(uint32 style);  // guess
+    virtual int NumFenceArchProducts();
+    virtual cITSProductFenceArch* FenceArchProductAtIndex(long index);
+    virtual cITSProductFenceArch* FenceArchProductOfStyle(uint32 style, bool useDefault);
+    virtual cITSProductFenceArch* DefaultFenceArchProduct();
+    virtual cITSProductAwning* AwningProductAtIndex(long index);  // guess
+    virtual cITSProductAwning* AwningProduct(uint32 id);  // guess
+    virtual cITSProductAwning* AwningProductOfStyle(uint32 style);  // guess
+    virtual int NumPatternProducts(tProductPatternType type);
+    virtual cITSProductPattern* PatternProduct(tProductPatternType type, const char* name, bool useDefault);
+    virtual cITSProductPattern* DefaultPatternProduct(tProductPatternType type);
+    virtual bool DeletePatternProduct(cITSProductPattern* pattern);
+    virtual cITSProductPattern* TerrainSculptBrushProductAtIndex(long index);  // guess
+    virtual cITSProductPattern* TerrainSculptBrushProduct(const char* name);  // guess
+    virtual int NumTerrainPaintProducts();
+    virtual cITSProductTerrainPaint* TerrainPaintProductAtIndex(long index);
+    virtual cITSProductTerrainPaint* TerrainPaintProduct(const char* name);
+    virtual bool DeleteTerrainPaintProduct(cITSProductTerrainPaint* product);
     virtual ~cTSCatalog();
 
     typedef std::vector<tProductPtr<cITSProductObject> > tObjects;
-    typedef std::vector<tProductPtr<cITSProductWall> > tWalls;
-    typedef std::vector<tProductPtr<cITSProductFence> > tFences;
     typedef std::vector<tProductPtr<cITSProductPartition> > tPartitions;
+    typedef std::vector<tProductPtr<cITSProductFence> > tFences;
+    typedef std::vector<tProductPtr<cITSProductWall> > tWalls;
+    typedef std::vector<tProductPtr<cITSProductFenceArch> > tFenceArches;
     typedef std::vector<tProductPtr<cITSProductAwning> > tAwnings;
     typedef std::vector<tProductPtr<cITSProductPattern> > tPatterns;
     typedef std::vector<tProductPtr<cITSProductTerrainPaint> > tTerrainPaints;
     typedef std::map<cITSObjectSelector*, tProductPtr<cITSProductObject> > tObjectMap;
-    typedef std::map<uint32, tProductPtr<cITSProductWall> > tWallMap;
-    typedef std::map<uint32, tProductPtr<cITSProductFence> > tFenceMap;
     typedef std::map<uint32, tProductPtr<cITSProductPartition> > tPartitionMap;
+    typedef std::map<uint32, tProductPtr<cITSProductFence> > tFenceMap;
+    typedef std::map<uint32, tProductPtr<cITSProductWall> > tWallMap;
+    typedef std::map<uint32, tProductPtr<cITSProductFenceArch> > tFenceArchMap;
     typedef std::map<uint32, tProductPtr<cITSProductAwning> > tAwningMap;
     typedef std::map<std::string, tProductPtr<cITSProductPattern> > tPatternMap;
     typedef std::map<std::string, tProductPtr<cITSProductTerrainPaint> > tTerrainPaintMap;
@@ -661,44 +767,44 @@ public:
     bool mInitialized;
     bool mLoaded;  // guess
     tObjects mObjects;
-    tWalls mWalls;
-    tPartitions mPartitions;  // guess
+    tPartitions mPartitions;
+    tWalls mWalls;  // guess
     tFences mFences;
     tFences mHalfWalls;
-    tPartitions mFenceArches;
+    tFenceArches mFenceArches;
     tAwnings mAwnings;  // guess
     tPatterns mPatterns[2];
     tPatterns mTerrainBrushes;
     tTerrainPaints mTerrainPaints;
-    tWalls mUnknown94;
-    tWalls mUnknownA0;
-    tWalls mUnknownAC;
-    tWalls mUnknownB8;
+    tPartitions mUnknown94;
+    tPartitions mUnknownA0;
+    tPartitions mUnknownAC;
+    tPartitions mUnknownB8;
     tFences mUnknownC4;
     tFences mUnknownD0;
     tFences mUnknownDC;
-    tWalls mUnknownE8;
+    tPartitions mUnknownE8;
     tObjectMap mObjectMap;
-    tWallMap mWallMap;
     tPartitionMap mPartitionMap;
+    tWallMap mWallMap;
     tFenceMap mFenceMap;
     tFenceMap mHalfWallMap;
-    tPartitionMap mFenceArchMap;
+    tFenceArchMap mFenceArchMap;
     tAwningMap mAwningMap;
     tPatternMap mPatternMaps[2];
     tPatternMap mTerrainBrushMap;
     tTerrainPaintMap mTerrainPaintMap;
-    tWallMap mUnknown14C;
-    tWallMap mUnknown154;
-    tWallMap mUnknown15C;
-    tWallMap mUnknown164;
+    tPartitionMap mUnknown14C;
+    tPartitionMap mUnknown154;
+    tPartitionMap mUnknown15C;
+    tPartitionMap mUnknown164;
     tFenceMap mUnknown16C;
     tFenceMap mUnknown174;
-    tWallMap mUnknown17C;
+    tPartitionMap mUnknown17C;
     tProductPtr<cITSProductPattern> mDefaultPatterns[2];
     tProductPtr<cITSProductPattern> mDefaultRoofPattern;  // guess
     tProductPtr<cITSProductFence> mDefaultFence;
-    tProductPtr<cITSProductPartition> mDefaultFenceArch;
+    tProductPtr<cITSProductFenceArch> mDefaultFenceArch;
     int mUnknown198[2];
     std::map<uint32, uint32> mUnknown1A0;
 };
@@ -750,10 +856,10 @@ void cTSCatalog::Clear() {
     mLoaded = false;
     mObjects.clear();
     mObjectMap.clear();
-    mWalls.clear();
-    mWallMap.clear();
     mPartitions.clear();
     mPartitionMap.clear();
+    mWalls.clear();
+    mWallMap.clear();
     mFences.clear();
     mFenceMap.clear();
     mDefaultFence = 0;
@@ -867,19 +973,6 @@ bool cTSCatalog::DeleteObjectProduct(cITSProductObject* product) {
     return false;
 }
 
-cITSProductWall* cTSCatalog::WallProduct(uint32 id) {
-    tWallMap::iterator it = mWallMap.find(id);
-    if (it != mWallMap.end()) return it->second;
-    return 0;
-}
-
-cITSProductWall* cTSCatalog::WallProductOfStyle(uint32 style) {
-    for (tWallMap::iterator it = mWallMap.begin(); it != mWallMap.end(); ++it) {
-        if (it->second->GetStyle() == style) return it->second;
-    }
-    return 0;
-}
-
 cITSProductPartition* cTSCatalog::PartitionProduct(uint32 id) {
     tPartitionMap::iterator it = mPartitionMap.find(id);
     if (it != mPartitionMap.end()) return it->second;
@@ -888,6 +981,19 @@ cITSProductPartition* cTSCatalog::PartitionProduct(uint32 id) {
 
 cITSProductPartition* cTSCatalog::PartitionProductOfStyle(uint32 style) {
     for (tPartitionMap::iterator it = mPartitionMap.begin(); it != mPartitionMap.end(); ++it) {
+        if (it->second->GetStyle() == style) return it->second;
+    }
+    return 0;
+}
+
+cITSProductWall* cTSCatalog::WallProduct(uint32 id) {
+    tWallMap::iterator it = mWallMap.find(id);
+    if (it != mWallMap.end()) return it->second;
+    return 0;
+}
+
+cITSProductWall* cTSCatalog::WallProductOfStyle(uint32 style) {
+    for (tWallMap::iterator it = mWallMap.begin(); it != mWallMap.end(); ++it) {
         if (it->second->GetStyle() == style) return it->second;
     }
     return 0;
@@ -943,12 +1049,12 @@ int cTSCatalog::NumFenceArchProducts() {
     return mFenceArches.size();
 }
 
-cITSProductPartition* cTSCatalog::FenceArchProductAtIndex(long index) {
+cITSProductFenceArch* cTSCatalog::FenceArchProductAtIndex(long index) {
     return mFenceArches[index];
 }
 
-cITSProductPartition* cTSCatalog::FenceArchProductOfStyle(uint32 style, bool useDefault) {
-    for (tPartitionMap::iterator it = mFenceArchMap.begin(); it != mFenceArchMap.end(); ++it) {
+cITSProductFenceArch* cTSCatalog::FenceArchProductOfStyle(uint32 style, bool useDefault) {
+    for (tFenceArchMap::iterator it = mFenceArchMap.begin(); it != mFenceArchMap.end(); ++it) {
         if (it->second->GetStyle() == style) return it->second;
     }
     if (useDefault) return DefaultFenceArchProduct();

@@ -88,39 +88,37 @@ struct cGZPersistResourceKey {
     uint32 mInstanceHigh;
 };
 
-class cIGZString {
+class cIGZString : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-};
-
-class cRZString : public cIGZString {
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
+    virtual void StringUnknown03();
+    virtual void StringUnknown04();
+    virtual void StringUnknown05();
+    virtual void StringUnknown06();
+    virtual void StringUnknown07();
+    virtual void StringUnknown08();
+    virtual void StringUnknown09();
+    virtual void StringUnknown10();
+    virtual void StringUnknown11();
+    virtual void StringUnknown12();
+    virtual void StringUnknown13();
+    virtual void StringUnknown14();
+    virtual void StringUnknown15();
     virtual void Assign(const cIGZString& other);  // guess
     virtual void Copy(const cIGZString& other);    // guess
+};
 
-    std::string mData;
+class cRZString : public std::string, public cIGZString {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
     uint32 mUnknown1C;
 };
 
 class cITSFamily;
 
-class IGZPersistResource : public cIGZUnknown {
+class cIGZPersistResource : public cIGZUnknown {
 public:
     virtual const cGZPersistResourceKey& GetKey();
     virtual void SetKey(const cGZPersistResourceKey& key);
@@ -136,7 +134,7 @@ public:
     uint32 mData[5];
 };
 
-class IGZIStream : public cIGZUnknown {
+class cIGZIStream : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -157,7 +155,7 @@ public:
     virtual void SetVersion(cStreamVersion* version);  // guess
 };
 
-class IGZOStream : public cIGZUnknown {
+class cIGZOStream : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -277,20 +275,24 @@ public:
 };
 }
 
-class cITSFamilyHistory : public cIGZUnknown {  // guess
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSFamilyHistory : public cIGZSerializable {  // guess
+public:
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
-    virtual IGZPersistResource* AsIGZPersistResource();  // guess
+    virtual cIGZPersistResource* AsIGZPersistResource();  // guess
 };
 
 class cIStringSet : public cIGZUnknown {  // guess
 public:
-    virtual IGZPersistResource* AsIGZPersistResource();  // guess
+    virtual cIGZPersistResource* AsIGZPersistResource();  // guess
     virtual void Unknown04();
     virtual void Unknown05();
     virtual const cIGZString& GetString(int index, int language);  // guess
@@ -390,7 +392,7 @@ public:
     virtual void Unknown13();
     virtual void Unknown14();
     virtual void Unknown15();
-    virtual bool SaveResource(IGZPersistResource* resource, int unknown);  // guess
+    virtual bool SaveResource(cIGZPersistResource* resource, int unknown);  // guess
 };
 
 cITSStateRegistry* GetStateRegistry();
@@ -505,14 +507,8 @@ public:
     virtual uint32 GetGroup();  // guess
 };
 
-class cITSNeighbor {
+class cITSNeighbor : public cIGZSerializable {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
@@ -577,14 +573,8 @@ public:
     virtual cITSPersonData* GetPersonData();  // guess
 };
 
-class cITSNeighborManager {  // guess
+class cITSNeighborManager : public cIGZSerializable {  // guess
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
@@ -608,14 +598,8 @@ public:
     virtual void UpdateFriends(cITSFamily* family);  // guess
 };
 
-class cITSLot {  // guess
+class cITSLot : public cIGZSerializable {  // guess
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual uint32 GetGZCLSID();     // guess
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
@@ -743,11 +727,8 @@ typedef std::set<uint32> tFriendSet;
 typedef std::set<uint32, std::less<uint32>, cRZAllocator<uint32> > tFriendSetOut;  // guess
 typedef std::map<cGZPersistResourceKey, tFamilyPtr<cITSFamilyItem> > tItemMap;
 
-class cITSFamily : public cIGZUnknown {
+class cITSFamily : public cIGZSerializable {
 public:
-    virtual bool Write(IGZOStream& stream);
-    virtual bool Read(IGZIStream& stream);
-    virtual uint32 GetGZCLSID();
     virtual bool Init(int instance);
     virtual void AddMember(int guid);
     virtual void RemoveMember(int guid);
@@ -773,7 +754,7 @@ public:
     virtual void Unknown28();
     virtual void Unknown29();
     virtual void Unknown30();
-    virtual IGZPersistResource* AsIGZPersistResource();
+    virtual cIGZPersistResource* AsIGZPersistResource();
     virtual bool LoadFamily(int instance, uint32 unknown);
     virtual bool LoadFamilyClothing();
     virtual bool SaveFamily(int unknown);
@@ -823,11 +804,11 @@ public:
     virtual bool LoadFamilyJewelry();
 };
 
-class cTSFamily : public cITSFamily, public IGZPersistResource {
+class cTSFamily : public cITSFamily, public cIGZPersistResource {
 public:
     virtual ~cTSFamily();
-    virtual bool Write(IGZOStream& stream);
-    virtual bool Read(IGZIStream& stream);
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
     virtual void AddClothing(cIGZUnknown* object);
     virtual bool ContainsClothing(const cGZPersistResourceKey& key);
     virtual void RemoveClothing(cIGZUnknown* object);
@@ -897,7 +878,7 @@ public:
     tItemMap mRemovedJewelry;   // guess
 };
 
-bool cTSFamily::Write(IGZOStream& stream) {
+bool cTSFamily::Write(cIGZOStream& stream) {
     stream.SetVersion(new cStreamVersion(0x55));
     uint32 classId = GetGZCLSID();
     stream.WriteUint32(classId);
@@ -923,7 +904,7 @@ bool cTSFamily::Write(IGZOStream& stream) {
     return !stream.GetError();
 }
 
-bool cTSFamily::Read(IGZIStream& stream) {
+bool cTSFamily::Read(cIGZIStream& stream) {
     uint32 classId, version, unknown;
     stream.ReadUint32(classId);
     stream.ReadUint32(version);
@@ -1217,8 +1198,8 @@ bool cTSFamily::LoadFamily(int instance, uint32 unknown) {
         }
     } else {
         mInstance = -1;
-        mName.mData.clear();
-        mBio.mData.clear();
+        mName.clear();
+        mBio.clear();
         loaded = false;
     }
     return loaded;

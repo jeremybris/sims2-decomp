@@ -18,8 +18,8 @@ public:
     T* mPtr;
 };
 
-class ITSNeighborhoodInfo : public cIGZUnknown {};
-class ITSNeighborhoodGroupData : public cIGZUnknown {};
+class cITSNeighborhoodInfo : public cIGZUnknown {};
+class cITSNeighborhoodGroupData : public cIGZUnknown {};
 
 class ITSStateRegistry {
 public:
@@ -43,20 +43,27 @@ public:
 };
 ITSStateRegistry* GetStateRegistry();
 
-class ITSNeighborhood : public cIGZUnknown {
+class cIGZIStream;
+class cIGZOStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Unknown03() = 0;
-    virtual void Unknown04() = 0;
-    virtual uint32 GetType() = 0;
-    virtual bool Init(ITSNeighborhoodInfo* info) = 0;
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSNeighborhood : public cIGZSerializable {
+public:
+    virtual bool Init(cITSNeighborhoodInfo* info) = 0;
     virtual void Unknown07() = 0;
     virtual bool Unknown08() = 0;  // guess
     virtual bool IsStoryAlbumInLocalSpace() = 0;  // guess
     virtual void MarkStoryAlbumIsInLocalSpace() = 0;  // guess
     virtual void Unknown11() = 0;
-    virtual void SetPrimaryNeighborhood(ITSNeighborhood* primary) = 0;  // guess
+    virtual void SetPrimaryNeighborhood(cITSNeighborhood* primary) = 0;  // guess
     virtual void Unknown13() = 0;
-    virtual void SetNeighborhoodGroupData(ITSNeighborhoodGroupData* data) = 0;  // guess
+    virtual void SetNeighborhoodGroupData(cITSNeighborhoodGroupData* data) = 0;  // guess
     virtual void Unknown15() = 0;
     virtual uint32 Unknown16() = 0;
     virtual void Unknown17() = 0;
@@ -121,43 +128,57 @@ public:
 };
 
 // Bases of cTSNeighborhood at offsets 4, 8 and 12.
-class cTSNeighborhoodPart4 {
+struct cGZPersistResourceKey;
+
+class cIGZPersistResource : public cIGZUnknown {
 public:
-    virtual void Unknown00();
+    virtual void GetKey(cGZPersistResourceKey& key) const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual uint32 GetType() const;
+    virtual uint32 GetGroup() const;
+    virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
+    virtual uint32 GetRefCount() const;
 };
-class cTSNeighborhoodPart8 {
+class cITSDataContainer : public cIGZUnknown {
 public:
-    virtual void Unknown00();
+    virtual void ContainerUnknown03();
+    virtual void ContainerUnknown04();
+    virtual void ContainerUnknown05();
 };
-class cTSNeighborhoodPart12 {
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {
 public:
-    virtual void Unknown00();
+    virtual bool DoMessage(cIGZMessage2* message);
 };
 
 class cNeighborhoodMember {  // guess
 public:
-    void Attach(cTSNeighborhoodPart12* owner, int value);  // guess
+    void Attach(cIGZMessageTarget2* owner, int value);  // guess
 
     int mUnknown00[2];
 };
 
 void GetPersistentDataField(int field, short& a, short& b);  // guess
 
-class cTSNeighborhood : public ITSNeighborhood,
-                        public cTSNeighborhoodPart4,
-                        public cTSNeighborhoodPart8,
-                        public cTSNeighborhoodPart12 {
+class cTSNeighborhood : public cITSNeighborhood,
+                        public cIGZPersistResource,
+                        public cITSDataContainer,
+                        public cIGZMessageTarget2 {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual uint32 GetType();
-    virtual bool Init(ITSNeighborhoodInfo* info);
+    virtual uint32 GetGZCLSID();
+    virtual bool Init(cITSNeighborhoodInfo* info);
     virtual bool Unknown08();
     virtual bool IsStoryAlbumInLocalSpace();
     virtual void MarkStoryAlbumIsInLocalSpace();
-    virtual void SetPrimaryNeighborhood(ITSNeighborhood* primary);
-    virtual void SetNeighborhoodGroupData(ITSNeighborhoodGroupData* data);
+    virtual void SetPrimaryNeighborhood(cITSNeighborhood* primary);
+    virtual void SetNeighborhoodGroupData(cITSNeighborhoodGroupData* data);
     virtual short GetNeighborhoodVar(int index);
     virtual void SetNeighborhoodVar(int index, short value);
     virtual void GetNeighborPersistentDataField(int field, short& a, short& b);
@@ -181,28 +202,28 @@ public:
     char mUnknownA4[0xc];
     bool mInitialized;
     cNeighborhoodMember mUnknownB4;
-    cRefPtr<ITSNeighborhood> mPrimary;
-    cRefPtr<ITSNeighborhoodGroupData> mGroupData;
-    cRefPtr<ITSNeighborhoodInfo> mInfo;
+    cRefPtr<cITSNeighborhood> mPrimary;
+    cRefPtr<cITSNeighborhoodGroupData> mGroupData;
+    cRefPtr<cITSNeighborhoodInfo> mInfo;
 };
 
 bool cTSNeighborhood::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 1:
-        *out = static_cast<cIGZUnknown*>(this);
+        *out = static_cast<cITSNeighborhood*>(this);
         AddRef();
         return true;
     case 0x7aa51c46:
     case 0xe4fda3d4:
-        *out = static_cast<ITSNeighborhood*>(this);
+        *out = static_cast<cITSNeighborhood*>(this);
         AddRef();
         return true;
     case 0x456b8f1d:
-        *out = static_cast<cTSNeighborhoodPart4*>(this);
+        *out = static_cast<cIGZPersistResource*>(this);
         AddRef();
         return true;
     case 0x8db5bf48:
-        *out = static_cast<cTSNeighborhoodPart8*>(this);
+        *out = static_cast<cITSDataContainer*>(this);
         AddRef();
         return true;
     default:
@@ -218,9 +239,9 @@ uint32 cTSNeighborhood::Release() {
     return --mRefCount;
 }
 
-uint32 cTSNeighborhood::GetType() { return 'NGBH'; }
+uint32 cTSNeighborhood::GetGZCLSID() { return 'NGBH'; }
 
-bool cTSNeighborhood::Init(ITSNeighborhoodInfo* info) {
+bool cTSNeighborhood::Init(cITSNeighborhoodInfo* info) {
     if (!mInitialized) {
         mInitialized = true;
         mInfo = info;
@@ -236,9 +257,9 @@ bool cTSNeighborhood::IsStoryAlbumInLocalSpace() { return mStoryAlbumIsLocal; }
 
 void cTSNeighborhood::MarkStoryAlbumIsInLocalSpace() { mStoryAlbumIsLocal = 1; }
 
-void cTSNeighborhood::SetPrimaryNeighborhood(ITSNeighborhood* primary) { mPrimary = primary; }
+void cTSNeighborhood::SetPrimaryNeighborhood(cITSNeighborhood* primary) { mPrimary = primary; }
 
-void cTSNeighborhood::SetNeighborhoodGroupData(ITSNeighborhoodGroupData* data) { mGroupData = data; }
+void cTSNeighborhood::SetNeighborhoodGroupData(cITSNeighborhoodGroupData* data) { mGroupData = data; }
 
 short cTSNeighborhood::GetNeighborhoodVar(int index) { return mVars[index]; }
 

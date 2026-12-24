@@ -1,3 +1,5 @@
+#include <string>
+
 #include <string.h>
 
 #include "IGZUnknown.h"
@@ -41,17 +43,22 @@ public:
     virtual void Copy(const cIGZString& other);  // guess
 };
 
-class cTSLotString : public cIGZString {  // guess
+class cRZString : public std::string, public cIGZString {
 public:
+    cRZString();
+    virtual ~cRZString() {}
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
 
-    int mUnknown04[7];
+    int mUnknown1C;
 };
 
+class cIGZIStream;
+class cIGZOStream;
+
 // Lot object held at offset 0x80.
-class ITSLot : public cIGZUnknown {  // guess
+class cLotInfoSource : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -109,6 +116,13 @@ public:
 };
 
 ITSNeighborhoodSystem* GetNeighborhoodSystem();  // guess
+
+class cIGZSerializable : public cIGZUnknown {
+public:
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
 
 class cITSLotInfo : public cIGZUnknown {
 public:
@@ -169,15 +183,32 @@ public:
     virtual cITSLotInfo* GetBaseLotInfo();  // guess
 };
 
-class ITSLotInfoPartB : public cIGZUnknown {};
-class ITSLotInfoPartC : public cIGZUnknown {};
-class ITSLotInfoPartD : public cIGZUnknown {};
+struct cGZPersistResourceKey;
+
+class cIGZPersistResource : public cIGZUnknown {
+public:
+    virtual void GetKey(cGZPersistResourceKey& key) const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual uint32 GetType() const;
+    virtual uint32 GetGroup() const;
+    virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
+    virtual uint32 GetRefCount() const;
+};
+
+class cIGZSelfDescribing : public cIGZUnknown {
+public:
+    virtual void DescribeUnknown03();
+    virtual void DescribeUnknown04();
+};
 
 class cTSLotInfo : public cRZUnknown,
                    public cITSLotInfo,
-                   public ITSLotInfoPartB,
-                   public ITSLotInfoPartC,
-                   public ITSLotInfoPartD {
+                   public cIGZSerializable,
+                   public cIGZPersistResource,
+                   public cIGZSelfDescribing {
 public:
     cTSLotInfo();
     cTSLotInfo(const cTSLotInfo& other);
@@ -203,12 +234,12 @@ public:
 
     uint32 mLocationX;
     uint32 mLocationY;
-    cTSLotString mLotGroupName;
+    cRZString mLotGroupName;
     float mHeightOffset;
     int mUnknown44;
     unsigned char mFrontEdge;
     int mUnknown4C[13];
-    ITSLot* mLot;
+    cLotInfoSource* mLot;
     int mUnknown84[10];
 };
 
@@ -217,17 +248,17 @@ cTSLotInfo::cTSLotInfo() {}
 bool cTSLotInfo::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0x51f85085:
-        *out = static_cast<ITSLotInfoPartD*>(this);
+        *out = static_cast<cIGZSelfDescribing*>(this);
         cRZUnknown::AddRef();
         return true;
     case 0x6bf97e03:
         *out = static_cast<cITSLotInfo*>(this);
         break;
     case 0x456b8f1d:
-        *out = static_cast<ITSLotInfoPartC*>(this);
+        *out = static_cast<cIGZPersistResource*>(this);
         break;
     case 0xe4fda3d4:
-        *out = static_cast<ITSLotInfoPartB*>(this);
+        *out = static_cast<cIGZSerializable*>(this);
         break;
     default:
         return cRZUnknown::QueryInterface(id, out);

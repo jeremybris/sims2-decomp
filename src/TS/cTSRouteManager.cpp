@@ -1,11 +1,14 @@
-typedef unsigned short uint16;
+#include "IGZUnknown.h"
 
-class cTSRouteManager {
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual bool DoMessage(cIGZMessage2* message);
+};
+
+class cITSRouteManager : public cIGZMessageTarget2 {
+public:
     virtual void Unknown04();
     virtual void Unknown05();
     virtual void Unknown06();
@@ -39,6 +42,11 @@ public:
     virtual void Unknown34();
     virtual void Unknown35();
     virtual void Unknown36();
+    virtual void GetRange(uint16 index, uint16* a, uint16* b, uint16* c, uint16* d);  // guess
+};
+
+class cTSRouteManager : public cITSRouteManager {
+public:
     virtual void GetRange(uint16 index, uint16* a, uint16* b, uint16* c, uint16* d);  // guess
 
     int mUnknown04[17];

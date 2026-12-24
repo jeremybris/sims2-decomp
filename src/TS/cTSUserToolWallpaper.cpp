@@ -174,11 +174,8 @@ public:
     virtual void Host42();
 };
 
-class cIGZVariant {
+class cIGZVariant : public cIGZUnknown {
 public:
-    virtual void Variant00();
-    virtual void Variant01();
-    virtual void Variant02();
     virtual void Variant03();
     virtual void Variant04();
     virtual void Variant05();
@@ -232,15 +229,12 @@ public:
     virtual void GetValue(int* out);  // guess
 };
 
-class cIGZSystemService {  // guess
+class cIClassFactory : public cIGZUnknown {  // guess
 public:
-    virtual void Service00();
-    virtual void Service01();
-    virtual void Service02();
     virtual bool GetClassObject(uint32 id, void** out);  // guess
 };
 
-class ITSUserTool : public cIGZUnknown {
+class cIWallTool : public cIGZUnknown {  // guess
 public:
     virtual void Tool03();
     virtual void Shutdown();  // guess
@@ -257,27 +251,36 @@ struct cKeySet {  // guess
     int mData[2];
 };
 
-class cTSUserToolBase {  // guess
+struct cRZPoint;
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {
 public:
-    virtual void Base00();
-    virtual void Base01();
-    virtual void Base02();
-    virtual void Base03();
+    virtual bool DoMessage(cIGZMessage2* message);
+};
+
+class cITSUserTool : public cIGZMessageTarget2 {
+public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
-    virtual void Base06();
-    virtual void Base07();
-    virtual void Base08();
-    virtual void Base09();
-    virtual void Base10();
+    virtual void ToolUnknown06();
+    virtual void ToolUnknown07();
+    virtual void ToolUnknown08();
+    virtual void ToolUnknown09();
+    virtual void ToolUnknown10();
     virtual void StateChange(uint32 state);
     virtual void Update();  // guess
-    virtual void Base13();
-    virtual void Base14();
+    virtual void ToolUnknown13();
+    virtual void ToolUnknown14();
     virtual uint32 GetID();  // guess
+};
+
+class cTSUserToolBase : public cITSUserTool {
+public:
+    virtual bool Shutdown();
     virtual ~cTSUserToolBase();
-    virtual void Base17();
-    virtual void Base18();
+    virtual void BaseUnknown17();
+    virtual void BaseUnknown18();
     virtual void StartEffect(cIGZEffect* effect, const cVector3& pos, int time, int d, int e, int f);  // guess
     virtual void StartEffectAtCursor(cIGZEffect* effect, int time);  // guess
     virtual void StartEffectAtCenter(cIGZEffect* effect, int time);  // guess
@@ -297,23 +300,49 @@ public:
     virtual bool Pick32(int a, int b, int c);  // guess
     virtual int Pick31(int a, int b, int c);  // guess
     virtual int Pick33(int a, int b, int c, int d, int e, int f, int g, int h);  // guess
-    virtual void CallHost19();  // guess
-    virtual void Base39();
-    virtual void AddKey(uint32 key);  // guess
-    virtual void SetFlag(bool value);  // guess
 
     bool IsPaused();  // guess
     void HideCursorA();  // guess
     void HideCursorB();  // guess
-    cIGZSystemService* GetService();  // guess
+    cIClassFactory* GetService();  // guess
 
     cTSUserToolHost* mHost;
     int mUnknown08[3];
     int mMouseX;
     int mMouseY;
     int mUnknown1c[2];
+};
+
+class cTSUserToolOneButton : public cTSUserToolBase {
+public:
+    virtual ~cTSUserToolOneButton();
+    virtual void CallHost19();  // guess
+    virtual void ButtonUnknown39();
+    virtual void AddKey(uint32 key);  // guess
+    virtual void SetFlag(bool value);  // guess
+    virtual void OnMove(uint32 flags, const cRZPoint& point);  // guess
+    virtual void ButtonUnknown43();
+    virtual void ButtonUnknown44();
+    virtual void ButtonUnknown45();
+    virtual void ButtonUnknown46();
+    virtual void ButtonUnknown47();
+    virtual void ButtonUnknown48();
+    virtual void ButtonUnknown49();
+
     cKeySet mKeys;
     bool mFlag2c;
+};
+
+class cTSUserToolBuyBuild : public cTSUserToolOneButton {
+public:
+    virtual bool Init(cIGZVariant* args);
+    virtual ~cTSUserToolBuyBuild();
+    virtual void BuildUnknown50();
+    virtual void BuildUnknown51();
+    virtual void BuildUnknown52();
+    virtual void BuildUnknown53();
+    virtual void BuildUnknown54();
+
     int mRooms[3];
     bool mLimitRooms;
     int mUnknown40[4];
@@ -327,7 +356,7 @@ bool IsTileInRooms(const cWallTile& tile, const void* rooms);  // guess
 
 struct cRZPoint { int x, y; };
 
-class cTSUserToolWallpaper : public cTSUserToolBase {
+class cTSUserToolWallpaper : public cTSUserToolBuyBuild {
 public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
@@ -335,10 +364,11 @@ public:
     virtual void Update();
     virtual uint32 GetID();
     virtual ~cTSUserToolWallpaper();
-    virtual void OnMove(uint32 flags, const cRZPoint& point);  // guess
+    virtual void CallHost19();
+    virtual void OnMove(uint32 flags, const cRZPoint& point);
     void Refresh();  // guess
 
-    cRZAutoRefCount<ITSUserTool> mTool;
+    cRZAutoRefCount<cIWallTool> mTool;
     int mPattern;
     int mMode;
     bool mHasWall;
@@ -347,9 +377,9 @@ public:
     bool mIsSpecial;
 };
 
-static inline void** ReleaseAndGet(cRZAutoRefCount<ITSUserTool>& p) {
+static inline void** ReleaseAndGet(cRZAutoRefCount<cIWallTool>& p) {
     if (p.mPtr) {
-        ITSUserTool* old = p.mPtr;
+        cIWallTool* old = p.mPtr;
         p.mPtr = 0;
         old->Release();
     }
@@ -357,7 +387,7 @@ static inline void** ReleaseAndGet(cRZAutoRefCount<ITSUserTool>& p) {
 }
 
 bool cTSUserToolWallpaper::Init(cIGZVariant* args) {
-    cTSUserToolBase::Init(args);
+    cTSUserToolBuyBuild::Init(args);
     int value;
     args->GetValue(&value);
     mPattern = value;
@@ -528,14 +558,14 @@ int cTSUserToolBase::Pick33(int a, int b, int c, int d, int e, int f, int g, int
     return mHost ? mHost->Host33(a, b, c, d, e, f, g, h) : 0;
 }
 
-void cTSUserToolBase::CallHost19() {
+void cTSUserToolWallpaper::CallHost19() {
     mHost->Host19(true);
 }
 
-void cTSUserToolBase::AddKey(uint32 key) {
+void cTSUserToolOneButton::AddKey(uint32 key) {
     mKeys.insert(key);
 }
 
-void cTSUserToolBase::SetFlag(bool value) {
+void cTSUserToolOneButton::SetFlag(bool value) {
     mFlag2c = value;
 }

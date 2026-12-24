@@ -52,8 +52,8 @@ struct cTSContextKey {  // guess
     uint32 instanceHigh;
 };
 
-class ITSDataContainer : public cIGZUnknown {};
-class IGZPersistDBSegment : public cIGZUnknown {};
+class cITSDataContainer : public cIGZUnknown {};
+class cIGZPersistDBSegment : public cIGZUnknown {};
 
 class cIGZPersistResource : public cIGZUnknown {
 public:
@@ -66,20 +66,26 @@ public:
     virtual bool SetGroup(uint32 group);
     virtual bool SetInstance(uint32 instance);
     virtual uint32 GetRefCount();
-    virtual bool GetDataSegment(uint32 id, void** out);
-    virtual void SetDataSegment(IGZPersistDBSegment* segment);
-    virtual void Unknown14();
 };
 
-class cITSNeighborhoodDataImportExportContext : public cIGZPersistResource {
+class cITSNeighborhoodDataImportExportContext;
+
+class cITSDataImportExportContext : public cIGZPersistResource {
 public:
+    virtual bool GetDataSegment(uint32 id, void** out);
+    virtual void SetDataSegment(cIGZPersistDBSegment* segment);
+    virtual void Unknown14();
     virtual void SetDataSegmentDefaultGroupId(uint32 group);
-    virtual void AddDataContainer(ITSDataContainer* container);
-    virtual void RemoveDataContainer(ITSDataContainer* container);
+    virtual void AddDataContainer(cITSDataContainer* container);
+    virtual void RemoveDataContainer(cITSDataContainer* container);
     virtual void ClearDataContainers();
-    virtual void GetDataContainers(std::vector<ITSDataContainer*>& out);
+    virtual void GetDataContainers(std::vector<cITSDataContainer*>& out);
     virtual uint32 GetContextType();  // guess
     virtual cITSNeighborhoodDataImportExportContext* AsContext();  // guess
+};
+
+class cITSNeighborhoodDataImportExportContext : public cITSDataImportExportContext {
+public:
     virtual void IncludeNeighborId(long id);
     virtual void GetIncludedNeighborIds(std::vector<long>& out);
     virtual bool RemapNeighborId(long id, long newId);              // guess
@@ -90,15 +96,50 @@ public:
     virtual bool GetRemappedGUID(long guid, long& out);
 };
 
-class cTSContextPartC : public cIGZPersistResource {};  // guess
-class cTSContextPartD : public cIGZUnknown {};           // guess
-class cTSContextPartE : public cIGZUnknown {};           // guess
+class cITSFamilyDataImportExportContext : public cITSDataImportExportContext {
+public:
+    virtual void FamilyUnknown22();
+    virtual void FamilyUnknown23();
+    virtual void FamilyUnknown24();
+    virtual void FamilyUnknown25();
+    virtual void FamilyUnknown26();
+    virtual void FamilyUnknown27();
+};
+
+class cITSNeighborDataImportExportContext : public cITSDataImportExportContext {
+public:
+    virtual void NeighborUnknown22();
+    virtual void NeighborUnknown23();
+    virtual void NeighborUnknown24();
+    virtual void NeighborUnknown25();
+    virtual void NeighborUnknown26();
+    virtual void NeighborUnknown27();
+    virtual void NeighborUnknown28();
+    virtual void NeighborUnknown29();
+    virtual void NeighborUnknown30();
+    virtual void NeighborUnknown31();
+    virtual void NeighborUnknown32();
+    virtual void NeighborUnknown33();
+    virtual void NeighborUnknown34();
+    virtual void NeighborUnknown35();
+    virtual void NeighborUnknown36();
+};
+
+class cIGZIStream;
+class cIGZOStream;
+
+class cIGZSerializable : public cIGZUnknown {
+public:
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
 
 class cTSNeighborhoodDataImportExportContext : public cRZUnknown,
                                                public cITSNeighborhoodDataImportExportContext,
-                                               public cTSContextPartC,
-                                               public cTSContextPartD,
-                                               public cTSContextPartE {
+                                               public cITSFamilyDataImportExportContext,
+                                               public cITSNeighborDataImportExportContext,
+                                               public cIGZSerializable {
 public:
     cTSNeighborhoodDataImportExportContext();
     virtual ~cTSNeighborhoodDataImportExportContext();
@@ -115,12 +156,12 @@ public:
     virtual bool SetInstance(uint32 instance);
     virtual uint32 GetRefCount();
     virtual bool GetDataSegment(uint32 id, void** out);
-    virtual void SetDataSegment(IGZPersistDBSegment* segment);
+    virtual void SetDataSegment(cIGZPersistDBSegment* segment);
     virtual void SetDataSegmentDefaultGroupId(uint32 group);
-    virtual void AddDataContainer(ITSDataContainer* container);
-    virtual void RemoveDataContainer(ITSDataContainer* container);
+    virtual void AddDataContainer(cITSDataContainer* container);
+    virtual void RemoveDataContainer(cITSDataContainer* container);
     virtual void ClearDataContainers();
-    virtual void GetDataContainers(std::vector<ITSDataContainer*>& out);
+    virtual void GetDataContainers(std::vector<cITSDataContainer*>& out);
     virtual uint32 GetContextType();
     virtual cITSNeighborhoodDataImportExportContext* AsContext();
     virtual void IncludeNeighborId(long id);
@@ -143,8 +184,8 @@ public:
     std::unordered_map<long, long> mMapB0;        // guess
     std::unordered_map<long, long> mMapD0;        // guess
     cTSContextKey mKey;                         // +0xf0
-    std::list<cTSContextRef<ITSDataContainer> > mContainers;  // +0x100
-    cTSContextRef<IGZPersistDBSegment> mSegment;              // +0x108
+    std::list<cTSContextRef<cITSDataContainer> > mContainers;  // +0x100
+    cTSContextRef<cIGZPersistDBSegment> mSegment;              // +0x108
     uint32 mDefaultGroupId;                                   // +0x10c
 };
 
@@ -162,13 +203,13 @@ bool cTSNeighborhoodDataImportExportContext::QueryInterface(uint32 id, void** ou
         *out = static_cast<cITSNeighborhoodDataImportExportContext*>(this);
         break;
     case 0x0db5c0c2:
-        *out = static_cast<cTSContextPartD*>(this);
+        *out = static_cast<cITSNeighborDataImportExportContext*>(this);
         break;
     case 0xe4fda3d4:
-        *out = static_cast<cTSContextPartE*>(this);
+        *out = static_cast<cIGZSerializable*>(this);
         break;
     case 0x6db6f3ff:
-        *out = static_cast<cTSContextPartC*>(this);
+        *out = static_cast<cITSFamilyDataImportExportContext*>(this);
         break;
     default:
         return cRZUnknown::QueryInterface(id, out);
@@ -212,7 +253,7 @@ bool cTSNeighborhoodDataImportExportContext::GetDataSegment(uint32 id, void** ou
     return false;
 }
 
-void cTSNeighborhoodDataImportExportContext::SetDataSegment(IGZPersistDBSegment* segment) {
+void cTSNeighborhoodDataImportExportContext::SetDataSegment(cIGZPersistDBSegment* segment) {
     mSegment = segment;
 }
 
@@ -220,12 +261,12 @@ void cTSNeighborhoodDataImportExportContext::SetDataSegmentDefaultGroupId(uint32
     mDefaultGroupId = group;
 }
 
-void cTSNeighborhoodDataImportExportContext::AddDataContainer(ITSDataContainer* container) {
+void cTSNeighborhoodDataImportExportContext::AddDataContainer(cITSDataContainer* container) {
     mContainers.push_back(container);
 }
 
-void cTSNeighborhoodDataImportExportContext::RemoveDataContainer(ITSDataContainer* container) {
-    for (std::list<cTSContextRef<ITSDataContainer> >::iterator it = mContainers.begin();
+void cTSNeighborhoodDataImportExportContext::RemoveDataContainer(cITSDataContainer* container) {
+    for (std::list<cTSContextRef<cITSDataContainer> >::iterator it = mContainers.begin();
          it != mContainers.end(); ++it) {
         if (*it == container) {
             mContainers.erase(it);
@@ -236,11 +277,11 @@ void cTSNeighborhoodDataImportExportContext::RemoveDataContainer(ITSDataContaine
 
 void cTSNeighborhoodDataImportExportContext::ClearDataContainers() { mContainers.clear(); }
 
-void cTSNeighborhoodDataImportExportContext::GetDataContainers(std::vector<ITSDataContainer*>& out) {
-    for (std::list<cTSContextRef<ITSDataContainer> >::iterator it = mContainers.begin(),
+void cTSNeighborhoodDataImportExportContext::GetDataContainers(std::vector<cITSDataContainer*>& out) {
+    for (std::list<cTSContextRef<cITSDataContainer> >::iterator it = mContainers.begin(),
                                                              end = mContainers.end();
          it != end; ++it) {
-        ITSDataContainer* container = *it;
+        cITSDataContainer* container = *it;
         out.push_back(container);
     }
 }

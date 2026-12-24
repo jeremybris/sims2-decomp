@@ -6,11 +6,8 @@
 
 typedef unsigned char uint8;
 
-class cIGZString {
+class cIGZString : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -28,11 +25,8 @@ public:
     virtual void Copy(const void* other);      // guess
 };
 
-class IGZOStream {
+class cIGZOStream : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -56,7 +50,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out) = 0;
     virtual uint32 AddRef() = 0;
     virtual uint32 Release() = 0;
-    virtual bool Write(IGZOStream& stream) = 0;  // guess
+    virtual bool Write(cIGZOStream& stream) = 0;  // guess
 };
 
 template <class T>
@@ -68,14 +62,17 @@ public:
     T* mData;
 };
 
-class cITSNeighborhood {
+class cIGZIStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSNeighborhood : public cIGZSerializable {
+public:
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
@@ -221,7 +218,7 @@ public:
     cTerrainEntry* mCapacity;
 };
 
-class cRZUnknown {
+class cRZUnknown : public cIGZUnknown {
 public:
     cRZUnknown();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -231,11 +228,8 @@ public:
     uint32 mRefCount;
 };
 
-class cITSNHoodTerrain : public cIGZUnknown {
+class cITSNHoodTerrain : public cIGZSerializable {
 public:
-    virtual bool Write(IGZOStream& stream) = 0;
-    virtual void Unknown04() = 0;
-    virtual uint32 GetType() = 0;
     virtual bool Init() = 0;
     virtual bool Shutdown() = 0;
     virtual void SetTerrainVertexHeight(uint32 x, uint32 z, float height, bool update) = 0;
@@ -276,30 +270,38 @@ public:
     virtual bool IsInBounds(float x, float z) = 0;  // guess
 };
 
-class cTerrainPersistResource : public cIGZUnknown {
+class cIGZPersistResource : public cIGZUnknown {
 public:
-    virtual cResourceKey GetKey() = 0;
-    virtual bool SetKey(const cResourceKey& key) = 0;
-    virtual void Unknown05() = 0;
-    virtual void Unknown06() = 0;
-    virtual void Unknown07() = 0;
-    virtual bool SetResourceType(uint32 type) = 0;  // guess
+    virtual cResourceKey GetKey();
+    virtual bool SetKey(const cResourceKey& key);
+    virtual uint32 GetType() const;
+    virtual uint32 GetGroup() const;
+    virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
+    virtual uint32 GetRefCount() const;
 };
 
-class cTerrainMessageTarget : public cIGZUnknown {};
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cIGZMessage2* message);
+};
 
 class cTerrainMessageRegistration {
 public:
     cTerrainMessageRegistration();
     ~cTerrainMessageRegistration();
-    void Remove(cTerrainMessageTarget* target, int unknown);  // guess
+    void Remove(cIGZMessageTarget2* target, int unknown);  // guess
     uint32 mData[2];
 };
 
 class cTSNHoodTerrain : public cRZUnknown,
                         public cITSNHoodTerrain,
-                        public cTerrainPersistResource,
-                        public cTerrainMessageTarget {
+                        public cIGZPersistResource,
+                        public cIGZMessageTarget2 {
 public:
     cTSNHoodTerrain();
     virtual ~cTSNHoodTerrain();
@@ -308,8 +310,8 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
 
-    virtual bool Write(IGZOStream& stream);
-    virtual uint32 GetType();
+    virtual bool Write(cIGZOStream& stream);
+    virtual uint32 GetGZCLSID();
     virtual bool Init();
     virtual bool Shutdown();
     virtual void SetTerrainVertexHeight(uint32 x, uint32 z, float height, bool update);
@@ -340,7 +342,7 @@ public:
 
     virtual cResourceKey GetKey();
     virtual bool SetKey(const cResourceKey& key);
-    virtual bool SetResourceType(uint32 type);
+    virtual bool SetType(uint32 type);
 
     static void ReadIniFile();
     void SetTileWidth(float width) {
@@ -390,7 +392,7 @@ bool cTSNHoodTerrain::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {
     case 0x456b8f1d:
-        *out = static_cast<cTerrainPersistResource*>(this);
+        *out = static_cast<cIGZPersistResource*>(this);
         break;
     case 0xabcb5d7a:
     case 0xe4fda3d4:
@@ -403,9 +405,9 @@ bool cTSNHoodTerrain::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-bool cTSNHoodTerrain::Write(IGZOStream& stream) {
+bool cTSNHoodTerrain::Write(cIGZOStream& stream) {
     bool ok = true;
-    uint32 type = GetType();
+    uint32 type = GetGZCLSID();
     stream.SetUint32(type);
     stream.SetUint32(4);
     stream.SetUint32(mWidth);
@@ -417,7 +419,7 @@ bool cTSNHoodTerrain::Write(IGZOStream& stream) {
     return !stream.GetError() ? ok : false;
 }
 
-uint32 cTSNHoodTerrain::GetType() {
+uint32 cTSNHoodTerrain::GetGZCLSID() {
     return 0xabcb5da4;
 }
 
@@ -435,7 +437,7 @@ bool cTSNHoodTerrain::Init() {
 }
 
 bool cTSNHoodTerrain::Shutdown() {
-    mMessages.Remove(static_cast<cTerrainMessageTarget*>(this), 0);
+    mMessages.Remove(static_cast<cIGZMessageTarget2*>(this), 0);
     mUnknown84.clear();
     mUnknown94.clear();
     mPaints.clear();
@@ -640,7 +642,7 @@ bool cTSNHoodTerrain::SetKey(const cResourceKey& key) {
     return true;
 }
 
-bool cTSNHoodTerrain::SetResourceType(uint32 type) {
+bool cTSNHoodTerrain::SetType(uint32 type) {
     mKey.mType = type;
     return true;
 }

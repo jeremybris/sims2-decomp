@@ -1,17 +1,35 @@
+#include <string>
 #include "cRZAutoRefCount.h"
 
-struct cRZStringData {  // guess
-    ~cRZStringData() throw();
-    int mData[7];
+
+class cIGZString : public cIGZUnknown {
+public:
+    virtual void StringUnknown03();
+    virtual void StringUnknown04();
+    virtual void StringUnknown05();
+    virtual void StringUnknown06();
+    virtual void StringUnknown07();
+    virtual void StringUnknown08();
+    virtual void StringUnknown09();
+    virtual void StringUnknown10();
+    virtual void StringUnknown11();
+    virtual void StringUnknown12();
+    virtual void StringUnknown13();
+    virtual void StringUnknown14();
+    virtual void StringUnknown15();
+    virtual void StringUnknown16();
 };
 
-class cRZString {
+class cRZString : public std::string, public cIGZString {
 public:
     cRZString();
     cRZString(const char* s);
     virtual ~cRZString() {}
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
 
-    cRZStringData mString;
+    int mUnknown1C;
 };
 
 // STLport map<cRZString, uint32>.
@@ -84,11 +102,8 @@ public:
     virtual const char* GetName();  // guess
 };
 
-class cITSGlobals {  // guess
+class cITSGlobals : public cIGZUnknown {  // guess
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -111,7 +126,8 @@ public:
     virtual uint32 Get(uint32 index);  // guess
 };
 
-class cITSObject {
+// Not cITSObject: slots 4, 18 and 28 are used differently here.
+class cThumbnailObject {  // guess
 public:
     virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03();
     virtual cITSAttributes* GetAttributes();  // guess
@@ -133,9 +149,9 @@ public:
     virtual cITSModel* GetModel();  // guess
 };
 
-class cITSObjectSelector {
+class cITSObjectSelector : public cIGZUnknown {
 public:
-    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04();
+    virtual void U03(); virtual void U04();
     virtual void U05(); virtual void U06(); virtual void U07();
     virtual class cITSSelectorObject* GetObject();  // guess
 };
@@ -155,21 +171,29 @@ public:
     virtual void U50(); virtual void U51(); virtual void U52(); virtual void U53(); virtual void U54();
     virtual void U55(); virtual void U56(); virtual void U57(); virtual void U58(); virtual void U59();
     virtual void U60();
-    virtual cITSObject* GetInstance();  // guess
+    virtual cThumbnailObject* GetInstance();  // guess
 };
 
-class cITSNeighbor {  // guess
+class cIGZIStream;
+class cIGZOStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04();
-    virtual void U05(); virtual void U06(); virtual void U07(); virtual void U08(); virtual void U09();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSNeighbor : public cIGZSerializable {  // guess
+public:
+    virtual void U06(); virtual void U07(); virtual void U08(); virtual void U09();
     virtual void U10(); virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14();
     virtual uint32 GetGUID();  // guess
 };
 
-class cITSNeighborManager {  // guess
+class cITSNeighborManager : public cIGZSerializable {  // guess
 public:
-    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04();
-    virtual void U05(); virtual void U06(); virtual void U07(); virtual void U08(); virtual void U09();
+    virtual void U06(); virtual void U07(); virtual void U08(); virtual void U09();
     virtual void U10(); virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14();
     virtual void U15();
     virtual cITSNeighbor* GetNeighbor(uint32 id, bool create);  // guess
@@ -228,20 +252,24 @@ bool DrawThumbnailImage(cIGZBuffer* buffer, uint32 a, uint32 b, uint32 c, uint32
 
 void operator delete(void* p, unsigned int size);
 
-class cRZSystemService : public cIGZUnknown {  // guess
+class cITSUIService : public cIGZUnknown {
+public:
+    virtual void ServiceUnknown03();
+    virtual void ServiceUnknown04();
+    virtual void ServiceUnknown05();
+};
+
+class cTSUIService : public cITSUIService {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual ~cRZSystemService();
+    virtual ~cTSUIService();
 
     int mRefCount;
 };
 
-class ITSUIThumbnailService : public cIGZUnknown {
+class cITSUIThumbnailService : public cIGZUnknown {
 public:
     virtual bool RemoveFactory(int factory) = 0;  // guess
     virtual void Unknown04();
@@ -250,29 +278,29 @@ public:
     virtual bool GetThumbnail(uint32 instance, uint32 iid, void** out) = 0;  // guess
     virtual bool Invalidate(uint32 instance) = 0;  // guess
     virtual bool GetSelectorThumbnail(cITSObjectSelector* sel, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
-    virtual bool GetObjectThumbnail(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
+    virtual bool GetObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
     virtual bool GetGuidThumbnail(uint32 guid, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
     virtual bool GetGuidImage(uint32 guid, uint32 a, uint32 b, uint32 c) = 0;  // guess
     virtual bool GetSelectorImage(cITSObjectSelector* sel, uint32 a, void** b) = 0;  // guess
-    virtual bool GetObjectImage(cITSObject* obj, uint32 a, void** b) = 0;  // guess
+    virtual bool GetObjectImage(cThumbnailObject* obj, uint32 a, void** b) = 0;  // guess
     virtual bool GetGuidImageSimple(uint32 guid, uint32 a, void** b) = 0;  // guess
     virtual bool GetNeighborThumbnail(uint32 id, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
     virtual void Unknown17();
     virtual bool InvalidateSelector(cITSObjectSelector* sel) = 0;  // guess
-    virtual bool InvalidateObject(cITSObject* obj) = 0;  // guess
+    virtual bool InvalidateObject(cThumbnailObject* obj) = 0;  // guess
     virtual bool InvalidateGuid(uint32 guid) = 0;  // guess
     virtual bool GetSelectorShadow(cITSObjectSelector* sel, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h) = 0;  // guess
-    virtual bool GetObjectShadow(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h) = 0;  // guess
+    virtual bool GetObjectShadow(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h) = 0;  // guess
     virtual bool GetGuidShadow(uint32 guid, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h) = 0;  // guess
     virtual bool GetSelectorShadowImage(cITSObjectSelector* sel, uint32 a, void** b) = 0;  // guess
-    virtual bool GetObjectShadowImage(cITSObject* obj, uint32 a, void** b) = 0;  // guess
+    virtual bool GetObjectShadowImage(cThumbnailObject* obj, uint32 a, void** b) = 0;  // guess
     virtual bool GetGuidShadowImage(uint32 guid, uint32 a, void** b) = 0;  // guess
     virtual void Unknown27();
     virtual void Unknown28();
-    virtual bool GetObjectThumbnailCached(bool* cached, cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
-    virtual bool RenderObjectThumbnail(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
-    virtual bool GetObjectImageCached(bool* cached, cITSObject* obj, uint32 a, void** b, uint32 c) = 0;  // guess
-    virtual bool RenderObjectImage(cITSObject* obj, uint32 a, void** b, uint32 c) = 0;  // guess
+    virtual bool GetObjectThumbnailCached(bool* cached, cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
+    virtual bool RenderObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
+    virtual bool GetObjectImageCached(bool* cached, cThumbnailObject* obj, uint32 a, void** b, uint32 c) = 0;  // guess
+    virtual bool RenderObjectImage(cThumbnailObject* obj, uint32 a, void** b, uint32 c) = 0;  // guess
     virtual void Unknown33();
     virtual void Unknown34();
     virtual void Unknown35();
@@ -301,18 +329,28 @@ public:
     virtual bool InvalidateCAS(uint32 a, uint32 b) = 0;  // guess
     virtual bool GetKeyThumbnail(const sResourceKey* key, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e) = 0;  // guess
     virtual bool GetStateThumbnail(uint32 id, uint32 a, uint32 b) = 0;  // guess
-    virtual bool GetCachedObjectThumbnail(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
-    virtual bool GetCachedObjectImage(cITSObject* obj, uint32 a, void** b, uint32 c) = 0;  // guess
-
-    int mUnknown04;
+    virtual bool GetCachedObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f) = 0;  // guess
+    virtual bool GetCachedObjectImage(cThumbnailObject* obj, uint32 a, void** b, uint32 c) = 0;  // guess
 };
 
-class IThumbnailTarget : public cIGZUnknown {  // guess
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cIGZMessage2* message);
 };
 
-class cTSUIThumbnailService : public cRZSystemService,
-                              public ITSUIThumbnailService,
-                              public IThumbnailTarget {
+class cITSDataContainer : public cIGZUnknown {
+public:
+    virtual void ContainerUnknown03();
+    virtual void ContainerUnknown04();
+    virtual void ContainerUnknown05();
+};
+
+class cTSUIThumbnailService : public cTSUIService,
+                              public cITSUIThumbnailService,
+                              public cIGZMessageTarget2,
+                              public cITSDataContainer {
 public:
     cTSUIThumbnailService();
     virtual ~cTSUIThumbnailService();
@@ -325,26 +363,26 @@ public:
     virtual bool GetThumbnail(uint32 instance, uint32 iid, void** out);
     virtual bool Invalidate(uint32 instance);
     virtual bool GetSelectorThumbnail(cITSObjectSelector* sel, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
-    virtual bool GetObjectThumbnail(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
+    virtual bool GetObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
     virtual bool GetGuidThumbnail(uint32 guid, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
     virtual bool GetGuidImage(uint32 guid, uint32 a, uint32 b, uint32 c);
     virtual bool GetSelectorImage(cITSObjectSelector* sel, uint32 a, void** b);
-    virtual bool GetObjectImage(cITSObject* obj, uint32 a, void** b);
+    virtual bool GetObjectImage(cThumbnailObject* obj, uint32 a, void** b);
     virtual bool GetGuidImageSimple(uint32 guid, uint32 a, void** b);
     virtual bool GetNeighborThumbnail(uint32 id, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
     virtual bool InvalidateSelector(cITSObjectSelector* sel);
-    virtual bool InvalidateObject(cITSObject* obj);
+    virtual bool InvalidateObject(cThumbnailObject* obj);
     virtual bool InvalidateGuid(uint32 guid);
     virtual bool GetSelectorShadow(cITSObjectSelector* sel, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h);
-    virtual bool GetObjectShadow(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h);
+    virtual bool GetObjectShadow(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h);
     virtual bool GetGuidShadow(uint32 guid, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f, uint32 g, uint32 h);
     virtual bool GetSelectorShadowImage(cITSObjectSelector* sel, uint32 a, void** b);
-    virtual bool GetObjectShadowImage(cITSObject* obj, uint32 a, void** b);
+    virtual bool GetObjectShadowImage(cThumbnailObject* obj, uint32 a, void** b);
     virtual bool GetGuidShadowImage(uint32 guid, uint32 a, void** b);
-    virtual bool GetObjectThumbnailCached(bool* cached, cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
-    virtual bool RenderObjectThumbnail(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
-    virtual bool GetObjectImageCached(bool* cached, cITSObject* obj, uint32 a, void** b, uint32 c);
-    virtual bool RenderObjectImage(cITSObject* obj, uint32 a, void** b, uint32 c);
+    virtual bool GetObjectThumbnailCached(bool* cached, cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
+    virtual bool RenderObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
+    virtual bool GetObjectImageCached(bool* cached, cThumbnailObject* obj, uint32 a, void** b, uint32 c);
+    virtual bool RenderObjectImage(cThumbnailObject* obj, uint32 a, void** b, uint32 c);
     virtual bool CropLot(uint32 a, uint32 b, uint32 c);
     virtual bool GetLotData(uint32 group, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e);
     virtual bool GetLotImage(uint32 group, uint32 a, uint32 iid, void** out);
@@ -364,10 +402,10 @@ public:
     virtual bool InvalidateCAS(uint32 a, uint32 b);
     virtual bool GetKeyThumbnail(const sResourceKey* key, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e);
     virtual bool GetStateThumbnail(uint32 id, uint32 a, uint32 b);
-    virtual bool GetCachedObjectThumbnail(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
-    virtual bool GetCachedObjectImage(cITSObject* obj, uint32 a, void** b, uint32 c);
+    virtual bool GetCachedObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e, uint32 f);
+    virtual bool GetCachedObjectImage(cThumbnailObject* obj, uint32 a, void** b, uint32 c);
 
-    bool CanUseCached(cITSObject* obj);  // guess
+    bool CanUseCached(cThumbnailObject* obj);  // guess
     bool InvalidateRecord(uint32 type, uint32 group, uint32 instance, uint32 high);  // guess
     bool GetRecord(uint32 type, uint32 group, uint32 instance, uint32 high, uint32 a, uint32 b, uint32 c,
                    uint32 d);  // guess
@@ -396,13 +434,13 @@ bool cTSUIThumbnailService::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {
     case 0x8db5bf48:
-        *out = static_cast<IThumbnailTarget*>(this);
+        *out = static_cast<cITSDataContainer*>(this);
         break;
     case 0xec278fb1:
-        *out = static_cast<ITSUIThumbnailService*>(this);
+        *out = static_cast<cITSUIThumbnailService*>(this);
         break;
     default:
-        return cRZSystemService::QueryInterface(id, out);
+        return cTSUIService::QueryInterface(id, out);
     }
     AddRef();
     return true;
@@ -454,7 +492,7 @@ bool cTSUIThumbnailService::GetSelectorThumbnail(cITSObjectSelector* sel, uint32
     return false;
 }
 
-bool cTSUIThumbnailService::GetObjectThumbnail(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e,
+bool cTSUIThumbnailService::GetObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e,
                                                uint32 f) {
     if (obj) {
         if (CanUseCached(obj) && GetCachedObjectThumbnail(obj, a, b, c, d, 0, e)) return true;
@@ -476,7 +514,7 @@ bool cTSUIThumbnailService::GetSelectorImage(cITSObjectSelector* sel, uint32 a, 
     return false;
 }
 
-bool cTSUIThumbnailService::GetObjectImage(cITSObject* obj, uint32 a, void** b) {
+bool cTSUIThumbnailService::GetObjectImage(cThumbnailObject* obj, uint32 a, void** b) {
     if (obj) {
         if (CanUseCached(obj)) GetCachedObjectImage(obj, a, b, 0);
         return GetGuidImageSimple(obj->GetGUID(), a, b);
@@ -507,7 +545,7 @@ bool cTSUIThumbnailService::InvalidateSelector(cITSObjectSelector* sel) {
     return false;
 }
 
-bool cTSUIThumbnailService::InvalidateObject(cITSObject* obj) {
+bool cTSUIThumbnailService::InvalidateObject(cThumbnailObject* obj) {
     if (obj) return InvalidateGuid(obj->GetGUID());
     return false;
 }
@@ -530,7 +568,7 @@ bool cTSUIThumbnailService::GetSelectorShadow(cITSObjectSelector* sel, uint32 a,
     return false;
 }
 
-bool cTSUIThumbnailService::GetObjectShadow(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e,
+bool cTSUIThumbnailService::GetObjectShadow(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e,
                                             uint32 f, uint32 g, uint32 h) {
     if (obj) return GetGuidShadow(obj->GetGUID(), a, b, c, d, e, f, g, h);
     return false;
@@ -541,7 +579,7 @@ bool cTSUIThumbnailService::GetSelectorShadowImage(cITSObjectSelector* sel, uint
     return false;
 }
 
-bool cTSUIThumbnailService::GetObjectShadowImage(cITSObject* obj, uint32 a, void** b) {
+bool cTSUIThumbnailService::GetObjectShadowImage(cThumbnailObject* obj, uint32 a, void** b) {
     if (obj) return GetGuidShadowImage(obj->GetGUID(), a, b);
     return false;
 }
@@ -554,7 +592,7 @@ bool cTSUIThumbnailService::GetGuidShadowImage(uint32 guid, uint32 a, void** b) 
     return false;
 }
 
-bool cTSUIThumbnailService::GetObjectThumbnailCached(bool* cached, cITSObject* obj, uint32 a, uint32 b, uint32 c,
+bool cTSUIThumbnailService::GetObjectThumbnailCached(bool* cached, cThumbnailObject* obj, uint32 a, uint32 b, uint32 c,
                                                      uint32 d, uint32 e, uint32 f) {
     if (obj) {
         *cached = GetCachedObjectThumbnail(obj, a, b, c, d, f, e);
@@ -564,7 +602,7 @@ bool cTSUIThumbnailService::GetObjectThumbnailCached(bool* cached, cITSObject* o
     return false;
 }
 
-bool cTSUIThumbnailService::GetObjectImageCached(bool* cached, cITSObject* obj, uint32 a, void** b, uint32 c) {
+bool cTSUIThumbnailService::GetObjectImageCached(bool* cached, cThumbnailObject* obj, uint32 a, void** b, uint32 c) {
     if (obj) {
         *cached = GetCachedObjectImage(obj, a, b, c);
         if (!*cached) return RenderObjectImage(obj, a, b, c);
@@ -679,7 +717,7 @@ bool cTSUIThumbnailService::GetStateThumbnail(uint32 id, uint32 a, uint32 b) {
     return false;
 }
 
-bool cTSUIThumbnailService::GetCachedObjectThumbnail(cITSObject* obj, uint32 a, uint32 b, uint32 c, uint32 d,
+bool cTSUIThumbnailService::GetCachedObjectThumbnail(cThumbnailObject* obj, uint32 a, uint32 b, uint32 c, uint32 d,
                                                      uint32 e, uint32 f) {
     if (obj) {
         cITSModel* model = obj->GetModel();

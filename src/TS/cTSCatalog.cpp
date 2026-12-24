@@ -1,12 +1,10 @@
 #include <map>
+#include "IGZUnknown.h"
 
 class cTSCatalogItem;
 
-class cTSCatalog {
+class cITSCatalog : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -61,6 +59,11 @@ public:
     virtual void Unknown54();
     virtual void Unknown55();
     virtual void Unknown56();
+    virtual cTSCatalogItem* FindItem(unsigned int id);  // guess
+};
+
+class cTSCatalog : public cITSCatalog {
+public:
     virtual cTSCatalogItem* FindItem(unsigned int id);  // guess
 
     char mUnknown04[0x150];

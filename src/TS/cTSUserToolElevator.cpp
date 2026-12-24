@@ -6,9 +6,9 @@ class cIGZEffect;  // guess
 class cTSUserToolHost;  // guess
 struct cQuaternion;  // guess
 class cIGZVariant;
-class cIGZSystemService;  // guess
+class cIClassFactory;  // guess
 
-class ITSUserTool : public cIGZUnknown {
+class cMarkerNode : public cIGZUnknown {  // guess
 public:
     virtual void Tool03();
     virtual void Shutdown();  // guess
@@ -25,27 +25,35 @@ struct cKeySet {  // guess
     int mData[2];
 };
 
-class cTSUserToolBase {  // guess
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {
 public:
-    virtual void Base00();
-    virtual void Base01();
-    virtual void Base02();
-    virtual void Base03();
+    virtual bool DoMessage(cIGZMessage2* message);
+};
+
+class cITSUserTool : public cIGZMessageTarget2 {
+public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
-    virtual void Base06();
-    virtual void Base07();
-    virtual void Base08();
-    virtual void Base09();
-    virtual void Base10();
+    virtual void ToolUnknown06();
+    virtual void ToolUnknown07();
+    virtual void ToolUnknown08();
+    virtual void ToolUnknown09();
+    virtual void ToolUnknown10();
     virtual void StateChange(uint32 state);
     virtual void Update();  // guess
-    virtual void Base13();
-    virtual void Base14();
+    virtual void ToolUnknown13();
+    virtual void ToolUnknown14();
     virtual uint32 GetID();  // guess
+};
+
+class cTSUserToolBase : public cITSUserTool {
+public:
+    virtual bool Shutdown();
     virtual ~cTSUserToolBase();
-    virtual void Base17();
-    virtual void Base18();
+    virtual void BaseUnknown17();
+    virtual void BaseUnknown18();
     virtual void StartEffect(cIGZEffect* effect, const cVector3& pos, int time, int d, int e, int f);  // guess
     virtual void StartEffectAtCursor(cIGZEffect* effect, int time);  // guess
     virtual void StartEffectAtCenter(cIGZEffect* effect, int time);  // guess
@@ -65,23 +73,49 @@ public:
     virtual bool Pick32(int a, int b, int c);  // guess
     virtual int Pick31(int a, int b, int c);  // guess
     virtual int Pick33(int a, int b, int c, int d, int e, int f, int g, int h);  // guess
-    virtual void CallHost19();  // guess
-    virtual void Base39();
-    virtual void AddKey(uint32 key);  // guess
-    virtual void SetFlag(bool value);  // guess
 
     bool IsPaused();  // guess
     void HideCursorA();  // guess
     void HideCursorB();  // guess
-    cIGZSystemService* GetService();  // guess
+    cIClassFactory* GetService();  // guess
 
     cTSUserToolHost* mHost;
     int mUnknown08[3];
     int mMouseX;
     int mMouseY;
     int mUnknown1c[2];
+};
+
+class cTSUserToolOneButton : public cTSUserToolBase {
+public:
+    virtual ~cTSUserToolOneButton();
+    virtual void CallHost19();  // guess
+    virtual void ButtonUnknown39();
+    virtual void AddKey(uint32 key);  // guess
+    virtual void SetFlag(bool value);  // guess
+    virtual void ButtonUnknown42();
+    virtual void ButtonUnknown43();
+    virtual void ButtonUnknown44();
+    virtual void ButtonUnknown45();
+    virtual void ButtonUnknown46();
+    virtual void ButtonUnknown47();
+    virtual void ButtonUnknown48();
+    virtual void Cancel();  // guess
+
     cKeySet mKeys;
     bool mFlag2c;
+};
+
+class cTSUserToolBuyBuild : public cTSUserToolOneButton {
+public:
+    virtual bool Init(cIGZVariant* args);
+    virtual ~cTSUserToolBuyBuild();
+    virtual void Restart();  // guess
+    virtual void BuildUnknown51();
+    virtual void BuildUnknown52();
+    virtual void BuildUnknown53();
+    virtual void BuildUnknown54();
+
     int mRooms[3];
     bool mLimitRooms;
     int mUnknown40[4];
@@ -312,14 +346,23 @@ public:
     virtual void Item05();
     virtual cIGZCatalogResource* GetResource();  // guess
 };
-class cITSObject {
+class cIGZIStream;
+class cIGZOStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual void Obj01();
-    virtual void Obj02();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cDoorObject : public cIGZUnknown {  // guess
+public:
     virtual int HasAttribute(int id);  // guess
-    virtual void Obj04();
-    virtual void Obj05();
+};
+
+class cITSObject : public cIGZSerializable {
+public:
     virtual void Obj06();
     virtual void Obj07();
     virtual void Obj08();
@@ -524,12 +567,12 @@ public:
     virtual void Scene04();
     virtual void Scene05();
     virtual void Scene06();
-    virtual void AddNode(ITSUserTool* node);  // guess
+    virtual void AddNode(cMarkerNode* node);  // guess
     virtual void Scene08();
-    virtual void RemoveNode(ITSUserTool* node);  // guess
+    virtual void RemoveNode(cMarkerNode* node);  // guess
 };
 cTSScene* GetScene();  // guess
-void SetNodeName(ITSUserTool* node, const char* name);  // guess
+void SetNodeName(cMarkerNode* node, const char* name);  // guess
 class cTSWantMessage {
 public:
     cTSWantMessage();
@@ -642,7 +685,7 @@ bool IsElevator(cITSObject* object);  // guess
 bool IsStairs(cITSObject* object);  // guess
 bool IsElevatorObject(cITSObject* object);  // guess
 bool GetPlacementTile(cITSObject* object, cPlacementTile* tile);  // guess
-cITSObject* AsDoorObject(cITSObject* object);  // guess
+cDoorObject* AsDoorObject(cITSObject* object);  // guess
 class cTSDirectionPicker {  // guess
 public:
     bool SetDirection(const int& direction);  // guess
@@ -748,33 +791,30 @@ struct cToolStatus {  // guess
     int mData[6];
 };
 
-class cTSUserToolObject : public cTSUserToolBase {  // guess
+class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
+public:
+    virtual ~cTSUserToolGroundBased();
+    virtual void Select(int object);  // guess
+    virtual void Deselect(int object);  // guess
+    virtual void GroundUnknown57();
+    virtual void MoveTo(const cTSLocation& location);  // guess
+    virtual void GroundUnknown59();
+    virtual void GroundUnknown60();
+    virtual void GroundUnknown61();
+    virtual void GroundUnknown62();
+};
+
+class cTSUserToolObject : public cTSUserToolGroundBased {  // guess
 public:
     virtual bool Init(cIGZVariant* args);
     virtual bool Pick25(int a, int b, int c, int d);
     virtual bool Pick26(int a, int b, int c, int d);
     virtual void CallHost19();
-    virtual void Tool42();
-    virtual void Tool43();
-    virtual void Tool44();
-    virtual void Tool45();
-    virtual void Tool46();
-    virtual void Tool47();
-    virtual void Tool48();
     virtual void Cancel();  // guess
     virtual void Restart();  // guess
-    virtual void Tool51();
-    virtual void Tool52();
-    virtual void Tool53();
-    virtual void Tool54();
     virtual void Select(int object);  // guess
     virtual void Deselect(int object);  // guess
-    virtual void Tool57();
     virtual void MoveTo(const cTSLocation& location);  // guess
-    virtual void Tool59();
-    virtual void Tool60();
-    virtual void Tool61();
-    virtual void Tool62();
     virtual void Tool63();
     virtual void Tool64();
     virtual bool Activate();  // guess
@@ -792,7 +832,7 @@ public:
     virtual void Tool77();
     virtual void Tool78();
     virtual void SetHighlight(cITSObject* object, bool on);  // guess
-    virtual void Tool80();
+    virtual bool Grabbable(cIObject* object);  // guess
     virtual bool NeedsOtherTool();  // guess
     virtual void Tool82();
     virtual bool IsSpecial(cITSObject* object);  // guess
@@ -852,12 +892,12 @@ public:
     void CreatePlacementMarkers();  // guess
     void RemovePlacementMarkers();  // guess
 
-    cRZAutoRefCount<ITSUserTool> mMarkerRoot;
+    cRZAutoRefCount<cMarkerNode> mMarkerRoot;
 };
 
-static inline void** ReleaseAndGet(cRZAutoRefCount<ITSUserTool>& p) {
+static inline void** ReleaseAndGet(cRZAutoRefCount<cMarkerNode>& p) {
     if (p.mPtr) {
-        ITSUserTool* old = p.mPtr;
+        cMarkerNode* old = p.mPtr;
         p.mPtr = 0;
         old->Release();
     }
@@ -954,7 +994,7 @@ void cTSUserToolObject::Deselect(int object) {
 }
 
 bool cTSUserToolObject::Activate() {
-    cTSUserToolBase::Init(0);
+    cTSUserToolBuyBuild::Init(0);
     mRegistration.Attach((cTSSimulator*)this, 0);
     mStatus.Refresh();
     return true;
@@ -1016,7 +1056,7 @@ bool cTSUserToolObject::NeedsOtherTool() {
 }
 
 bool cTSUserToolObject::IsSpecial(cITSObject* object) {
-    cITSObject* found = AsDoorObject(object);
+    cDoorObject* found = AsDoorObject(object);
     if (found) return found->HasAttribute(0x60) != 0;
     return false;
 }

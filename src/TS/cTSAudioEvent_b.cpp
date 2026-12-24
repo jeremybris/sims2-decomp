@@ -64,13 +64,17 @@ public:
     cRZAutoRefCount<cIGZString> mValue;
 };
 
-// Primary interface: keyed values.
-class ITSAudioEventValues : public cIGZUnknown {  // guess
+class cIGZSndEventStd : public cIGZUnknown {
 public:
-    virtual void UnknownV03();
-    virtual void UnknownV04();
-    virtual void UnknownV05();
-    virtual void UnknownV06();
+    virtual void EventUnknown03();
+    virtual void EventUnknown04();
+    virtual void EventUnknown05();
+    virtual void EventUnknown06();
+};
+
+// Primary interface: keyed values.
+class cITSAudioEvent : public cIGZSndEventStd {  // guess
+public:
     virtual void UnknownV07();
     virtual float GetFloat32(uint32 key);
     virtual void SetFloat32(uint32 key, float value);
@@ -94,14 +98,18 @@ public:
     virtual bool HasValue(const uint32& key);
 };
 
-// Second interface, at offset 4.
-class ITSAudioEvent : public cIGZUnknown {
+class cIGZMessage2 : public cIGZUnknown {
 public:
     virtual void UnknownE03();
     virtual uint32 GetEventId();
     virtual void UnknownE05();
-    virtual bool IsEqual(ITSAudioEvent* other);  // guess
-    virtual bool IsLess(ITSAudioEvent* other);   // guess
+    virtual bool IsEqual(cIGZMessage2* other);  // guess
+    virtual bool IsLess(cIGZMessage2* other);   // guess
+};
+
+// Second interface, at offset 4.
+class cIGZMessage2Standard : public cIGZMessage2 {
+public:
     virtual bool GetHasEventId();                // guess
     virtual void UnknownE09();
     virtual void UnknownE10();
@@ -134,26 +142,44 @@ public:
 };
 
 // Base at offset 8: the value store.
-class cTSAudioEventStore : public cIGZUnknown {  // guess
+template <class T, long A, long B>
+struct cKeyUint32TraitsT {};
+
+template <class Traits>
+class cIGZPropertySetT : public cIGZUnknown {
 public:
     virtual bool SetValue(const uint32& key, const ITSProperty& value);
-    virtual void UnknownS04();
-    virtual void UnknownS05();
+    virtual void SetUnknown04();
+    virtual void SetUnknown05();
     virtual bool FirstKeyAndValue(uint32* key, const void** value);
     virtual bool NextKeyAndValue(uint32* key, const void** value);
     virtual bool RemoveValue(const uint32& key);
-    virtual void UnknownS09();
-    virtual void UnknownS10();
-    virtual void UnknownS11();
-    virtual void UnknownS12();
-    virtual ~cTSAudioEventStore();
+    virtual bool GetValue(const uint32& key, ITSProperty& value) const;
+    virtual bool HasValue(const uint32& key);
+    virtual void SetUnknown11();
+    virtual void SetUnknown12();
+};
+
+template <class Traits>
+class cGZPropertySetT : public cIGZPropertySetT<Traits> {
+public:
+    virtual bool SetValue(const uint32& key, const ITSProperty& value);
+    virtual bool FirstKeyAndValue(uint32* key, const void** value);
+    virtual bool NextKeyAndValue(uint32* key, const void** value);
+    virtual bool RemoveValue(const uint32& key);
+    virtual ~cGZPropertySetT();
+    virtual void SetUnknown14();
     bool GetValue(const uint32& key, ITSProperty& value);
     bool HasValue(const uint32& key);
 
     uint32 mData[5];
 };
 
-class cTSAudioEvent : public ITSAudioEventValues, public ITSAudioEvent, public cTSAudioEventStore {
+typedef cGZPropertySetT<cKeyUint32TraitsT<unsigned long, (long)0xebb10cdd, 0x6bb22f3c> > cGZPropertySetUint32;
+
+class cTSAudioEvent : public cITSAudioEvent,
+                      public cIGZMessage2Standard,
+                      public cGZPropertySetUint32 {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -176,8 +202,8 @@ public:
     virtual bool RemoveValue(const uint32& key);
     virtual bool HasValue(const uint32& key);
 
-    virtual bool IsEqual(ITSAudioEvent* other);
-    virtual bool IsLess(ITSAudioEvent* other);
+    virtual bool IsEqual(cIGZMessage2* other);
+    virtual bool IsLess(cIGZMessage2* other);
     virtual bool GetHasEventId();
     virtual bool GetHasData1();
     virtual bool GetHasData2();
@@ -255,34 +281,34 @@ void cTSAudioEvent::SetString(uint32 key, const cIGZString& value) {
 }
 
 bool cTSAudioEvent::FirstKeyAndValue(uint32* key, const void** value) {
-    return cTSAudioEventStore::FirstKeyAndValue(key, value);
+    return cGZPropertySetUint32::FirstKeyAndValue(key, value);
 }
 
 bool cTSAudioEvent::NextKeyAndValue(uint32* key, const void** value) {
-    return cTSAudioEventStore::NextKeyAndValue(key, value);
+    return cGZPropertySetUint32::NextKeyAndValue(key, value);
 }
 
 bool cTSAudioEvent::SetValue(const uint32& key, const ITSProperty& value) {
-    return cTSAudioEventStore::SetValue(key, value);
+    return cGZPropertySetUint32::SetValue(key, value);
 }
 
 bool cTSAudioEvent::GetValue(const uint32& key, ITSProperty& value) {
-    return cTSAudioEventStore::GetValue(key, value);
+    return cGZPropertySetUint32::GetValue(key, value);
 }
 
 bool cTSAudioEvent::RemoveValue(const uint32& key) {
-    return cTSAudioEventStore::RemoveValue(key);
+    return cGZPropertySetUint32::RemoveValue(key);
 }
 
 bool cTSAudioEvent::HasValue(const uint32& key) {
-    return cTSAudioEventStore::HasValue(key);
+    return cGZPropertySetUint32::HasValue(key);
 }
 
-bool cTSAudioEvent::IsEqual(ITSAudioEvent* other) {
+bool cTSAudioEvent::IsEqual(cIGZMessage2* other) {
     return GetEventId() == other->GetEventId();
 }
 
-bool cTSAudioEvent::IsLess(ITSAudioEvent* other) {
+bool cTSAudioEvent::IsLess(cIGZMessage2* other) {
     return GetEventId() < other->GetEventId();
 }
 

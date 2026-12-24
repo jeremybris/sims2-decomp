@@ -60,12 +60,15 @@ public:
     T* mPtr;
 };
 
-class cGZWin : public cIGZUnknown {  // guess
+class cGZWin;
+
+class cIGZMessageTarget : public cIGZUnknown {
 public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
     virtual bool DoMessage(cGZMessage& message);
+};
+
+class cIGZWin : public cIGZMessageTarget {
+public:
     virtual bool Init();  // guess
     virtual void Unknown05();
     virtual void Unknown06();
@@ -168,6 +171,24 @@ public:
     virtual void Unknown103();
     virtual void Unknown104();
     virtual void Invalidate();                // guess
+};
+
+class cGZWin : public cIGZWin {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool DoMessage(cGZMessage& message);
+    virtual bool Init();  // guess
+    virtual cGZWin* GetNotificationTarget();  // guess
+    virtual bool AddChild(cGZWin* child);     // guess
+    virtual bool RemoveChild(cGZWin* child);  // guess
+    virtual uint32 GetWidth();                // guess
+    virtual void SetWidth(uint32 width);      // guess
+    virtual void SetHeight(uint32 height);    // guess
+    virtual uint32 GetID();                   // guess
+    virtual void SetID(uint32 id);            // guess
+    virtual void Invalidate();                // guess
     bool IsVisible();                         // guess
 
     char mUnknown04[0xf4];
@@ -244,7 +265,7 @@ struct cTSWinListBoxSort {  // guess
     SortFunction mCompare;
 };
 
-class ITSWinListBox : public cIGZUnknown {
+class cITSWinListBox : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -310,7 +331,7 @@ public:
     virtual bool AddSort(uint32 column, bool ascending, SortFunction compare);
 };
 
-class cTSWinListBox : public ITSWinListBox, public cGZWin {
+class cTSWinListBox : public cITSWinListBox, public cGZWin {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();

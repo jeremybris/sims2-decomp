@@ -119,27 +119,21 @@ public:
 };
 ITSSoundLookup* GetSoundLookup();  // guess
 
-class ITSAudioSoundInstance {
-public:
-    virtual bool QueryInterface(uint32 id, void** out) = 0;
-    virtual uint32 AddRef() = 0;
-    virtual uint32 Release() = 0;
-};
 
-class cTSRefCounted {  // guess
-public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual ~cTSRefCounted();
-    long mRefCount;
-};
-
-class cTSAudioSoundInstance : public ITSAudioSoundInstance, public cTSRefCounted {
+class cRZUnknown : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cRZUnknown();
+    virtual uint32 RemoveRef();
+    virtual uint32 RefCount();
+
+    long mRefCount;
+};
+
+class cITSAudioSoundInstance : public cIGZUnknown {
+public:
     virtual void Unknown03();
     virtual void Unknown04();
     virtual bool Shutdown();
@@ -196,6 +190,54 @@ public:
     virtual float RawHighPass();  // guess
     virtual bool TestFlag(uint32 flag);  // guess
     virtual void Unknown58(); virtual void Unknown59(); virtual void Unknown60(); virtual void Unknown61();
+    virtual bool IsPlaying();
+};
+
+class cTSAudioSoundInstance : public cITSAudioSoundInstance, public cRZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Shutdown();
+    virtual void SetMinDistance(float distance);
+    virtual void SetMaxDistance(float distance);
+    virtual void SetGroupId(uint32 id);
+    virtual void SetSoundId(uint32 id);  // guess
+    virtual void SetVolume(float volume);
+    virtual void SetPropertyUint32(uint32 id, uint32 value, bool flag);
+    virtual void SetPropertyFloat32(uint32 id, float value, bool flag);
+    virtual void SetPosition(const Vector3& position);
+    virtual void SetDirection(const Vector3& direction);
+    virtual void FadeVolume(float volume, float time);
+    virtual void FadeVolumeEffect(float target, uint32 time);  // guess
+    virtual void FadeVolumeEffect(float from, float to, uint32 time);  // guess
+    virtual void SetLowPassFilterCutoff(float cutoff);
+    virtual void SetHighPassFilterCutoff(float cutoff);
+    virtual void SetRoomAndLevel(uint32 room, long level);
+    virtual void SetVisible(bool visible);
+    virtual void SetDataSource(ITSSoundData* source);
+    virtual void RequestStop(uint32 mode);  // guess
+    virtual uint32 Unknown30();
+    virtual uint32 Unknown31();
+    virtual float GetVolume();
+    virtual uint32 SampleId();  // guess
+    virtual uint32 SampleId2();  // guess
+    virtual float MinDistance();
+    virtual uint32 PropertyUint32(uint32 id);
+    virtual float PropertyFloat32(uint32 id);
+    virtual bool HasProperty(uint32 id);
+    virtual void GetPosition(Vector3& position);
+    virtual void GetDirection(Vector3& direction);
+    virtual float GetGroupVolume();
+    virtual bool Visible();
+    virtual bool Outside();  // guess
+    virtual Vector3 RawPosition();
+    virtual Vector3 RawDirection();
+    virtual float RawDryLevel();  // guess
+    virtual float RawWetLevel();  // guess
+    virtual float RawLowPass();  // guess
+    virtual float RawHighPass();  // guess
+    virtual bool TestFlag(uint32 flag);  // guess
     virtual bool IsPlaying();
 
     float GetEffectiveVolume();

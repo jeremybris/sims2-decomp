@@ -97,7 +97,27 @@ public:
 };
 
 class cITSSimLoopProbe;
-class ITSBusinessInfo : public cIGZUnknown {};  // guess
+struct cGZPersistResourceKey;
+
+class cIGZPersistResource : public cIGZUnknown {
+public:
+    virtual void GetKey(cGZPersistResourceKey& key) const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual uint32 GetType() const;
+    virtual uint32 GetGroup() const;
+    virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
+    virtual uint32 GetRefCount() const;
+};
+
+class cITSPersistResource : public cIGZPersistResource {
+public:
+    virtual void ResourceUnknown12();
+};
+
+class cITSBusinessInfo : public cITSPersistResource {};
 
 class cTSSimulator;
 
@@ -144,9 +164,19 @@ public:
     virtual void SetConfig(void* pp);  // guess
 };
 
-class cITSLot {  // guess
+class cIGZIStream;
+class cIGZOStream;
+
+class cIGZSerializable : public cIGZUnknown {
 public:
-    SLOTS10(A)
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSLot : public cIGZSerializable {  // guess
+public:
+    virtual void A6(); virtual void A7(); virtual void A8(); virtual void A9();
     virtual void B0(); virtual void B1(); virtual void B2(); virtual void B3(); virtual void B4();
     virtual void B5(); virtual void B6(); virtual void B7();
     virtual int GetType();  // guess
@@ -166,9 +196,9 @@ public:
     virtual int GetKind();  // guess
 };
 
-class cITSGlobals {  // guess
+class cITSGlobals : public cIGZUnknown {  // guess
 public:
-    virtual void U0(); virtual void U1(); virtual void U2(); virtual void U3(); virtual void U4();
+    virtual void U3(); virtual void U4();
     virtual void U5();
     virtual cITSLot* GetLot();  // guess
     virtual void U7(); virtual void U8();
@@ -255,19 +285,15 @@ public:
     virtual void SetProperty(const cSimString& name, const ITSProperty& property);
 };
 
-class cTSPrimary : public cIGZUnknown {  // guess
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {
 public:
-    virtual void Unknown03() {}
+    virtual bool DoMessage(cIGZMessage2* message);
 };
 
-class cITSSimulator : public cIGZUnknown {  // guess
+class cITSSimulator : public cIGZSerializable {  // guess
 public:
-    virtual bool QueryInterface(uint32 id, void** out) = 0;
-    virtual uint32 AddRef() = 0;
-    virtual uint32 Release() = 0;
-    virtual void Unknown03() {}
-    virtual void Unknown04() {}
-    virtual uint32 GetGZCLSID() = 0;
     virtual void Init() = 0;
     virtual void Shutdown() = 0;
     virtual void Method08() = 0;
@@ -316,7 +342,7 @@ public:
     virtual void Unknown51() {}
     virtual void Spend(int amount) = 0;
     virtual void Unknown53() {}
-    virtual void SetBusinessInfo(ITSBusinessInfo* info) = 0;
+    virtual void SetBusinessInfo(cITSBusinessInfo* info) = 0;
 };
 
 class cUnknown08 {  // guess
@@ -346,7 +372,7 @@ public:
     virtual cITSExpenseHistory** GetHistory();  // guess
 };
 
-class cTSSimulator : public cTSPrimary, public cITSSimulator {
+class cTSSimulator : public cIGZMessageTarget2, public cITSSimulator {
 public:
     cTSSimulator();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -386,7 +412,7 @@ public:
     virtual void SetSpeedGlobal(int speed);
     virtual int ComputeTimeOfDay();
     virtual void Spend(int amount);
-    virtual void SetBusinessInfo(ITSBusinessInfo* info);
+    virtual void SetBusinessInfo(cITSBusinessInfo* info);
     virtual ~cTSSimulator();
 
     void OnSpeedChanged();  // guess
@@ -405,7 +431,7 @@ public:
     int mFamilyValue;
     int mDefaultValue;
     cITSSimLoopProbe* mProbe;
-    cAutoPtr<ITSBusinessInfo> mBusinessInfo;
+    cAutoPtr<cITSBusinessInfo> mBusinessInfo;
     int mFunds;
     int mFunds2;
     cSimulatorStateC4 mState;
@@ -694,6 +720,6 @@ void cTSSimulator::Spend(int amount) {
     if (mFunds2) mFunds2 += amount;
 }
 
-void cTSSimulator::SetBusinessInfo(ITSBusinessInfo* info) {
+void cTSSimulator::SetBusinessInfo(cITSBusinessInfo* info) {
     mBusinessInfo = info;
 }

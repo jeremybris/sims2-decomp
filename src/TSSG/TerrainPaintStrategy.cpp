@@ -1,21 +1,30 @@
 #include "cRZAutoRefCount.h"
 
-namespace nTSSG {
+namespace nGZSceneGraph {
 
-class cTextureUpdateStrategy {  // guess
+class cITextureUpdateStrategy : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
+};
+
+}  // namespace nGZSceneGraph
+
+namespace nRZSceneGraph {
+
+class cTextureUpdateStrategy : public nGZSceneGraph::cITextureUpdateStrategy {
+public:
     virtual ~cTextureUpdateStrategy();
 
     int mUnknown04[2];
 };
 
-class cTerrainPaintAlphaTextureUpdateStrategy : public cTextureUpdateStrategy {
+}  // namespace nRZSceneGraph
+
+namespace nTSSG {
+
+class cTerrainPaintAlphaTextureUpdateStrategy : public nRZSceneGraph::cTextureUpdateStrategy {
 public:
     cTerrainPaintAlphaTextureUpdateStrategy();
 

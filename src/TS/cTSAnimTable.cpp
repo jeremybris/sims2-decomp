@@ -1,10 +1,7 @@
 #include "cRZAutoRefCount.h"
 
-class ITSAnimTable {
+class cITSAnimTable : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -19,12 +16,22 @@ public:
     virtual void Unknown14();
 };
 
-class ITSAnimTableListener {
+struct cGZPersistResourceKey;
+
+class cIGZPersistResource : public cIGZUnknown {
 public:
-    virtual void OnEvent();  // guess
+    virtual void GetKey(cGZPersistResourceKey& key) const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual uint32 GetType() const;
+    virtual uint32 GetGroup() const;
+    virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
+    virtual uint32 GetRefCount() const;
 };
 
-class cTSAnimTable : public ITSAnimTable, public ITSAnimTableListener {
+class cTSAnimTable : public cITSAnimTable, public cIGZPersistResource {
 public:
     cTSAnimTable();
     virtual ~cTSAnimTable() {}

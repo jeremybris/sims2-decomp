@@ -1,8 +1,7 @@
-class cTSPiecewiseFunction {
+#include "IGZUnknown.h"
+
+class cITSPiecewiseFunction : public cIGZUnknown {
 public:
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
@@ -14,6 +13,11 @@ public:
     virtual void Unknown11();
     virtual void Unknown12();
     virtual void Unknown13();
+    virtual void Unknown14();
+};
+
+class cTSPiecewiseFunction : public cITSPiecewiseFunction {
+public:
     cTSPiecewiseFunction();
     virtual ~cTSPiecewiseFunction();
 

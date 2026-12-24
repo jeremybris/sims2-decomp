@@ -566,206 +566,301 @@ public:
 };
 
 // Primary base of cTSPerson (size 0x2f0).
-class cTSPersonPrimary : public cIGZUnknown {
-public:
-    virtual void Primary003();
-    virtual void Primary004();
-    virtual void Primary005();
-    virtual void Primary006();
-    virtual void Primary007();
-    virtual void Primary008();
-    virtual void Primary009();
-    virtual void Primary010();
-    virtual void Primary011();
-    virtual void Primary012();
-    virtual void Primary013();
-    virtual void Primary014();
-    virtual void Primary015();
-    virtual void Primary016();
-    virtual void Primary017();
-    virtual void Primary018();
-    virtual void Primary019();
-    virtual void Primary020();
-    virtual void Primary021();
-    virtual void Primary022();
-    virtual void Primary023();
-    virtual void Primary024();
-    virtual unsigned char Method25(int value);  // guess
-    virtual void Primary026();
-    virtual void Primary027();
-    virtual void Primary028();
-    virtual void Primary029();
-    virtual void Primary030();
-    virtual void Primary031();
-    virtual void Primary032();
-    virtual void Primary033();
-    virtual void Primary034();
-    virtual void Primary035();
-    virtual void Primary036();
-    virtual void Primary037();
-    virtual void Primary038();
-    virtual void Primary039();
-    virtual void Primary040();
-    virtual void Primary041();
-    virtual void Primary042();
-    virtual void Primary043();
-    virtual void Primary044();
-    virtual void Primary045();
-    virtual void Primary046();
-    virtual void Primary047();
-    virtual void Primary048();
-    virtual void Primary049();
-    virtual void Primary050();
-    virtual void Primary051();
-    virtual void Primary052();
-    virtual void Primary053();
-    virtual void Primary054();
-    virtual void Primary055();
-    virtual void Primary056();
-    virtual void Primary057();
-    virtual void Primary058();
-    virtual void Primary059();
-    virtual void Primary060();
-    virtual void Primary061();
-    virtual void Primary062();
-    virtual void Primary063();
-    virtual void Primary064();
-    virtual void Primary065();
-    virtual void Primary066();
-    virtual void Primary067();
-    virtual void Primary068();
-    virtual void Primary069();
-    virtual void Primary070();
-    virtual void Primary071();
-    virtual void Primary072();
-    virtual void Primary073();
-    virtual void Primary074();
-    virtual void Primary075();
-    virtual void Primary076();
-    virtual void Primary077();
-    virtual void Primary078();
-    virtual void Primary079();
-    virtual void Primary080();
-    virtual void Primary081();
-    virtual void Primary082();
-    virtual void Primary083();
-    virtual void Primary084();
-    virtual void Primary085();
-    virtual void Primary086();
-    virtual void Primary087();
-    virtual void Primary088();
-    virtual void Primary089();
-    virtual void Primary090();
-    virtual void Primary091();
-    virtual void Primary092();
-    virtual void Primary093();
-    virtual void Primary094();
-    virtual void Primary095();
-    virtual void Primary096();
-    virtual void Primary097();
-    virtual void Primary098();
-    virtual void Primary099();
-    virtual void Primary100();
-    virtual void Primary101();
-    virtual void Primary102();
-    virtual void Primary103();
-    virtual void Primary104();
-    virtual void Primary105();
-    virtual void Primary106();
-    virtual void Primary107();
-    virtual void Primary108();
-    virtual void Primary109();
-    virtual void Primary110();
-    virtual void Primary111();
-    virtual void Primary112();
-    virtual void Primary113();
-    virtual void Primary114();
-    virtual void Primary115();
-    virtual void Primary116();
-    virtual void Primary117();
-    virtual void Primary118();
-    virtual void Primary119();
-    virtual void Primary120();
-    virtual void Primary121();
-    virtual void Primary122();
-    virtual void Primary123();
-    virtual void Primary124();
-    virtual void Primary125();
-    virtual void Primary126();
-    virtual void Primary127();
-    virtual void Primary128();
-    virtual void Primary129();
-    virtual void Primary130();
-    virtual void Primary131();
-    virtual void Primary132();
-    virtual void Primary133();
-    virtual void Primary134();
-    virtual void Primary135();
-    virtual void Primary136();
-    virtual void Primary137();
-    virtual void Primary138();
-    virtual void Primary139();
-    virtual void Primary140();
-    virtual void Primary141();
-    virtual void Primary142();
-    virtual void Primary143();
-    virtual void Primary144();
-    virtual void Primary145();
-    virtual void Primary146();
-    virtual void Primary147();
-    virtual void Primary148();
-    virtual void Primary149();
-    virtual void Primary150();
-    virtual void Primary151();
-    virtual void Primary152();
-    virtual void Primary153();
-    virtual void Primary154();
-    virtual void Primary155();
-    virtual void Primary156();
-    virtual void Primary157();
-    virtual void Primary158();
-    virtual void Primary159();
-    virtual void Primary160();
-    virtual void Primary161();
-    virtual void Primary162();
-    virtual void Primary163();
-    virtual void Primary164();
-    virtual void Primary165();
-    virtual void Primary166();
-    virtual void Primary167();
-    virtual void Primary168();
-    virtual void Primary169();
-    virtual void Primary170();
-    virtual void Primary171();
-    virtual void Primary172();
-    virtual void Primary173();
-    virtual void Primary174();
-    virtual void Primary175();
-    virtual void Primary176();
-    virtual void Primary177();
-    virtual void Primary178();
-    virtual void Primary179();
-    virtual void Primary180();
-    virtual void Primary181();
-    virtual void Primary182();
-    virtual void Primary183();
-    virtual void Primary184();
-    virtual void Primary185();
-    virtual void Primary186();
-    virtual void Primary187();
-    virtual bool Method188();                   // guess
+class cIGZIStream;
+class cIGZOStream;
 
-    char mUnknown004[0x3c];
+class cIGZSerializable : public cIGZUnknown {
+public:
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSObject : public cIGZSerializable {
+public:
+    virtual void Object006();
+    virtual void Object007();
+    virtual void Object008();
+    virtual void Object009();
+    virtual void Object010();
+    virtual void Object011();
+    virtual void Object012();
+    virtual void Object013();
+    virtual void Object014();
+    virtual void Object015();
+    virtual void Object016();
+    virtual void Object017();
+    virtual void Object018();
+    virtual void Object019();
+    virtual void Object020();
+    virtual void Object021();
+    virtual void Object022();
+    virtual void Object023();
+    virtual void Object024();
+    virtual unsigned char Method25(int value);  // guess
+    virtual void Object026();
+    virtual void Object027();
+    virtual void Object028();
+    virtual void Object029();
+    virtual void Object030();
+    virtual void Object031();
+    virtual void Object032();
+    virtual void Object033();
+    virtual void Object034();
+    virtual void Object035();
+    virtual void Object036();
+    virtual void Object037();
+    virtual void Object038();
+    virtual void Object039();
+    virtual void Object040();
+    virtual void Object041();
+    virtual void Object042();
+    virtual void Object043();
+    virtual void Object044();
+    virtual void Object045();
+    virtual void Object046();
+    virtual void Object047();
+    virtual void Object048();
+    virtual void Object049();
+    virtual void Object050();
+    virtual void Object051();
+    virtual void Object052();
+    virtual void Object053();
+    virtual void Object054();
+    virtual void Object055();
+    virtual void Object056();
+    virtual void Object057();
+    virtual void Object058();
+    virtual void Object059();
+    virtual void Object060();
+    virtual void Object061();
+    virtual void Object062();
+    virtual void Object063();
+    virtual void Object064();
+    virtual void Object065();
+    virtual void Object066();
+    virtual void Object067();
+    virtual void Object068();
+    virtual void Object069();
+    virtual void Object070();
+    virtual void Object071();
+    virtual void Object072();
+    virtual void Object073();
+    virtual void Object074();
+    virtual void Object075();
+    virtual void Object076();
+    virtual void Object077();
+    virtual void Object078();
+    virtual void Object079();
+    virtual void Object080();
+    virtual void Object081();
+    virtual void Object082();
+    virtual void Object083();
+    virtual void Object084();
+    virtual void Object085();
+    virtual void Object086();
+    virtual void Object087();
+    virtual void Object088();
+    virtual void Object089();
+    virtual void Object090();
+    virtual void Object091();
+    virtual void Object092();
+    virtual void Object093();
+    virtual void Object094();
+    virtual void Object095();
+    virtual void Object096();
+    virtual void Object097();
+    virtual void Object098();
+    virtual void Object099();
+    virtual void Object100();
+    virtual void Object101();
+    virtual void Object102();
+    virtual void Object103();
+    virtual void Object104();
+    virtual void Object105();
+    virtual void Object106();
+    virtual void Object107();
+    virtual void Object108();
+    virtual void Object109();
+    virtual void Object110();
+    virtual void Object111();
+    virtual void Object112();
+    virtual void Object113();
+    virtual void Object114();
+    virtual void Object115();
+    virtual void Object116();
+    virtual void Object117();
+    virtual void Object118();
+    virtual void Object119();
+    virtual void Object120();
+    virtual void Object121();
+    virtual void Object122();
+    virtual void Object123();
+    virtual void Object124();
+    virtual void Object125();
+    virtual void Object126();
+    virtual void Object127();
+    virtual void Object128();
+    virtual void Object129();
+    virtual void Object130();
+    virtual void Object131();
+    virtual void Object132();
+    virtual void Object133();
+    virtual void Object134();
+    virtual void Object135();
+    virtual void Object136();
+    virtual void Object137();
+    virtual void Object138();
+    virtual void Object139();
+    virtual void Object140();
+    virtual void Object141();
+    virtual void Object142();
+    virtual void Object143();
+    virtual void Object144();
+    virtual void Object145();
+    virtual void Object146();
+    virtual void Object147();
+    virtual void Object148();
+    virtual void Object149();
+    virtual void Object150();
+    virtual void Object151();
+    virtual void Object152();
+    virtual void Object153();
+    virtual void Object154();
+    virtual void Object155();
+    virtual void Object156();
+    virtual void Object157();
+    virtual void Object158();
+    virtual void Object159();
+    virtual void Object160();
+    virtual void Object161();
+    virtual void Object162();
+    virtual void Object163();
+    virtual void Object164();
+    virtual void Object165();
+    virtual void Object166();
+    virtual void Object167();
+    virtual void Object168();
+    virtual void Object169();
+    virtual void Object170();
+    virtual void Object171();
+    virtual void Object172();
+    virtual void Object173();
+    virtual void Object174();
+    virtual void Object175();
+    virtual void Object176();
+    virtual void Object177();
+    virtual void Object178();
+    virtual void Object179();
+    virtual void Object180();
+    virtual void Object181();
+    virtual void Object182();
+    virtual void Object183();
+    virtual void Object184();
+    virtual void Object185();
+    virtual void Object186();
+    virtual void Object187();
+    virtual bool Method188();                   // guess
+};
+
+class cITSTreeSim : public cIGZUnknown {
+public:
+    virtual void TreeUnknown03();
+    virtual void TreeUnknown04();
+    virtual void TreeUnknown05();
+    virtual void TreeUnknown06();
+    virtual void TreeUnknown07();
+    virtual void TreeUnknown08();
+    virtual void TreeUnknown09();
+    virtual void TreeUnknown10();
+    virtual void TreeUnknown11();
+    virtual void TreeUnknown12();
+    virtual void TreeUnknown13();
+    virtual void TreeUnknown14();
+    virtual void TreeUnknown15();
+    virtual void TreeUnknown16();
+    virtual void TreeUnknown17();
+    virtual void TreeUnknown18();
+    virtual void TreeUnknown19();
+    virtual void TreeUnknown20();
+    virtual void TreeUnknown21();
+    virtual void TreeUnknown22();
+    virtual void TreeUnknown23();
+    virtual void TreeUnknown24();
+    virtual void TreeUnknown25();
+    virtual void TreeUnknown26();
+    virtual void TreeUnknown27();
+    virtual void TreeUnknown28();
+    virtual void TreeUnknown29();
+    virtual void TreeUnknown30();
+    virtual void TreeUnknown31();
+    virtual void TreeUnknown32();
+    virtual void TreeUnknown33();
+    virtual void TreeUnknown34();
+    virtual void TreeUnknown35();
+    virtual void TreeUnknown36();
+    virtual void TreeUnknown37();
+};
+
+class cRZUnknown : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual ~cRZUnknown();
+
+    uint32 mRefCount;  // guess
+};
+
+class cTSTreeSim : public cITSTreeSim, public cRZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
+    char mUnknown010[0x30];
     cTSPersonContext* mContext;  // guess
-    char mUnknown044[0x2ac];
+    char mUnknown044[0x30];
+};
+
+class cIEdithObject : public cIGZUnknown {
+public:
+    virtual void Unknown06();
+    virtual void Forward08();  // guess
+    virtual bool Forward09();  // guess
+    virtual void EdithUnknown06();
+    virtual void Forward10();  // guess
+    virtual void Forward11();  // guess
+    virtual void EdithUnknown09();
+    virtual void EdithUnknown10();
+    virtual void EdithUnknown11();
+    virtual void EdithUnknown12();
+    virtual void EdithUnknown13();
+};
+
+class cEdithObject : public cTSTreeSim, public cIEdithObject {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Forward08();  // guess
+    virtual bool Forward09();  // guess
+    virtual void Forward10();  // guess
+    virtual void Forward11();  // guess
+};
+
+class cTSObject : public cITSObject, public cEdithObject {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
+    char mUnknown078[0x278];
 };
 
 // Interface of cTSPerson at offset 752.
-class cITSPersonC : public cIGZUnknown {
+class cITSPerson : public cIGZSerializable {
 public:
-    virtual void Person003();
-    virtual void Person004();
-    virtual void Person005();
     virtual void Person006();
     virtual uint32 Slot007();
     virtual void Person008();
@@ -846,7 +941,7 @@ public:
     virtual short Method83();
 };
 
-class cTSPerson : public cTSPersonPrimary, public cITSPersonC {
+class cTSPerson : public cTSObject, public cITSPerson {
 public:
     virtual short GetPersonData(int index, bool flag);
     virtual void SetPersonData(int index, short value, bool flag);
