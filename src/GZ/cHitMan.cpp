@@ -1,5 +1,7 @@
 #include <list>
 #include <map>
+#include <set>
+#include <unordered_map>
 
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
@@ -11,6 +13,21 @@ struct cGZPersistResourceKey {
     uint32 instance;
     uint32 instanceHigh;
 };
+
+class cRZPath {  // guess
+public:
+    cRZPath(const cRZString& path);
+    ~cRZPath();
+    cRZString& Normalize();  // guess
+    cRZString mPath;   // guess
+    cRZString mDir;    // guess
+    cRZString mName;   // guess
+    cRZString mExt;    // guess
+    cRZString mOther;  // guess
+};
+
+void GetCurrentDirectory(cRZString& directory);  // guess
+void CombinePath(char* buffer, const char* path, uint32 size, const char* base);  // guess
 
 template <class T>
 class cSndRef : public cRZAutoRefCount<T> {  // guess
@@ -140,13 +157,17 @@ public:
     virtual uint32 Release();
     virtual uint32 BaseOffset();
     virtual void Data04();
-    virtual void Data05();
+    virtual bool FindTrack(uint32 id, uint32* offset);  // guess
     virtual void Data06();
-    virtual void SetData(const void* data, uint32 size);  // guess
-    virtual void AddEntry(uint32 key, uint32 value);      // guess
-    virtual void Data09();
+    virtual bool SetData(const void* data, uint32 size);  // guess
+    virtual bool AddEntry(uint32 key, uint32 value);      // guess
+    virtual ~cHitDataSegment();
     virtual void SetName(const cRZString& name);          // guess
-    char mData[0x4c];
+    long mRefCount;                                   // guess
+    const void* mData;                                // guess
+    std::unordered_map<uint32, uint32> mEntries;      // guess
+    uint32 mSize;                                     // guess
+    cRZString mName;                                  // guess
 };
 
 class cIHitParser : public cIGZUnknown {  // guess
@@ -166,6 +187,121 @@ public:
 class cIHitSem : public cIGZUnknown {  // guess
 public:
     virtual uint32 GetID();  // guess
+};
+
+class cITSProperty {  // guess
+public:
+    virtual void Property00(); virtual void Property01(); virtual void Property02(); virtual void Property03();
+};
+
+class cPropertyUint32 : public cITSProperty {  // guess
+public:
+    cPropertyUint32() : mValue(0) {}
+    uint32 mValue;  // guess
+};
+
+class cITSPropertySet : public cIGZUnknown {  // guess
+public:
+    virtual bool SetProperty(const uint32& key, cPropertyUint32* value);   // guess
+    virtual void Property04(); virtual void Property05(); virtual void Property06();
+    virtual void Property07(); virtual void Property08();
+    virtual bool GetProperty(const uint32& key, cPropertyUint32* value);   // guess
+    virtual void Property10(); virtual void Property11(); virtual void Property12();
+    virtual void Property13(); virtual void Property14();
+};
+
+class cHitPropertySetBase : public cIGZUnknown {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Base03(); virtual void Base04(); virtual void Base05(); virtual void Base06();
+    virtual void Base07(); virtual void Base08(); virtual void Base09(); virtual void Base10();
+    virtual void Base11();
+    virtual void CopyFrom(cHitPropertySetBase* other);  // guess
+    char mData[0x14];
+};
+
+class cHitPropertySetInterface : public cIGZUnknown {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Interface03(); virtual void Interface04(); virtual void Interface05();
+    virtual void Interface06(); virtual void Interface07(); virtual void Interface08();
+    virtual void Interface09(); virtual void Interface10(); virtual void Interface11();
+    virtual void Interface12(); virtual void Interface13();
+    virtual bool Clone(uint32 riid, void** out);  // guess
+};
+
+class cHitPropertySetTrackResource : public cHitPropertySetBase, public cHitPropertySetInterface {  // guess
+public:
+    cHitPropertySetTrackResource(const cGZPersistResourceKey& key);
+    virtual bool Clone(uint32 riid, void** out);
+    cGZPersistResourceKey mKey;  // guess
+};
+
+class cIHitList;  // guess
+
+class cIHitName : public cIGZUnknown {  // guess
+public:
+    virtual cIHitList* HitName03();  // guess
+};
+
+class cIHitList : public cIGZUnknown {  // guess
+public:
+};
+
+class cIHitCallbackTarget : public cIGZUnknown {  // guess
+public:
+    virtual cIHitCallbackTarget* Callback03();  // guess
+    virtual void Callback04();  // guess
+    virtual void Callback05();  // guess
+    virtual void Callback06();  // guess
+    virtual void Callback07();  // guess
+    virtual void Callback08();  // guess
+    virtual void Callback09();  // guess
+    virtual void Callback10();  // guess
+    virtual void Callback11();  // guess
+    virtual void Callback12();  // guess
+    virtual void Callback13();  // guess
+    virtual void Callback14();  // guess
+    virtual void Callback15();  // guess
+    virtual void Callback16();  // guess
+};
+
+class cHitControlGroup;  // guess
+
+class cIHitControlGroup : public cIGZUnknown {  // guess
+public:
+};
+
+class cHitControlGroup : public cIGZUnknown, public cIHitControlGroup {  // guess
+public:
+    cHitControlGroup(uint32 unknown);
+    virtual void HitControlGroup03(uint32 unknown);  // guess
+    virtual void HitControlGroup04();  // guess
+    virtual ~cHitControlGroup();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void HitControlGroup06();  // guess
+    virtual void HitControlGroup07();  // guess
+    virtual void HitControlGroup08();  // guess
+    virtual void HitControlGroup09();  // guess
+    virtual void HitControlGroup10();  // guess
+    virtual void HitControlGroup11();  // guess
+    virtual void HitControlGroup12();  // guess
+    virtual void HitControlGroup13();  // guess
+    virtual void HitControlGroup14();  // guess
+    virtual void HitControlGroup15();  // guess
+    virtual int HitControlGroup16(uint32 unknown);  // guess
+    char mUnknown08[4];
+    long mRefCount;          // guess
+    uint32 mUnknown10;       // guess
+    uint32 mUnknown14;       // guess
+    std::set<int> mSet;      // guess
+    cRZString mName;         // guess
 };
 
 class cHitTrackPlayer : public cIGZUnknown {  // guess
@@ -211,7 +347,7 @@ void HitTrackCallback();  // guess
 class cHitRandom {  // guess
 public:
     int Next(int range);
-    char mData[0x2c];
+    char mData[0x18];
 };
 
 class cIGZSystemService : public cIGZUnknown {
@@ -242,8 +378,8 @@ public:
 
 class cIHitMan : public cIGZUnknown {
 public:
-    virtual void Hit03() = 0;
-    virtual void Hit04() = 0;
+    virtual bool Init() = 0;
+    virtual bool Shutdown() = 0;
     virtual void SetTrackCallback() = 0;  // guess
     virtual bool Update() = 0;            // guess
     virtual void Hit07() = 0;
@@ -267,11 +403,27 @@ public:
     virtual void Hit25() = 0;
     virtual cIHitSem* GetSemAt(uint32 index) = 0;                          // guess
     virtual int Random(int high, int low) = 0;                             // guess
-    virtual void Hit28() = 0; virtual void Hit29() = 0; virtual void Hit30() = 0; virtual void Hit31() = 0;
-    virtual void Hit32() = 0; virtual void Hit33() = 0; virtual void Hit34() = 0; virtual void Hit35() = 0;
-    virtual void Hit36() = 0; virtual void Hit37() = 0; virtual void Hit38() = 0; virtual void Hit39() = 0;
-    virtual void Hit40() = 0; virtual void Hit41() = 0; virtual void Hit42() = 0;
+    virtual void Hit28() = 0; virtual void Hit29() = 0;
+    virtual void Hit30(uint32 a, uint32 b) = 0;                            // guess
+    virtual bool Hit31(uint32 id, uint32 value) = 0;                       // guess
+    virtual uint32 Hit32(uint32 id) = 0;                                   // guess
+    virtual cIHitList* Hit33() = 0;                                        // guess
+    virtual bool Hit34(cIHitName* name) = 0;                               // guess
+    virtual void Hit35() = 0;
+    virtual cHitControlGroup* Hit36(uint32 id) = 0;                        // guess
+    virtual bool Hit37(uint32 a, uint32 b) = 0;                            // guess
+    virtual void Hit38(uint32 id, cIGZUnknown* obj) = 0;                   // guess
+    virtual bool Hit39(uint32 id, cIGZUnknown** out) = 0;                  // guess
+    virtual void Hit40(uint32 id, int value) = 0;                          // guess
+    virtual int Hit41(uint32 id) = 0;                                      // guess
+    virtual int Hit42() = 0;                                               // guess
     virtual void UpdateView() = 0;                                         // guess
+    virtual void Hit44(uint32 id, cIHitList* value) = 0;                   // guess
+    virtual bool Hit45(uint32 id, uint32 riid, void** out) = 0;            // guess
+    virtual void Hit46(uint32 id) = 0;                                     // guess
+    virtual uint32 Hit47(cIHitList* value) = 0;                            // guess
+    virtual void Hit48() = 0;                                              // guess
+    virtual bool Hit49(uint32 group, uint32 value) = 0;                    // guess
 };
 
 class cHitMan;
@@ -293,6 +445,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual uint32 GetServicePriority();
+    virtual bool Init();
     virtual bool Shutdown();
     virtual void Man12();
     virtual bool FilepathHasEmbeddedKey(cRZString& path, cGZPersistResourceKey& key);  // guess
@@ -305,6 +458,7 @@ public:
     virtual bool Update();
     virtual bool LoadHitFileByName(const cIGZString& name);
     virtual bool LoadHitFileByKey(const cGZPersistResourceKey& key);
+    virtual bool UnloadHitFile(const cIGZString& name);
     virtual bool RegisterSegment(cIGZUnknown* segment);
     virtual bool UnregisterSegment(cIHitDataSegment* segment);
     virtual bool FindSegment(uint32 id, cIHitDataSegment** segment, uint32* offset);
@@ -320,29 +474,53 @@ public:
     virtual bool GetSem(uint32 id, uint32 riid, void** out);
     virtual cIHitSem* GetSemAt(uint32 index);
     virtual int Random(int high, int low);
+    virtual void Hit30(uint32 a, uint32 b);                   // guess
+    virtual bool Hit31(uint32 id, uint32 value);              // guess
+    virtual uint32 Hit32(uint32 id);                          // guess
+    virtual cIHitList* Hit33();                               // guess
+    virtual bool Hit34(cIHitName* name);                      // guess
+    virtual cHitControlGroup* Hit36(uint32 id);               // guess
+    virtual bool Hit37(uint32 a, uint32 b);                   // guess
+    virtual void Hit38(uint32 id, cIGZUnknown* obj);          // guess
+    virtual bool Hit39(uint32 id, cIGZUnknown** out);         // guess
+    virtual void Hit40(uint32 id, int value);                 // guess
+    virtual int Hit41(uint32 id);                             // guess
+    virtual int Hit42();                                      // guess
+    virtual void Hit44(uint32 id, cIHitList* value);          // guess
+    virtual bool Hit45(uint32 id, uint32 riid, void** out);   // guess
+    virtual void Hit46(uint32 id);                            // guess
+    virtual uint32 Hit47(cIHitList* value);                   // guess
+    virtual bool Hit49(uint32 group, uint32 value);           // guess
 
     typedef std::list<cHitQueueItem*> Queue;
     typedef std::map<uint32, cSndRef<cIHitSem> > SemMap;
     typedef std::list<cSndRef<cIHitDataSegment> > SegmentList;
     typedef std::map<uint32, std::list<uint32>*> GroupMap;
+    typedef std::map<uint32, cRZAutoRefCount<cIHitList> > HitListMap;       // guess
+    typedef std::map<uint32, cHitControlGroup*> ControlGroupMap;            // guess
 
     bool mbInitialized;                          // guess
     uint32 mUnknown24[2];
     cHitPlayer* mpPlayer;                        // guess
     Queue* mpQueue;                              // guess
-    uint32 mUnknown34[5];
+    uint32 mUnknown34[3];
+    cRZAutoRefCount<cIGZUnknown> mRef40;         // guess
+    cRZAutoRefCount<cITSPropertySet> mProp44;    // guess
     cRZAutoRefCount<cIGZUnknown> mRef48;         // guess
-    uint32 mUnknown4C;
+    cRZAutoRefCount<cIGZUnknown> mRef4C;         // guess
     cRZAutoRefCount<cIGZUnknown> mRef50;         // guess
-    uint32 mUnknown54;
-    cRZAutoRefCount<cIGZUnknown> mRef58;         // guess
-    uint32 mUnknown5C[2];
+    cRZAutoRefCount<cIGZUnknown> mRef54;         // guess
+    cRZAutoRefCount<cIHitName> mRef58;           // guess
+    std::map<uint32, int> mMap5C;                // guess
     std::list<cIGZUnknown*> mChannels;           // guess
     SemMap mSems;                                // guess
     SegmentList mSegments;                       // guess
     long mLockCount;                             // guess
     std::map<uint32, cSndRef<cIGZUnknown> > mMap80;  // guess
     cHitRandom mRandom;                          // guess
+    void (*mUnknownA0)(uint32, uint32);           // guess
+    std::map<uint32, void*> mMapA4;              // guess
+    ControlGroupMap mMapAC;                      // guess
     std::list<int> mListB4;                      // guess
     GroupMap mGroups;                            // guess
     char mUnknownC4[0x5c];
@@ -510,6 +688,33 @@ bool cHitMan::LoadHitFileByKey(const cGZPersistResourceKey& key) {
     return LoadHitResource(key);
 }
 
+bool cHitMan::UnloadHitFile(const cIGZString& name) {  // Not matching yet
+    cRZString pathName(name);
+    cRZPath path(pathName);
+    if (path.Normalize().Strlen() == 0) {
+        cRZString dir;
+        GetCurrentDirectory(dir);
+        char buffer[0x104];
+        CombinePath(buffer, pathName.ToChar(), 0x104, dir.ToChar());
+        pathName = buffer;
+    }
+    pathName.MakeUpper();
+    cRZString segmentName;
+    SegmentList::iterator it = mSegments.begin();
+    for (; it != mSegments.end(); ++it) {
+        cSndRef<cIHitDataSegment> segment = *it;
+        segment->GetName(segmentName);
+        if (segmentName == pathName)
+            break;
+    }
+    if (it != mSegments.end()) {
+        cSndRef<cIHitDataSegment> segment = *it;
+        delete[] (char*)segment->BaseOffset();
+        mSegments.erase(it);
+    }
+    return true;
+}
+
 bool cHitMan::RegisterSegment(cIGZUnknown* segment) {
     if (segment) {
         cIHitDataSegment* data = 0;
@@ -624,4 +829,251 @@ cIHitSem* cHitMan::GetSemAt(uint32 index) {
 
 int cHitMan::Random(int high, int low) {
     return mRandom.Next(high - low) + low;
+}
+
+bool cHitDataSegment::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+    case 1:
+        *out = static_cast<cIGZUnknown*>(this);
+        AddRef();
+        return true;
+    case 0x9b82eae7:
+        *out = static_cast<cIGZUnknown*>(this);
+        AddRef();
+        return true;
+    default:
+        return false;
+    }
+}
+
+uint32 cHitDataSegment::AddRef() {
+    return ++mRefCount;
+}
+
+uint32 cHitDataSegment::Release() {
+    if (mRefCount > 1) {
+        --mRefCount;
+        return mRefCount;
+    }
+    delete this;
+    return 0;
+}
+
+cHitDataSegment::~cHitDataSegment() {}
+
+bool cHitDataSegment::SetData(const void* data, uint32 size) {
+    mData = data;
+    mSize = size;
+    return true;
+}
+
+bool cHitDataSegment::AddEntry(uint32 key, uint32 value) {
+    mEntries[key] = value;
+    return true;
+}
+
+bool cHitDataSegment::FindTrack(uint32 id, uint32* offset) {
+    std::unordered_map<uint32, uint32>::iterator it = mEntries.find(id);
+    if (it == mEntries.end())
+        return false;
+    *offset = it->second;
+    return true;
+}
+
+cHitControlGroup::cHitControlGroup(uint32 unknown) {
+    mRefCount = 0;
+    mUnknown10 = unknown;
+    mUnknown14 = 0x400;
+}
+
+cHitControlGroup::~cHitControlGroup() {}
+
+bool cHitControlGroup::QueryInterface(uint32 id, void** out) {
+    if (id == 1) {
+        *out = static_cast<cIGZUnknown*>(this);
+        AddRef();
+        return true;
+    }
+    if (id == 0xfb1c0050) {
+        *out = static_cast<cIGZUnknown*>(this);
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+uint32 cHitControlGroup::AddRef() {
+    return ++mRefCount;
+}
+
+uint32 cHitControlGroup::Release() {
+    if (mRefCount > 1) {
+        --mRefCount;
+        return mRefCount;
+    }
+    delete this;
+    return 0;
+}
+
+int cHitControlGroup::HitControlGroup16(uint32 unknown) {
+    return 1;
+}
+
+bool cHitMan::Init() {  // Not matching yet
+    return true;
+}
+
+void cHitMan::Hit30(uint32 a, uint32 b) {
+    mUnknownA0(a, b);
+}
+
+bool cHitMan::Hit31(uint32 id, uint32 value) {
+    uint32 key = id;
+    cPropertyUint32 prop;
+    prop.mValue = value;
+    mProp44->SetProperty(key, &prop);
+    return true;
+}
+
+uint32 cHitMan::Hit32(uint32 id) {
+    cPropertyUint32 value;
+    uint32 key = id;
+    mProp44->GetProperty(key, &value);
+    return value.mValue;
+}
+
+cIHitList* cHitMan::Hit33() {
+    return mRef58->HitName03();
+}
+
+bool cHitMan::Hit34(cIHitName* name) {
+    mRef58 = name;
+    return true;
+}
+
+cHitControlGroup* cHitMan::Hit36(uint32 id) {
+    ControlGroupMap::iterator it = mMapAC.find(id);
+    if (it == mMapAC.end()) {
+        cHitControlGroup* group = new cHitControlGroup(id);
+        cHitControlGroup* result;
+        group->QueryInterface(0xfb1c0050, (void**)&result);
+        mMapAC[id] = result;
+        return result;
+    }
+    return it->second;
+}
+
+bool cHitMan::Hit37(uint32 id, uint32 value) {
+    cHitManRef hitMan;
+    cHitControlGroup* group = hitMan->Hit36(id);
+    group->HitControlGroup03(value);
+    return true;
+}
+
+void cHitMan::Hit38(uint32 id, cIGZUnknown* obj) {
+    mMap80[id] = obj;
+}
+
+bool cHitMan::Hit39(uint32 id, cIGZUnknown** out) {
+    uint32 key = id;
+    std::map<uint32, cSndRef<cIGZUnknown> >::iterator it = mMap80.find(key);
+    if (it != mMap80.end()) {
+        *out = it->second;
+        return true;
+    }
+    *out = 0;
+    return false;
+}
+
+void cHitMan::Hit40(uint32 id, int value) {  // Not matching yet
+    if (!mbInitialized)
+        return;
+    std::map<uint32, int>::iterator it = mMap5C.find(id);
+    bool changed;
+    if (value != 0) {
+        changed = it == mMap5C.end() || it->second != value;
+        mMap5C[id] = value;
+        if (!changed)
+            return;
+    } else {
+        if (it == mMap5C.end())
+            return;
+        mMap5C.erase(it);
+    }
+    Hit31(0x1b, Hit42());
+    SetTrackCallback();
+}
+
+int cHitMan::Hit41(uint32 id) {
+    if (mMap5C.find(id) != mMap5C.end())
+        return mMap5C[id];
+    return 0;
+}
+
+int cHitMan::Hit42() {
+    int result = 0;
+    for (std::map<uint32, int>::iterator it = mMap5C.begin(); it != mMap5C.end(); ++it) {
+        if (it->second > result)
+            result = it->second;
+    }
+    return result;
+}
+
+void cHitMan::Hit44(uint32 id, cIHitList* value) {
+    HitListMap& map = *reinterpret_cast<HitListMap*>(&mListB4);
+    map[id] = value;
+}
+
+bool cHitMan::Hit45(uint32 id, uint32 riid, void** out) {
+    HitListMap& map = *reinterpret_cast<HitListMap*>(&mListB4);
+    HitListMap::iterator it = map.find(id);
+    if (it == map.end())
+        return false;
+    return it->second->QueryInterface(riid, out);
+}
+
+void cHitMan::Hit46(uint32 id) {
+    HitListMap& map = *reinterpret_cast<HitListMap*>(&mListB4);
+    HitListMap::iterator it = map.find(id);
+    if (it != map.end())
+        map.erase(it);
+}
+
+uint32 cHitMan::Hit47(cIHitList* value) {
+    HitListMap& map = *reinterpret_cast<HitListMap*>(&mListB4);
+    for (HitListMap::iterator it = map.begin(); it != map.end(); ++it) {
+        if (it->second == value)
+            return it->first;
+    }
+    return 0;
+}
+
+bool cHitMan::Hit49(uint32 group, uint32 value) {  // Not matching yet
+    std::list<uint32>* list;
+    GroupMap::iterator it = mGroups.find(group);
+    if (it != mGroups.end()) {
+        list = it->second;
+    } else {
+        list = new std::list<uint32>;
+        if (!list)
+            return false;
+        mGroups[group] = list;
+    }
+    for (const uint32& entry : *list) {
+        if (entry == value)
+            return true;
+    }
+    list->push_back(value);
+    return true;
+}
+
+void HitControlGroupCallback(cIHitCallbackTarget* object, uint32 unknown) {  // guess
+    object->Callback03()->Callback09();
+    object->Callback16();
+}
+
+bool cHitPropertySetTrackResource::Clone(uint32 riid, void** out) {
+    cHitPropertySetTrackResource* object = new cHitPropertySetTrackResource(mKey);
+    object->CopyFrom(static_cast<cHitPropertySetBase*>(this));
+    return static_cast<cHitPropertySetBase*>(object)->QueryInterface(riid, out);
 }
