@@ -44,6 +44,27 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSFamily.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddMember@cTSFamily@@UAEXH@Z": "a049cc20",
+   "?CountMembers@cTSFamily@@UAEHI@Z": "a049d950",
+   "?FamilyMemberGUIDByIndex@cTSFamily@@UAEHH@Z": "a049dfa0",
+   "?GetGZCLSID@cTSFamily@@UAEIXZ": "a049e250",
+   "?IndexedMember@cTSFamily@@UAEPAHH@Z": "a049ef80",
+   "?Init@cTSFamily@@UAE_NH@Z": "a049efb0",
+   "?MemberByGUID@cTSFamily@@UAEPAHH@Z": "a049f450",
+   "?QueryInterface@cTSFamily@@UAE_NIPAPAX@Z": "a049f590",
+   "?Release@cTSFamily@@UAEIXZ": "a049fe80",
+   "?RemoveMember@cTSFamily@@UAEXH@Z": "a04a03a0",
+   "?SetName@cTSFamily@@UAEXABVcIGZString@@@Z": "a04a0dd0",
+   "?SetUnknown79@cTSFamily@@UAEX_N@Z": "a04a0c70",
+   "?TestMember@cTSFamily@@UAE_NH@Z": "a04a0e30",
+   "?TestMember@cTSFamily@@UAE_NPAVcITSPerson@@@Z": "a04a0e60"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSGameStateController.cpp": {
   "category": "game",
   "functions": {
@@ -52,10 +73,58 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSLotInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSLotInfo@@UAEPAXI@Z": "a04c8ee0",
+   "?Clone@cTSLotInfo@@UAEPAVcITSLotInfo@@XZ": "a04c90b0",
+   "?GetBoundingRect@cTSLotInfo@@UAEXAAUcRZRect@@@Z": "a04c9230",
+   "?GetBoundingRectExcludingRoads@cTSLotInfo@@UAEXAAUcRZRect@@@Z": "a04c9280",
+   "?GetCurrentSize@cTSLotInfo@@UAEXAAH0@Z": "a04c93b0",
+   "?NHoodToLotHeightOffset@cTSLotInfo@@UAEMXZ": "a04c9f90",
+   "?QueryInterface@cTSLotInfo@@UAE_NIPAPAX@Z": "a04ca090",
+   "?QueryInterface@cTSLotInfo@@W7AE_NIPAPAX@Z": "a04ca0fd",
+   "?SetCurrentFrontEdge@cTSLotInfo@@UAEXE@Z": "a04cb230",
+   "?SetLocation@cTSLotInfo@@UAEXII@Z": "a04cb390",
+   "?SetLotGroupName@cTSLotInfo@@UAEXABVcIGZString@@@Z": "a04cb410",
+   "?SetLotGroupName@cTSLotInfo@@UAEXPBD@Z": "a04cb440",
+   "?SetNHoodToLotHeightOffset@cTSLotInfo@@UAEXM@Z": "a04cb5b0",
+   "?SetUnknown17@cTSLotInfo@@UAEXH@Z": "a04cb480",
+   "?Unknown19@cTSLotInfo@@UAEHXZ": "a04c9f50",
+   "?Unknown20@cTSLotInfo@@UAEHXZ": "a04c9f60"
+  },
+  "locals": {
+   "__ehhandler$?Clone@cTSLotInfo@@UAEPAVcITSLotInfo@@XZ": "a0d41617"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSNeighbor.cpp": {
   "category": "game",
   "functions": {
    "?SetGUID@cTSNeighborPart@@UAE_NABUcGUID@@@Z": "a04b8d90"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSNeighborhood.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetNeighborPersistentDataField@cTSNeighborhood@@UAEXHAAF0@Z": "a0475310",
+   "?GetNeighborhoodVar@cTSNeighborhood@@UAEFH@Z": "a0475450",
+   "?GetStaticConstantLayoutFillValue@cTSNeighborhood@@UAEHXZ": "a0475c60",
+   "?GetStaticConstantLotSizeWeight@cTSNeighborhood@@UAEMXZ": "a0475c80",
+   "?GetStaticConstantYardScoreMultiplier@cTSNeighborhood@@UAEMXZ": "a0475c70",
+   "?GetType@cTSNeighborhood@@UAEIXZ": "a0473f10",
+   "?Init@cTSNeighborhood@@UAE_NPAVITSNeighborhoodInfo@@@Z": "a0476010",
+   "?IsStoryAlbumInLocalSpace@cTSNeighborhood@@UAE_NXZ": "a0476330",
+   "?MarkStoryAlbumIsInLocalSpace@cTSNeighborhood@@UAEXXZ": "a0476e70",
+   "?QueryInterface@cTSNeighborhood@@UAE_NIPAPAX@Z": "a04771c0",
+   "?Release@cTSNeighborhood@@UAEIXZ": "a04786e0",
+   "?SetNeighborhoodGroupData@cTSNeighborhood@@UAEXPAVITSNeighborhoodGroupData@@@Z": "a0479b80",
+   "?SetNeighborhoodVar@cTSNeighborhood@@UAEXHF@Z": "a0479bc0",
+   "?SetPrimaryNeighborhood@cTSNeighborhood@@UAEXPAVITSNeighborhood@@@Z": "a0479be0",
+   "?Unknown08@cTSNeighborhood@@UAE_NXZ": "a0479560",
+   "?Unknown36@cTSNeighborhood@@UAEHXZ": "a04742e0"
   },
   "locals": {},
   "profile": "cpp"
@@ -126,6 +195,29 @@
   "category": "game",
   "functions": {
    "?SetOverride@cTSWinListBox@@UAEXH_N@Z": "a0b6a3e0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cTSWinListBox_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRow@cTSWinListBox@@UAE_NABVcIGZString@@PAVcIGZFont@@PAXI@Z": "a0b67e70",
+   "?AddRowElement@cTSWinListBox@@UAE_NIABVcIGZString@@PAVcIGZFont@@PAX@Z": "a0b68330",
+   "?GetColumnCount@cTSWinListBox@@UAEIXZ": "a0b69370",
+   "?GetColumnWidth@cTSWinListBox@@UAEII@Z": "a0b69380",
+   "?GetRowCount@cTSWinListBox@@UAEIXZ": "a0b69530",
+   "?QueryInterface@cTSWinListBox@@UAE_NIPAPAX@Z": "a0b697c0",
+   "?RemoveAllColumns@cTSWinListBox@@UAEXXZ": "a0b69840",
+   "?SetBackgroundImage@cTSWinListBox@@UAEXPAVcIGZBuffer@@_N@Z": "a0b69f30",
+   "?SetColumnDataAlignment@cTSWinListBox@@UAE_NIH@Z": "a0b6a010",
+   "?SetDefaultFont@cTSWinListBox@@UAE_NPAVcIGZFont@@@Z": "a0b6a160",
+   "?SetRowColors@cTSWinListBox@@UAE_NIPAVcRZColor@@@Z": "a0b6a380",
+   "?SetRowHeight@cTSWinListBox@@UAE_NI@Z": "a0b6a3b0",
+   "?SetTextGutterX@cTSWinListBox@@UAEXI@Z": "a0b6a740",
+   "?SetTextGutterY@cTSWinListBox@@UAEXI@Z": "a0b6a780",
+   "?SetTransparent@cTSWinListBox@@UAE_N_N@Z": "a0b6a800",
+   "?SetVisibleRows@cTSWinListBox@@UAE_NI@Z": "a0b6a9e0"
   },
   "locals": {},
   "profile": "cpp"
