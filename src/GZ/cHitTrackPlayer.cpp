@@ -80,6 +80,15 @@ public:
     virtual uint32 GetName();  // guess
 };
 
+class cIHitSampleSource;
+class cIGZSndRegisterSet;
+class cIHitPatch : public cIGZUnknown {  // guess
+public:
+    virtual void Patch03();
+    virtual void Patch04();
+    virtual void SetViewSource(cIGZSndRegisterSet* set, cIHitSampleSource* source);
+};
+
 class cIHitPatchSource : public cIGZUnknown {  // guess
 public:
     virtual void Source03(); virtual void Source04(); virtual void Source05(); virtual void Source06();
@@ -171,6 +180,7 @@ public:
 };
 cIHitMan* GetHitMan();  // guess
 
+class cIGZSndUpdateTarget;
 class cTSSound {
 public:
     virtual void S00(); virtual void S01(); virtual void S02(); virtual void S03(); virtual void S04();
@@ -179,7 +189,7 @@ public:
     virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19();
     virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24();
     virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29();
-    virtual void S30();
+    virtual void S30(cIGZSndUpdateTarget* target, long priority);
     virtual void RemoveUpdateTarget(class cIGZSndUpdateTarget* target);  // guess
 };
 cTSSound* GetSound();
@@ -212,26 +222,51 @@ public:
 
 class cIGZSnd3D : public cIGZUnknown {
 public:
-    virtual void Snd3D03() = 0;
+    virtual cIGZSnd* Track03() = 0;
     virtual void GetPosition(float* x, float* y, float* z) = 0;
     virtual void SetPosition(float x, float y, float z) = 0;
 };
 
+class cIGZRawObject : public cIGZUnknown {  // guess
+public:
+    virtual void Raw03(); virtual void Raw04(); virtual void Raw05(); virtual void Raw06();
+    virtual void Raw07(); virtual void Raw08(); virtual void Raw09(); virtual void Raw10();
+    virtual void Raw11(); virtual void Raw12(); virtual void Raw13(); virtual void Raw14();
+    virtual void Raw15(); virtual void Raw16(); virtual void Raw17(void* arg);
+};
+
 class cIGZSnd : public cIGZUnknown {
 public:
-    virtual void Snd03() = 0;
+    virtual bool Snd03() = 0;
     virtual bool Unload() = 0;
     virtual bool Play(long a, long b, long c, long d) = 0;
     virtual bool PlayOne(long a, long b, long c) = 0;  // guess
     virtual bool IsPlaying() = 0;
     virtual bool Idle() = 0;  // guess
     virtual bool Stop() = 0;
-    virtual void Snd10() = 0; virtual void Snd11() = 0; virtual void Snd12() = 0;
+    virtual bool Snd10() = 0; virtual void Snd11() = 0; virtual uint32 Snd12() = 0;
     virtual void SetName(uint32 name) = 0;  // guess
-    virtual void Snd14() = 0; virtual void Snd15() = 0; virtual void Snd16() = 0;
+    virtual bool Snd14() = 0; virtual bool Snd15() = 0; virtual bool Snd16() = 0;
     virtual bool Pause(bool pause) = 0;
     virtual bool Unpause() = 0;
     virtual bool IsPaused() = 0;
+    virtual long Snd20() = 0;
+    virtual bool Snd21(long value) = 0;
+    virtual bool Snd22(long a, long b, long c, long d) = 0;
+    virtual bool Snd23() = 0;
+    virtual long Snd24() = 0;
+    virtual bool Snd25(long value) = 0;
+    virtual long Snd26() = 0;
+    virtual bool Snd27(long value) = 0;
+    virtual long Snd28() = 0;
+    virtual bool Snd29(long a, long b) = 0;
+    virtual bool Snd30(long a, long b) = 0;
+    virtual long Snd31() = 0;
+    virtual bool Snd32(long value) = 0;
+    virtual bool Snd33(long value) = 0;
+    virtual bool Snd34(cIGZRawObject* obj) = 0;
+    virtual bool Snd35(long a, long b, long c) = 0;
+    virtual bool Snd36(long a, long b) = 0;
 };
 
 class cIGZSndViewUpdateTarget : public cIGZUnknown {
@@ -253,14 +288,22 @@ public:
     virtual bool UpdateSources() = 0;  // guess
 };
 
-class cIGZSndCompletionNotification : public cIGZUnknown {};
+class cIHitCompletion;
+class cIGZSndCompletionNotification : public cIGZUnknown {
+public:
+    virtual bool SetCompletion(cIHitCompletion* completion) = 0;
+    virtual bool ClearCompletion() = 0;
+};
 
 class cIHitCompletion : public cIGZUnknown {  // guess
 public:
     virtual void Completed(cIGZSnd* sound);
 };
 
-class cIHitTrackPlayer : public cIGZUnknown {};
+class cIHitTrackPlayer : public cIGZUnknown {
+public:
+    virtual cIGZSnd* Track03() = 0;
+};
 
 class cHitTrackPlayer : public cIHitTrackPlayer,
                         public cIGZSndRegisterSet,
@@ -275,8 +318,8 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual void Track03();
-    virtual void Track04();
+    virtual cIGZSnd* Track03();
+    virtual cIGZSnd3D* Track04();
     virtual cIGZSndMultipleSources* GetMultipleSources();  // guess
     virtual cIGZSndRegisterSet* GetRegisterSet();          // guess
     virtual bool SetTrackDef(cITSPropertySet* def);
@@ -285,21 +328,21 @@ public:
     virtual bool GetHitList(uint32 riid, void** out);
     virtual float CompletionTime();
     virtual bool Reset();
-    virtual void Track13();
-    virtual void Track14();
+    virtual void Track13(long elapsed);
+    virtual bool Track14(long a, long b, long c, long d);
     virtual bool Load();
     virtual void SetUnknownD4();  // guess
-    virtual void Track17();
+    virtual bool Track17();
     virtual bool Step();
     virtual bool CurrentPlayPosition(unsigned char** position);
     virtual ~cHitTrackPlayer();
-    virtual void Track21();
-    virtual void Track22();
-    virtual void Track23();
+    virtual bool Track21(long a, long b, long c);
+    virtual bool Track22(long a, long b, long c);
+    virtual uint32 Track23();
     virtual void Update(long elapsed);
     virtual bool Track25(long a, long b);  // guess
     virtual bool SetTrackDataEntryPoint(uint32 id);
-    virtual void Track27();
+    virtual bool Track27(long a, long b);
     virtual bool StopPatch();  // guess
     virtual bool SetUnknown19(long value);  // guess
     virtual bool SetUnknown1A(long value);  // guess
@@ -325,6 +368,36 @@ public:
     virtual void AddSource(uint32 id);
     virtual bool RemoveSource(uint32 id);
     virtual bool UpdateSources();
+    virtual bool Snd03();
+    virtual bool Snd10();
+    virtual uint32 Snd12();
+    virtual void SetName(uint32 name);
+    virtual bool Snd14();
+    virtual bool Snd15();
+    virtual bool Snd16();
+    virtual bool Pause(bool pause);
+    virtual bool Unpause();
+    virtual bool IsPaused();
+    virtual long Snd20();
+    virtual bool Snd21(long value);
+    virtual bool Snd22(long a, long b, long c, long d);
+    virtual bool Snd23();
+    virtual long Snd24();
+    virtual bool Snd25(long value);
+    virtual long Snd26();
+    virtual bool Snd27(long value);
+    virtual long Snd28();
+    virtual bool Snd29(long a, long b);
+    virtual bool Snd30(long a, long b);
+    virtual long Snd31();
+    virtual bool Snd32(long value);
+    virtual bool Snd33(long value);
+    virtual bool Snd34(cIGZRawObject* obj);
+    virtual bool Snd35(long a, long b, long c);
+    virtual bool Snd36(long a, long b);
+    virtual void Source06();
+    virtual bool SetCompletion(cIHitCompletion* completion);
+    virtual bool ClearCompletion();
 
     void SetCompareFlags(long a, long b);    // guess
     void SetCompareFlags(float a, float b);  // guess
@@ -369,7 +442,7 @@ public:
     bool mbUnknownD5;                         // guess
 };
 
-cHitTrackPlayer::cHitTrackPlayer() {}  // guess
+cHitTrackPlayer::cHitTrackPlayer() {}  // Not matching yet
 
 bool cHitTrackPlayer::QueryInterface(uint32 id, void** out) {
     if (id == 1) {
@@ -699,6 +772,257 @@ bool cHitTrackPlayer::SetRegisterFloat(uint32 id, float value, bool notify) {
 float cHitTrackPlayer::GetRegisterFloat(uint32 id) {
     cPropertyFloat32 value(0.0f);
     return FindProperty(id, value) ? value.mValue : 0.0f;
+}
+
+long cHitTrackPlayer::GetRegisterValue(uint32 id) {
+    uint32 key = id;
+    if (id <= 0xff) {
+        uint32 mapped = LookupRegisterID(id);
+        if (mapped)
+            key = mapped;
+    }
+    cPropertyUint32 value(0);
+    long result = 0;
+    std::vector<cSndRef<cITSPropertySet> >::iterator it = mSets.begin();
+    std::vector<cSndRef<cITSPropertySet> >::iterator end = mSets.end();
+    for (; it != end; ++it) {
+        if (*it && (*it)->GetProperty(key, value)) {
+            result = value.mValue;
+            break;
+        }
+    }
+    return result;
+}
+
+bool cHitTrackPlayer::UpdateViewSource() {
+    if (mChannel && mPatch) {
+        static_cast<cIHitPatch*>(mPatch.mPtr)->SetViewSource(this, mChannel);
+        return true;
+    }
+    return false;
+}
+
+bool cHitTrackPlayer::UpdateSources() {
+    UpdateViewSource();
+    return true;
+}
+
+cIGZSnd* cHitTrackPlayer::Track03() {
+    return this;
+}
+
+cIGZSnd3D* cHitTrackPlayer::Track04() {
+    return this;
+}
+
+cIGZSndRegisterSet* cHitTrackPlayer::GetRegisterSet() {
+    return this;
+}
+
+void cHitTrackPlayer::Track13(long elapsed) {
+    Update(elapsed);
+}
+
+bool cHitTrackPlayer::Track14(long a, long b, long c, long d) {
+    return false;
+}
+
+bool cHitTrackPlayer::Track17() {
+    return mbUnknownD4;
+}
+
+bool cHitTrackPlayer::Track21(long a, long b, long c) {
+    return false;
+}
+
+bool cHitTrackPlayer::Track22(long a, long b, long c) {
+    return false;
+}
+
+uint32 cHitTrackPlayer::Track23() {
+    return mRefCount;
+}
+
+bool cHitTrackPlayer::Track27(long a, long b) {
+    return false;
+}
+
+bool cHitTrackPlayer::Snd03() {
+    return true;
+}
+
+bool cHitTrackPlayer::Snd10() {
+    return false;
+}
+
+uint32 cHitTrackPlayer::Snd12() {
+    return mUnknown20[10];
+}
+
+void cHitTrackPlayer::SetName(uint32 name) {
+    mUnknown20[10] = name;
+}
+
+bool cHitTrackPlayer::Snd14() {
+    if (++mUnknown20[11] == 1 && mChannel)
+        mPatchSound->Snd14();
+    return true;
+}
+
+bool cHitTrackPlayer::Snd15() {
+    if (--mUnknown20[11] == 0 && mChannel)
+        mPatchSound->Snd15();
+    return true;
+}
+
+bool cHitTrackPlayer::Snd16() {
+    return mUnknown20[11] != 0;
+}
+
+bool cHitTrackPlayer::Pause(bool pause) {
+    mPlayState = 1;
+    std::list<cSndRef<cIGZSnd> >::iterator it = mSourceList.begin();
+    std::list<cSndRef<cIGZSnd> >::iterator end = mSourceList.end();
+    for (; it != end; ++it)
+        (*it)->Pause(pause);
+    if (IsPlaying()) {
+        if (pause && mChannel)
+            mPatchSound->Pause(pause);
+        GetSound()->RemoveUpdateTarget(this);
+    }
+    return true;
+}
+
+bool cHitTrackPlayer::IsPaused() {
+    return mPlayState != 0;
+}
+
+long cHitTrackPlayer::Snd20() {
+    return GetRegisterValue(0x15);
+}
+
+bool cHitTrackPlayer::Snd21(long value) {
+    return SetRegisterValue(0x15, value, false);
+}
+
+bool cHitTrackPlayer::Snd22(long a, long b, long c, long d) {
+    return false;
+}
+
+bool cHitTrackPlayer::Snd23() {
+    return GetRegisterValue(0x2a) != 0;
+}
+
+long cHitTrackPlayer::Snd24() {
+    return GetRegisterValue(0x16);
+}
+
+bool cHitTrackPlayer::Snd25(long value) {
+    return SetRegisterValue(0x16, value, false);
+}
+
+long cHitTrackPlayer::Snd26() {
+    return GetRegisterValue(0x17);
+}
+
+bool cHitTrackPlayer::Snd27(long value) {
+    SetRegisterValue(0xff099db2, value, false);
+    if (mChannel)
+        return static_cast<cIGZSndRegisterSet*>(reinterpret_cast<void*>(mChannel.mPtr))->SetRegisterValue(0xff099db2, value, false);
+    return true;
+}
+
+long cHitTrackPlayer::Snd28() {
+    return GetRegisterValue(0x49);
+}
+
+bool cHitTrackPlayer::Snd29(long a, long b) {
+    return false;
+}
+
+bool cHitTrackPlayer::Snd30(long a, long b) {
+    return false;
+}
+
+long cHitTrackPlayer::Snd31() {
+    return GetRegisterValue(0x13);
+}
+
+bool cHitTrackPlayer::Snd32(long value) {
+    return SetRegisterValue(0x13, value, false);
+}
+
+bool cHitTrackPlayer::Snd33(long value) {
+    reinterpret_cast<cIGZRawObject*>(&mUnknown20)->Raw17((void*)value);
+    return true;
+}
+
+bool cHitTrackPlayer::Snd34(cIGZRawObject* obj) {
+    obj->Raw17(&mUnknown20);
+    return true;
+}
+
+bool cHitTrackPlayer::Snd35(long a, long b, long c) {
+    return false;
+}
+
+bool cHitTrackPlayer::Snd36(long a, long b) {
+    return false;
+}
+
+void cHitTrackPlayer::Source06() {
+    mSourceIds.clear();
+    UpdateSources();
+}
+
+bool cHitTrackPlayer::SetCompletion(cIHitCompletion* completion) {
+    if (mCompletion.mPtr)
+        mCompletion.mPtr->Release();
+    mCompletion.mPtr = completion;
+    if (completion)
+        completion->AddRef();
+    return true;
+}
+
+bool cHitTrackPlayer::ClearCompletion() {
+    if (mCompletion.mPtr) {
+        mCompletion.mPtr->Release();
+        mCompletion.mPtr = 0;
+    }
+    return true;
+}
+
+bool cHitTrackPlayer::Unpause() {
+    cHitPtr<cHitTrackPlayer> self(this);
+    mPlayState = 0;
+    std::list<cSndRef<cIGZSnd> >::iterator it = mSourceList.begin();
+    std::list<cSndRef<cIGZSnd> >::iterator end = mSourceList.end();
+    for (; it != end; ++it)
+        (*it)->Unpause();
+    if (mChannel && mPatchSound->IsPaused())
+        mPatchSound->Unpause();
+    Update(0);
+    if (IsPlaying())
+        GetSound()->S30(this, 0x14);
+    return !Track17();
+}
+
+bool cHitTrackPlayer::PausePatch() {
+    if (mChannel)
+        return mPatchSound->Idle();
+    return false;
+}
+
+void cHitTrackPlayer::SetCompareFlags(long a, long b) {
+    mbEqual = a == b;
+    mbGreater = a > b;
+    mbLess = a < b;
+}
+
+void cHitTrackPlayer::SetCompareFlags(float a, float b) {
+    mbEqual = a == b;
+    mbGreater = a > b;
+    mbLess = a < b;
 }
 
 void cHitTrackPlayer::GetPosition(float* x, float* y, float* z) {
