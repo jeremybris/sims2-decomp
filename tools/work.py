@@ -79,8 +79,22 @@ def cmd_packet(args):
     print(f"work/{args.cls}.md: {len(rows)} functions, {sum(r[3] for r in rows)} bytes")
 
 
+def conflicts(game, f, base, symbols):
+    """Names that this function would put at a second address. Learns new names as it goes."""
+    actual = {o: t for o, _, t in game.refs(base, game.read(base, base + len(f.code)))}
+    out = []
+    for r in f.refs:
+        if r.local or r.fixed is not None or r.offset not in actual:
+            continue
+        target = actual[r.offset] - r.addend
+        if symbols.setdefault(r.key, target) != target:
+            out.append(f"uses {r.key} for {target:08x}, but that name is {symbols[r.key]:08x}")
+    return out
+
+
 def cmd_test(args):
     game, index = Game(), project.load_index()
+    symbols = {k: int(v, 16) for k, v in project.load("symbols.json").items()}
     good = total = 0
     for unit in json.load(open(args.manifest)):
         try:
@@ -96,7 +110,10 @@ def cmd_test(args):
                 print(f"MISSING {name}; compiled: {[n for n in built if name[:12] in n] or list(built)[:12]}")
                 continue
             if not ts2.compare(game, f, a) and len(f.code) == index[a][0]:
-                good += 1
+                clash = conflicts(game, f, a, symbols)
+                good += not clash
+                for c in clash:
+                    print(f"CONFLICT {name}: {c}")
                 continue
             print(f"DIFFERS {name} at {at}: yours {len(f.code)} bytes, game {index[a][0]}   (yours | game)")
             mine = [f"{i.mnemonic} {i.op_str}" for i in MD.disasm(f.code, a)]

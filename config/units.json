@@ -731,6 +731,8 @@
    "?GetFears@cTSWantSimulator@@UAEAAV?$vector@PAVcITSWantInstance@@V?$allocator@PAVcITSWantInstance@@@std@@@std@@F@Z": "a048dca0",
    "?GetFirstKey@cTSWantSimulator@@UAE?AUcTSResourceKey@@F@Z": "a048dbe0",
    "?GetInfluenceLevel@cTSWantSimulator@@UAEHPAVcITSPerson@@@Z": "a048d710",
+   "?GetInfluenceScore@cTSWantSimulator@@UAEHPAVcITSPerson@@_N@Z": "a048d7c0",
+   "?GetInfluenceScoreRaw@cTSWantSimulator@@UAEHPAVcITSPerson@@_N@Z": "a048d740",
    "?GetNumLocks@cTSWantSimulator@@UAE_NPAVcITSPerson@@PAH@Z": "a048da40",
    "?GetNumLocksByID@cTSWantSimulator@@UAE_NFPAH@Z": "a048da10",
    "?GetNumSlots@cTSWantSimulator@@UAE_NPAVcITSPerson@@PAH1@Z": "a048d9d0",
@@ -742,6 +744,7 @@
    "?GetWants@cTSWantSimulator@@UAEAAV?$vector@PAVcITSWantInstance@@V?$allocator@PAVcITSWantInstance@@@std@@@std@@F@Z": "a048dcb0",
    "?MarkAchieved@cTSWantSimulator@@UAEXFPAVcITSWantInstance@@@Z": "a04918f0",
    "?MarkAchievedP@cTSWantSimulator@@UAEXPAVcITSPerson@@PAVcITSWantInstance@@@Z": "a0491920",
+   "?Notify@cTSWantSimulator@@UAEXPAX@Z": "a048ec20",
    "?QueryInterface@cTSWantSimulator@@UAE_NIPAPAX@Z": "a04927b0",
    "?QueryInterface@cTSWantSimulator@@W3AE_NIPAPAX@Z": "a04927f9",
    "?QueryInterface@cTSWantSimulator@@W7AE_NIPAPAX@Z": "a0492801",
@@ -759,6 +762,7 @@
    "__ehhandler$??A?$map@FFU?$less@F@std@@V?$allocator@U?$pair@$$CBFF@std@@@2@@std@@QAEAAFABF@Z": "a0d29c8d",
    "__ehhandler$?CallFirst@cTSWantSimulator@@UAEXFH@Z": "a0d3e4dd",
    "__ehhandler$?CallSecond@cTSWantSimulator@@UAEXFH@Z": "a0d3e4dd",
+   "__ehhandler$?Notify@cTSWantSimulator@@UAEXPAX@Z": "a0d39178",
    "__ehhandler$?RequestUpdate@cTSWantSimulator@@UAEXFHH@Z": "a0d3e96d"
   },
   "profile": "cpp"

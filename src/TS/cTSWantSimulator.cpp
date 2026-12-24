@@ -238,6 +238,8 @@ public:
 
 class cTSWantMessage : public IGZUnknown {
 public:
+    static void* operator new(size_t size);  // guess: pooled allocation
+    static void operator delete(void* p);
     cTSWantMessage();
     virtual void Unknown03();
     virtual void Unknown04();
@@ -299,6 +301,9 @@ public:
     }
     cTSWantMessage* mPtr;
 };
+
+// A named variable in the game, not a literal.
+extern const float kInfluenceScale;  // guess
 
 struct cTSMetaPerson {
     cTSMetaPerson(short id);
@@ -541,7 +546,7 @@ int cTSWantSimulator::GetAspirationScoreN(cITSPerson* person, bool adjusted) {
 int cTSWantSimulator::GetInfluenceScore(cITSPerson* person, bool adjusted) {
     int score = person->GetData(0xb2, 1);
     if (adjusted) {
-        float x = mCurve ? mCurve->Evaluate((float)score) / 100.0f : score / kScoreDivisor;
+        float x = mCurve ? mCurve->Evaluate((float)score) / kInfluenceScale : score / kScoreDivisor;
         x = 0.0f > x ? 0.0f : x;
         x = 1.0f < x ? 1.0f : x;
         return (int)(x * 100.0f);
@@ -552,7 +557,7 @@ int cTSWantSimulator::GetInfluenceScore(cITSPerson* person, bool adjusted) {
 int cTSWantSimulator::GetInfluenceScoreRaw(cITSPerson* person, bool adjusted) {
     int score = person->GetPersonData(0xb2);
     if (adjusted) {
-        float x = mCurve ? mCurve->Evaluate((float)score) / 100.0f : score / kScoreDivisor;
+        float x = mCurve ? mCurve->Evaluate((float)score) / kInfluenceScale : score / kScoreDivisor;
         x = 0.0f > x ? 0.0f : x;
         x = 1.0f < x ? 1.0f : x;
         return (int)(x * 100.0f);
