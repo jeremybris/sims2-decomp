@@ -23,7 +23,7 @@ For documentation fixes, skip the claim and game setup.
 Sims 2 code written by contributors: 3,847 functions. Public library source: 400 functions.
 <!-- /progress -->
 
-The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after every change to `main`. The table above is refreshed with each round of matches.
+The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after every change to `main`. The table above is refreshed with each round of matches. There is no fixed schedule: rounds usually land several times a day, with pauses in between.
 
 ## Status
 
