@@ -8083,6 +8083,33 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCollectionsCatalog.cpp": {
+  "category": "game",
+  "functions": {
+   "?ClearSelected@cTSWinProcCollectionsCatalog@@UAEX_N@Z": "a0776f6d",
+   "?DestroyThumbnail@cTSWinProcCollectionsCatalog@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0777601",
+   "?DoWinProcMessage@cTSWinProcCollectionsCatalog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0777d2e",
+   "?GetItemCount@cTSWinProcCollectionsCatalog@@UAEIXZ": "a06fea16",
+   "?GetSelCollectionType@cTSWinProcCollectionsCatalog@@UAEIXZ": "a0777554",
+   "?Init@cTSWinProcCollectionsCatalog@@UAE_NPAX0@Z": "a0777ca1",
+   "?NewThumbnail@cTSWinProcCollectionsCatalog@@UAEPAVcTSCollectionThumbnail@@XZ": "a0777121",
+   "?QueryInterface@cTSWinProcCollectionsCatalog@@UAE_NIPAPAX@Z": "a077783b",
+   "?SelectFirstAvailableCollection@cTSWinProcCollectionsCatalog@@UAEX_N@Z": "a0777a3e",
+   "?SetAllowIconAreaResizing@cTSWinProcCollectionsCatalog@@UAEX_N@Z": "a0777ad8",
+   "?SetCatalogSize@cTSWinProcCollectionsCatalog@@UAEXII@Z": "a0777aec",
+   "?SetIconMargins@cTSWinProcCollectionsCatalog@@UAEXJJ@Z": "a0777afd",
+   "?SetObjectToExclude@cTSWinProcCollectionsCatalog@@UAEXABUcGZPersistResourceKey@@@Z": "a0777b20",
+   "?SetThumbnailItem@cTSWinProcCollectionsCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0777b32",
+   "?Shutdown@cTSWinProcCollectionsCatalog@@UAE_NPAX0@Z": "a0777db7",
+   "?onThumbnailClicked@cTSWinProcCollectionsCatalog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0777e03"
+  },
+  "locals": {
+   "__ehhandler$?DestroyThumbnail@cTSWinProcCollectionsCatalog@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d1ff9d",
+   "__ehhandler$?NewThumbnail@cTSWinProcCollectionsCatalog@@UAEPAVcTSCollectionThumbnail@@XZ": "a0d224bb",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcCollectionsCatalog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcFileThumbnailGrid.cpp": {
   "category": "game",
   "functions": {
