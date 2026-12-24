@@ -1397,6 +1397,50 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinGrid_c.cpp": {
+  "category": "game",
+  "functions": {
+   "??$?0ABUpiecewise_construct_t@std@@V?$tuple@$$QAH@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBHPAX@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBHPAX@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBHPAX@std@@PAX@1@ABUpiecewise_construct_t@1@$$QAV?$tuple@$$QAH@1@$$QAV?$tuple@$$V@1@@Z": "a093ab4c",
+   "??$_Try_emplace@H$$V@?$map@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBHPAX@std@@PAX@std@@_N@1@$$QAH@Z": "a09405ec",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QAVcIGZWin@@UcGZWinGridCellWindow@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "?ClearAllCells@cGZWinGrid@@UAE_NXZ": "a09415bc",
+   "?GetBufferToDrawTo@cGZWinGrid@@UAE_NAAPAVcIGZBuffer@@AAUcRZRect@@@Z": "a094494b",
+   "?GetCellBitmap@cGZWinGrid@@UAE_NJJAAPAVcIGZBuffer@@@Z": "a0944a24",
+   "?GetCellExtraDataObject@cGZWinGrid@@UAE_NJJIPAPAX@Z": "a0944b0f",
+   "?GetCellRect@cGZWinGrid@@UAE_NJJAAUcRZRect@@@Z": "a0944f13",
+   "?GetCellTextValue@cGZWinGrid@@UAE_NJJAAVcIGZString@@@Z": "a0944fce",
+   "?GetCellUserData@cGZWinGrid@@UAEPAXJJ@Z": "a0944ade",
+   "?GetCellWindow@cGZWinGrid@@UAE_NJJAAPAVcIGZWin@@@Z": "a094513f",
+   "?GetColumnUserData@cGZWinGrid@@UAEPAXJ@Z": "a09451e3",
+   "?GetExtraDataObject@cGZWinGrid@@UAE_NIPAPAX@Z": "a0945400",
+   "?GetFirstVisibleCell@cGZWinGrid@@UAE_NAAJ0@Z": "a0945413",
+   "?GetGridUserData@cGZWinGrid@@UAEPAXXZ": "a09453f9",
+   "?GetMatrixData@cGZWinGrid@@UAE_NAAPAV?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@@Z": "a0945520",
+   "?GetRowUserData@cGZWinGrid@@UAEPAXJ@Z": "a0945805",
+   "?GetVisibleColumnAndRowCount@cGZWinGrid@@UAE_NAAM0@Z": "a0945aec",
+   "?IsCellVisible@cGZWinGrid@@UAE_NJJ@Z": "a0945ea0",
+   "?IsWindowACellWindow@cGZWinGrid@@UAE_NPAVcIGZWin@@IPAJ1@Z": "a0945f74",
+   "?MakeCellVisible@cGZWinGrid@@UAE_NJJ@Z": "a0945fdd",
+   "?SetBackgroundImage@cGZWinGrid@@UAE_NPAVcIGZUnknown@@@Z": "a09489d9",
+   "?SetCellExtraDataObject@cGZWinGrid@@UAE_NJJPAVcIGZUnknown@@@Z": "a0947772",
+   "?SetColumnUserData@cGZWinGrid@@UAE_NJPAX@Z": "a09480c5",
+   "?SetEventSound@cGZWinGrid@@UAE_NJJ@Z": "a0949236",
+   "?SetExtraDataObject@cGZWinGrid@@UAE_NPAVcIGZUnknown@@@Z": "a0948738",
+   "?SetFirstVisibleCell@cGZWinGrid@@UAE_NJJ@Z": "a0948795",
+   "?SetGridUserData@cGZWinGrid@@UAE_NPAX@Z": "a0948722",
+   "?SetRowUserData@cGZWinGrid@@UAE_NJPAX@Z": "a0948a08",
+   "?UseEventSounds@cGZWinGrid@@UAE_NXZ": "a0946046",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHPAX@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBHPAX@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBHPAX@std@@PAX@std@@@2@QAU32@@Z": "a0143f5f",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHPAX@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBHPAX@std@@PAX@2@@Z": "a014405e",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@QAVcIGZWin@@UcGZWinGridCellWindow@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@QAVcIGZWin@@UcGZWinGridCellWindow@@@std@@PAX@2@PAU32@@Z": "a014409f",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHPAX@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBHPAX@std@@PAX@2@@Z": "a014411f",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "?piecewise_construct@std@@3Upiecewise_construct_t@1@B": "a0e5557d"
+  },
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinHTML.cpp": {
   "category": "game",
   "functions": {
