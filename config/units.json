@@ -7441,6 +7441,38 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSWeatherInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cTSWeatherInfo@@UAEIXZ": "a04f4440",
+   "?CopyValues@cTSWeatherInfo@@UAEXPAVcITSWeatherInfo@@_N@Z": "a04f4470",
+   "?GetGZCLSID@cTSWeatherInfo@@UAEIXZ": "a04f46e0",
+   "?GetName@cTSWeatherInfo@@UAE_NAAVcIGZString@@@Z": "a04f46f0",
+   "?GetRefCount@cTSWeatherInfo@@UAEIXZ": "a04f4710",
+   "?QueryInterface@cTSWeatherInfo@@UAE_NIPAPAX@Z": "a04f4720",
+   "?Read@cTSWeatherInfo@@UAE_NAAVcIGZIStream@@@Z": "a04f47d0",
+   "?Release@cTSWeatherInfo@@UAEIXZ": "a04f4960",
+   "?SendWeatherMessage@cTSWeatherInfo@@UAEXIIIII@Z": "a04f4980",
+   "?SetAccumulationLevel@cTSWeatherInfo@@UAEXJ_N@Z": "a04f4cd0",
+   "?SetAccumulationType@cTSWeatherInfo@@UAEXJ_N@Z": "a04f4a80",
+   "?SetCameraIsIndoor@cTSWeatherInfo@@UAEX_N@Z": "a04f4ac0",
+   "?SetName@cTSWeatherInfo@@UAEXABVcIGZString@@@Z": "a04f4ad0",
+   "?SetPondFrozenState@cTSWeatherInfo@@UAEXJ_N@Z": "a04f4b90",
+   "?SetPrecipitationIntensity@cTSWeatherInfo@@UAEXJ_N@Z": "a04f4a40",
+   "?SetPrecipitationType@cTSWeatherInfo@@UAEXJ_N@Z": "a04f4b50",
+   "?SetSeason@cTSWeatherInfo@@UAEXJ_N@Z": "a04f4bd0",
+   "?SetSeasonDaysAdditional@cTSWeatherInfo@@UAEXJ_N@Z": "a04f4c10",
+   "?SetSeasonDaysStandard@cTSWeatherInfo@@UAEXJ_N@Z": "a04f4c50",
+   "?SetSeasonQuadrant@cTSWeatherInfo@@UAEXJ_N@Z": "a04f4c90",
+   "?SetSkyClarity@cTSWeatherInfo@@UAEXJ_N@Z": "a04f4b10",
+   "?SetTemperature@cTSWeatherInfo@@UAEXJ@Z": "a04f4d10",
+   "?Write@cTSWeatherInfo@@UAE_NAAVcIGZOStream@@@Z": "a04f4d30"
+  },
+  "locals": {
+   "__ehhandler$?SendWeatherMessage@cTSWeatherInfo@@UAEXIIIII@Z": "a0d24578"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSWinListBox.cpp": {
   "category": "game",
   "functions": {
