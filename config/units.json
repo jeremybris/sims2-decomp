@@ -1207,6 +1207,44 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSUserToolWallpaper.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolWallpaper@@UAEPAXI@Z": "a0692c6c",
+   "?AddKey@cTSUserToolBase@@UAEXI@Z": "a078ddc9",
+   "?CallHost17@cTSUserToolBase@@UAEXH@Z": "a078d916",
+   "?CallHost19@cTSUserToolBase@@UAEXXZ": "a0692cac",
+   "?CallHost37@cTSUserToolBase@@UAEXXZ": "a078d745",
+   "?CreateEffect@cTSUserToolBase@@UAEXPBDPAPAVcIGZEffect@@@Z": "a078d65e",
+   "?GetID@cTSUserToolWallpaper@@UAEIXZ": "a06930a6",
+   "?Init@cTSUserToolWallpaper@@UAE_NPAVcIGZVariant@@@Z": "a06930ac",
+   "?OnMove@cTSUserToolWallpaper@@UAEXIABUcRZPoint@@@Z": "a0693104",
+   "?Pick23@cTSUserToolBase@@UAEHHHHHH@Z": "a078d789",
+   "?Pick25@cTSUserToolBase@@UAE_NHHHH@Z": "a078d6c3",
+   "?Pick26@cTSUserToolBase@@UAE_NHHHH@Z": "a078d6f0",
+   "?Pick27@cTSUserToolBase@@UAE_NHHH@Z": "a078d621",
+   "?Pick31@cTSUserToolBase@@UAEHHHH@Z": "a078d6b2",
+   "?Pick32@cTSUserToolBase@@UAE_NHHH@Z": "a078d71d",
+   "?Pick33@cTSUserToolBase@@UAEHHHHHHHHH@Z": "a078d79f",
+   "?PickPosition@cTSUserToolBase@@UAEHHHPAUcVector3@@@Z": "a078d64d",
+   "?PickWall@cTSUserToolBase@@UAE_NHHPAXPAH@Z": "a078db93",
+   "?PlayEffect@cTSUserToolBase@@UAEXPBDPBUcPosition@@@Z": "a078d854",
+   "?RestartEffect@cTSUserToolBase@@UAEXPBDPAPAVcIGZEffect@@@Z": "a078d925",
+   "?SetEffectPosition@cTSUserToolBase@@UAEXPBUcPosition@@PAVcIGZEffect@@@Z": "a078d80e",
+   "?SetEffectRotation@cTSUserToolBase@@UAEXABUcQuaternion@@PAVcIGZEffect@@@Z": "a078d7b8",
+   "?SetFlag@cTSUserToolBase@@UAEX_N@Z": "a078ddbf",
+   "?Shutdown@cTSUserToolWallpaper@@UAE_NXZ": "a069326b",
+   "?StartEffect@cTSUserToolBase@@UAEXPAVcIGZEffect@@ABUcVector3@@HHHH@Z": "a078d9cb",
+   "?StartEffectAtCenter@cTSUserToolBase@@UAEXPAVcIGZEffect@@H@Z": "a078da03",
+   "?StartEffectAtCursor@cTSUserToolBase@@UAEXPAVcIGZEffect@@H@Z": "a078dac5",
+   "?StateChange@cTSUserToolWallpaper@@UAEXI@Z": "a0693287",
+   "?Update@cTSUserToolWallpaper@@UAEXXZ": "a069332c"
+  },
+  "locals": {
+   "__ehhandler$?PlayEffect@cTSUserToolBase@@UAEXPBDPBUcPosition@@@Z": "a0d1fdfd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSWantSimulator.cpp": {
   "category": "game",
   "functions": {
