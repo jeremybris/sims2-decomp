@@ -8239,6 +8239,32 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcVacationBenefits.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "?AreAllPointsAssigned@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a070cbe1",
+   "?AsITSObjectDialog@cTSWinProcVacationBenefitsDialog@@UAEPAVcITSObjectDialog@@XZ": "a070cc49",
+   "?ConfigureListBox@cTSWinProcVacationBenefitsDialog@@UAEXXZ": "a070cc55",
+   "?GetRewardText@cTSWinProcVacationBenefitsDialog@@UAE_NJAAVcIGZString@@0@Z": "a070d496",
+   "?GetRewardThumbnail@cTSWinProcVacationBenefitsDialog@@UAE_NHHH@Z": "a070d542",
+   "?OnApplyToAll@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a070d643",
+   "?QueryInterface@cTSWinProcVacationBenefitsDialog@@UAE_NIPAPAX@Z": "a070dd55",
+   "?RewardButtonClicked@cTSWinProcVacationBenefitsDialog@@UAE_NJ_N@Z": "a070ddb9",
+   "?RewardEnabled@cTSWinProcVacationBenefitsDialog@@UAE_NJ@Z": "a070dee3",
+   "?RewardSelected@cTSWinProcVacationBenefitsDialog@@UAE_NJ@Z": "a070df23",
+   "?Shutdown@cTSWinProcVacationBenefitsDialog@@UAE_NPAX0@Z": "a070eac9",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onCommand@cTSWinProcVacationBenefitsDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a070ea66"
+  },
+  "locals": {
+   "__ehhandler$?GetRewardText@cTSWinProcVacationBenefitsDialog@@UAE_NJAAVcIGZString@@0@Z": "a0d5efa5",
+   "__ehhandler$?OnApplyToAll@cTSWinProcVacationBenefitsDialog@@UAE_NXZ": "a0d23aad",
+   "__ehhandler$?RewardButtonClicked@cTSWinProcVacationBenefitsDialog@@UAE_NJ_N@Z": "a0d517d5"
+  },
+  "profile": "cpp_size"
+ },
  "third_party/lua-5.0/src/lapi.c": {
   "category": "library",
   "functions": {
