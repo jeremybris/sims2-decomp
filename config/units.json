@@ -7,6 +7,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/GetSystemCodePage.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSystemCodePage@@YAJXZ": "a01b0690"
+  },
+  "locals": {
+   "?gSystemCodePage@@3JA": "a0ff23a4"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/RZGetFramework.cpp": {
   "category": "game",
   "functions": {

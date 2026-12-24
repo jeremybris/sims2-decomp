@@ -3872,6 +3872,7 @@
  "__imp__DispatchMessageA@4": "a0d9a57c",
  "__imp__EnterCriticalSection@4": "a0d9a158",
  "__imp__FlushFileBuffers@4": "a0d9a1fc",
+ "__imp__GetACP@0": "a0d9a178",
  "__imp__GetClassInfoA@12": "a0d9a4bc",
  "__imp__GetCursorInfo@4": "a0d9a4d4",
  "__imp__GetDriveTypeA@4": "a0d9a23c",
