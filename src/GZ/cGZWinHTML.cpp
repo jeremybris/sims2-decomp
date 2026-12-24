@@ -4,7 +4,14 @@
 #include "IGZUnknown.h"
 #include "cRZString.h"
 
-struct cGZMessage;
+class cIGZWinHTML;
+class cGZWinHTML;
+struct cGZMessage {  // guess
+    uint32 mType;
+    cIGZWinHTML* mUnknown04;
+    void* mUnknown08;
+    long mUnknown0C;
+};
 
 struct cRZSize {  // guess
     long mWidth;
@@ -17,6 +24,8 @@ public:
     long mTop;
     long mRight;
     long mBottom;
+    bool operator==(const cRZRect& other) const;
+    bool IsEmpty() const;  // guess
 };
 
 class cIGZCursor : public cIGZUnknown {};  // guess
@@ -76,7 +85,7 @@ public:
     virtual void Win18();
     virtual void Win19();
     virtual void Win20();
-    virtual void Win21();
+    virtual void Win21(long value);  // guess
     virtual void Win22();
     virtual void Win23();
     virtual void Win24();
@@ -119,7 +128,7 @@ public:
     virtual void Win61();
     virtual void Win62();
     virtual void Win63();
-    virtual void Win64();
+    virtual void Win64(long, long, long, long);
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -133,7 +142,7 @@ public:
     virtual void Win75();
     virtual void Win76();
     virtual void Win77();
-    virtual void Win78();
+    virtual long Win78();  // guess
     virtual void Win79();
     virtual void Win80();
     virtual void Win81();
@@ -175,8 +184,8 @@ public:
     virtual void Win117();
     virtual void Win118();
     virtual void Win119();
-    virtual void Win120();
-    virtual void Win121();
+    virtual void Win120(long, long, long);  // guess
+    virtual long Win121(long, long, long);  // guess
     virtual void Win122();
     virtual void Win123();
     virtual void Win124();
@@ -189,7 +198,7 @@ public:
     virtual void Win131();
     virtual void Win132();
     virtual void Win133();
-    virtual void Win134();
+    virtual bool Win134(long, long);
     virtual void Win135();
     virtual void Win136();
     virtual void Win137();
@@ -220,7 +229,7 @@ public:
     virtual void Win162();
     virtual void Win163();
     virtual void Win164();
-    virtual void Win165();
+    virtual bool Win165(long event, long id);  // guess
     virtual void Win166();
     virtual bool SendNotification(cIGZWin* target, cGZMessage& message);  // guess
     virtual void PostMessageToWindow(cIGZWin* target, uint32 type, long data1, long data2, long data3);  // guess
@@ -236,7 +245,18 @@ public:
     virtual uint32 Release();
     bool IsVisible();
 
-    char mUnknown04[0x58];
+    virtual void Extra169(cIGZWin* target, cGZMessage& message);  // guess
+    virtual void Extra170();  // guess
+    virtual void Extra171();  // guess
+    virtual void Extra172();  // guess
+    virtual void Extra173();  // guess
+
+    virtual void Win120(long, long, long);  // guess
+
+    char mUnknown04[0x30];
+    cRZRect mUnknown34;  // guess
+    char mUnknown44[0x14];
+    cIGZWin* mUnknown58;  // guess
     cIGZWin* mParent;  // guess
     char mUnknown60[0x24];
     uint32 mUnknown84;
@@ -330,8 +350,13 @@ public:
     virtual void Layout02();
     virtual void CalculateSize(cHTMLDrawContext* context);  // guess
     virtual void Position();  // guess
+    virtual void Layout05();  // guess
+    virtual void Layout06();  // guess
+    virtual long Layout07(long, long, long);  // guess
 
-    char mUnknown04[0x10];
+    char mUnknown04[5];
+    bool mUnknown09;  // guess
+    char mUnknown0A[0xA];
     long mWidth;
     long mHeight;
 };
@@ -350,10 +375,16 @@ public:
 
 class cHTMLDocument : public cIGZUnknown {  // guess
 public:
+    cHTMLDocument();  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     void Detach();  // guess
+    bool Init(cGZWinHTML* owner, cIGZWWWSystem* system, const cRZString& url,
+              const cRZString& proportional, const cRZString& fixed);  // guess
     virtual void Document03();
     virtual cHTMLSource* GetSource();  // guess
-    virtual void Document05();
+    virtual void Document05(const cRZString& data);  // guess
     virtual void Document06();
     virtual void Document07();
     virtual void Document08();
@@ -367,6 +398,8 @@ public:
     virtual void SetLayoutValid(bool valid);  // guess
     virtual void Document17();
     virtual void StopLoading();  // guess
+
+    char mUnknownData[0x248];  // guess
 };
 
 class cIGZBuffer : public cIGZUnknown {  // guess
@@ -385,11 +418,11 @@ public:
 
 class cIGZWinScrollBar : public cIGZUnknown {  // guess
 public:
-    virtual void Bar03();
+    virtual cIGZWin* GetWindow();  // guess
     virtual void Bar04();
     virtual void SetPosition(long position);  // guess
-    virtual void Bar06();
-    virtual void Bar07();
+    virtual long Bar06();  // guess
+    virtual void Bar07(long low, long high);  // guess
     virtual void Bar08();
     virtual void Bar09();
     virtual void Bar10();
@@ -397,7 +430,7 @@ public:
     virtual void Bar12();
     virtual void Bar13();
     virtual void Bar14();
-    virtual void Bar15();
+    virtual void Bar15(long step, long page);  // guess
     virtual void Bar16();
     virtual void SetImage(const cRZRect& area, cIGZBuffer* buffer, long unknown);  // guess
 };
@@ -429,6 +462,7 @@ public:
 };
 
 cRZString* ExchangePointer(cRZString** target, cRZString* value);  // guess
+cHTMLDocument* ExchangePointer(cHTMLDocument** target, cHTMLDocument* value);  // guess
 
 class cIGZWinHTML : public cIGZUnknown {
 public:
@@ -506,17 +540,26 @@ public:
     virtual void SetGutters(long left, long top, long right, long bottom);
     virtual void SetTextSizeTable(const unsigned long* sizes);
     virtual void SetTypefaces(const cIGZString& proportional, const cIGZString& fixed);
+    virtual void Win64(long, long, long, long);  // guess
+    virtual void Win120(long, long, long);  // guess
+    virtual bool Win165(long event, long id);  // guess
 
     unsigned char InternalSetDocument(const std::string& data, const cRZString& url, bool unknown);
-    void InternalParseNewDocument();  // guess
+    bool InternalParseNewDocument();  // guess
     void SetHTMLPaintArea();  // guess
     void NotifyLayoutChanged();  // guess
-    void SetScrollBarSizes();  // guess
+    void SetScrollBarSizes(bool update);  // guess
+    void Refresh();  // guess
+    void RefreshScrollBars();  // guess
+    void RemoveScrollBars(bool vertical, bool horizontal);  // guess
+    bool HitTestElement(long element, long x, long y);  // guess
 
     cHTMLDrawContext mContext;       // guess
     cRZRect mPaintArea;              // guess
     cRZRect mScrollArea;             // guess
-    char mUnknown12C[0x40];
+    char mUnknown12C[0x10];
+    long mUnknown13C;                // guess
+    char mUnknown140[0x2c];
     cHTMLDocument* mDocument;        // guess
     cHTMLDocument* mNewDocument;  // guess
     cRZString* mPendingData;  // guess: swapped with an atomic exchange
@@ -687,6 +730,277 @@ bool cGZWinHTML::SetDocument(const std::string& data, const cRZString& url) {
     return InternalSetDocument(data, url, true);
 }
 
+// Not matching yet
+void cGZWinHTML::Refresh() {
+    cGZMessage message;
+    message.mUnknown08 = 0;
+    message.mUnknown0C = 0;
+    cIGZWinHTML* self = static_cast<cIGZWinHTML*>(this);
+    message.mType = 0xe4a85d93;
+    message.mUnknown04 = self;
+    Extra169(mParent, message);
+}
+
+bool cGZWinHTML::CancelCurrentLoadRequest() {
+    bool result = true;
+    if (mLoadStatus == 1) {
+        if (mJobID) {
+            mWWWSystem->CancelDocumentLoadRequest(mJobID);
+            mJobID = 0;
+        } else {
+            result = false;
+        }
+        mLoadStatus = 0;
+        cGZMessage message;
+        message.mUnknown08 = 0;
+        cIGZWinHTML* self = static_cast<cIGZWinHTML*>(this);
+        message.mType = 0xe4a85d8f;
+        message.mUnknown0C = 1;
+        message.mUnknown04 = self;
+        SendNotification(mParent, message);
+    }
+    return result;
+}
+
+// Not matching yet
+bool cGZWinHTML::SetScrollBarImageHorizontal(cIGZBuffer* buffer, const cRZRect& area) {
+    if (buffer) buffer->AddRef();
+    if (mHorizontalImage) mHorizontalImage->Release();
+    mHorizontalImage = buffer;
+    mHorizontalImageArea = area;
+    if (buffer) {
+        cIGZWinScrollBar* bar = mHorizontalBar;
+        if (bar) {
+            if (mHorizontalImageArea.IsEmpty())
+                mHorizontalBar->SetImage(buffer->GetArea(), buffer, 0);
+            else
+                mHorizontalBar->SetImage(mHorizontalImageArea, buffer, 0);
+        }
+    }
+    return true;
+}
+
+// Not matching yet
+bool cGZWinHTML::SetScrollBarImageVertical(cIGZBuffer* buffer, const cRZRect& area) {
+    if (buffer) buffer->AddRef();
+    if (mVerticalImage) mVerticalImage->Release();
+    mVerticalImage = buffer;
+    mVerticalImageArea = area;
+    if (buffer) {
+        cIGZWinScrollBar*& bar = mVerticalBar;
+        if (bar) {
+            bar->SetImage(mVerticalImageArea.IsEmpty() ? buffer->GetArea() : mVerticalImageArea, buffer, 0);
+        }
+    }
+    return true;
+}
+
+void cGZWinHTML::RemoveScrollBars(bool vertical, bool horizontal) {
+    bool removed = false;
+    if (vertical && mVerticalBar) {
+        removed = true;
+        Win21((long)mVerticalBar->GetWindow());
+        mVerticalBar->Release();
+        mVerticalBar = 0;
+    }
+    if (horizontal && mHorizontalBar) {
+        Win21((long)mHorizontalBar->GetWindow());
+        mHorizontalBar->Release();
+        mHorizontalBar = 0;
+        removed = true;
+    }
+    if (removed) NotifyLayoutChanged();
+}
+
+bool cGZWinHTML::HitTestElement(long element, long x, long y) {
+    if (!mDocument) return false;
+    cHTMLLayout* layout = mDocument->GetLayout();
+    if (!layout) return false;
+    if (!layout->mUnknown09) return false;
+    if (!Win134(x, y)) return false;
+    long offsetX = mScrollArea.mLeft - mPaintArea.mLeft + x;
+    long offsetY = mScrollArea.mTop - mPaintArea.mTop + y;
+    return layout->Layout07(element, offsetX, offsetY) == 2;
+}
+
+// Not matching yet
+void cGZWinHTML::SetScrollBarSizes(bool update) {
+    if (!mDocument) return;
+    if (!mDocument->GetLayout()) return;
+    cHTMLLayout* layout = mDocument->GetLayout();
+    cIGZWinScrollBar*& bar = mVerticalBar;
+    if (bar) {
+        if (update) {
+            long height = mScrollArea.mBottom - mScrollArea.mTop;
+            bar->Bar07(0, std::max(layout->mHeight - height, 0L));
+            bar->Bar15(layout->mHeight / 20, layout->mHeight / height + 1);
+        }
+        bar->SetPosition(mScrollArea.mTop);
+    }
+    if (mHorizontalBar) {
+        if (update) {
+            long width = mScrollArea.mRight - mScrollArea.mLeft;
+            bar->Bar07(0, std::max(layout->mWidth - width, 0L));
+            bar->Bar15(layout->mWidth / 15, layout->mWidth / width + 1);
+        }
+        bar->SetPosition(mScrollArea.mLeft);
+    }
+}
+
+bool cGZWinHTML::Win165(long event, long id) {
+    if (event == 0x887113a3) {
+        if (mVerticalBar && id == mVerticalBar->GetWindow()->Win78()) {
+            long height = mScrollArea.mBottom - mScrollArea.mTop;
+            long top = mVerticalBar->Bar06();
+            mScrollArea.mTop = top;
+            mScrollArea.mBottom = top + height;
+            Invalidate();
+        } else if (mHorizontalBar && id == mHorizontalBar->GetWindow()->Win78()) {
+            long width = mScrollArea.mRight - mScrollArea.mLeft;
+            long left = mHorizontalBar->Bar06();
+            mScrollArea.mLeft = left;
+            mScrollArea.mRight = left + width;
+            Invalidate();
+        }
+    }
+    return true;
+}
+
+// Not matching yet
+bool cGZWinHTML::Shutdown() {
+    if (IsVisible()) {
+        CancelCurrentLoadRequest();
+        if (mImageCache) {
+            mImageCache->Release();
+            mImageCache = 0;
+        }
+        if (mWWWSystem) {
+            mWWWSystem->Release();
+            mWWWSystem = 0;
+        }
+        if (mLinkCursor) {
+            mLinkCursor->Release();
+            mLinkCursor = 0;
+        }
+        if (mArrowCursor) {
+            mArrowCursor->Release();
+            mArrowCursor = 0;
+        }
+        if (mDocument) {
+            mDocument->Detach();
+            mDocument->Release();
+            mDocument = 0;
+        }
+        if (mNewDocument) {
+            mNewDocument->Detach();
+            mNewDocument->Release();
+            mNewDocument = 0;
+        }
+        if (mPendingData) {
+            mPendingData->Release();
+            mPendingData = 0;
+        }
+        if (mVerticalBar) {
+            mVerticalBar->Release();
+            mVerticalBar = 0;
+        }
+        if (mHorizontalBar) {
+            mHorizontalBar->Release();
+            mHorizontalBar = 0;
+        }
+        if (mVerticalImage) {
+            mVerticalImage->Release();
+            mVerticalImage = 0;
+        }
+        if (mHorizontalImage) {
+            mHorizontalImage->Release();
+            mHorizontalImage = 0;
+        }
+        return cGZWin::Shutdown();
+    }
+    return true;
+}
+
+unsigned char cGZWinHTML::InternalSetDocument(const std::string& data, const cRZString& url, bool unknown) {
+    cHTMLDocument* doc = new cHTMLDocument;
+    doc->AddRef();
+    doc->Init(this, mWWWSystem, url, mProportionalTypeface, mProportionalTypeface);
+    doc->Document05(cRZString(data));
+    cHTMLDocument* old = ExchangePointer(&mNewDocument, doc);
+    if (old) {
+        old->Detach();
+        old->Release();
+    }
+    if (unknown) {
+        return InternalParseNewDocument();
+    }
+    cGZMessage message;
+    message.mType = 0xedf504f4;
+    message.mUnknown04 = 0;
+    message.mUnknown08 = 0;
+    message.mUnknown0C = 0;
+    Extra169(this, message);
+    return true;
+}
+
+bool cGZWinHTML::DoLinkJump(const cIGZString& url) {
+    cRZString* str = new cRZString(url);
+    if (str) str->AddRef();
+    cGZMessage message;
+    message.mUnknown0C = 0;
+    cIGZWinHTML* self = static_cast<cIGZWinHTML*>(this);
+    message.mType = 0xe4a85d91;
+    message.mUnknown08 = str;
+    message.mUnknown04 = self;
+    bool result = SendNotification(mParent, message);
+    if (result && (mFlags & 0x20)) {
+        SetURL(*str, false);
+    }
+    if (str) str->Release();
+    return result;
+}
+
+void cGZWinHTML::GetDocumentSize(cRZSize& size) {
+    if (!mDocument) return;
+    cHTMLLayout* layout = mDocument->GetLayout();
+    if (layout) {
+        if (!mDocument->IsLayoutValid()) {
+            mContext.Prepare();
+            layout->CalculateSize(&mContext);
+            layout->Position();
+            mDocument->SetLayoutValid(true);
+            RefreshScrollBars();
+        }
+        size.mWidth = layout->mWidth;
+        size.mHeight = layout->mHeight;
+    } else {
+        size.mHeight = 0;
+        size.mWidth = 0;
+    }
+}
+
+void cGZWinHTML::Win120(long a, long b, long c) {
+    cGZWin::Win120(a, b, c);
+    mUnknown13C = Win121(a, b, c);
+}
+
+// Not matching yet
+void cGZWinHTML::Win64(long a, long b, long c, long d) {
+    long oldHeight = mArea.mBottom - mArea.mTop;
+    long oldRight = mArea.mRight;
+    long oldLeft = mArea.mLeft;
+    cIGZWin::Win64(a, b, c, d);
+    SetHTMLPaintArea();
+    long oldWidth = oldRight - oldLeft;
+    long newWidth = mArea.mRight - mArea.mLeft;
+    long newHeight = mArea.mBottom - mArea.mTop;
+    if (oldWidth == newWidth && oldHeight == newHeight) {
+        if (mUnknown58) mUnknown58->Invalidate();
+    } else {
+        NotifyLayoutChanged();
+    }
+}
+
 void cGZWinHTML::SetMissingImage(const cIGZString& name) {
     static_cast<cIGZString&>(mMissingImage) = name;
 }
@@ -730,6 +1044,47 @@ void cGZWinHTML::SetTextSizeTable(const unsigned long* sizes) {
 void cGZWinHTML::SetTypefaces(const cIGZString& proportional, const cIGZString& fixed) {
     static_cast<cIGZString&>(mProportionalTypeface) = proportional;
     static_cast<cIGZString&>(mFixedTypeface) = fixed;
+}
+
+// Not matching yet
+bool cGZWinHTML::DoMessage(cGZMessage& message) {
+    switch (message.mType) {
+    case 0xedf504f4:
+        InternalParseNewDocument();
+        return true;
+    case 0xedf504f5: {
+        cRZString* pending = ExchangePointer(&mPendingData, 0);
+        cRZString* str = new cRZString(mNewURL.GetURLString(), 0, -1);
+        if (str) str->AddRef();
+        bool sent;
+        {
+            cGZMessage notification;
+            notification.mType = 0xe4a85d92;
+            cIGZWinHTML* self = static_cast<cIGZWinHTML*>(this);
+            notification.mUnknown04 = self;
+            notification.mUnknown08 = str;
+            notification.mUnknown0C = (long)message.mUnknown04;
+            sent = SendNotification(mParent, notification);
+        }
+        if (sent) {
+            if (str) str->Release();
+        } else {
+            if (str) str->Release();
+            if (pending && !pending->empty()) {
+                std::string data(pending->c_str());
+                InternalSetDocument(data, mNewURL.GetURLString(), false);
+            } else {
+                cRZString error;
+                error.Sprintf("An error occurred while processing your request.  Error code: %d\n\n", message.mUnknown0C);
+                InternalSetDocument(error, mNewURL.GetURLString(), false);
+            }
+        }
+        if (pending) pending->Release();
+        return true;
+    }
+    default:
+        return cGZWin::DoMessage(message);
+    }
 }
 
 bool cGZWinHTML::DoMessage(cIGZMessage2* message) {
