@@ -2136,6 +2136,48 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cEdithMTObject_c.cpp": {
+  "category": "game",
+  "functions": {
+   "?Method213@cEdithMTObject@@UAEXH@Z": "a0549020",
+   "?Method214@cEdithMTObject@@UAE_NXZ": "a0547220",
+   "?Method215@cEdithMTObject@@UAEXXZ": "a0547190",
+   "?Method216@cEdithMTObject@@UAEXXZ": "a05472c0",
+   "?Method217@cEdithMTObject@@UAEXXZ": "a0534040",
+   "?Method218@cEdithMTObject@@UAEXXZ": "a0534260",
+   "?Method219@cEdithMTObject@@UAE_NXZ": "a0547700",
+   "?Method220@cEdithMTObject@@UAE_NXZ": "a0542fb0",
+   "?Method221@cEdithMTObject@@UAEXXZ": "a0547a30",
+   "?Method222@cEdithMTObject@@UAEXH@Z": "a0549170",
+   "?Method223@cEdithMTObject@@UAEXXZ": "a05497c0",
+   "?Method224@cEdithMTObject@@UAEXH@Z": "a0549070",
+   "?Method225@cEdithMTObject@@UAE_NXZ": "a05479b0",
+   "?Method226@cEdithMTObject@@UAE_NF@Z": "a0547740",
+   "?Method227@cEdithMTObject@@UAEHXZ": "a05aebd0",
+   "?Method228@cEdithMTObject@@UAE_NHH@Z": "a05486b0",
+   "?Method229@cEdithMTObject@@UAE_NHH@Z": "a0548720",
+   "?Method231@cEdithMTObject@@UAEGPAVcITSActionItem@@@Z": "a05adca0",
+   "?Method232@cEdithMTObject@@UAEXH@Z": "a0548630",
+   "?Method233@cEdithMTObject@@UAEXXZ": "a053e990",
+   "?Method234@cEdithMTObject@@UAEX_N@Z": "a053da20",
+   "?Method235@cEdithMTObject@@UAE_NXZ": "a0533c90",
+   "?Method236@cEdithMTObject@@UAE_NXZ": "a053de20",
+   "?Method238@cEdithMTObject@@UAE_NHHPBXH_N@Z": "a053d340",
+   "?Method239@cEdithMTObject@@UAE_NPBD_N@Z": "a053d560",
+   "?Method240@cEdithMTObject@@UAE_NPAVcITSObjectDefinition@@HHPBXHH_N@Z": "a053d3a0",
+   "?Method242@cEdithMTObject@@UAE_NH@Z": "a0533b00",
+   "?Method243@cEdithMTObject@@UAE_NHHPBXH_N@Z": "a053d270",
+   "?Method245@cEdithMTObject@@UAEXH@Z": "a052f060",
+   "?Method247@cEdithMTObject@@UAE_NPAVcITSObject@@HPAVcITSObjectDefinition@@HHH@Z": "a0530da0",
+   "?Method248@cEdithMTObject@@UAE_NPAVcITSObject@@HHHH@Z": "a0530cb0",
+   "?Method249@cEdithMTObject@@UAEHPAVcITSRoomItem@@PAVcITSRoomUser@@@Z": "a0530e80",
+   "?Method250@cEdithMTObject@@UAEHXZ": "a0533fe0"
+  },
+  "locals": {
+   "__ehhandler$?Method231@cEdithMTObject@@UAEGPAVcITSActionItem@@@Z": "a0d1ba9d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cEdithObjectModule.cpp": {
   "category": "game",
   "functions": {
