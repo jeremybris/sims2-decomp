@@ -1,3 +1,4 @@
+#include <set>
 #include <string>
 
 #include "cRZString.h"
@@ -11,6 +12,11 @@ void ConvertToSystemEncoding(cIGZString& text);                                 
 void ConvertToCodePage(const cIGZString& from, cRZString& to, int codePage);        // guess
 void ConvertFromCodePage(const cRZString& from, int codePage, cIGZString& to);      // guess
 int GetInputMethodType();                                                           // guess
+int ConvertStringEncoding(const char* source, int sourceLength, int sourceEncoding, char* dest, int* destLength,
+                          int destEncoding);  // guess
+int StringTypeCheck(int type, const char* text);  // guess
+void ExitWithCode(int code);  // guess
+int ConvertCharCode(int value);  // guess
 
 class cIGZLanguageUtility : public cIGZUnknown {
 public:
@@ -87,8 +93,120 @@ public:
     cRZString mThousandSeparator;  // guess
 };
 
+void ConvertToSystemEncoding(cIGZString& text) {
+    int inputMethodType = GetInputMethodType();
+    int length1;
+    int length2;
+    if (inputMethodType != 0) {
+        if (inputMethodType == 8 || inputMethodType == 16)
+            return;
+        char buffer[256];
+        length1 = 256;
+        ConvertStringEncoding(text.Data(), text.Strlen(), 8, buffer, &length1, inputMethodType);
+        text.FromChar(buffer, length1);
+    } else {
+        char buffer[512];
+        length2 = 256;
+        ConvertStringEncoding(text.Data(), text.Strlen(), 8, buffer, &length2, 0);
+        text.FromChar(buffer, length2);
+    }
+}
+
+class cIGZLanguageManager : public cIGZUnknown {  // guess
+public:
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual void AddAvailableLanguage(uint32 languageID);
+    virtual void RemoveAvailableLanguage(uint32 languageID);
+    virtual uint32 GetCurrentLanguage();
+    virtual bool SetCurrentLanguage(uint32 languageID);
+    virtual bool CanSwitchToLanguage(uint32 languageID);
+    virtual uint32 GetCurrentSystemLanguage();
+    virtual uint32 GetSystemLanguageFromLanguage(uint32 languageID);
+    virtual uint32 GetLanguageFromSystemLanguage(uint32 systemLanguage);
+    virtual bool GetLanguageRuntimeLibraryName(cIGZString& name, uint32 languageID);
+};
+
+class cIGZSystemService : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+};
+
+class cRZUnknownMT : public cIGZUnknown {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual ~cRZUnknownMT();
+
+    uint32 mUnknown04;
+};
+
+class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {  // guess
+public:
+    cRZSystemService(uint32 unknownA, uint32 unknownB);
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual ~cRZSystemService();
+
+    uint32 mUnknown0c;
+    uint32 mUnknown10;
+    uint32 mUnknown14;
+    unsigned char mUnknown18;
+};
+
+class cRZLanguageManager : public cIGZLanguageManager, public cRZSystemService {  // guess
+public:
+    cRZLanguageManager();
+    virtual ~cRZLanguageManager();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
+    uint32 mUnknown20;
+    std::set<long> mAvailableLanguages;
+    uint32 mCurrentLanguage;
+    uint32 mCurrentCountry;
+    cRZLanguageUtility mUtility;
+};
+
+cRZLanguageManager::~cRZLanguageManager() {
+    mUtility.Shutdown();
+}
+
+cIGZSystemService* CreateLanguageManager() {  // guess
+    return new cRZLanguageManager;
+}
+
+bool ConvertSingleChar(char* out, int value) {  // guess
+    int converted = ConvertCharCode(value);
+    if (converted == -1)
+        return false;
+    *out = (char)converted;
+    return true;
+}
+
+bool LoadLanguageStrings(cRZLanguageManager* manager, uint32 languageID) {  // guess
+    cRZString name;
+    if (manager->GetLanguageRuntimeLibraryName(name, languageID)) {
+        bool result = true;
+        if (StringTypeCheck(1, name.c_str()) == 0)
+            return result;
+        if (StringTypeCheck(3, name.c_str()) == 0)
+            return result;
+        if (StringTypeCheck(4, name.c_str()) == 0)
+            return result;
+        if (StringTypeCheck(5, name.c_str()) == 0)
+            return result;
+        ExitWithCode(-4);
+        return result;
+    }
+    return false;
+}
+
 cRZLanguageUtility::cRZLanguageUtility()  // guess
-    : mRefCount(0), mLanguage(1), mCountry(0x36), mbUseCurrencySymbol(true) {}
+    : mRefCount(0), mLanguage(1), mCountry(0x36), mbUseCurrencySymbol(false), mThousandSeparator("\xc2\xa0") {}
 
 cRZLanguageUtility::~cRZLanguageUtility() {}
 
