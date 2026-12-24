@@ -78,6 +78,7 @@ A pull request is merged automatically when all of these are true:
 - GitHub's check passes.
 - It only adds or changes files in `src/`, `include/`, `config/units.json` and `config/symbols.json`.
 - It adds matches, loses none and doesn't change names that are already recorded.
+- Nobody else has reserved the functions it matches. The maintainer's own AI agents leave reserved functions alone too.
 - Every box in the pull request text is ticked.
 - A review finds no sign of copied source, invented helpers or unrelated changes. An AI agent (Claude) does this for the maintainer.
 
