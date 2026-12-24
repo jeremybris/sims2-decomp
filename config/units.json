@@ -1,4 +1,12 @@
 {
+ "src/GZ/SetEnvironmentValue.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetEnvironmentValue@@YA_NPBD0@Z": "a01b18a1"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cFreshCellPlayer.cpp": {
   "category": "game",
   "functions": {

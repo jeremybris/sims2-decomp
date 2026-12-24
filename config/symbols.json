@@ -2807,6 +2807,7 @@
  "__imp__PostQuitMessage@4": "a0d9a56c",
  "__imp__RegisterClassA@4": "a0d9a4b8",
  "__imp__SetCursor@4": "a0d9a5b0",
+ "__imp__SetEnvironmentVariableA@8": "a0d9a168",
  "__imp__SetFilePointer@16": "a0d9a1b0",
  "__imp__SetWindowLongA@12": "a0d9a5d4",
  "__imp__ShowCursor@4": "a0d9a4b0",

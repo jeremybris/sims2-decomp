@@ -21,7 +21,7 @@ cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
     return *this;
 }
 
-void SetEnvironmentValue(const char* name, const char* value);  // guess
+bool SetEnvironmentValue(const char* name, const char* value);  // guess
 
 class cRZCriticalSection {
 public:
