@@ -7,6 +7,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/RZGetFramework.cpp": {
+  "category": "game",
+  "functions": {
+   "?RZGetFramework@@YAPAVcIGZFramework@@XZ": "a0211051"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/SetEnvironmentValue.cpp": {
   "category": "game",
   "functions": {
