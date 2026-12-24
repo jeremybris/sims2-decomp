@@ -2250,6 +2250,41 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cEdithObject.cpp": {
+  "category": "game",
+  "functions": {
+   "?AggregateAdd@cEdithObject@@UAE_NIPAVcIEdithObjectAggregate@@@Z": "a0578d50",
+   "?AggregateEnum@cEdithObject@@UAE_NAAVcIGZUnknownEnumerator@@PAVcIGZUnknown@@I@Z": "a0578e10",
+   "?AggregateFind@cEdithObject@@UAE_NIIPAPAX@Z": "a0578e50",
+   "?AggregateFindFirst@cEdithObject@@UAE_NIPAPAX@Z": "a0578e90",
+   "?AggregateGetVector@cEdithObject@@UAE_NAAV?$vector@VcAggregatePtr@@V?$allocator@VcAggregatePtr@@@std@@@std@@@Z": "a0578ed0",
+   "?AggregateOnPostTryElement@cEdithObject@@UAEXPAX0@Z": "a05790e0",
+   "?AggregateOnTryElement@cEdithObject@@UAE_NPAX0AAH@Z": "a0579210",
+   "?AggregateOnUnknown40@cEdithObject@@UAEXXZ": "a0578f90",
+   "?AggregateOnUnknown41@cEdithObject@@UAEXXZ": "a0578fc0",
+   "?AggregateOnUnknown42@cEdithObject@@UAEXXZ": "a05791e0",
+   "?AggregateOnUnknown43@cEdithObject@@UAE_NPAX@Z": "a0579170",
+   "?AggregateOnUnknown44@cEdithObject@@UAEXXZ": "a0579050",
+   "?AggregateOnUnknown45@cEdithObject@@UAE_NPAX@Z": "a0578f50",
+   "?AggregateOnUnknown46@cEdithObject@@UAEXI@Z": "a0579020",
+   "?AggregateOnUnknown47@cEdithObject@@UAEXXZ": "a0579110",
+   "?AggregateOnUnknown48@cEdithObject@@UAEXI@Z": "a0578ff0",
+   "?AggregateOnUnknown49@cEdithObject@@UAEXI@Z": "a05791b0",
+   "?AggregateOnUnknownEd11@cEdithObject@@UAEXI@Z": "a0579140",
+   "?AggregateOnUnknownEd12@cEdithObject@@UAEXXZ": "a05790b0",
+   "?AggregateOnUnknownEd13@cEdithObject@@UAEXXZ": "a0579080",
+   "?AggregateRemove@cEdithObject@@UAE_NI@Z": "a0579250",
+   "?AggregateRemove@cEdithObject@@UAE_NPAVcIEdithObjectAggregate@@@Z": "a0579290",
+   "?QueryInterface@cEdithObject@@UAE_NIPAPAX@Z": "a05792d0",
+   "?Shutdown@cEdithObject@@UAEXXZ": "a0579340",
+   "?_Xlength@?$vector@VcAggregatePtr@@V?$allocator@VcAggregatePtr@@@std@@@std@@CAXXZ": "a01443b0"
+  },
+  "locals": {
+   "__ehhandler$?AggregateAdd@cEdithObject@@UAE_NIPAVcIEdithObjectAggregate@@@Z": "a0d3995d",
+   "__ehhandler$?Shutdown@cEdithObject@@UAEXXZ": "a0d18d70"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cEdithObjectModule.cpp": {
   "category": "game",
   "functions": {
