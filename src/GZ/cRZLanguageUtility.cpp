@@ -455,6 +455,27 @@ bool cRZLanguageUtility::AreFirstAndLastNamesReversed() {
     }
 }
 
+void cRZLanguageUtility::MakeFullName(const cIGZString& first, const cIGZString& last, cIGZString& fullName) {
+    fullName.Erase(0, -1);
+    if (last.Strlen() && first.Strlen()) {
+        cRZString separator(" ");
+        switch (mLanguage) {
+        case 17:
+            separator = cRZString("\xc2\xb7");
+            break;
+        case 18:
+            separator = cRZString();
+            break;
+        }
+        if (AreFirstAndLastNamesReversed())
+            fullName.Append(last)->Append(separator)->Append(first);
+        else
+            fullName.Append(first)->Append(separator)->Append(last);
+    } else {
+        fullName = !last.Strlen() ? first : last;
+    }
+}
+
 bool cRZLanguageUtility::DoesLanguageUseInputMethodEditing() {
     return mLanguage == 15 || mLanguage == 17 || mLanguage == 18 || mLanguage == 20;
 }

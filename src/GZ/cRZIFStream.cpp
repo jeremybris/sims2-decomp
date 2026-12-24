@@ -145,6 +145,19 @@ bool cRZIFStream::GetRZCharStr(char* text, unsigned long size) {
     }
 }
 
+bool cRZIFStream::GetGZStr(cIGZString& text) {
+    if (mbBinary) {
+        return GetBinaryGZStr(text);
+    } else {
+        cRZString value;
+        char c;
+        while (*mStream >> c, c)
+            value.push_back(c);
+        text.Copy(value);
+        return mStream->good() ? true : false;
+    }
+}
+
 bool cRZIFStream::GetVoid(void* data, unsigned long size) {
     mStream->read((char*)data, size);
     return mStream->good();

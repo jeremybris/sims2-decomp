@@ -13,6 +13,7 @@ public:
     cRZColor() {}
     cRZColor(uint32 color) : mColor(color) {}
     cRZColor(const cRZColor& other) : mColor(other.mColor) {}
+    operator uint32() const { return mColor; }
     uint32 mColor;
 };
 
@@ -359,6 +360,26 @@ bool cGZWinText::SetWinTextFlag(long flag, bool value) {
         Invalidate();
         break;
     }
+    return true;
+}
+
+bool cGZWinText::SetTextColor(uint32 index, cRZColor color) {
+    switch (index) {
+    case 0:
+        mColors[0] = color;
+        break;
+    case 1:
+        mColors[1] = color;
+        break;
+    default:
+        return false;
+    }
+    if (mFont)
+        SetWinTextFlag(0x10000000, mColors[0] == ConvertNativeColor(mFont->GetTextColor()) &&
+                                       mColors[1] == ConvertNativeColor(mFont->GetBackgroundColor()));
+    else
+        SetWinTextFlag(0x10000000, false);
+    Invalidate();
     return true;
 }
 

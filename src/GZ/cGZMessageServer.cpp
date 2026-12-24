@@ -124,11 +124,12 @@ public:
     char mUnknown04[0x1c];
 };
 
+typedef std::pair<cIGZMessageTarget*, uint32> tTargetID;  // guess
+
 struct cNotificationChange {  // guess
-    cNotificationChange(bool add, cIGZMessageTarget* target, uint32 id) : mbAdd(add), mpTarget(target), mID(id) {}
+    cNotificationChange(bool add, const tTargetID& target) : mbAdd(add), mTarget(target) {}
     bool mbAdd;
-    cIGZMessageTarget* mpTarget;
-    uint32 mID;
+    tTargetID mTarget;
 };
 
 struct cGeneralMessage {  // guess
@@ -267,7 +268,7 @@ bool cGZMessageServer::MessagePost(const cGZMessage& message, bool highPriority)
 bool cGZMessageServer::AddNotification(cIGZMessageTarget* target, uint32 id) {
     cRZCriticalSectionLock lock(mNotificationLock);
     if (mDepth) {
-        mChanges.push_back(cNotificationChange(true, target, id));
+        mChanges.push_back(cNotificationChange(true, tTargetID(target, id)));
         target->AddRef();
     } else {
         ++mDepth;
@@ -282,6 +283,30 @@ bool cGZMessageServer::AddNotification(cIGZMessageTarget* target, uint32 id) {
             if (std::find(list->begin(), list->end(), target) == list->end()) {
                 list->push_back(target);
                 target->AddRef();
+            }
+        }
+        --mDepth;
+        DoDelayedNotificationAdditionsAndRemovals();
+    }
+    return true;
+}
+
+bool cGZMessageServer::RemoveNotification(cIGZMessageTarget* target, uint32 id) {
+    cRZCriticalSectionLock lock(mNotificationLock);
+    if (mDepth) {
+        mChanges.push_back(cNotificationChange(false, tTargetID(target, id)));
+    } else {
+        ++mDepth;
+        tNotificationMap::iterator it = mNotifications.find(id);
+        if (it != mNotifications.end()) {
+            tTargetList* list = it->second;
+            if (std::find(list->begin(), list->end(), target) != list->end()) {
+                list->remove(target);
+                target->Release();
+                if (list->empty()) {
+                    delete list;
+                    mNotifications.erase(id);
+                }
             }
         }
         --mDepth;

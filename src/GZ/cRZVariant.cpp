@@ -364,6 +364,22 @@ bool cRZVariant::GetValBool() const {
     return val;
 }
 
+bool cRZVariant::GetValBool(bool& val) const {
+    if (mType == 1) {
+        val = mValue.b;
+        return true;
+    }
+    bool result;
+    cRZVariant temp(false);
+    if (ConvertTypes(*this, temp)) {
+        val = temp.mValue.b;
+        result = true;
+    } else {
+        result = false;
+    }
+    return result;
+}
+
 uint8 cRZVariant::GetValUint8() const {
     uint8 val = 0;
     GetValUint8(val);

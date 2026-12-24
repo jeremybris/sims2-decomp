@@ -17,6 +17,14 @@ public:
     void* mUnknown04;
 };
 
+class cRZCriticalSectionLock {  // guess
+public:
+    cRZCriticalSectionLock(cRZCriticalSection& section) : mSection(section) { mSection.Lock(); }
+    ~cRZCriticalSectionLock() { mSection.Unlock(); }
+
+    cRZCriticalSection& mSection;
+};
+
 class cIGZMessage2 : public cIGZUnknown {
 public:
     virtual void Message03();
@@ -733,6 +741,30 @@ uint32 cGZWWWSystem::FTPClientJobIDFromWWWSystemJobID(uint32 jobID) {
     if (job && job->mType == 3)
         return job->mClientJobID;
     return 0;
+}
+
+bool cGZWWWSystem::CancelDocumentLoadRequest(uint32 jobID) {
+    cRZCriticalSectionLock lock(mLock);
+    for (std::list<Job>::iterator it = mJobs.begin(); it != mJobs.end(); ++it) {
+        Job& job = *it;
+        if (job.mID == jobID) {
+            if (job.mType == 1 || job.mType == 2) {
+                mHTTPClient->CancelRequest(job.mClientJobID);
+                mJobs.erase(it);
+                return true;
+            } else if (job.mType == 3) {
+                mJobs.erase(it);
+                return true;
+            }
+        }
+    }
+    for (std::list<Job>::iterator it = mCompletedJobs.begin(); it != mCompletedJobs.end(); ++it) {
+        if (it->mID == jobID) {
+            mCompletedJobs.erase(it);
+            return true;
+        }
+    }
+    return false;
 }
 
 uint32 cGZWWWSystem::CancelAllDocumentLoadRequests() {

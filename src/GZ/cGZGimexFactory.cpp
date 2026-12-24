@@ -15,7 +15,11 @@ struct cRZSize {
     long h;
 };
 
-struct cGZGimexInfo;
+struct cGZGimexInfo {  // guess
+    char mUnknown00[0x10];
+    long mWidth;
+    long mHeight;
+};
 struct cGZPersistResourceKey;
 
 class cIGZBuffer : public cIGZUnknown {
@@ -298,6 +302,25 @@ public:
     cIGZFile* mPtr;
 };
 
+// guess: owning reader pointer.
+class cGZReaderRef {
+public:
+    cGZReaderRef() : mPtr(0) {}
+    ~cGZReaderRef() {
+        if (mPtr) mPtr->Release();
+    }
+    cIGZGimexReader** AsPPObj() {
+        if (mPtr) mPtr->Release();
+        return &mPtr;
+    }
+
+    cIGZGimexReader* operator->() const { return mPtr; }
+
+    cIGZGimexReader* mPtr;
+};
+
+void InitGimexVersion();  // guess
+
 cGZGimexFactory::~cGZGimexFactory() {}
 
 bool cGZGimexFactory::QueryInterface(uint32 id, void** out) {
@@ -386,6 +409,29 @@ bool cGZGimexFactory::SaveToFile(const cIGZString& path, cIGZBuffer* buffer, cRZ
 bool cGZGimexFactory::IsSupportedFile(const cIGZString& path) {
     cRZSize size;
     return GetImageSize(path, size);
+}
+
+bool cGZGimexFactory::GetImageSize(const cIGZString& path, cRZSize& size) {
+    cGZFileRef file(new cRZFile(path));
+    bool result = false;
+    if (!file->Open(1, 2, 1))
+        return result;
+    cGZReaderRef reader;
+    if (!GetResourceFactory()->GetClassObject(0x2a316c02, 0xca316beb, reinterpret_cast<void**>(reader.AsPPObj())) || !reader->Open(file))
+        return result;
+    InitGimexVersion();
+    uint32 count = 0;
+    if (reader->GetCount(0x34, &count) && count) {
+        cGZGimexInfo* info = reader->GetInfo(0);
+        result = info != 0;
+        if (info) {
+            size.w = info->mWidth;
+            size.h = info->mHeight;
+            reader->ReleaseInfo(info);
+        }
+        reader->Close();
+    }
+    return result;
 }
 
 bool cGZGimexFactory::CreateFromFile(cIGZFile* file, uint32 index, cIGZBuffer** buffer, long bufferType) {
