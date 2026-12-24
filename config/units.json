@@ -4522,6 +4522,14 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/GetCurrentGroupID.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetCurrentGroupID@@YAIXZ": "a054a3a0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cEdithMTObject.cpp": {
   "category": "game",
   "functions": {
