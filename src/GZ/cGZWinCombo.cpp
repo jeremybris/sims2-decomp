@@ -32,8 +32,8 @@ public:
     virtual void Buffer6();
     virtual void Buffer7();
     virtual void Buffer8();
-    virtual uint32 GetWidth();   // guess
-    virtual uint32 GetHeight();  // guess
+    virtual long GetWidth();   // guess
+    virtual long GetHeight();  // guess
 };
 
 class cIGZFont : public cIGZUnknown {};
@@ -74,11 +74,14 @@ public:
 
 cIGZFontSys* GZFontSys();  // guess
 
+class cIGZString;
+class cIGZWin;
+
 class cIGZWinTextEdit : public cIGZUnknown {  // guess
 public:
     virtual void Edit3();
     virtual void Edit4();
-    virtual void Edit5();
+    virtual cIGZWin* Edit5();  // guess
     virtual void Edit6();
     virtual void Edit7();
     virtual void Edit8();
@@ -223,7 +226,7 @@ public:
     virtual void SetH(long height);  // guess
     virtual void SetSize(long width, long height);  // guess
     virtual void Win63();
-    virtual void Win64();
+    virtual void Win64(long left, long top, long right, long bottom);  // guess
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -278,7 +281,7 @@ public:
     virtual void Win116();
     virtual void Win117();
     virtual void Win118();
-    virtual void Win119();
+    virtual bool Win119(long arg);  // guess
     virtual void Win120();
     virtual void Win121();
     virtual void Win122();
@@ -340,7 +343,9 @@ public:
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
     virtual bool Shutdown();
+    virtual bool Win119(long arg);  // guess
     bool IsVisible();
+    void SetArea(long left, long top, long right, long bottom);  // guess
 
     char mUnknown04[0xf4];
 };
@@ -361,7 +366,7 @@ public:
     virtual bool SetFontStyle(unsigned long style) = 0;
     virtual bool SetColor(uint32 index, cRZColor color) = 0;
     virtual bool GetColor(uint32 index, cRZColor& color) = 0;
-    virtual void Combo16();
+    virtual bool Combo16(uint32 index);  // guess
     virtual void Combo17();
     virtual bool SetEditable(bool editable) = 0;
     virtual bool RemoveString(const cIGZString& text) = 0;
@@ -376,7 +381,7 @@ public:
     virtual bool GetStringFromIndex(long index, cIGZString& text, unsigned long& id) = 0;
     virtual bool GetIndexFromString(long& index, const cIGZString& text) = 0;
     virtual bool GetIndexFromID(long& index, unsigned long id) = 0;
-    virtual void Combo31();
+    virtual bool Combo31(long& count);  // guess
     virtual bool SetComboDownArrow(cIGZBuffer* buffer, const cRZRect* rect) = 0;
     virtual bool GetComboDownArrow(cIGZBuffer*& buffer, cRZRect& rect) = 0;
     virtual bool SetHighlightColor(unsigned long color) = 0;
@@ -389,12 +394,13 @@ public:
     virtual bool SetFontColor(uint32 index, unsigned long color) = 0;
     virtual uint32 GetFontColor(uint32 index) = 0;
     virtual bool GetFontColor(uint32 index, unsigned long& color) = 0;
-    virtual void Combo44();
+    virtual bool Combo44(uint32 index);  // guess
     virtual bool SetFillColor(unsigned long color) = 0;  // guess
     virtual bool GetFillColor(unsigned long& color) = 0;  // guess
     virtual bool SetHighlightFillAlpha(float alpha) = 0;
     virtual bool GetHighlightFillAlpha(float& alpha) = 0;
     virtual bool SetDropDownOutlineColor(unsigned long color) = 0;  // guess
+    virtual bool GetDropDownOutlineColor(unsigned long& color);  // guess
 };
 
 class cGZWinCombo : public cGZWin, public cIGZWinCombo {
@@ -412,6 +418,8 @@ public:
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void Win64(long left, long top, long right, long bottom);  // guess
+    virtual bool Win119(long arg);  // guess
 
     virtual cIGZWinTextEdit* GetTextEdit();
     virtual void SetFlag(long flag);
@@ -422,6 +430,7 @@ public:
     virtual bool SetFontStyle(unsigned long style);
     virtual bool SetColor(uint32 index, cRZColor color);
     virtual bool GetColor(uint32 index, cRZColor& color);
+    virtual bool Combo16(uint32 index);  // guess
     virtual bool SetEditable(bool editable);
     virtual bool RemoveString(const cIGZString& text);
     virtual bool RemoveString(long index);
@@ -434,6 +443,7 @@ public:
     virtual bool GetStringFromIndex(long index, cIGZString& text, unsigned long& id);
     virtual bool GetIndexFromString(long& index, const cIGZString& text);
     virtual bool GetIndexFromID(long& index, unsigned long id);
+    virtual bool Combo31(long& count);  // guess
     virtual bool SetComboDownArrow(cIGZBuffer* buffer, const cRZRect* rect);
     virtual bool GetComboDownArrow(cIGZBuffer*& buffer, cRZRect& rect);
     virtual bool SetHighlightColor(unsigned long color);
@@ -446,11 +456,13 @@ public:
     virtual bool SetFontColor(uint32 index, unsigned long color);
     virtual uint32 GetFontColor(uint32 index);
     virtual bool GetFontColor(uint32 index, unsigned long& color);
+    virtual bool Combo44(uint32 index);  // guess
     virtual bool SetFillColor(unsigned long color);
     virtual bool GetFillColor(unsigned long& color);
     virtual bool SetHighlightFillAlpha(float alpha);
     virtual bool GetHighlightFillAlpha(float& alpha);
     virtual bool SetDropDownOutlineColor(unsigned long color);
+    virtual bool GetDropDownOutlineColor(unsigned long& color);  // guess
 
     // Own virtual methods of the window, after the cIGZWin slots.
     virtual cIGZWinTextEdit* get_text_edit();
@@ -847,4 +859,97 @@ bool cGZWinCombo::GetHighlightFillAlpha(float& alpha) {
 
 bool cGZWinCombo::SetDropDownOutlineColor(unsigned long color) {
     return SetFontColor(4, color);
+}
+
+bool cGZWinCombo::Combo16(uint32 index) {  // guess
+    return SetColor(index, cRZColor(0xdeadbeef));
+}
+
+bool cGZWinCombo::Combo44(uint32 index) {  // guess
+    return SetColor(index, cRZColor(0xdeadbeef));
+}
+
+bool cGZWinCombo::Combo31(long& count) {  // guess
+    count = mCount;
+    return true;
+}
+
+bool cGZWinCombo::GetDropDownOutlineColor(unsigned long& color) {
+    return GetFontColor(4, color);
+}
+
+bool cGZWinCombo::RemoveString(long index) {
+    if (index > mCount - 1) return false;
+    if (index == 0) {
+        mEntries.pop_front();
+    } else {
+        long i = 0;
+        for (tEntryList::iterator it = mEntries.begin(); it != mEntries.end(); ++it, ++i) {
+            if (i == index) {
+                mEntries.erase(it);
+                mCount--;
+                mbDirty = true;
+                return true;
+            }
+        }
+        return false;
+    }
+    mCount--;
+    mbDirty = true;
+    return true;
+}
+
+bool cGZWinCombo::SetComboDownArrow(cIGZBuffer* buffer, const cRZRect* rect) {
+    if (mpArrow) {
+        mpArrow->Release();
+    }
+    mpArrow = buffer;
+    if (mpArrow) {
+        mpArrow->AddRef();
+    }
+    if (mpArrow) {
+        if (rect) {
+            mArrowX = rect->mLeft;
+            mArrowY = rect->mTop;
+            mArrowWidth = (rect->mRight - rect->mLeft) / 4;
+            mArrowHeight = rect->mBottom - rect->mTop;
+        } else {
+            mArrowX = 0;
+            mArrowY = 0;
+            mArrowWidth = mpArrow->GetWidth() / 4;
+            mArrowHeight = mpArrow->GetHeight();
+        }
+    } else {
+        mArrowX = 0;
+        mArrowY = 0;
+        mArrowWidth = 0x10;
+        mArrowHeight = GetH();
+    }
+    long width = std::max(mArrowWidth, GetH());
+    long height = std::max(mArrowHeight, GetW());
+    SetSize(width, height);
+    return true;
+}
+
+void cGZWinCombo::Win64(long left, long top, long right, long bottom) {  // guess
+    long width = right - left;
+    long height = bottom - top;
+    cRZRect info;
+    GetMinMaxInfo(info);
+    if (width < info.mLeft) width = info.mLeft;
+    if (height < info.mTop) height = info.mTop;
+    if (width != GetW() || height != GetH()) {
+        layout(width, height);
+        right = left + width;
+        bottom = top + height;
+    }
+    SetArea(left, top, right, bottom);
+}
+
+bool cGZWinCombo::Win119(long arg) {  // guess
+    cGZWin::Win119(arg);
+    cIGZWinTextEdit* edit = get_text_edit();
+    if (!edit) return 0;
+    cIGZWin* window = edit->Edit5();
+    return window->Win119(arg);
 }
