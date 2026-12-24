@@ -352,8 +352,7 @@ public:
 class cServiceRef {
 public:
     cServiceRef();
-    ~cServiceRef() { Release(); }
-    void Release();
+    ~cServiceRef();
     cITSSettings* mPtr;
 };
 
@@ -993,7 +992,6 @@ void cTSUIDialogManager::ShowRequiredTextDialog(const cIGZString& title, cIGZStr
     }
 }
 
-// Not matching yet: one exception state write more than the game around Release().
 long cTSUIDialogManager::ShowSims2IntroDialog(bool force) {
     long result = 2;
     cITSDialogSource* source = GetDialogSource();

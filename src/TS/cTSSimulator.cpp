@@ -1,3 +1,5 @@
+#include <string.h>
+#include <string>
 #include <vector>
 
 #include "IGZUnknown.h"
@@ -247,8 +249,7 @@ struct cServiceRef {  // guess
         cIGZServiceManager* manager = GetServiceManager();
         if (manager) manager->GetService(service, interfaceId, &mPtr);
     }
-    ~cServiceRef() { Release(); }
-    void Release() throw();
+    ~cServiceRef();
 
     void* mPtr;
 };
@@ -259,31 +260,83 @@ public:
 };
 class cPropertyUint32 : public ITSProperty {  // guess
 public:
-    cPropertyUint32(uint32 value) : mValue(value) {}
+    cPropertyUint32(uint32 value = 0) : mValue(value) {}
     ~cPropertyUint32() {}
     uint32 mValue;
 };
-class cSimString;
-void FreeString(cSimString* string, char* data, unsigned int capacity) throw();  // guess
-
-class cSimString {  // guess
+class cIGZAllocator : public cIGZUnknown {  // guess
 public:
-    cSimString(const char* s);
-    ~cSimString() {
-        if (mCapacity > 15) FreeString(this, mData, mCapacity);
-    }
-
-    char* mData;
-    char mBuffer[12];
-    unsigned int mSize;
-    unsigned int mCapacity;
+    virtual void* Allocate(size_t size);  // guess
+    virtual void Free(void* ptr);  // guess
 };
+
+cIGZAllocator* GetAllocator();  // guess
+
+__forceinline cIGZAllocator* Allocator() {  // guess
+    static cIGZAllocator* sAllocator = GetAllocator();
+    return sAllocator;
+}
+
+// The engine's allocator for standard containers.
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+    cRZAllocator() {}
+    template <class U>
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
+    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
+    bool operator==(const cRZAllocator&) const { return true; }
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
+
+// The engine's string with its own allocator.
+typedef std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > cSimString;  // guess
 
 class ITSPropertyStore {  // guess
 public:
     virtual void U0(); virtual void U1(); virtual void U2();
     virtual void SetProperty(const cSimString& name, const ITSProperty& property);
+    virtual void U4(); virtual void U5(); virtual void U6(); virtual void U7(); virtual void U8();
+    virtual void GetProperty(const cSimString& name, ITSProperty& property);  // guess
 };
+
+class cIGZUnitProvider : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual int GetUnitSystem();  // guess
+};
+cIGZUnitProvider* GZUnitProvider();  // guess
+
+class cIGZEffectsSystem {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual int GetDetailLevel();  // guess
+};
+cIGZEffectsSystem* EffectsSystem();  // guess
+
+uint32 GetGameVersion();  // guess
 
 class cIGZMessage2;
 
@@ -438,7 +491,7 @@ public:
     std::vector<cAutoPtr<cITSExpenseHistory> > mHistory;
     cAutoPtr<cITSExpenseHistory> mTotals;
     int mUnknown120;
-    int mUnknown124;
+    bool mUnknown124;
     cAutoPtr<cIGZUnknown> mUnknown128;
     int mUnknown12C;
 };
@@ -486,6 +539,41 @@ void cTSSimulator::Init() {
     if (ref.mPtr) ((cITSResourceUser*)ref.mPtr)->Use(resource);
 }
 
+// Not matching yet
+void cTSSimulator::Method08() {
+    memset(mGlobals, 0, sizeof(mGlobals));
+    mUnknown120 = 0;
+    mUnknown9C = 0;
+    mTicksBase = 2000;
+    mTicks = 0;
+    mGlobals[0] = 8;
+    mGlobals[1] = 15;
+    mGlobals[5] = 0;
+    mGlobals[7] = 6;
+    mGlobals[8] = 1997;
+    mGlobals[16] = 2;
+    mGlobals[4] = ComputeTimeOfDay();
+    mGlobals[18] = -1;
+    mGlobals[29] = 30;
+    mGlobals[15] = GZUnitProvider()->GetUnitSystem();
+    mGlobals[24] = EffectsSystem() ? EffectsSystem()->GetDetailLevel() : 0;
+    uint32 version = GetGameVersion();
+    mGlobals[20] = version;
+    mGlobals[58] = version >> 16;
+    mGlobals[30] = 1;
+    mGlobals[42] = 1;
+    mGlobals[57] = 1;
+    SetSpeed(2, true);
+    {
+        cServiceRef ref(0x0ac1887e, 0x4bb0d269);
+        cPropertyUint32 property;
+        ((ITSPropertyStore*)ref.mPtr)->GetProperty(cSimString("edithConfigFlags"), property);
+        mGlobals[53] = property.mValue;
+        mUnknown124 = true;
+        mUnknown128 = 0;
+    }
+}
+
 void cTSSimulator::Shutdown() {
     mMessages.RemoveAll(this, 0);
     mBusinessInfo = 0;
@@ -515,6 +603,7 @@ short cTSSimulator::GetGlobal(short id) {
     return mGlobals[id];
 }
 
+// Not matching yet
 void cTSSimulator::SetGlobal(short id, short value) {
     if (id != 0x13 && id != 0x37) {
         mGlobals[id] = value;

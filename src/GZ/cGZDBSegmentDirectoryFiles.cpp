@@ -49,6 +49,8 @@ public:
     virtual const cGZPersistResourceKey& GetKey();  // guess
 };
 
+class cIGZPersistDBSegment;
+
 class cGZDBFileRecordPrimary : public cIGZUnknown {  // guess
 public:
     virtual uint32 GetSize();  // guess
@@ -62,7 +64,7 @@ public:
     virtual void RecordUnknown11();
     virtual void RecordUnknown12();
     virtual void RecordUnknown13();
-    virtual void RecordUnknown14();
+    virtual bool Open(const cGZPersistResourceKey& key, const cIGZString& path, uint32 access);  // guess
     virtual bool Close();  // guess
     virtual bool Abort();  // guess
 
@@ -71,6 +73,7 @@ public:
 
 class cGZDBFileRecord : public cGZDBFileRecordPrimary, public cIGZPersistDBRecord {  // guess
 public:
+    cGZDBFileRecord(cIGZPersistDBSegment* segment, bool flag);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -79,14 +82,48 @@ public:
     int mAccessMode;  // guess
 };
 
+class cGZDBFileRecordRef {  // guess
+public:
+    cGZDBFileRecordRef(cGZDBFileRecord* record) : mPtr(record) {
+        if (mPtr)
+            mPtr->AddRef();
+    }
+    cGZDBFileRecordRef(const cGZDBFileRecordRef& other) : mPtr(other.mPtr) {
+        if (mPtr)
+            mPtr->AddRef();
+    }
+    ~cGZDBFileRecordRef() {
+        if (mPtr)
+            mPtr->Release();
+    }
+    cGZDBFileRecord* operator->() const { return mPtr; }
+    operator cGZDBFileRecord*() const { return mPtr; }
+
+    cGZDBFileRecord* mPtr;
+};
+
 struct cDirectoryFileInfo {  // guess
     void RemoveRecord(cIGZPersistDBRecord* record);  // guess
 
     cRZString mFileName;
-    std::list<cRZAutoRefCount<cGZDBFileRecord> > mRecords;
+    std::list<cGZDBFileRecordRef> mRecords;
 };
 
 typedef std::unordered_map<cGZPersistResourceKey, cDirectoryFileInfo, cGZPersistResourceKeyHash> tFileMap;
+
+// The full instance ID found for a 32-bit one.
+struct cLegacyKeyInfo {  // guess
+    cLegacyKeyInfo() : mbFound(false), mInstanceHigh(0) {}
+
+    bool mbFound;
+    uint32 mInstanceHigh;
+};
+
+struct cInstanceHash {  // guess
+    size_t operator()(unsigned long instance) const { return instance; }
+};
+
+typedef std::unordered_map<unsigned long, cLegacyKeyInfo, cInstanceHash> tLegacyKeyMap;
 
 class cGZPersistRESIDtoExtensionMap {  // guess
 public:
@@ -145,7 +182,7 @@ public:
 
 cIGZServiceManager* GetServiceManager();  // guess
 bool DirectoryExists(const cRZString& path);  // guess
-bool RemoveFile(const cRZString& path);  // guess
+void DeleteTreeFile(cIGZString& path);  // guess
 uint32 GetFileSize(const cRZString& path);  // guess
 void GetFileNamePortion(const cIGZString& path, cRZString& name, int flags);  // guess
 void GetFileExtension(const cIGZString& path, cRZString& extension);  // guess
@@ -199,7 +236,7 @@ public:
     virtual void Lock();
     virtual void Unlock();
 
-    char mData[0x2c];  // guess
+    char mData[0xc];  // guess
 };
 
 class cRZCriticalSectionHolder {  // guess
@@ -274,12 +311,6 @@ public:
 
     long mRefCount;
     cRZCriticalSection mLock;
-    bool mbInit;
-    bool mbCheckDirectory;  // guess
-    uint32 mNextInstance;  // guess
-    uint32 mFlags;
-    bool mbAutoRead;  // guess
-    bool mbAutoWrite;  // guess
 };
 
 class cIGZPersistDBSegmentDirectoryFiles : public cIGZUnknown {
@@ -315,6 +346,9 @@ public:
     virtual void FilesUnknown31();
     virtual bool OpenRecordInternal(const cGZPersistResourceKey& key, cIGZPersistDBRecord** record, uint32 access);
     virtual bool BuildKeyList();
+    virtual void FilesUnknown34();
+    virtual void FilesUnknown35();
+    virtual void CreateFileNameFromKey(const cGZPersistResourceKey& key, cIGZString& name, cIGZString& extension);  // guess
 };
 
 class cGZDBSegmentDirectoryFiles : public cIGZPersistDBSegmentDirectoryFiles, public cGZPersistDBSegment {
@@ -337,6 +371,7 @@ public:
     virtual bool SetFileNameConverter(cIGZFileNameToResKeyConverter* converter);
     virtual bool SetFileChangeDetection(bool enable, uint32 interval);
     virtual void SetUnknownFlagB0(bool value);
+    virtual bool OpenRecordInternal(const cGZPersistResourceKey& key, cIGZPersistDBRecord** record, uint32 access);
     virtual bool AutoOpen(bool read, bool write);
     virtual bool IsOpen();
     virtual bool IsReadWrite();
@@ -365,6 +400,13 @@ public:
         }
     }
 
+    tLegacyKeyMap mLegacyKeys;  // guess
+    bool mbInit;
+    bool mbCheckDirectory;  // guess
+    uint32 mNextInstance;  // guess
+    uint32 mFlags;
+    bool mbAutoRead;  // guess
+    bool mbAutoWrite;  // guess
     cRZString mPath;
     cRZDirectoryList* mpDirectoryList;  // guess
     uint32 mSegmentID;
@@ -581,6 +623,124 @@ void cGZDBSegmentDirectoryFiles::FinalRelease() {
     cGZPersistDBSegment::FinalRelease();
 }
 
+// Not matching yet
+tFileMap::iterator cGZDBSegmentDirectoryFiles::FindKeyWithLegacySupport(const cGZPersistResourceKey& key) {
+    tFileMap::iterator it = mFiles.find(key);
+    if (it != mFiles.end())
+        return it;
+    bool findHigh = mbUnknownB0 && !key.mInstanceHigh;
+    if (mbUnknownB1 && key.mInstanceHigh) {
+        cGZPersistResourceKey legacyKey(key);
+        legacyKey.mInstanceHigh = 0;
+        return mFiles.find(legacyKey);
+    }
+    if (findHigh) {
+        tLegacyKeyMap::iterator known = mLegacyKeys.find(key.mInstance);
+        if (known != mLegacyKeys.end()) {
+            if (!known->second.mbFound)
+                return mFiles.end();
+            cGZPersistResourceKey fullKey(key);
+            fullKey.mInstanceHigh = known->second.mInstanceHigh;
+            return mFiles.find(fullKey);
+        }
+        cGZPersistResourceKey wanted(key);
+        for (it = mFiles.begin(); it != mFiles.end(); ++it) {
+            cGZPersistResourceKey other(it->first);
+            if (other.mType == wanted.mType && other.mGroup == wanted.mGroup && other.mInstance == wanted.mInstance
+                && !wanted.mInstanceHigh) {
+                cLegacyKeyInfo& info = mLegacyKeys[key.mInstance];
+                info.mInstanceHigh = other.mInstanceHigh;
+                info.mbFound = true;
+                return it;
+            }
+        }
+        cLegacyKeyInfo& info = mLegacyKeys[key.mInstance];
+        info.mbFound = false;
+        info.mInstanceHigh = 0;
+    }
+    return mFiles.end();
+}
+
+void cGZDBSegmentDirectoryFiles::InvalidateLegacySupportCache(const cGZPersistResourceKey& key) {
+    tLegacyKeyMap::iterator it = mLegacyKeys.find(key.mInstance);
+    if (it != mLegacyKeys.end())
+        mLegacyKeys.erase(it);
+}
+
+bool cGZDBSegmentDirectoryFiles::GetFileNameFromKey(const cGZPersistResourceKey& key, cIGZString& name) {
+    TryAutoOpen();
+    tFileMap::iterator it = FindKeyWithLegacySupport(key);
+    if (it != mFiles.end()) {
+        name.Copy(it->second.mFileName);
+        return true;
+    }
+    return false;
+}
+
+void cDirectoryFileInfo::RemoveRecord(cIGZPersistDBRecord* record) {
+    for (std::list<cGZDBFileRecordRef>::iterator it = mRecords.begin(); it != mRecords.end(); ++it) {
+        if (*it == record) {
+            mRecords.erase(it);
+            break;
+        }
+    }
+}
+
+// Not matching yet
+bool cGZDBSegmentDirectoryFiles::OpenRecordInternal(const cGZPersistResourceKey& key, cIGZPersistDBRecord** record,
+                                                    uint32 access) {
+    TryAutoOpen();
+    if (mbInit && access) {
+        tFileMap::iterator it = FindKeyWithLegacySupport(key);
+        if (it == mFiles.end()) {
+            if (access == 1) {
+                OutputError("cGZDBSegmentDirectoryFiles::OpenRecordInternal: Trying to open a record for read access when it doesn't exist.\n");
+                return false;
+            }
+        } else if (it->second.mRecords.size()) {
+            if (access == 3 || access == 2) {
+                OutputError("cGZDBSegmentDirectoryFiles::OpenRecordInternal: Trying to open a record for write access when it is already open.\n");
+                return false;
+            }
+            if (it->second.mRecords.front()->mAccessMode != 1) {
+                OutputError("cGZDBSegmentDirectoryFiles::OpenRecordInternal: Trying to open a record for read access when it is already open for write access.\n");
+                return false;
+            }
+        }
+        cRZString name;
+        cRZString path;
+        if (access == 3) {
+            cRZString extension;
+            CreateFileNameFromKey(key, name, extension);
+            name += '.';
+            name += extension;
+        } else {
+            GetFileNameFromKey(key, name);
+        }
+        path = mPath + name;
+        cGZDBFileRecord* file = new cGZDBFileRecord(this, true);
+        file->AddRef();
+        if (file->Open(key, path, access)) {
+            if (it == mFiles.end()) {
+                cDirectoryFileInfo& info = mFiles[key];
+                info.mRecords.push_back(file);
+                info.mFileName = name;
+            } else {
+                it->second.mRecords.push_back(file);
+            }
+            if (file->QueryInterface(0xe56b8f03, reinterpret_cast<void**>(record))) {
+                file->Release();
+                return true;
+            }
+            mFiles[key].RemoveRecord(file);
+        }
+        file->Release();
+        return false;
+    }
+    OutputError("cGZDBSegmentDirectoryFiles::OpenRecordInternal: Segment not intialized or the record access type is 0.\n");
+    return false;
+}
+
 bool cGZDBSegmentDirectoryFiles::DoTestForRecord(const cGZPersistResourceKey& key) {
     TryAutoOpen();
     return FindKeyWithLegacySupport(key) != mFiles.end();
@@ -600,6 +760,29 @@ bool cGZDBSegmentDirectoryFiles::DoCreateNewRecord(const cGZPersistResourceKey& 
     bool result = OpenRecordInternal(key, record, 3);
     if (result)
         InvalidateLegacySupportCache(key);
+    return result;
+}
+
+// Not matching yet
+bool cGZDBSegmentDirectoryFiles::DoDeleteRecord(const cGZPersistResourceKey& key) {
+    bool result = false;
+    TryAutoOpen();
+    if (mbInit) {
+        tFileMap::iterator it = FindKeyWithLegacySupport(key);
+        if (it != mFiles.end()) {
+            if (!it->second.mRecords.size()) {
+                cRZString path(mPath + it->second.mFileName);
+                mFiles.erase(it);
+                DeleteTreeFile(path);
+                result = true;
+                InvalidateLegacySupportCache(key);
+            } else {
+                OutputError("cGZDBSegmentDirectoryFiles::DoDeleteRecord: Attempting to delete a record that is already open.\n");
+            }
+        } else {
+            OutputError("cGZDBSegmentDirectoryFiles::DoDeleteRecord: Attempting to delete an unknown record.\n");
+        }
+    }
     return result;
 }
 
@@ -624,14 +807,4 @@ uint32 cGZDBSegmentDirectoryFiles::DoGetResourceKeyList(tKeyList* keys, cIGZPers
         }
     }
     return count;
-}
-
-// guess: stands in for a function not yet written
-void AddFileEntry(tFileMap& files, const cGZPersistResourceKey& key, const cRZString& name) {
-    files[key].mFileName = name;
-}
-
-// guess: stands in for a function not yet written
-void AppendSeparator(std::string& text) {
-    text += '\\';
 }

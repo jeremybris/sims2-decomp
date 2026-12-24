@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <map>
 #include <set>
+#include <string>
 #include <vector>
 
 #include "cRZString.h"
@@ -642,23 +643,8 @@ public:
     uint32 mValue;
 };
 
-class cSimString;
-
-void FreeString(cSimString* string, char* data, unsigned int capacity) throw();  // guess
-
-// Text whose constructor is not inlined.
-class cSimString {  // guess
-public:
-    cSimString(const char* text);
-    ~cSimString() {
-        if (mCapacity > 15) FreeString(this, mData, mCapacity);
-    }
-
-    char* mData;
-    char mBuffer[12];
-    uint32 mSize;
-    uint32 mCapacity;
-};
+// The engine's string with its own allocator.
+typedef std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > cSimString;  // guess
 
 class cITSPropertySet : public cIGZUnknown {  // guess
 public:
@@ -1111,6 +1097,7 @@ void cTSFamily::GetJewelryList(tClothingList& items) {
     }
 }
 
+// Not matching yet
 int cTSFamily::CanJoinFamilies(cITSFamily* other) {
     if (!other) return 8;
     cPropertySetPtr properties;

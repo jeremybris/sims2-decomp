@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <map>
 #include <vector>
 
@@ -233,6 +234,7 @@ public:
     void SetColumnWidth(uint32 column, uint32 width);                                            // guess
     void SetEnabled(bool enabled);                                                               // guess
     void SetSelected(bool selected);                                                             // guess
+    bool IsSelected();                                                                           // guess
     bool GetElementText(uint32 column, cIGZString& text);                                        // guess
     bool GetElementImage(uint32 column, cIGZBuffer*& image);                                     // guess
     bool GetElementUserData(uint32 column, void*& userData);                                     // guess
@@ -263,6 +265,14 @@ struct cTSWinListBoxSort {  // guess
     uint32 mColumn;
     bool mAscending;
     SortFunction mCompare;
+};
+
+class cTSWinListBoxRowOrder {  // guess
+public:
+    cTSWinListBoxRowOrder(const std::vector<cTSWinListBoxSort>& sorts) : mSorts(sorts) {}
+    bool operator()(const cTSRowRef<cTSWinListBoxRow>& a, const cTSRowRef<cTSWinListBoxRow>& b) const;
+
+    std::vector<cTSWinListBoxSort> mSorts;
 };
 
 class cITSWinListBox : public cIGZUnknown {
@@ -394,7 +404,6 @@ public:
     void ScrollTo(int row);
     void UpdateScrollbar();  // guess
     void SortRows();
-    void ResetRowIDs();  // guess
     bool IsSelectedRow(int row, std::vector<int>::iterator* where);
 
     std::vector<cTSRowRef<cTSWinListBoxRow> > mRows;
@@ -545,9 +554,22 @@ bool cTSWinListBox::RemoveAllRows(bool notify) {
     return true;
 }
 
-// guess: stands in for a function not yet written
-void cTSWinListBox::ResetRowIDs() {
-    mRowsByID.clear();
+// Not matching yet
+void cTSWinListBox::SortRows() {
+    if (mSorts.size() && mRows.size()) {
+        mSelectedRows.clear();
+        mRowsByID.clear();
+        std::sort(mRows.begin(), mRows.end(), cTSWinListBoxRowOrder(mSorts));
+        for (uint32 i = 0; i < mRows.size(); i++) {
+            cTSWinListBoxRow* row = mRows[i];
+            if (row) {
+                row->SetID(i);
+                if (row->IsSelected()) mSelectedRows.push_back(i);
+                if (row->GetRowID()) mRowsByID[row->GetRowID()] = i;
+            }
+        }
+        mScrollbarDirty = true;
+    }
 }
 
 bool cTSWinListBox::RemoveRow(uint32 index) {

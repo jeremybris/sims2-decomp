@@ -211,15 +211,10 @@ public:
 };
 cITSSoundManager* GetSoundManager();  // guess
 
-class cServiceRef {
-public:
-    void Release();
-};
-
-class cSndViewManagerRef : public cServiceRef {  // guess
+class cSndViewManagerRef {  // guess
 public:
     cSndViewManagerRef();
-    ~cSndViewManagerRef() { Release(); }
+    ~cSndViewManagerRef();
     cTSSound* mPtr;
 };
 
@@ -326,7 +321,6 @@ uint32 cTSAudioAmbienceManager::Release() {
     return 0;
 }
 
-// Not matching yet: extra exception state writes around Release().
 bool cTSAudioAmbienceManager::Init() {
     cSndViewManagerRef manager;
     bool result = false;
