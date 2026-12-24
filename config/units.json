@@ -722,6 +722,35 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZMessage2Standard.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cRZMessage2Standard@@UAE@XZ": "a01c0388",
+   "??8cRZMessage2Standard@@UBE_NABVcIGZMessage2@@@Z": "a01c03c8",
+   "??McRZMessage2Standard@@UBE_NABVcIGZMessage2@@@Z": "a01c03de",
+   "??_GcRZMessage2Standard@@UAEPAXI@Z": "a01c042a",
+   "?Create@cRZMessage2Standard@@UBE_NIPAPAX@Z": "a01c04ea",
+   "?GetExtra@cRZMessage2Standard@@UBE_NIPAPAX@Z": "a01c0582",
+   "?GetHasData1@cRZMessage2Standard@@UBE_NXZ": "a01c05a0",
+   "?GetHasData2@cRZMessage2Standard@@UBE_NXZ": "a01c05a8",
+   "?GetHasData3@cRZMessage2Standard@@UBE_NXZ": "a01c05b1",
+   "?GetHasData4@cRZMessage2Standard@@UBE_NXZ": "a01c05ba",
+   "?GetHasExtra@cRZMessage2Standard@@UBE_NXZ": "a01c05c3",
+   "?GetHasIGZUnknown@cRZMessage2Standard@@UBE_NXZ": "a01c05cc",
+   "?GetHasString@cRZMessage2Standard@@UBE_NXZ": "a01c05e0",
+   "?GetString@cRZMessage2Standard@@UBE_NIPAPAX@Z": "a01c05f4",
+   "?QueryInterface@cRZMessage2Standard@@UAE_NIPAPAX@Z": "a01c0660",
+   "?Release@cRZMessage2Standard@@UAEIXZ": "a01c0804",
+   "?SetExtra@cRZMessage2Standard@@UAEXPAVcIGZSerializable@@@Z": "a01c08ac",
+   "?SetIGZUnknown@cRZMessage2Standard@@UAEXPAVcIGZUnknown@@@Z": "a01c08cf",
+   "?SetString@cRZMessage2Standard@@UAEXPAVcIGZString@@@Z": "a01c08f2",
+   "?SetType@cRZMessage2Standard@@UAEXI@Z": "a01c0915"
+  },
+  "locals": {
+   "?__global_delete@@YAXPAXI@Z": "a0140fe0"
+  },
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZString.cpp": {
   "category": "game",
   "functions": {
