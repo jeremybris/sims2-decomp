@@ -2051,6 +2051,7 @@
  "?SetElementUserData@cTSWinListBoxRow@@QAE_NIPAX@Z": "a0b6a810",
  "?SetEnabled@cTSWinListBoxRow@@QAEX_N@Z": "a0b69f70",
  "?SetEnvironmentValue@@YAXPBD0@Z": "a01b18a1",
+ "?SetEnvironmentValue@@YA_NPBD0@Z": "a01b18a1",
  "?SetGroup@cTSNeighborhoodDataImportExportContext@@UAE_NI@Z": "a04799d0",
  "?SetHTMLPaintArea@cGZWinHTML@@QAEXXZ": "a097a69e",
  "?SetHandle@cRZCursor@@UAEXPAUHICON__@@@Z": "a09d0b39",
