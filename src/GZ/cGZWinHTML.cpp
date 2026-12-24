@@ -423,7 +423,7 @@ struct cWWWJob {  // guess
 };
 
 // guess: cRZString constructed from a std::string.
-class cRZStdString : public cRZString {
+class cRZStdString : public cRZString {  // guess: out-of-line constructor from std::string
 public:
     cRZStdString(const std::string& text);
 };
