@@ -1,5 +1,6 @@
 #include <map>
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 class cIGZWin;
 class cIGZWinMgr;
@@ -74,7 +75,7 @@ public:
     virtual long GetW();  // guess
     virtual long GetH();  // guess
     virtual void Win51();
-    virtual void Win52();
+    virtual void Win52(uint32 a1, uint32 a2, uint32 a3, const char* a4, uint32 a5, uint32 a6, uint32 a7, uint32 a8, uint32 a9);  // guess
     virtual void Win53();
     virtual void Win54();
     virtual void Win55();
@@ -112,7 +113,7 @@ public:
     virtual void Win87();
     virtual void Win88();
     virtual void Win89();
-    virtual void Win90();
+    virtual void Win90(long arg);  // guess
     virtual void Win91();
     virtual void Win92();
     virtual void Win93();
@@ -120,10 +121,10 @@ public:
     virtual void Win95();
     virtual void Win96();
     virtual void Win97();
-    virtual void Win98();
+    virtual void Win98(cIGZUnknown* data, uint32 value);  // guess
     virtual void Win99();
     virtual void Win100();
-    virtual void Win101();
+    virtual bool Win101();  // guess
     virtual void Win102();
     virtual void Win103();
     virtual void Win104();
@@ -156,7 +157,7 @@ public:
     virtual void Win131();
     virtual void Win132();
     virtual void Win133();
-    virtual void Win134();
+    virtual bool Win134(long a, long b);  // guess
     virtual void Win135();
     virtual void Win136();
     virtual void Win137();
@@ -187,7 +188,7 @@ public:
     virtual void Win162();
     virtual void Win163();
     virtual void Win164();
-    virtual void Win165();
+    virtual bool Win165(uint32 id, uint32 value);  // guess
     virtual void Win166();
     virtual void Win167();
     virtual void Win168();
@@ -340,12 +341,67 @@ public:
 
     char mUnknown04[0xc];
     uint32 mSerial;  // guess
-    char mUnknown14[0xe4];
+    char mUnknown14[0x20];  // guess
+    long mField34;  // guess
+    long mField38;  // guess
+    char mUnknown3C[0x48];  // guess
+    uint32 mField84;  // guess
+    char mUnknown88[0x70];  // guess
 };
 
-class cGZWinGenTitleBar : public cIGZWin {  // guess
+class cGZWinFlatRect : public cGZWin, public cIGZWinFlatRect {  // guess
 public:
-    void SetButtonFlag(uint32 flag, bool value);  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
+    char mUnknownFC[0x14];  // guess
+};
+
+class cIGZWinGenTitleBar : public cIGZUnknown {  // guess
+public:
+    virtual bool GetTitleBarThing(cIGZUnknown** out);  // guess
+    virtual bool GetTitleBarDefaults(long& a, long& b, long& c, long& d);  // guess
+    virtual void TitleBar05();  // guess
+};
+
+class cGZWinGenTitleBar : public cGZWinFlatRect, public cIGZWinGenTitleBar {  // guess
+public:
+    virtual ~cGZWinGenTitleBar();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void SetArea(long left, long top, long right, long bottom);
+    virtual bool Shutdown();
+    virtual bool Win101();
+    virtual bool GetTitleBarThing(cIGZUnknown** out);
+    virtual bool GetTitleBarDefaults(long& a, long& b, long& c, long& d);
+    bool SetButtonFlag(uint32 flag, bool value);  // guess
+    __declspec(noinline) bool IsButtonFlagSet(uint32 flag);  // guess
+    bool SetField118(cIGZWin* window);  // guess
+    void LayoutButtons();  // guess
+    void BasePaint();  // guess
+
+    uint32 mFlags2;  // guess
+    cIGZWin* mField118;  // guess
+    uint32 mField11C;  // guess
+    cRZAutoRefCount<cRZString> mText;  // guess
+    long mField124;  // guess
+    long mField128;  // guess
+    uint32 mField12C;  // guess
+    cIGZWinFlatRect* mButton130;  // guess
+    cIGZWinFlatRect* mButton134;  // guess
+    cIGZWinFlatRect* mButton138;  // guess
+};
+
+class cIGZWinBMP : public cIGZUnknown {  // guess
+};
+
+class cGZWinBMP : public cGZWin, public cIGZWinBMP {  // guess
+public:
+    virtual bool Shutdown();
+
+    cIGZUnknown* mUnknownFC;  // guess
 };
 
 // Adjacent overloads get their vtable slots in reverse declaration order.
@@ -385,6 +441,8 @@ public:
 
 class cGZWinGen : public cGZWin, public cIGZWinGen {
 public:
+    cGZWinGen();
+    virtual ~cGZWinGen();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -393,6 +451,7 @@ public:
     virtual bool Shutdown();
 
     virtual uint32 GetCLSID();
+    virtual bool GetWinGenFlag(long flag);
     virtual bool SetWinGenFlag(long flag, bool value);
     virtual bool SetWinProc(cIGZWinProc* proc);
     virtual bool GetWinProcAs(uint32 iid, void** out);
@@ -418,6 +477,13 @@ public:
     virtual bool AddDividerH(long id, long y);
     virtual bool RemoveColorBar(long id);
 
+    virtual void Win90(long arg);
+    virtual void Win98(cIGZUnknown* data, uint32 value);
+    virtual bool Win134(long a, long b);
+    virtual bool Win165(uint32 id, uint32 value);
+
+    bool ApplyStyleFlag(uint32 flag);  // guess
+    bool Win171(cIGZWinProc* proc);  // guess
     void create_title_bar();                                   // guess
     void destroy_title_bar();                                  // guess
     void create_side_bar();                                    // guess
@@ -427,7 +493,10 @@ public:
     void calc_user_area(long width, long height, cRZRect& area);
 
     uint32 mFlags;  // guess
-    char mUnknown100[0x10];
+    uint32 mUnknown100;  // guess
+    uint32 mUnknown104;  // guess
+    uint32 mUnknown108;  // guess
+    uint32 mUnknown10C;  // guess
     cGZWinGenTitleBar* mTitleBar;  // guess
     BGBltType mBlitType;  // guess
     cIGZBuffer* mBackground;  // guess
@@ -436,9 +505,11 @@ public:
     uint32 mUnknown130;  // guess
     unsigned char mGutterX;  // guess
     unsigned char mGutterY;  // guess
-    uint32 mUnknown140;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown140;  // guess
     std::map<uint32, cRZWinGenRef<cIGZUnknown> > mUserData;  // guess
 };
+
+cIGZWinGen* CreateWinGen();  // guess
 
 bool cGZWinGen::QueryInterface(uint32 id, void** out) {
     if (id == 0x5386d516) {
@@ -536,7 +607,7 @@ uint32 cGZWinGen::GetCLSID() {
     return 0x4386d516;
 }
 
-// Not matching yet: this/flags registers are swapped and the game merges fewer tails.
+// Not matching yet
 bool cGZWinGen::SetWinGenFlag(long flag, bool value) {
     uint32 flags = mFlags;
     if (value) {
@@ -547,8 +618,14 @@ bool cGZWinGen::SetWinGenFlag(long flag, bool value) {
     mFlags = flags;
     if (mTitleBar) {
         switch (flag) {
-        case 0x400:
-            mTitleBar->SetButtonFlag(0x200, value);
+        case 0x10:
+            mTitleBar->SetButtonFlag(1, value);
+            return true;
+        case 0x20:
+            mTitleBar->SetButtonFlag(4, value);
+            return true;
+        case 0x40:
+            mTitleBar->SetButtonFlag(2, value);
             return true;
         case 0x100:
             mTitleBar->SetButtonFlag(0x100, value);
@@ -556,33 +633,27 @@ bool cGZWinGen::SetWinGenFlag(long flag, bool value) {
         case 0x200:
             mTitleBar->SetButtonFlag(0x400, value);
             return true;
-        case 0x40:
-            mTitleBar->SetButtonFlag(2, value);
-            return true;
-        case 0x20:
-            mTitleBar->SetButtonFlag(4, value);
-            return true;
-        case 0x10:
-            mTitleBar->SetButtonFlag(1, value);
+        case 0x400:
+            mTitleBar->SetButtonFlag(0x200, value);
             return true;
         }
     }
     if (flag == 0x1000) {
-        if (value) {
+        if (value)
             destroy_side_bar();
-        } else {
+        else
             create_side_bar();
-        }
         calc_user_area(GetW(), GetH(), mUserArea);
         place_controls();
+        return true;
     } else if (flag == 0x10000) {
-        if (value) {
+        if (value)
             create_title_bar();
-        } else {
+        else
             destroy_title_bar();
-        }
         calc_user_area(GetW(), GetH(), mUserArea);
         place_controls();
+        return true;
     }
     return true;
 }
@@ -760,4 +831,200 @@ bool cGZWinGen::RemoveColorBar(long id) {
         return true;
     }
     return false;
+}
+
+bool cGZWinGen::GetWinGenFlag(long flag) {
+    return (mFlags & flag) != 0;
+}
+
+bool cGZWinBMP::Shutdown() {
+    if (mUnknownFC) {
+        mUnknownFC->Release();
+        mUnknownFC = 0;
+    }
+    return cGZWin::Shutdown();
+}
+
+void cGZWinGen::Win90(long arg) {
+    cGZWin::Win90(arg);
+    if (mTitleBar)
+        mTitleBar->Win90(arg);
+}
+
+void cGZWinGen::Win98(cIGZUnknown* data, uint32 value) {
+    mUnknown140 = data;
+    if (!mUnknown104)
+        cGZWin::Win98(data, value);
+}
+
+bool cGZWinGen::Win165(uint32 id, uint32 value) {
+    if (id == 0x287259f6) {
+        switch (value) {
+        case 0x42b7c356:
+            ApplyStyleFlag(0x42b7c356);
+            return true;
+        case 0x42b7c353:
+            ApplyStyleFlag(0x42b7c353);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool cGZWinGen::Win134(long a, long b) {
+    if (mWinProc) {
+        char flag = 0;
+        cGZMessage message(0xa2bf8ad4, ((uint16)a << 16) | (uint16)b, (uint32)&flag, 0);
+        if (mWinProc->DoWinProcMessage(this, message) ||
+            (mWinProc && mWinProc->DoWinMsg(this, message.mType, message.mData1, message.mData2, 0)))
+            return flag != 0;
+    }
+    return cGZWin::Win134(a, b);
+}
+
+cGZWinGen::~cGZWinGen() {
+    Shutdown();
+}
+
+cIGZWinGen* CreateWinGen() {
+    return new cGZWinGen;
+}
+
+bool cGZWinGen::Win171(cIGZWinProc* proc) {
+    return static_cast<cIGZWinGen&>(*this).SetWinProc(proc);
+}
+
+cGZWinGenTitleBar::~cGZWinGenTitleBar() {
+    Shutdown();
+}
+
+bool cGZWinGenTitleBar::QueryInterface(uint32 id, void** out) {
+    if (id != 0x37c86704)
+        return cGZWinFlatRect::QueryInterface(id, out);
+    *out = static_cast<cIGZWinGenTitleBar*>(this);
+    AddRef();
+    return true;
+}
+
+uint32 cGZWinGenTitleBar::AddRef() {
+    return cGZWinFlatRect::AddRef();
+}
+
+uint32 cGZWinGenTitleBar::Release() {
+    return cGZWinFlatRect::Release();
+}
+
+bool cGZWinGenTitleBar::GetTitleBarThing(cIGZUnknown** out) {
+    cIGZUnknown* p = mText;
+    if (p) {
+        *out = p;
+        p->AddRef();
+        return true;
+    }
+    return false;
+}
+
+bool cGZWinGenTitleBar::GetTitleBarDefaults(long& a, long& b, long& c, long& d) {
+    a = 4;
+    b = 4;
+    c = 4;
+    d = 4;
+    return true;
+}
+
+bool cGZWinGenTitleBar::IsButtonFlagSet(uint32 flag) {
+    return (mFlags2 & flag) != 0;
+}
+
+bool cGZWinGenTitleBar::SetField118(cIGZWin* window) {
+    if (mField118 != window) {
+        if (window) window->AddRef();
+        if (mField118) mField118->Release();
+        mField118 = window;
+        Win105();
+    }
+    return true;
+}
+
+bool cGZWinGenTitleBar::Shutdown() {
+    if (IsVisible()) {
+        if (mButton130) {
+            mButton130->Release();
+            mButton130 = 0;
+        }
+        if (mButton134) {
+            mButton134->Release();
+            mButton134 = 0;
+        }
+        if (mButton138) {
+            mButton138->Release();
+            mButton138 = 0;
+        }
+        mText = 0;
+        HideWindow();
+        SetField118(0);
+        cGZWin::Shutdown();
+    }
+    return true;
+}
+
+void cGZWinGenTitleBar::SetArea(long left, long top, long right, long bottom) {
+    bool changed = (right - left != GetW()) || (bottom - top != GetH());
+    cGZWin::SetArea(left, top, right, bottom);
+    if (changed)
+        LayoutButtons();
+}
+
+bool cGZWinGenTitleBar::SetButtonFlag(uint32 flag, bool value) {
+    switch (flag) {
+    case 1:
+        if (mButton130) {
+            mButton130->AsIGZWin()->SetFlag(1, value);
+            LayoutButtons();
+        }
+        break;
+    case 2:
+        if (mButton134) {
+            mButton134->AsIGZWin()->SetFlag(1, value);
+            LayoutButtons();
+        }
+        break;
+    case 4:
+        if (mButton138) {
+            mButton138->AsIGZWin()->SetFlag(1, value);
+            LayoutButtons();
+        }
+        break;
+    case 0x100:
+        if (mButton130)
+            mButton130->AsIGZWin()->SetFlag(2, !value);
+        break;
+    case 0x200:
+        if (mButton134)
+            mButton134->AsIGZWin()->SetFlag(2, !value);
+        break;
+    case 0x400:
+        if (mButton138)
+            mButton138->AsIGZWin()->SetFlag(2, !value);
+        break;
+    }
+    if (value)
+        mFlags2 |= flag;
+    else
+        mFlags2 &= ~flag;
+    return true;
+}
+
+bool cGZWinGenTitleBar::Win101() {
+    BasePaint();
+    if (mField118) {
+        if (IsButtonFlagSet(0x1000)) {
+            mField118->Win52(mField84, mField124 + mField34, mField128 + mField38,
+                             mText->c_str(), (uint32)mText->size(), mField11C, 0x8000000, 0, 0);
+        } else {
+            mField118->Win52(mField84, mField124 + mField34, mField128 + mField38,
+                             mText->c_str(), (uint32)mText->size(), 0x8000000, 0x8000000, 0, 0);
+        }
+    }
+    return true;
 }
