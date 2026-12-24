@@ -83,6 +83,16 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents are welcome and should read [A
 
 ## Legal
 
-No licence has been chosen for this repository yet. Lua keeps its own licence.
-
 This is an unofficial fan project for research and preservation. It is not affiliated with or endorsed by Electronic Arts or Maxis; The Sims is their trademark. The repository contains no game files, assets or executables.
+
+### Licence: CC0 1.0
+
+The contributors dedicate their own work in this repository to the public domain under [CC0 1.0 Universal](LICENSE): the tools, documentation, build settings, names and comments, and the reconstructed source as they wrote it.
+
+CC0 covers only what the contributors had the right to give. It grants no rights in The Sims 2, its code, data or assets, in the libraries built into the game, or in any trademark. Those stay with their owners.
+
+Files in `third_party/` are not under CC0. Lua keeps its own licence, see `third_party/lua-5.0/COPYRIGHT`.
+
+### Rights holders
+
+If you own rights in something here and have a concern, please open an issue and it will be looked at promptly.

@@ -44,6 +44,10 @@ List them in a manifest, for example `work/cTSFoo.json` (`work/` is ignored by g
 
 The `classes` and `packet` commands of `work.py` need tables extracted from the game that aren't in this repository, and there is no tool here to make them yet. You don't need them to contribute.
 
+## Licence
+
+By opening a pull request you dedicate your own contribution to the public domain under [CC0 1.0](LICENSE), and confirm that you are allowed to. CC0 gives no rights in the game itself; see the Legal section of the [README](README.md).
+
 ## Rules
 
 - Never commit or post game files, machine code or disassembly.
