@@ -346,6 +346,18 @@ bool cRZVariant::IsUndefined() const {
     return mType == 0;
 }
 
+void cRZVariant::Destroy() {
+    if (mType & 0x8000) {
+        delete[] static_cast<uint8*>(mValue.p);
+    } else if (mType == 0x10 && mValue.p) {
+        static_cast<cIGZUnknown*>(mValue.p)->Release();
+    }
+    mValue.words[0] = 0;
+    mValue.words[1] = 0;
+    mType = 0;
+    mCount = 0;
+}
+
 bool cRZVariant::Erase() {
     Destroy();
     return true;
@@ -528,6 +540,15 @@ bool cRZVariant::GetValUint64(uint64& val) const {
     return result;
 }
 
+void cRZVariant::set_val_Uint64(uint64 val) {
+    if (mType != 8) {
+        if (mType != 0)
+            Destroy();
+        mType = 8;
+    }
+    memcpy(&mValue, &val, sizeof(val));
+}
+
 void cRZVariant::SetValUint64(uint64 val) {
     set_val_Uint64(val);
 }
@@ -556,6 +577,16 @@ bool cRZVariant::GetValSint64(int64& val) const {
     return result;
 }
 
+void cRZVariant::set_val_Sint64(int64 val) {
+    if (mType != 9) {
+        if (mType != 0) {
+            Destroy();
+        }
+        mType = 9;
+    }
+    memcpy(&mValue, &val, sizeof(val));
+}
+
 void cRZVariant::SetValSint64(int64 val) {
     set_val_Sint64(val);
 }
@@ -582,6 +613,15 @@ bool cRZVariant::GetValFloat32(float& val) const {
     return result;
 }
 
+void cRZVariant::set_val_Float32(float val) {
+    if (mType != 10) {
+        if (mType != 0)
+            Destroy();
+        mType = 10;
+    }
+    mValue.f32 = val;
+}
+
 void cRZVariant::SetValFloat32(float val) {
     set_val_Float32(val);
 }
@@ -606,6 +646,15 @@ bool cRZVariant::GetValFloat64(double& val) const {
         result = false;
     }
     return result;
+}
+
+void cRZVariant::set_val_Float64(double val) {
+    if (mType != 11) {
+        if (mType != 0)
+            Destroy();
+        mType = 11;
+    }
+    *(double*)&mValue = val;
 }
 
 void cRZVariant::SetValFloat64(double val) {
