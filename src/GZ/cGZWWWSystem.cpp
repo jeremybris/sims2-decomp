@@ -10,6 +10,8 @@
 // guess: 8-byte lock object.
 class cRZCriticalSection {
 public:
+    cRZCriticalSection();
+    ~cRZCriticalSection();
     virtual void Unknown00();
     virtual void Lock();  // guess
     virtual void Unlock();  // guess
@@ -176,22 +178,66 @@ public:
     uint32 RequestFile(const cRZString& url, long unknown1, long unknown2);
 };
 
+struct Cookie {  // guess
+    std::string mField00;
+    std::vector<std::pair<std::string, std::string> > mHeaders;  // guess
+    std::string mField24;
+    std::string mField3C;
+    std::string mField54;
+    std::string mField6C;
+    uint32 mField84;
+    uint32 mExpires;  // guess
+    uint32 mUnknown8C[16];  // guess
+    uint32 mFieldCC;
+};
+
+bool FileExists(const cIGZString& path);  // guess
+bool DeleteTreeFile(cIGZString& path);  // guess
+// guess: existing out-of-line string comparison used by this unit.
+__declspec(noinline) bool StringNotEqual(const std::string& left, const std::string& right);  // guess
+
 class cRZCookieManager {  // guess
 public:
-    virtual void Cookie00();
-    virtual void Init();
-    virtual void Shutdown();
-    virtual void Cookie03();
-    virtual void Cookie04();
-    virtual void Cookie05();
-    virtual void Cookie06();
-    virtual void SetCookieFile(const cIGZString& path);
-    virtual void Cookie08();
+    cRZCookieManager();
+    virtual ~cRZCookieManager();
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void SetEnabled(bool enabled);  // guess
+    virtual bool GetCookieFile(cRZString& file);  // guess
+    virtual bool SetCookieFile(const cRZString& file);
+    virtual bool SetCookieEntry(Cookie& cookie, const std::string& value, bool flag);  // guess
     virtual void SetCookie(const std::string& cookie, const std::string& url);
+    virtual bool ClearCookies();  // guess
+    virtual bool GetCookieForURL(cRZURL& url, std::string& value);  // guess
+    virtual bool GetCookie(const cRZString& url, std::string& value);  // guess
+    virtual uint32 GetCookies(Cookie* cookies, uint32& count);  // guess
+    virtual bool Cookie14(Cookie& cookie, const std::string& value);  // guess
+    virtual bool Cookie15();  // guess
+    virtual bool Cookie16();  // guess
+    virtual bool DeleteCookieFile();  // guess
+    virtual bool LoadCookies();  // guess
+    virtual bool SaveCookies();  // guess
+
+    int FindCookie(const Cookie& cookie) const;  // guess
+    bool IsAllowed(uint32 value, const Cookie* cookie) const;  // guess
+    uint32 RemoveExpiredCookies();  // guess
+    uint32 LimitCookies(uint32 maxRemove, const std::string* pattern);  // guess
+    bool CopyString(const std::string& from, std::string& to);  // guess
+
+    bool mbInitialized;
+    uint32 mRefCount;
+    bool mbEnabled;
+    uint32 mMaxCookies;
+    cRZCriticalSection mLock;
+    std::vector<Cookie> mCookies;
+    cRZString mCookieFile;
 };
 
 extern const char* kCookieFileName;  // guess
 extern const char* kHTTPCacheName;  // guess
+extern const char* kCookieDataFileName;  // guess
 
 class cIGZWWWSystem : public cIGZUnknown {
 public:
@@ -246,7 +292,7 @@ public:
     virtual void WWW09() = 0;
     virtual bool GetCacheDirectory(cRZString& directory) = 0;
     virtual bool SetCacheDirectory(const cRZString& directory) = 0;
-    virtual void WWW12() = 0;
+    virtual void WWW12(bool useCookies) = 0;
     virtual void WWW13() = 0;
     virtual void SetCacheUsage(bool useCache) = 0;
     virtual void WWW15() = 0;
@@ -266,17 +312,28 @@ public:
     virtual void RemoveAllURLHandlers() = 0;
 };
 
-class cIGZSystemService : public cIGZUnknown {};
+class cIGZSystemService : public cIGZUnknown {  // guess
+public:
+    virtual void Service03();
+    virtual void Service04();
+    virtual void Service05();
+    virtual void Service06();
+    virtual void Service07();
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual bool OnIdle(uint32 elapsed);
+};
 class cRZUnknownMT : public cIGZUnknown {
 public:
     virtual ~cRZUnknownMT();
+    virtual uint32 AddRef();
 
     char mUnknown04[0x14];
 };
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
+    __declspec(noinline) virtual uint32 AddRef();
 };
 
 class cGZWWWSystem : public cIGZMessageTarget2, public cIGZWWWSystem, public cRZSystemService {
@@ -311,7 +368,7 @@ public:
     virtual void WWW09();
     virtual bool GetCacheDirectory(cRZString& directory);
     virtual bool SetCacheDirectory(const cRZString& directory);
-    virtual void WWW12();
+    virtual void WWW12(bool useCookies);
     virtual void WWW13();
     virtual void SetCacheUsage(bool useCache);
     virtual void WWW15();
@@ -821,4 +878,218 @@ void cGZWWWSystem::RemoveAllURLHandlers() {
         handler->Release();
     }
     handlers.clear();
+}
+
+uint32 cRZSystemService::AddRef() {
+    return cRZUnknownMT::AddRef();
+}
+
+void cGZWWWSystem::WWW12(bool useCookies) {
+    mbUseCookies = useCookies;
+}
+
+// Not matching yet
+bool cGZWWWSystem::RetrieveAnyPresentCookies(const HTTPMessage& message) {
+    if (!mbUseCookies)
+        return true;
+    std::string value;
+    for (uint32 i = 0; i < 32; i++) {
+        if (message.GetHeader(0x35, value, i))
+            mCookieManager->SetCookie(value, message.mURL);
+    }
+    for (uint32 i = 0; i < 32; i++) {
+        if (message.GetHeader(0x34, value, i))
+            mCookieManager->SetCookie(value, message.mURL);
+    }
+    return true;
+}
+
+cRZCookieManager::cRZCookieManager()
+    : mbInitialized(false), mRefCount(0), mbEnabled(false), mMaxCookies(0x4000),
+      mCookieFile(kCookieDataFileName) {}
+
+cRZCookieManager::~cRZCookieManager() {
+    Shutdown();
+}
+
+bool cRZCookieManager::Init() {
+    if (!mbInitialized) {
+        if (mCookies.empty())
+            LoadCookies();
+        mbInitialized = true;
+    }
+    return true;
+}
+
+bool cRZCookieManager::Shutdown() {
+    if (mbInitialized) {
+        SaveCookies();
+        mCookies.clear();
+        mbInitialized = false;
+    }
+    return true;
+}
+
+uint32 cRZCookieManager::AddRef() {
+    cRZCriticalSectionLock lock(mLock);
+    return ++mRefCount;
+}
+
+// Not matching yet
+uint32 cRZCookieManager::Release() {
+    mLock.Lock();
+    if (mRefCount > 1) {
+        --mRefCount;
+        uint32 count = mRefCount;
+        mLock.Unlock();
+        return count;
+    }
+    mLock.Unlock();
+    delete this;
+    return 0;
+}
+
+void cRZCookieManager::SetEnabled(bool enabled) {
+    mbEnabled = enabled;
+}
+
+bool cRZCookieManager::GetCookieFile(cRZString& file) {
+    mLock.Lock();
+    file = mCookieFile;
+    mLock.Unlock();
+    return true;
+}
+
+bool cRZCookieManager::SetCookieFile(const cRZString& file) {
+    mLock.Lock();
+    if (StringNotEqual(file, mCookieFile)) {
+        mCookieFile = file;
+        LoadCookies();
+    }
+    mLock.Unlock();
+    return true;
+}
+
+// Not matching yet
+bool cRZCookieManager::SetCookieEntry(Cookie& cookie, const std::string& value, bool flag) {
+    mCookies.push_back(cookie);
+    return true;
+}
+
+bool cRZCookieManager::ClearCookies() {
+    mLock.Lock();
+    mCookies.clear();
+    mLock.Unlock();
+    return true;
+}
+
+bool cRZCookieManager::GetCookie(const cRZString& url, std::string& value) {
+    cRZURL parsed(url);
+    return GetCookieForURL(parsed, value);
+}
+
+uint32 cRZCookieManager::GetCookies(Cookie* cookies, uint32& count) {
+    mLock.Lock();
+    uint32 size = (uint32)mCookies.size();
+    if (count > size)
+        count = size;
+    for (uint32 i = 0; i < count; i++)
+        cookies[i] = mCookies[i];
+    mLock.Unlock();
+    return true;
+}
+
+bool cRZCookieManager::DeleteCookieFile() {
+    mLock.Lock();
+    bool result;
+    if (FileExists(mCookieFile))
+        result = DeleteTreeFile(mCookieFile);
+    else
+        result = true;
+    mLock.Unlock();
+    return result;
+}
+
+int cRZCookieManager::FindCookie(const Cookie& cookie) const {
+    uint32 count = (uint32)mCookies.size();
+    for (uint32 i = 0; i < count; i++) {
+        const Cookie& current = mCookies[i];
+        if (current.mHeaders.empty() || cookie.mHeaders.empty())
+            continue;
+        if (StringNotEqual(current.mHeaders[0].first, cookie.mHeaders[0].first))
+            continue;
+        if (StringNotEqual(current.mField54, cookie.mField54))
+            continue;
+        if (StringNotEqual(current.mField6C, cookie.mField6C))
+            continue;
+        return i;
+    }
+    return -1;
+}
+
+bool cRZCookieManager::IsAllowed(uint32 value, const Cookie* cookie) const {
+    if (cookie->mUnknown8C[0] == 0)
+        return true;
+    for (uint32 i = 0; i < 16; i++) {
+        if (cookie->mUnknown8C[i] == 0)
+            return false;
+        if (cookie->mUnknown8C[i] == value)
+            return true;
+    }
+    return false;
+}
+
+uint32 cRZCookieManager::RemoveExpiredCookies() {
+    long now = (long)time(0);
+    uint32 count = (uint32)mCookies.size();
+    uint32 removed = 0;
+    for (uint32 i = 0; i < count; i++) {
+        Cookie& cookie = mCookies[i];
+        if (cookie.mExpires < now && cookie.mExpires != 2) {
+            mCookies.erase(mCookies.begin() + i);
+            --i;
+            --count;
+            ++removed;
+        }
+    }
+    return removed;
+}
+
+// Not matching yet
+uint32 cRZCookieManager::LimitCookies(uint32 maxRemove, const std::string* pattern) {
+    uint32 now = (uint32)time(0);
+    uint32 removed = RemoveExpiredCookies();
+    if (removed >= maxRemove)
+        return removed;
+    if (mCookies.empty())
+        return removed;
+    uint32 limit = maxRemove - removed;
+    uint32 size = (uint32)mCookies.size();
+    if (limit > size)
+        limit = size;
+    if (removed >= limit)
+        return removed;
+    for (;;) {
+        uint32 count = (uint32)mCookies.size();
+        if (count == 0)
+            return removed;
+        uint32 oldest = 0xffffffff;
+        for (uint32 i = 0; i < count; i++) {
+            Cookie& cookie = mCookies[i];
+            if (pattern != 0 && pattern->size() != 0 &&
+                pattern->find(cookie.mField54, 0) < pattern->size())
+                continue;
+            uint32 when = cookie.mExpires == 2 ? now : cookie.mExpires;
+            if (when < oldest)
+                oldest = when;
+        }
+        if (oldest == 0xffffffff)
+            return removed;
+    }
+}
+
+bool cRZCookieManager::CopyString(const std::string& from, std::string& to) {
+    std::string temp(from);
+    to = temp;
+    return true;
 }
