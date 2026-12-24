@@ -5,19 +5,21 @@
 struct cGZMessage;
 class cIGZWinMgr;
 class cITSStateRenderer;
+class cITSAnimManager;
 
 struct cRZRect {  // guess
     long mLeft;  // guess
     long mTop;  // guess
     long mRight;  // guess
     long mBottom;  // guess
+    bool operator==(const cRZRect& other) const;  // guess
 };
 
 class cIGZWin : public cIGZUnknown {
 public:
     virtual bool DoMessage(cGZMessage& message);  // guess
     virtual bool Init();
-    virtual void Win05();
+    virtual bool Shutdown();
     virtual void Win06();
     virtual void Win07();
     virtual void Win08();
@@ -71,7 +73,7 @@ public:
     virtual const cRZRect& GetArea();  // guess
     virtual void Win57();
     virtual void Win58();
-    virtual void Win59();
+    virtual const cRZRect& Win59();
     virtual void Win60();
     virtual void Win61();
     virtual void Win62();
@@ -96,16 +98,103 @@ public:
     virtual void Win81();
     virtual void Win82();
     virtual void SetFlag(uint32 flag, bool value);  // guess
+    virtual void Win84();
+    virtual void Win85();
+    virtual void Win86();
+    virtual void Win87();
+    virtual void Win88();
+    virtual void Win89();
+    virtual void Win90();
+    virtual void Win91();
+    virtual void Win92();
+    virtual void Win93();
+    virtual void Win94();
+    virtual void Win95();
+    virtual void Win96();
+    virtual void Win97();
+    virtual bool Win98(void* value);
+    virtual void Win99();
+    virtual void Win100();
+    virtual bool Win101();
+    virtual void Win102();
+    virtual void Win103();
+    virtual void Win104();
+    virtual void Win105();
+    virtual void Win106();
+    virtual void Win107();
+    virtual void Win108();
+    virtual void Win109();
+    virtual void Win110();
+    virtual void Win111();
+    virtual void Win112();
+    virtual void Win113();
+    virtual void Win114();
+    virtual void Win115();
+    virtual void Win116();
+    virtual void Win117();
+    virtual void Win118();
+    virtual void Win119();
+    virtual void Win120();
+    virtual void Win121();
+    virtual void Win122();
+    virtual void Win123();
+    virtual void Win124();
+    virtual void Win125();
+    virtual void Win126();
+    virtual void Win127();
+    virtual void Win128();
+    virtual void Win129();
+    virtual void Win130();
+    virtual void Win131();
+    virtual void Win132();
+    virtual void Win133();
+    virtual void Win134();
+    virtual void Win135();
+    virtual void Win136();
+    virtual void Win137();
+    virtual void Win138();
+    virtual void Win139();
+    virtual void Win140();
+    virtual void Win141();
+    virtual void Win142();
+    virtual void Win143();
+    virtual void Win144();
+    virtual void Win145();
+    virtual void Win146();
+    virtual void Win147();
+    virtual void Win148();
+    virtual void Win149();
+    virtual void Win150();
+    virtual void Win151();
+    virtual void Win152();
+    virtual void Win153();
+    virtual void Win154();
+    virtual bool Win155(int a, int b, int c);
+    virtual void Win156();
+    virtual bool Win157(int a, int b, int c);
+    virtual void Win158();
+    virtual bool Win159(int a, int b, int c);
+    virtual void Win160();
+    virtual bool Win161(cIGZWin* window, int arg);
+    virtual bool Win162(cIGZUnknown* arg);
+    virtual bool Win163(cIGZUnknown* arg);
 };
 
 class cGZWin : public cIGZWin {
 public:
+    cGZWin();
+    virtual ~cGZWin();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool Init();
+    virtual bool Shutdown();
+    virtual void Win103();
+    bool IsOnTop();
+    void SendToBottom();
+    void BringToTop();
 
-    uint32 mUnknown04[61];  // guess
+    long mUnknown04[61];  // guess
 };
 
 struct cVector3 {  // guess
@@ -150,6 +239,7 @@ public:
     ~cAutoPtr() {
         if (mPtr) mPtr->Release();
     }
+    cAutoPtr& operator=(T* p);
     void** AsPPVoid() {
         if (mPtr) {
             T* old = mPtr;
@@ -164,9 +254,23 @@ public:
     T* mPtr;
 };
 
+template <class T>
+class tProductPtr {  // guess
+public:
+    tProductPtr() {}
+    tProductPtr(T* p) : mPtr(p) {}
+    ~tProductPtr();
+    tProductPtr& operator=(T* p);
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+
+    T* mPtr;
+};
+
 class cRendererHolder {
 public:
     cRendererHolder() : mPtr(0) {}
+    ~cRendererHolder();
     cRendererHolder& operator=(cITSStateRenderer* renderer);
 
     cITSStateRenderer* mPtr;
@@ -279,6 +383,13 @@ public:
     virtual void* HasIntensity();  // guess
 };
 
+class cITSSceneGroup;
+struct cSceneGroupRange {  // guess
+    cITSSceneGroup* mFirst;  // guess
+    cITSSceneGroup* mSecond;  // guess
+    cITSSceneGroup* mLast;  // guess
+};
+
 class cITSSceneGroup : public cIGZUnknown {  // guess
 public:
     virtual void Group03();
@@ -316,16 +427,203 @@ public:
     virtual void Group35();
     virtual void Group36();
     virtual void Group37();
-    virtual void Group38();
+    virtual cITSSceneGroup* Group38();
     virtual void Group39();
     virtual void Group40();
     virtual void Group41();
-    virtual void Group42();
+    virtual cSceneGroupRange Group42();
     virtual void Group43();
     virtual void Group44();
     virtual void AddChild(cIGZUnknown* child);  // guess
     virtual void RemoveChild(cIGZUnknown* child);  // guess
+    virtual void Group47();
+    virtual void Group48();
+    virtual uint32 Group49();
+    virtual void Group50();
+    virtual void Group51();
+    virtual void Group52();
+    virtual void Group53();
+    virtual void Group54();
+    virtual void Group55();
+    virtual void Group56();
+    virtual void Group57();
+    virtual void Group58();
+    virtual void Group59();
+    virtual void Group60();
+    virtual void Group61();
+    virtual void Group62();
+    virtual void Group63();
+    virtual void Group64();
+    virtual void Group65();
+    virtual void Group66();
+    virtual void Group67();
+    virtual void Group68();
+    virtual void Group69();
+    virtual void Group70();
+    virtual void Group71();
+    virtual void Group72();
+    virtual void Group73();
+    virtual void Group74();
+    virtual void Group75();
+    virtual void Group76();
+    virtual void Group77();
+    virtual void Group78();
+    virtual void Group79();
+    virtual void Group80();
+    virtual void Group81();
+    virtual void Group82();
+    virtual void Group83();
+    virtual void Group84();
+    virtual void Group85();
+    virtual void Group86();
+    virtual void Group87();
+    virtual void Group88();
+    virtual void Group89();
+    virtual void Group90();
+    virtual void Group91(int value);
 };
+
+class cIGZWinMgr {  // guess
+public:
+    virtual void Win00();
+    virtual void Win01();
+    virtual void Win02();
+    virtual void Win03();
+    virtual void Win04();
+    virtual void Win05();
+    virtual void Win06();
+    virtual void Win07();
+    virtual void Win08();
+    virtual void* Win09(int a, int b);
+    virtual void Win10();
+    virtual void Win11();
+    virtual void Win12();
+    virtual void Win13();
+    virtual void Win14();
+    virtual void Win15();
+    virtual void Win16();
+    virtual void Win17();
+    virtual void Win18();
+    virtual void Win19();
+    virtual void Win20();
+    virtual void Win21();
+    virtual void Win22();
+    virtual void Win23();
+    virtual void Win24();
+    virtual void Win25();
+    virtual void Win26();
+    virtual void Win27();
+    virtual void Win28();
+    virtual void Win29();
+    virtual void Win30();
+    virtual void Win31();
+    virtual void Win32();
+    virtual cIGZWinMgr* Win33();
+    virtual void Win34();
+    virtual void Win35();
+    virtual void Win36(int x, int y);
+    virtual void Win37();
+    virtual void Win38();
+    virtual void Win39();
+    virtual void Win40();
+    virtual void Win41();
+    virtual void Win42();
+    virtual void Win43();
+    virtual void Win44();
+    virtual void Win45();
+    virtual void Win46();
+    virtual void Win47();
+    virtual void Win48();
+    virtual void Win49();
+    virtual void Win50(int* x, int* y);
+};
+
+class cWinMgrRef {  // guess
+public:
+    cWinMgrRef();
+    ~cWinMgrRef();
+    cIGZWinMgr* operator->() const { return mPtr; }
+    cIGZWinMgr* mPtr;
+};
+
+struct cSinkKey {  // guess
+    uint32 mData[4];  // guess
+};
+
+class cSinkObj {  // guess
+public:
+    virtual void SinkObj00();
+    virtual void SinkObj01();
+    virtual void SinkObj02();
+    virtual void SinkObj03();
+    virtual void SinkObj04();
+    virtual void SinkObj05();
+    virtual void SinkObj06();
+    virtual void SinkObj07();
+    virtual void SinkObj08();
+    virtual void SinkObj09();
+    virtual void SinkObj10();
+    virtual void SinkObj11();
+    virtual cSinkKey SinkObj12();
+};
+
+class cIGZMessageSink {  // guess
+public:
+    virtual void Sink00();
+    virtual void Sink01();
+    virtual void Sink02();
+    virtual void Sink03();
+    virtual void Sink04();
+    virtual void Sink05();
+    virtual void Sink06();
+    virtual void Sink07();
+    virtual void Sink08();
+    virtual void Sink09();
+    virtual void Sink10();
+    virtual void Sink11();
+    virtual void Sink12();
+    virtual void Sink13();
+    virtual void Sink14();
+    virtual void Sink15();
+    virtual void Sink16();
+    virtual void Sink17();
+    virtual void Sink18();
+    virtual void Sink19();
+    virtual void Sink20();
+    virtual void Sink21();
+    virtual void Sink22();
+    virtual void Sink23();
+    virtual void Sink24();
+    virtual void Sink25();
+    virtual cSinkObj* Sink26();
+    virtual void Sink27();
+    virtual void Sink28();
+    virtual void Sink29();
+    virtual void Sink30();
+    virtual void Sink31();
+    virtual void Sink32();
+    virtual void Sink33();
+    virtual void Sink34();
+    virtual void Sink35();
+    virtual void Sink36();
+    virtual void Sink37();
+    virtual void Sink38();
+    virtual void Sink39();
+    virtual void Sink40();
+    virtual void Sink41();
+    virtual void Sink42();
+    virtual void Sink43();
+    virtual void Sink44();
+    virtual void Sink45();
+    virtual void Sink46();
+    virtual void Sink47();
+    virtual float Sink48(const cSinkKey& key);
+    virtual void Sink49();
+    virtual void Sink50();
+    virtual void Sink51();
+    virtual void Sink52(cRZRect* rect);
+};
+cIGZMessageSink* GetGZMessageSink();
 
 class cITSStateRenderer : public cIGZUnknown {  // guess
 public:
@@ -385,6 +683,12 @@ struct cViewerLight {  // guess
     cColor4 mColor;  // guess
     float mIntensity;  // guess
     uint32 mFlags;  // guess
+};
+
+struct cViewerSize {  // guess
+    uint32 mWidth;  // guess
+    uint32 mHeight;  // guess
+    uint32 mExtra;  // guess
 };
 
 class cITSViewer : public cIGZUnknown {  // guess
@@ -496,7 +800,7 @@ public:
     virtual void Viewer107();
     virtual void Viewer108();
     virtual void Viewer109();
-    virtual void Viewer110();
+    virtual cViewerSize Viewer110();
     virtual void Viewer111();
     virtual void Viewer112();
     virtual void Viewer113();
@@ -514,7 +818,7 @@ public:
     virtual void Viewer125();
     virtual void Viewer126();
     virtual void Viewer127();
-    virtual void Viewer128();
+    virtual void Viewer128(int arg, float left, float top, float right, float bottom);
     virtual void Viewer129();
     virtual void Viewer130();
     virtual void Viewer131();
@@ -526,9 +830,13 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
 };
 
+inline cRendererHolder::~cRendererHolder() {
+    if (mPtr) mPtr->Release();
+}
+
 class cITSAnimManager {  // guess
 public:
-    virtual void Anim00();
+    virtual void Anim00(int flag);
     virtual void Anim01();
     virtual void Anim02();
     virtual void Anim03();
@@ -769,7 +1077,7 @@ public:
     virtual bool AddAmbientLight(float intensity, const cColorRGB& color, uint32 iid, void** out);
     virtual bool AddLightRig(const char* name);
     virtual void Shape15();
-    virtual void Shape16();
+    virtual cITSAnimManager* Shape16();
     virtual void Shape17();
     virtual void RemoveAllAnimations();
     virtual void SetAnimUpdateOnPaintEnabled(bool enabled);
@@ -792,12 +1100,15 @@ public:
 class cTSWinSceneDBShape : public cITSWinSceneDBShape, public cGZWin {
 public:
     cTSWinSceneDBShape();
+    virtual ~cTSWinSceneDBShape();
 
+    virtual bool DoMessage(cGZMessage& message);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool SetShapeRefNode(cITSShapeNode* node, const void* bound);
     virtual bool GetBoundedNode(uint32 iid, void** out);
+    virtual cITSAnimManager* Shape16();
     virtual bool SetTranslation(const cVector3& translation);
     virtual bool SetOrientation(const cQuaternion& rotation);
     virtual bool AddLightSphericalCoords(float intensity, const cColorRGB& color, float theta, float phi,
@@ -819,6 +1130,19 @@ public:
     virtual void ResetRotation();
     virtual void SetRenderer(cITSStateRenderer* renderer);
     virtual bool Init();
+    virtual bool Shutdown();
+    virtual void SetArea(long left, long top, long right, long bottom);
+    virtual bool Win101();
+    virtual void Win103();
+    virtual bool Win155(int a, int b, int c);
+    virtual bool Win157(int a, int b, int c);
+    virtual bool Win159(int a, int b, int c);
+    virtual bool Win161(cIGZWin* window, int arg);
+    virtual bool Win162(cIGZUnknown* arg);
+    virtual bool Win163(cIGZUnknown* arg);
+    virtual void Shape29();
+    virtual void Shape30();
+    const cRZRect& GetAdjustedArea() const;  // guess; Not matching yet
 
     void AddLightsFromTree(cITSSceneGroup* tree);
 
@@ -828,9 +1152,9 @@ public:
     float mCenter[3];  // guess
     cRendererHolder mRenderer;  // guess
     cAutoPtr<cITSViewer> mViewer;  // guess
-    cITSAnimator* mAnimator;  // guess
-    uint32 mUnknown124;  // guess
-    cITSAnimManager* mAnimManager;  // guess
+    tProductPtr<cITSAnimator> mAnimator;  // guess
+    tProductPtr<cIGZUnknown> mUnknown124;  // guess
+    tProductPtr<cITSAnimManager> mAnimManager;  // guess
     bool mbAnimUpdateOnPaint;  // guess
     float mFieldOfView;  // guess
     uint32 mUnknown134;  // guess
@@ -838,12 +1162,19 @@ public:
     uint32 mGutterTop;  // guess
     uint32 mGutterRight;  // guess
     uint32 mGutterBottom;  // guess
-    uint32 mUnknown148[4];  // guess
+    cRZRect mArea;  // guess
     bool mbRotateHorizontal;  // guess
     bool mbRotateVertical;  // guess
+    bool mbUnknown15A;  // guess
     float mHorizontalSpeed;  // guess
     float mVerticalSpeed;  // guess
+    long mUnknown164;  // guess
+    long mUnknown168;  // guess
 };
+
+bool cTSWinSceneDBShape::DoMessage(cGZMessage& message) {
+    return cGZWin::DoMessage(message);
+}
 
 bool cTSWinSceneDBShape::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -861,6 +1192,25 @@ uint32 cTSWinSceneDBShape::AddRef() {
 
 uint32 cTSWinSceneDBShape::Release() {
     return cGZWin::Release();
+}
+
+void cTSWinSceneDBShape::AddLightsFromTree(cITSSceneGroup* tree) {
+    if (tree->Group49() & 4) {
+        cITSLightNode* light = (cITSLightNode*)tree;
+        tree->Group91(2);
+        mLights.insert(light);
+    }
+    {
+        cSceneGroupRange range = tree->Group42();
+        while (range.mFirst != range.mLast) {
+            AddLightsFromTree(range.mFirst);
+            range.mFirst = range.mFirst->Group38();
+        }
+    }
+}
+
+cITSAnimManager* cTSWinSceneDBShape::Shape16() {
+    return mAnimManager;
 }
 
 bool cTSWinSceneDBShape::SetShapeRefNode(cITSShapeNode* node, const void* bound) {
@@ -1056,4 +1406,164 @@ bool cTSWinSceneDBShape::Init() {
     return false;
 }
 
-cTSWinSceneDBShape::cTSWinSceneDBShape() {}
+bool cTSWinSceneDBShape::Win101() {
+    reinterpret_cast<cIGZWin*>(mUnknown04[33])->Win43();
+    if (mbAnimUpdateOnPaint) AnimUpdate();
+    if (mViewer) mViewer->Viewer123();
+    reinterpret_cast<cIGZWin*>(mUnknown04[33])->Win44();
+    return true;
+}
+
+void cTSWinSceneDBShape::Win103() {
+    cGZWin::Win103();
+    const cRZRect& area = Win59();
+    mArea.mLeft = mGutterLeft + area.mLeft;
+    mArea.mTop = mGutterRight + area.mTop;
+    mArea.mRight = area.mRight - mGutterTop;
+    mArea.mBottom = area.mBottom - mGutterBottom;
+    if (GetViewerRef()) {
+        cViewerSize size = GetViewerRef()->Viewer110();
+        float width = (float)size.mWidth;
+        float height = (float)size.mHeight;
+        const cRZRect& r = GetAdjustedArea();
+        GetViewerRef()->Viewer128(0, r.mLeft / width, r.mTop / height, (r.mRight - r.mLeft) / width,
+                                  (r.mBottom - r.mTop) / height);
+    }
+}
+
+void cTSWinSceneDBShape::SetArea(long left, long top, long right, long bottom) {
+    {
+        cRZRect rect = {left, top, right, bottom};
+        if (!(rect == GetArea())) {
+            cGZWin::SetArea(left, top, right, bottom);
+        }
+    }
+    const cRZRect& area = Win59();
+    mArea.mLeft = mGutterLeft + area.mLeft;
+    mArea.mTop = mGutterRight + area.mTop;
+    mArea.mRight = area.mRight - mGutterTop;
+    mArea.mBottom = area.mBottom - mGutterBottom;
+    if (GetViewerRef()) {
+        cViewerSize size = GetViewerRef()->Viewer110();
+        float width = (float)size.mWidth;
+        float height = (float)size.mHeight;
+        const cRZRect& r = GetAdjustedArea();
+        GetViewerRef()->Viewer128(0, r.mLeft / width, r.mTop / height, (r.mRight - r.mLeft) / width,
+                                  (r.mBottom - r.mTop) / height);
+    }
+}
+
+bool cTSWinSceneDBShape::Win155(int a, int b, int c) {
+    if (!mbRotateHorizontal && !mbRotateVertical) return false;
+    mUnknown164 = a;
+    mUnknown168 = b;
+    BringToTop();
+    cWinMgrRef ref;
+    ref->Win33()->Win15();
+    mbUnknown15A = true;
+    return true;
+}
+
+bool cTSWinSceneDBShape::Win157(int a, int b, int c) {
+    if (IsOnTop()) SendToBottom();
+    if (!mbRotateHorizontal && !mbRotateVertical) return false;
+    cWinMgrRef ref;
+    int x = (int)(mUnknown04[8] + mUnknown04[10]) / 2;
+    int y = (int)(mUnknown04[9] + mUnknown04[11]) / 2;
+    ref->Win50(&x, &y);
+    ref->Win36(x, y);
+    ref->Win33()->Win14();
+    mbUnknown15A = false;
+    return true;
+}
+
+bool cTSWinSceneDBShape::Win159(int a, int b, int c) {
+    if (IsOnTop()) {
+        int dx = a - (int)mUnknown164;
+        int dy = b - (int)mUnknown168;
+        mUnknown164 = a;
+        mUnknown168 = b;
+        if (mbUnknown15A) {
+            if (mbRotateHorizontal) IncrementUpAxisRotation((float)dx * mHorizontalSpeed);
+            if (mbRotateVertical) IncrementHorizontalAxisRotation((float)dy * mVerticalSpeed);
+        }
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinSceneDBShape::Win161(cIGZWin* window, int arg) {
+    if (this == window && (mbRotateHorizontal || mbRotateVertical)) {
+        cWinMgrRef ref;
+        int x = (int)(mUnknown04[8] + mUnknown04[10]) / 2;
+        int y = (int)(mUnknown04[9] + mUnknown04[11]) / 2;
+        ref->Win50(&x, &y);
+        ref->Win36(x, y);
+        ref->Win33()->Win14();
+        mbUnknown15A = false;
+        return true;
+    }
+    return cGZWin::Win161(window, arg);
+}
+
+bool cTSWinSceneDBShape::Win162(cIGZUnknown* arg) {
+    if (mbRotateHorizontal || mbRotateVertical) {
+        Win98(cWinMgrRef()->Win33()->Win09(0x1b, 1));
+    }
+    return cGZWin::Win162(arg);
+}
+
+bool cTSWinSceneDBShape::Win163(cIGZUnknown* arg) {
+    if (mbRotateHorizontal || mbRotateVertical) {
+        Win98(cWinMgrRef()->Win33()->Win09(1, 1));
+    }
+    return cGZWin::Win163(arg);
+}
+
+void cTSWinSceneDBShape::Shape29() {
+    cIGZMessageSink* sink = GetGZMessageSink();
+    cSinkObj* obj = sink->Sink26();
+    float value = sink->Sink48(obj->SinkObj12());
+    if (1.0f >= value) return;
+    float width = (float)mViewer->Viewer110().mWidth;
+    float height = (float)mViewer->Viewer110().mHeight;
+    cRZRect rect = *reinterpret_cast<const cRZRect*>(&mUnknown04[8]);
+    sink->Sink52(&rect);
+    mViewer->Viewer128(0, rect.mLeft / width, rect.mTop / height, (rect.mRight - rect.mLeft) / width,
+                       (rect.mBottom - rect.mTop) / height);
+}
+
+bool cTSWinSceneDBShape::Shutdown() {
+    mMainViewer = 0;
+    mShape = 0;
+    mRenderer = 0;
+    mViewer = 0;
+    mLights.clear();
+    if (mAnimManager) mAnimManager->Anim00(1);
+    mAnimManager = 0;
+    if (mAnimator) mAnimator->Animator01();
+    mAnimator = 0;
+    mUnknown124 = 0;
+    return cGZWin::Shutdown();
+}
+
+// Not matching yet
+cTSWinSceneDBShape::cTSWinSceneDBShape()
+    : mAnimator((cITSAnimator*)0),
+      mUnknown124((cIGZUnknown*)0),
+      mAnimManager((cITSAnimManager*)0) {
+    mGutterLeft = 0;
+    mGutterTop = 0;
+    mGutterRight = 0;
+    mGutterBottom = 0;
+    mbRotateHorizontal = false;
+    mbRotateVertical = false;
+    mbUnknown15A = false;
+    mUnknown164 = 0;
+    mUnknown168 = 0;
+    mbAnimUpdateOnPaint = true;
+    mFieldOfView = 0.34906584f;
+}
+
+// Not matching yet
+cTSWinSceneDBShape::~cTSWinSceneDBShape() {}
