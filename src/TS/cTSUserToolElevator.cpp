@@ -1,8 +1,32 @@
 #include "cRZAutoRefCount.h"
 
-struct cVector3;  // guess
+template <class T>
+class cRefHolder {  // guess
+public:
+    cRefHolder(T* p = 0) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cRefHolder() {
+        if (mPtr) mPtr->Release();
+    }
+    cRefHolder& operator=(T* p);
+    T** AsPPObj() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return &mPtr;
+    }
+    operator T*() const { return mPtr; }
+    T* operator->() const { return mPtr; }
+    T* mPtr;
+};
+
+struct cVector3 { float x, y, z; };  // guess
 struct cPosition { float x, y, z; };  // guess
 class cIGZEffect;  // guess
+class cITSObject;  // guess
 class cTSUserToolHost;  // guess
 struct cQuaternion;  // guess
 class cIGZVariant;
@@ -16,6 +40,21 @@ public:
     virtual void Tool06();
     virtual void Tool07();
     virtual void Tool08();
+    virtual void Marker09(); virtual void Marker10(); virtual void Marker11(); virtual void Marker12();
+    virtual void Marker13(); virtual void Marker14(); virtual void Marker15(); virtual void Marker16();
+    virtual void Marker17(); virtual void Marker18(); virtual void Marker19(); virtual void Marker20();
+    virtual void Marker21(); virtual void Marker22(); virtual void Marker23(); virtual void Marker24();
+    virtual void Marker25(); virtual void Marker26(); virtual void Marker27(); virtual void Marker28();
+    virtual void Marker29(); virtual void Marker30(); virtual void Marker31(); virtual void Marker32();
+    virtual void Marker33(); virtual void Marker34(); virtual void Marker35(); virtual void Marker36();
+    virtual void Marker37(); virtual void Marker38(); virtual void Marker39(); virtual void Marker40();
+    virtual void Marker41();
+    virtual void** MarkerA8(cVector3* pos);  // guess
+    virtual void Marker43(); virtual void Marker44(); virtual void Marker45();
+    virtual void MarkerB8(void* value);       // guess
+    virtual void Marker47(); virtual void Marker48(); virtual void Marker49();
+    virtual void Marker50(); virtual void Marker51();
+    virtual bool MarkerD0();                  // guess
     void Update();  // guess
 };
 
@@ -34,6 +73,9 @@ public:
 
 class cITSUserTool : public cIGZMessageTarget2 {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual bool Init(cIGZVariant* args);
     virtual bool Shutdown();
     virtual void ToolUnknown06();
@@ -46,6 +88,20 @@ public:
     virtual void ToolUnknown13();
     virtual void ToolUnknown14();
     virtual uint32 GetID();  // guess
+};
+
+class cTSUserToolHost {  // guess
+public:
+    virtual void Host00(); virtual void Host01(); virtual void Host02(); virtual void Host03();
+    virtual void Host04(); virtual void Host05(); virtual void Host06(); virtual void Host07();
+    virtual void Host08(); virtual void Host09(); virtual void Host10(); virtual void Host11();
+    virtual void Host12(); virtual void Host13(); virtual void Host14(); virtual void Host15();
+    virtual void Host16(); virtual void Host17(); virtual void Host18(); virtual void Host19();
+    virtual void Host20(); virtual void Host21(); virtual void Host22(); virtual void Host23();
+    virtual void Host24(); virtual void Host25(); virtual void Host26(); virtual void Host27();
+    virtual void Host28(); virtual void Host29(); virtual void Host30(); virtual void Host31();
+    virtual void Host32(); virtual void Host33();
+    virtual int PickCost(int a, int b, cVector3* pos, int* extra);  // guess
 };
 
 class cTSUserToolBase : public cITSUserTool {
@@ -113,7 +169,7 @@ public:
     virtual void Restart();  // guess
     virtual void BuildUnknown51();
     virtual void BuildUnknown52();
-    virtual void BuildUnknown53();
+    virtual void BuildUnknown53(cITSObject* object);  // guess
     virtual void BuildUnknown54();
 
     int mRooms[3];
@@ -320,17 +376,36 @@ public:
     virtual void Def62();
     virtual void Def63();
     virtual cIGZAttribute* GetAttributes();  // guess
+    virtual void Def65(); virtual void Def66(); virtual void Def67(); virtual void Def68();
+    virtual void Def69(); virtual void Def70(); virtual void Def71(); virtual void Def72();
+    virtual void Def73(); virtual void Def74(); virtual void Def75(); virtual void Def76();
+    virtual void Def77(); virtual void Def78(); virtual void Def79(); virtual void Def80();
+    virtual void Def81(); virtual void Def82(); virtual void Def83(); virtual void Def84();
+    virtual void Def85(); virtual void Def86(); virtual void Def87(); virtual void Def88();
+    virtual void Def89(); virtual void Def90(); virtual void Def91(); virtual void Def92();
+    virtual void Def93(); virtual void Def94(); virtual void Def95(); virtual void Def96();
+    virtual void Def97(); virtual void Def98(); virtual void Def99(); virtual void Def100();
+    virtual void Def101(); virtual void Def102(); virtual void Def103(); virtual void Def104();
+    virtual void Def105(); virtual void Def106(); virtual void Def107(); virtual void Def108();
+    virtual void Def109(); virtual void Def110(); virtual void Def111(); virtual void Def112();
+    virtual void Def113(); virtual void Def114(); virtual void Def115(); virtual void Def116();
+    virtual void Def117(); virtual void Def118(); virtual void Def119(); virtual void Def120();
+    virtual void Def121(); virtual void Def122(); virtual void Def123(); virtual void Def124();
+    virtual void Def125(); virtual void Def126(); virtual void Def127(); virtual void Def128();
+    virtual void Def129(); virtual void Def130(); virtual void Def131(); virtual void Def132();
+    virtual void Def133(); virtual void Def134(); virtual void Def135(); virtual void Def136();
+    virtual void Def137(); virtual void Def138(); virtual void Def139(); virtual void Def140();
+    virtual void Def141(); virtual void Def142(); virtual void Def143(); virtual void Def144();
+    virtual void Def145(); virtual void Def146(); virtual void Def147();
+    virtual bool Def148();  // guess
 };
-class cIGZCatalogResource {  // guess
+class cIGZCatalogResource : public cIGZUnknown {  // guess
 public:
-    virtual void Res00();
-    virtual void Res01();
-    virtual void Res02();
     virtual void Res03();
     virtual void Res04();
     virtual void Res05();
-    virtual void Res06();
-    virtual void Res07();
+    virtual cIGZCatalogResource* Res06();  // guess
+    virtual cIGZCatalogResource* Res07();  // guess
     virtual void Res08();
     virtual void Res09();
     virtual void Res10();
@@ -370,7 +445,7 @@ public:
     virtual void Obj10();
     virtual void Obj11();
     virtual void Obj12();
-    virtual uint16 GetData(int index);  // guess
+    virtual short GetData(int index);  // guess
     virtual void SetData(int index, uint16 value);  // guess
     virtual void Obj15();
     virtual void Obj16();
@@ -435,7 +510,7 @@ public:
     virtual void Obj75();
     virtual void Obj76();
     virtual void Obj77();
-    virtual void Obj78();
+    virtual int* Obj78();  // guess
     virtual void Obj79();
     virtual void Obj80();
     virtual void Obj81();
@@ -451,7 +526,7 @@ public:
     virtual void Obj91();
     virtual void Obj92();
     virtual void Obj93();
-    virtual void Obj94();
+    virtual void Obj94(int value);
     virtual void Obj95();
     virtual void Obj96();
     virtual int GetDirection();  // guess
@@ -462,8 +537,33 @@ public:
     virtual void Obj102();
     virtual void Obj103();
     virtual bool IsMultiTile();  // guess
-};
-class cVariantArgs {  // guess
+    virtual void Obj105(); virtual void Obj106(); virtual void Obj107(); virtual void Obj108();
+    virtual void Obj109(); virtual void Obj110(); virtual void Obj111(); virtual void Obj112();
+    virtual uint16 Obj113();
+    virtual void Obj114(); virtual void Obj115(); virtual void Obj116();
+    virtual void Obj117(); virtual void Obj118(); virtual void Obj119();
+    virtual cITSObject* Obj120();  // guess
+    virtual void Obj121(); virtual void Obj122(); virtual void Obj123(); virtual void Obj124();
+    virtual void Obj125(); virtual void Obj126(); virtual void Obj127(); virtual void Obj128();
+    virtual void Obj129(); virtual void Obj130(); virtual void Obj131(); virtual void Obj132();
+    virtual void Obj133(); virtual void Obj134(); virtual void Obj135(); virtual void Obj136();
+    virtual void Obj137(); virtual void Obj138(); virtual void Obj139(); virtual void Obj140();
+    virtual void Obj141(); virtual void Obj142(); virtual void Obj143(); virtual void Obj144();
+    virtual void Obj145(); virtual void Obj146(); virtual void Obj147(); virtual void Obj148();
+    virtual void Obj149(); virtual void Obj150(); virtual void Obj151(); virtual void Obj152();
+    virtual void Obj153(); virtual void Obj154(); virtual void Obj155(); virtual void Obj156();
+    virtual void Obj157(); virtual void Obj158(); virtual void Obj159(); virtual void Obj160();
+    virtual void Obj161(); virtual void Obj162(); virtual void Obj163(); virtual void Obj164();
+    virtual void Obj165(); virtual void Obj166(); virtual void Obj167(); virtual void Obj168();
+    virtual void Obj169(); virtual void Obj170(); virtual void Obj171(); virtual void Obj172();
+    virtual void Obj173(); virtual void Obj174(); virtual void Obj175(); virtual void Obj176();
+    virtual void Obj177(); virtual void Obj178(); virtual void Obj179(); virtual void Obj180();
+    virtual void Obj181(); virtual void Obj182(); virtual void Obj183(); virtual void Obj184();
+    virtual void Obj185(); virtual void Obj186(); virtual void Obj187();
+    virtual bool Obj188();  // guess
+    virtual void Obj189(); virtual void Obj190();
+    void AddSomething(cITSObject* object);  // guess
+};class cVariantArgs {  // guess
 public:
     virtual void Arg00();
     virtual void Arg01();
@@ -549,6 +649,10 @@ class cIGZMessage2 : public cIGZUnknown {  // guess
 public:
     virtual void Message03();
     virtual uint32 GetType();  // guess
+};
+class cIClassFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool CreateInstance(uint32 id, void** out);  // guess
 };
 class cITSResourceFactory {  // guess
 public:
@@ -674,9 +778,10 @@ public:
     virtual bool IsSet13();  // guess
 };
 struct cTileRef { cTileRef() {} int mData[4]; };  // guess
-struct cTSLocation;  // guess
+struct cTSLocation { int mData[3]; cTSLocation() {} };  // guess
 void GetLocationTile(cTileRef* out, const cTSLocation& location);  // guess
 bool IsTileValid(const cTileRef& tile);  // guess
+cTSLocation PositionToLocation(const cVector3& pos);  // guess
 struct cPlacementTile {  // guess
     void Reset();  // guess
     int mData[1];
@@ -684,11 +789,17 @@ struct cPlacementTile {  // guess
 bool IsElevator(cITSObject* object);  // guess
 bool IsStairs(cITSObject* object);  // guess
 bool IsElevatorObject(cITSObject* object);  // guess
+cITSObject* FindObject(int id);  // guess
+bool GetObjectInfo(cITSObject* object, int* first, int* second, int* type);  // guess
+bool HasCatalogResource(cITSObject* object);  // guess
+bool IsNotElevatorObject(cITSObject* object);  // guess
+int CheckDoorAttribute(cITSObject* object);  // guess
 bool GetPlacementTile(cITSObject* object, cPlacementTile* tile);  // guess
 cDoorObject* AsDoorObject(cITSObject* object);  // guess
 class cTSDirectionPicker {  // guess
 public:
     bool SetDirection(const int& direction);  // guess
+    void SetObject(cITSObject* object);  // guess
 };
 class cTSPlacementView {  // guess
 public:
@@ -786,9 +897,19 @@ struct cMessageRef {  // guess
     cTSWantMessage* mPtr;
 };
 
+struct cStatusEntry { int mData[2]; };  // guess
+struct cStatusVector {  // guess
+    char* mBegin;
+    char* mEnd;
+    char* mCap;
+    int Size() { return (int)(mEnd - mBegin) >> 3; }
+    void Clear();  // guess
+};
+
 struct cToolStatus {  // guess
     void Refresh();  // guess
-    int mData[6];
+    int mUnknown0[3];
+    cStatusVector mVector;
 };
 
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
@@ -842,6 +963,18 @@ public:
     virtual void Tool87();
     virtual void Tool88();
     virtual bool IsValidType();  // guess
+    virtual void Tool90(cTSDirectionPicker* picker);  // guess
+    virtual void Tool91();
+    virtual bool Tool92(cITSObject* object);  // guess
+    virtual void Tool93();
+    virtual void Tool94();
+    virtual void Tool95(cITSObject* object);  // guess
+    virtual void Tool96();
+    virtual void Tool97();
+    virtual void Tool98();
+    virtual void Tool99();
+    virtual void Tool100();
+    virtual bool Tool101(cITSObject* object);  // guess
 
     bool DoBaseMessage(cIGZMessage2* message);  // guess
     bool HasObject();  // guess
@@ -859,8 +992,13 @@ public:
     int GetCost(int a, int b, int c);  // guess
     void SetHolder(int object, bool value);  // guess
     void SetObjectValue(int value);  // guess
+    void ClearFlag50();  // guess
+    bool FlagB2();       // guess
+    void ClearStatusVector();  // guess
 
-    int mUnknown50[5];
+    bool mbFlag50;  // guess
+    char mUnknown51[3];
+    int mUnknown54[4];
     cITSBuildingType* mTypeA;  // guess
     cITSBuildingType* mTypeB;  // guess
     cTerrainMessageRegistration mRegistration;
@@ -868,19 +1006,28 @@ public:
     cPosition mCursor;
     int mUnknown80[8];
     int mDirection;
-    int mUnknowna4[4];
+    int mUnknowna4[3];
+    char mUnknownB0;   // guess
+    char mUnknownB1;   // guess
+    bool mbFlagB2;     // guess
+    char mUnknownB3;   // guess
     int mCost;
     int mUnknownb8[6];
     int mValue;
-    int mUnknownd4[10];
+    int mUnknownd4[9];
+    cRefHolder<cITSObject> mFieldF8;  // guess
     bool mUseSecondType;
     cToolStatus mStatus;
     cPlacementTile mTile;
-    int mUnknown11c[10];
+    int mUnknown11c[7];
+    char mUnknown138[3];
+    bool mbFlag13b;  // guess
+    char mUnknown13c[8];
 };
 
 class cTSUserToolElevator : public cTSUserToolObject {
 public:
+    cTSUserToolElevator();
     virtual bool DoMessage(cIGZMessage2* message);  // guess
     virtual bool Shutdown();
     virtual uint32 GetID();
@@ -888,6 +1035,8 @@ public:
     virtual void CallHost19();
     virtual void Cancel();
     virtual bool Grabbable(cIObject* object);  // guess
+    virtual bool Tool92(cITSObject* object);  // guess
+    virtual void Tool95(cITSObject* object);  // guess
 
     void CreatePlacementMarkers();  // guess
     void RemovePlacementMarkers();  // guess
@@ -1072,4 +1221,145 @@ void cTSUserToolObject::SetVisibleState(bool value) {
 
 bool cTSUserToolObject::IsValidType() {
     return mUseSecondType ? mTypeB->IsSet13() : mTypeA->IsSet13();
+}
+
+bool IsElevatorObject(cITSObject* object) {
+    if (object)
+        return object->GetData(0x3b) == 0x76;
+    return false;
+}
+
+int CheckDoorAttribute(cITSObject* object) {  // guess
+    cDoorObject* found = AsDoorObject(object);
+    if (found)
+        return found->HasAttribute(0xcf);
+    return 0;
+}
+
+bool IsType2(cITSObject* object) {  // guess
+    return object->Obj113() == 2;
+}
+
+cTSUserToolElevator* CreateElevatorTool() {  // guess
+    return new cTSUserToolElevator;
+}
+
+void cTSUserToolElevator::RemovePlacementMarkers() {
+    if (!mMarkerRoot) return;
+    if (!mMarkerRoot->MarkerD0()) return;
+    do {
+        cMarkerNode* marker = mMarkerRoot;
+        cVector3 pos;
+        void** result = marker->MarkerA8(&pos);
+        marker->MarkerB8(*result);
+    } while (mMarkerRoot->MarkerD0());
+}
+
+void cTSUserToolObject::ClearFlag50() {
+    mbFlag50 = false;
+}
+
+bool cTSUserToolObject::FlagB2() {
+    return mbFlagB2;
+}
+
+void cTSUserToolObject::RebuildState() {
+    cMessageRef message(new cTSWantMessage);
+    if (message.mPtr) {
+        message.mPtr->SetType(0xac76f625);
+        GetMessageServer()->Post(message.mPtr, 0);
+    }
+}
+
+void cTSUserToolObject::SetHolder(int object, bool value) {
+    cITSObject* obj = (cITSObject*)object;
+    if (obj) {
+        if (value) {
+            obj->Obj95();
+            obj->Obj94(obj->Obj120()->GetData(0x47));
+        } else {
+            obj->Obj94(7);
+        }
+    }
+}
+
+int cTSUserToolObject::GetCost(int a, int b, int c) {
+    int cost = -1;
+    if (mHost) {
+        cVector3 pos;
+        int extra;
+        cost = mHost->PickCost(a, b, &pos, &extra);
+        if (cost != -1) {
+            *(cTSLocation*)c = PositionToLocation(pos);
+        }
+    }
+    return cost;
+}
+
+bool cTSUserToolElevator::Tool92(cITSObject* object) {
+    if (IsElevatorObject(object))
+        return false;
+    return true;
+}
+
+bool cTSUserToolObject::Tool101(cITSObject* object) {
+    bool result = cTSUserToolObject::Init(0);
+    if (result && object) {
+        cITSObject* found = FindObject(*object->Obj78());
+        if (found) {
+            if (found->Obj188())
+                mbFlag13b = true;
+            GetPicker()->SetObject(found);
+            Tool90(GetPicker());
+        }
+    }
+    return result;
+}
+
+bool cTSUserToolObject::Tool92(cITSObject* object) {
+    if (IsElevatorObject(object))
+        return true;
+    int second;
+    int first;
+    int type;
+    if (!GetObjectInfo(object, &first, &second, &type))
+        return false;
+    if (type == 2) {
+        cITSObject* other = FindObject(first);
+        if (!other)
+            return false;
+        if (!GetObjectInfo(other, &first, &second, &type))
+            return false;
+    }
+    if (type == 1)
+        return true;
+    return type == 4;
+}
+
+bool HasCatalogResource(cITSObject* object) {
+    if (object->IsMultiTile()) {
+        cRZAutoRefCount<cIGZCatalogResource> resource;
+        object->QueryInterface(0x5a6216f6, (void**)&resource.mPtr);
+        resource = resource->Res06();
+        while (resource) {
+            if (resource->GetDefinition()->Def148())
+                return true;
+            resource = resource->Res07();
+        }
+    }
+    return false;
+}
+
+void cTSUserToolObject::ClearStatusVector() {  // Not matching yet
+    if (mStatus.mVector.Size() != 0)
+        mStatus.mVector.Clear();
+}
+
+void cTSUserToolElevator::Tool95(cITSObject* object) {
+    cRefHolder<cITSObject> ref(object);
+    object->AddSomething(mFieldF8);
+    BuildUnknown53(object);
+    mFieldF8 = 0;
+    cIClassFactory* factory = GetService();
+    factory->CreateInstance(0xec167825, (void**)mFieldF8.AsPPObj());
 }
