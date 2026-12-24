@@ -1,0 +1,22 @@
+{
+ "packages": [
+  {
+   "id": "Microsoft.VC.14.40.17.10.CRT.Headers.base",
+   "version": "14.40.33810",
+   "url": "https://download.visualstudio.microsoft.com/download/pr/57f62c37-dbf7-4a0b-9a88-cb141dc7755b/52f6a7da9bfca9f8b6a3235d7e7685178b29b317dcd163cf7941e89497f495ae/Microsoft.VC.14.40.17.10.CRT.Headers.base.vsix",
+   "sha256": "52f6a7da9bfca9f8b6a3235d7e7685178b29b317dcd163cf7941e89497f495ae"
+  },
+  {
+   "id": "Microsoft.VC.14.40.17.10.Tools.HostX64.TargetX86.base",
+   "version": "14.40.33821",
+   "url": "https://download.visualstudio.microsoft.com/download/pr/6981b64e-b0fe-475e-960d-8b3b527821e0/07eaa59207e776d012e41e41a0b2683d6decf197a7274752f033ff25b19ff407/Microsoft.VC.14.40.17.10.Tools.HostX64.TargetX86.base.vsix",
+   "sha256": "07eaa59207e776d012e41e41a0b2683d6decf197a7274752f033ff25b19ff407"
+  },
+  {
+   "id": "Microsoft.VC.14.40.17.10.Tools.HostX64.TargetX86.Res.base",
+   "version": "14.40.33821",
+   "url": "https://download.visualstudio.microsoft.com/download/pr/6981b64e-b0fe-475e-960d-8b3b527821e0/d3774724da6e9b05c0f728c9f487844af163c335d50fde4a8167b35862f704c2/Microsoft.VC.14.40.17.10.Tools.HostX64.TargetX86.Res.base.enu.vsix",
+   "sha256": "d3774724da6e9b05c0f728c9f487844af163c335d50fde4a8167b35862f704c2"
+  }
+ ]
+}

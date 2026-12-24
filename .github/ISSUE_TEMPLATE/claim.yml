@@ -1,0 +1,17 @@
+name: Claim a function
+description: Say what you are working on so nobody duplicates it
+title: "Claim: "
+labels: [claim]
+body:
+  - type: input
+    id: address
+    attributes:
+      label: Function addresses
+      placeholder: a0123450
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Names, findings, what you tried. Don't paste disassembly or game files.

@@ -1,0 +1,828 @@
+{
+ "third_party/lua-5.0/src/lapi.c": {
+  "category": "library",
+  "functions": {
+   "_aux_upvalue": "a0c7dba0",
+   "_f_call": "a0c7dc20",
+   "_luaA_pushobject": "a0c7dc40",
+   "_lua_call": "a0c7dc80",
+   "_lua_checkstack": "a0c7dca0",
+   "_lua_concat": "a0c7dd00",
+   "_lua_dump": "a0c7dd70",
+   "_lua_equal": "a0c7ddb0",
+   "_lua_getfenv": "a0c7de60",
+   "_lua_getmetatable": "a0c7dee0",
+   "_lua_gettable": "a0c7df50",
+   "_lua_getupvalue": "a0c7dfb0",
+   "_lua_insert": "a0c7e000",
+   "_lua_iscfunction": "a0c7e060",
+   "_lua_isnumber": "a0c7e0b0",
+   "_lua_isstring": "a0c7e110",
+   "_lua_isuserdata": "a0c7e160",
+   "_lua_lessthan": "a0c7e1b0",
+   "_lua_load": "a0c7e240",
+   "_lua_newtable": "a0c7e290",
+   "_lua_newthread": "a0c7e2d0",
+   "_lua_newuserdata": "a0c7e310",
+   "_lua_next": "a0c7e350",
+   "_lua_pcall": "a0c7e3a0",
+   "_lua_pushboolean": "a0c7e410",
+   "_lua_pushcclosure": "a0c7e430",
+   "_lua_pushfstring": "a0c7e4c0",
+   "_lua_pushlightuserdata": "a0c7e4f0",
+   "_lua_pushlstring": "a0c7e510",
+   "_lua_pushnumber": "a0c7e570",
+   "_lua_pushstring": "a0c7e590",
+   "_lua_pushvalue": "a0c7e600",
+   "_lua_pushvfstring": "a0c7e640",
+   "_lua_rawequal": "a0c7e670",
+   "_lua_rawget": "a0c7e700",
+   "_lua_rawgeti": "a0c7e750",
+   "_lua_rawset": "a0c7e7a0",
+   "_lua_rawseti": "a0c7e7f0",
+   "_lua_remove": "a0c7e840",
+   "_lua_replace": "a0c7e8a0",
+   "_lua_setfenv": "a0c7e8e0",
+   "_lua_setgcthreshold": "a0c7e930",
+   "_lua_setmetatable": "a0c7e970",
+   "_lua_settable": "a0c7e9f0",
+   "_lua_settop": "a0c7ea30",
+   "_lua_setupvalue": "a0c7ea80",
+   "_lua_strlen": "a0c7ead0",
+   "_lua_toboolean": "a0c7eb20",
+   "_lua_tocfunction": "a0c7eb70",
+   "_lua_tonumber": "a0c7ebc0",
+   "_lua_topointer": "a0c7ec20",
+   "_lua_tostring": "a0c7ece0",
+   "_lua_tothread": "a0c7ed60",
+   "_lua_touserdata": "a0c7eda0",
+   "_lua_type": "a0c7edf0",
+   "_lua_xmove": "a0c7ee50",
+   "_negindex": "a0c7eea0"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_aux_upvalue": "a0c7dba0",
+   "_f_call": "a0c7dc20",
+   "_negindex": "a0c7eea0"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lcode.c": {
+  "category": "library",
+  "functions": {
+   "_addk": "a0c93410",
+   "_discharge2anyreg": "a0c934b0",
+   "_discharge2reg": "a0c93510",
+   "_invertjump": "a0c936c0",
+   "_jumponcond": "a0c93710",
+   "_luaK_checkstack": "a0c937a0",
+   "_luaK_code": "a0c937e0",
+   "_luaK_codeABC": "a0c93890",
+   "_luaK_codeABx": "a0c938c0",
+   "_luaK_concat": "a0c938f0",
+   "_luaK_condjump": "a0c93970",
+   "_luaK_dischargevars": "a0c939e0",
+   "_luaK_exp2RK": "a0c93ad0",
+   "_luaK_exp2anyreg": "a0c93c10",
+   "_luaK_exp2nextreg": "a0c93c60",
+   "_luaK_exp2reg": "a0c93cd0",
+   "_luaK_exp2val": "a0c93e60",
+   "_luaK_goiffalse": "a0c93ef0",
+   "_luaK_goiftrue": "a0c93fa0",
+   "_luaK_indexed": "a0c94050",
+   "_luaK_infix": "a0c94070",
+   "_luaK_jump": "a0c94250",
+   "_luaK_nil": "a0c94290",
+   "_luaK_numberK": "a0c94320",
+   "_luaK_patchlist": "a0c94350",
+   "_luaK_patchlistaux": "a0c94390",
+   "_luaK_patchtohere": "a0c944f0",
+   "_luaK_posfix": "a0c94510",
+   "_luaK_prefix": "a0c94740",
+   "_luaK_reserveregs": "a0c94950",
+   "_luaK_self": "a0c94990",
+   "_luaK_setcallreturns": "a0c94a80",
+   "_luaK_storevar": "a0c94ad0",
+   "_luaK_stringK": "a0c94bb0",
+   "_need_value": "a0c94be0"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "?ops@?3??codebinop@@9@9": "a0ea3930",
+   "_addk": "a0c93410",
+   "_discharge2anyreg": "a0c934b0",
+   "_discharge2reg": "a0c93510",
+   "_invertjump": "a0c936c0",
+   "_jumponcond": "a0c93710",
+   "_luaK_condjump": "a0c93970",
+   "_luaK_exp2reg": "a0c93cd0",
+   "_luaK_patchlistaux": "a0c94390",
+   "_need_value": "a0c94be0"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/ldebug.c": {
+  "category": "library",
+  "functions": {
+   "_auxgetinfo": "a0c87eb0",
+   "_getobjname": "a0c881b0",
+   "_kname": "a0c882f0",
+   "_luaG_aritherror": "a0c88320",
+   "_luaG_concaterror": "a0c88370",
+   "_luaG_errormsg": "a0c883a0",
+   "_luaG_inithooks": "a0c88430",
+   "_luaG_ordererror": "a0c88470",
+   "_luaG_runerror": "a0c884c0",
+   "_luaG_symbexec": "a0c885e0",
+   "_luaG_typeerror": "a0c88a00",
+   "_lua_getinfo": "a0c88ac0",
+   "_lua_getlocal": "a0c88bc0",
+   "_lua_getstack": "a0c88c50",
+   "_lua_sethook": "a0c88cc0",
+   "_lua_setlocal": "a0c88d00"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_auxgetinfo": "a0c87eb0",
+   "_getobjname": "a0c881b0",
+   "_kname": "a0c882f0",
+   "_luaG_symbexec": "a0c885e0"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/ldo.c": {
+  "category": "library",
+  "functions": {
+   "_adjust_varargs": "a0c7ef00",
+   "_f_parser": "a0c7f070",
+   "_luaD_call": "a0c7f110",
+   "_luaD_callhook": "a0c7f1a0",
+   "_luaD_growstack": "a0c7f260",
+   "_luaD_pcall": "a0c7f2a0",
+   "_luaD_poscall": "a0c7f330",
+   "_luaD_precall": "a0c7f490",
+   "_luaD_protectedparser": "a0c7f6c0",
+   "_luaD_rawrunprotected": "a0c7f740",
+   "_luaD_reallocCI": "a0c7f7a0",
+   "_luaD_reallocstack": "a0c7f810",
+   "_luaD_throw": "a0c7f8b0",
+   "_lua_resume": "a0c7f8f0",
+   "_lua_yield": "a0c7f950",
+   "_restore_stack_limit": "a0c7fa10",
+   "_resume": "a0c7fa60",
+   "_seterrorobj": "a0c7fb20"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_adjust_varargs": "a0c7ef00",
+   "_f_parser": "a0c7f070",
+   "_restore_stack_limit": "a0c7fa10",
+   "_resume": "a0c7fa60",
+   "_seterrorobj": "a0c7fb20"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/ldump.c": {
+  "category": "library",
+  "functions": {
+   "_DumpFunction": "a0c8ce80",
+   "_luaU_dump": "a0c8d270"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_DumpFunction": "a0c8ce80"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lfunc.c": {
+  "category": "library",
+  "functions": {
+   "_luaF_close": "a0c88e80",
+   "_luaF_findupval": "a0c88ed0",
+   "_luaF_freeclosure": "a0c88f20",
+   "_luaF_freeproto": "a0c88f60",
+   "_luaF_getlocalname": "a0c88ff0",
+   "_luaF_newCclosure": "a0c89040",
+   "_luaF_newLclosure": "a0c89080",
+   "_luaF_newproto": "a0c890d0"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {},
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lgc.c": {
+  "category": "library",
+  "functions": {
+   "_luaC_callGCTM": "a0c89160",
+   "_luaC_collectgarbage": "a0c89220",
+   "_luaC_link": "a0c89390",
+   "_luaC_separateudata": "a0c893c0",
+   "_luaC_sweep": "a0c89440",
+   "_mark": "a0c894b0",
+   "_reallymarkobject": "a0c89da0",
+   "_sweeplist": "a0c89e20",
+   "_traversetable": "a0c89fe0"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_mark": "a0c894b0",
+   "_reallymarkobject": "a0c89da0",
+   "_sweeplist": "a0c89e20",
+   "_traversestack": "a0c89ef0",
+   "_traversetable": "a0c89fe0"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lib/lauxlib.c": {
+  "category": "library",
+  "functions": {
+   "___local_stdio_printf_options": "a0144845",
+   "__vfprintf_l": "a0893982",
+   "_adjuststack": "a0c85f10",
+   "_aux_do": "a0c85f80",
+   "_errfile": "a0c86020",
+   "_fprintf": "a046f6a0",
+   "_getF": "a0c86070",
+   "_getS": "a0c860b0",
+   "_getsizes": "a0c860d0",
+   "_luaL_addlstring": "a0c86150",
+   "_luaL_addvalue": "a0c861c0",
+   "_luaL_argerror": "a0c86250",
+   "_luaL_buffinit": "a0c86300",
+   "_luaL_callmeta": "a0c86320",
+   "_luaL_checkany": "a0c863b0",
+   "_luaL_checklstring": "a0c863e0",
+   "_luaL_checknumber": "a0c86450",
+   "_luaL_checktype": "a0c86500",
+   "_luaL_checkudata": "a0c86550",
+   "_luaL_error": "a0c865e0",
+   "_luaL_findstring": "a0c86670",
+   "_luaL_getmetafield": "a0c866d0",
+   "_luaL_getn": "a0c86750",
+   "_luaL_loadbuffer": "a0c86890",
+   "_luaL_loadfile": "a0c868c0",
+   "_luaL_newmetatable": "a0c86a50",
+   "_luaL_openlib": "a0c86ad0",
+   "_luaL_optlstring": "a0c86bc0",
+   "_luaL_optnumber": "a0c86c70",
+   "_luaL_prepbuffer": "a0c86d10",
+   "_luaL_pushresult": "a0c86d40",
+   "_luaL_ref": "a0c86d90",
+   "_luaL_setn": "a0c87050",
+   "_luaL_typerror": "a0c87150",
+   "_luaL_unref": "a0c87190",
+   "_luaL_where": "a0c87200",
+   "_lua_dobuffer": "a0c87270",
+   "_lua_dostring": "a0c872d0"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_adjuststack": "a0c85f10",
+   "_aux_do": "a0c85f80",
+   "_errfile": "a0c86020",
+   "_getF": "a0c86070",
+   "_getS": "a0c860b0",
+   "_getsizes": "a0c860d0"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lib/lbaselib.c": {
+  "category": "library",
+  "functions": {
+   "_auxresume": "a0c80b00",
+   "_getfunc": "a0c80b90",
+   "_getpath": "a0c80c50",
+   "_luaB_assert": "a0c803c0",
+   "_luaB_auxwrap": "a0c80cb0",
+   "_luaB_cocreate": "a0c80970",
+   "_luaB_collectgarbage": "a0c80120",
+   "_luaB_coresume": "a0c808f0",
+   "_luaB_costatus": "a0c80a60",
+   "_luaB_cowrap": "a0c809d0",
+   "_luaB_error": "a0c7fdb0",
+   "_luaB_gcinfo": "a0c800d0",
+   "_luaB_getfenv": "a0c7ff10",
+   "_luaB_getmetatable": "a0c7fe40",
+   "_luaB_ipairs": "a0c80200",
+   "_luaB_loadfile": "a0c80330",
+   "_luaB_loadstring": "a0c802d0",
+   "_luaB_newproxy": "a0c80d20",
+   "_luaB_next": "a0c80180",
+   "_luaB_pairs": "a0c801c0",
+   "_luaB_pcall": "a0c80460",
+   "_luaB_print": "a0c7fbb0",
+   "_luaB_rawequal": "a0c80030",
+   "_luaB_rawget": "a0c80060",
+   "_luaB_rawset": "a0c80090",
+   "_luaB_require": "a0c80640",
+   "_luaB_setfenv": "a0c7ff60",
+   "_luaB_setmetatable": "a0c7fe90",
+   "_luaB_tonumber": "a0c7fc80",
+   "_luaB_tostring": "a0c80500",
+   "_luaB_type": "a0c80150",
+   "_luaB_unpack": "a0c80410",
+   "_luaB_xpcall": "a0c804b0",
+   "_luaopen_base": "a0c80df0"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_auxresume": "a0c80b00",
+   "_base_funcs": "a0ea1190",
+   "_co_funcs": "a0ea1260",
+   "_getfunc": "a0c80b90",
+   "_getpath": "a0c80c50",
+   "_luaB_auxwrap": "a0c80cb0",
+   "_luaB_newproxy": "a0c80d20"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lib/ldblib.c": {
+  "category": "library",
+  "functions": {
+   "_debug": "a0c85b50",
+   "_errorfb": "a0c85c20",
+   "_gethook": "a0c85aa0",
+   "_getinfo": "a0c85500",
+   "_getlocal": "a0c857c0",
+   "_getupvalue": "a0c858d0",
+   "_hookf": "a0c85e20",
+   "_luaopen_debug": "a0c85ec0",
+   "_sethook": "a0c859c0",
+   "_setlocal": "a0c85850",
+   "_setupvalue": "a0c85940"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "?hooknames@?1??hookf@@9@9": "a0ea1c94",
+   "_KEY_HOOK": "a0ea1c90",
+   "_dblib": "a0ea1ca8",
+   "_errorfb": "a0c85c20",
+   "_hookf": "a0c85e20"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lib/liolib.c": {
+  "category": "library",
+  "functions": {
+   "___local_stdio_printf_options": "a0144845",
+   "___local_stdio_scanf_options": "a0144845",
+   "__vfprintf_l": "a0893982",
+   "__vfscanf_l": "a0893982",
+   "_aux_close": "a0c82a00",
+   "_f_flush": "a0c82080",
+   "_f_lines": "a0c81b50",
+   "_f_seek": "a0c81ea0",
+   "_fprintf": "a046f6a0",
+   "_g_iofile": "a0c82aa0",
+   "_g_read": "a0c82b80",
+   "_g_write": "a0c82d70",
+   "_io_clock": "a0c82340",
+   "_io_date": "a0c82370",
+   "_io_difftime": "a0c828d0",
+   "_io_execute": "a0c82130",
+   "_io_exit": "a0c829d0",
+   "_io_flush": "a0c81fc0",
+   "_io_gc": "a0c818c0",
+   "_io_getenv": "a0c82310",
+   "_io_lines": "a0c81bd0",
+   "_io_open": "a0c81990",
+   "_io_readline": "a0c82e90",
+   "_io_remove": "a0c82170",
+   "_io_rename": "a0c82210",
+   "_io_setloc": "a0c82940",
+   "_io_time": "a0c82620",
+   "_io_tmpfile": "a0c81a80",
+   "_io_tmpname": "a0c822b0",
+   "_io_tostring": "a0c81900",
+   "_io_type": "a0c817b0",
+   "_luaopen_io": "a0c82f10",
+   "_read_chars": "a0c83090",
+   "_read_line": "a0c83130",
+   "_tofile": "a0c83200"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "?cat@?1??io_setloc@@9@9": "a0ea1640",
+   "?catnames@?1??io_setloc@@9@9": "a0ea1658",
+   "?mode@?1??f_seek@@9@9": "a0ea1578",
+   "?modenames@?1??f_seek@@9@9": "a0ea1584",
+   "_aux_close": "a0c82a00",
+   "_flib": "a0ea15f8",
+   "_io_readline": "a0c82e90",
+   "_iolib": "a0ea1598",
+   "_read_chars": "a0c83090",
+   "_read_line": "a0c83130",
+   "_syslib": "a0ea1678",
+   "_tofile": "a0c83200"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lib/lmathlib.c": {
+  "category": "library",
+  "functions": {
+   "_luaopen_math": "a0c85480",
+   "_math_abs": "a0c84ca0",
+   "_math_deg": "a0c850e0",
+   "_math_frexp": "a0c85140",
+   "_math_ldexp": "a0c85190",
+   "_math_max": "a0c85260",
+   "_math_min": "a0c851d0",
+   "_math_pow": "a0c84fd0",
+   "_math_rad": "a0c85110",
+   "_math_random": "a0c852f0",
+   "_math_sqrt": "a0c84f80"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_math_pow": "a0c84fd0",
+   "_mathlib": "a0ea1b08"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lib/lstrlib.c": {
+  "category": "library",
+  "functions": {
+   "_gfind": "a0c83950",
+   "_gfind_aux": "a0c841b0",
+   "_luaI_classend": "a0c842a0",
+   "_match": "a0c84330",
+   "_match_class": "a0c84770",
+   "_matchbracketclass": "a0c848b0",
+   "_max_expand": "a0c84a50",
+   "_push_captures": "a0c84af0",
+   "_push_onecapture": "a0c84bc0",
+   "_start_capture": "a0c84c30",
+   "_str_byte": "a0c83510",
+   "_str_char": "a0c835a0",
+   "_str_dump": "a0c83650",
+   "_str_find": "a0c836c0",
+   "_str_format": "a0c83cc0",
+   "_str_gsub": "a0c839a0",
+   "_str_len": "a0c83250",
+   "_str_rep": "a0c83490",
+   "_str_sub": "a0c832a0",
+   "_writer": "a0c84c80"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_gfind_aux": "a0c841b0",
+   "_luaI_classend": "a0c842a0",
+   "_match": "a0c84330",
+   "_match_class": "a0c84770",
+   "_matchbracketclass": "a0c848b0",
+   "_max_expand": "a0c84a50",
+   "_push_captures": "a0c84af0",
+   "_push_onecapture": "a0c84bc0",
+   "_start_capture": "a0c84c30",
+   "_writer": "a0c84c80"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lib/ltablib.c": {
+  "category": "library",
+  "functions": {
+   "_auxsort": "a0c81350",
+   "_luaB_foreach": "a0c80f80",
+   "_luaB_foreachi": "a0c80ef0",
+   "_luaB_getn": "a0c81010",
+   "_luaB_setn": "a0c81050",
+   "_luaB_sort": "a0c812f0",
+   "_luaB_tinsert": "a0c81080",
+   "_luaB_tremove": "a0c81130",
+   "_sort_comp": "a0c81740",
+   "_str_concat": "a0c811e0"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_auxsort": "a0c81350",
+   "_sort_comp": "a0c81740"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/llex.c": {
+  "category": "library",
+  "functions": {
+   "_inclinenumber": "a0c8a190",
+   "_luaX_checklimit": "a0c8a290",
+   "_luaX_error": "a0c8a350",
+   "_luaX_init": "a0c8a3a0",
+   "_luaX_lex": "a0c8a3f0",
+   "_luaX_setinput": "a0c8aa60",
+   "_luaX_syntaxerror": "a0c8ab00",
+   "_luaX_token2str": "a0c8aba0",
+   "_read_long_string": "a0c8abd0",
+   "_read_numeral": "a0c8af20",
+   "_read_string": "a0c8b290"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_inclinenumber": "a0c8a190",
+   "_luaX_error": "a0c8a350",
+   "_read_long_string": "a0c8abd0",
+   "_read_numeral": "a0c8af20",
+   "_read_string": "a0c8b290",
+   "_token2string": "a0ea30e8"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lobject.c": {
+  "category": "library",
+  "functions": {
+   "_luaO_chunkid": "a0c8c780",
+   "_luaO_int2fb": "a0c8c8d0",
+   "_luaO_log2": "a0c8c8f0",
+   "_luaO_pushvfstring": "a0c8c970",
+   "_luaO_rawequalObj": "a0c8cc30",
+   "_luaO_str2d": "a0c8cc90"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "?log_8@?1??luaO_log2@@9@9": "a0ea3340"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lparser.c": {
+  "category": "library",
+  "functions": {
+   "_adjust_assign": "a0c8f5f0",
+   "_assignment": "a0c8f670",
+   "_block": "a0c8f850",
+   "_body": "a0c8f8a0",
+   "_check": "a0c8fa10",
+   "_check_match": "a0c8fa80",
+   "_checkname": "a0c8fb10",
+   "_chunk": "a0c8fb90",
+   "_close_func": "a0c8fc50",
+   "_codestring": "a0c8fd90",
+   "_constructor": "a0c8fdc0",
+   "_explist1": "a0c90090",
+   "_forbody": "a0c90110",
+   "_forlist": "a0c90250",
+   "_fornum": "a0c904b0",
+   "_funcargs": "a0c90620",
+   "_leaveblock": "a0c907c0",
+   "_localstat": "a0c90830",
+   "_luaY_field": "a0c90a50",
+   "_luaY_index": "a0c90b20",
+   "_luaY_parser": "a0c90bd0",
+   "_new_localvar": "a0c90cb0",
+   "_open_func": "a0c90d40",
+   "_parlist": "a0c90dd0",
+   "_primaryexp": "a0c90fc0",
+   "_recfield": "a0c91330",
+   "_singlevaraux": "a0c913e0",
+   "_statement": "a0c91570",
+   "_subexpr": "a0c91dd0",
+   "_test_then_block": "a0c92340",
+   "_whilestat": "a0c92450"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_adjust_assign": "a0c8f5f0",
+   "_assignment": "a0c8f670",
+   "_block": "a0c8f850",
+   "_body": "a0c8f8a0",
+   "_check": "a0c8fa10",
+   "_check_match": "a0c8fa80",
+   "_checkname": "a0c8fb10",
+   "_chunk": "a0c8fb90",
+   "_close_func": "a0c8fc50",
+   "_codestring": "a0c8fd90",
+   "_constructor": "a0c8fdc0",
+   "_explist1": "a0c90090",
+   "_forbody": "a0c90110",
+   "_forlist": "a0c90250",
+   "_fornum": "a0c904b0",
+   "_funcargs": "a0c90620",
+   "_leaveblock": "a0c907c0",
+   "_localstat": "a0c90830",
+   "_luaY_field": "a0c90a50",
+   "_luaY_index": "a0c90b20",
+   "_new_localvar": "a0c90cb0",
+   "_open_func": "a0c90d40",
+   "_parlist": "a0c90dd0",
+   "_primaryexp": "a0c90fc0",
+   "_priority": "a0ea3530",
+   "_recfield": "a0c91330",
+   "_singlevaraux": "a0c913e0",
+   "_statement": "a0c91570",
+   "_subexpr": "a0c91dd0",
+   "_test_then_block": "a0c92340",
+   "_whilestat": "a0c92450"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lstate.c": {
+  "category": "library",
+  "functions": {
+   "_callallgcTM": "a0c7d710",
+   "_f_luaopen": "a0c7d7d0",
+   "_lua_close": "a0c7da00",
+   "_stack_init": "a0c7db10"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_callallgcTM": "a0c7d710",
+   "_close_state": "a0c7d720",
+   "_default_panic": "a006c6b0",
+   "_stack_init": "a0c7db10"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lstring.c": {
+  "category": "library",
+  "functions": {
+   "_luaS_freeall": "a0c8b960",
+   "_luaS_newlstr": "a0c8b980",
+   "_luaS_newudata": "a0c8bb80",
+   "_luaS_resize": "a0c8bbd0"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {},
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/ltable.c": {
+  "category": "library",
+  "functions": {
+   "_luaH_free": "a0c8bc90",
+   "_luaH_get": "a0c8bce0",
+   "_luaH_getnum": "a0c8bda0",
+   "_luaH_getstr": "a0c8be40",
+   "_luaH_mainposition": "a0c8be80",
+   "_luaH_new": "a0c8bf40",
+   "_luaH_next": "a0c8bfa0",
+   "_luaH_set": "a0c8c100",
+   "_luaH_setnum": "a0c8c170",
+   "_newkey": "a0c8c1c0",
+   "_numuse": "a0c8c2c0",
+   "_resize": "a0c8c460",
+   "_setarrayvector": "a0c8c670",
+   "_setnodevector": "a0c8c6d0"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_newkey": "a0c8c1c0",
+   "_numuse": "a0c8c2c0",
+   "_resize": "a0c8c460",
+   "_setarrayvector": "a0c8c670",
+   "_setnodevector": "a0c8c6d0"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/ltm.c": {
+  "category": "library",
+  "functions": {
+   "_luaT_gettm": "a0c88db0",
+   "_luaT_gettmbyobj": "a0c88de0",
+   "_luaT_init": "a0c88e20"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "?luaT_eventname@?1??luaT_init@@9@9": "a0ea30a0"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lundump.c": {
+  "category": "library",
+  "functions": {
+   "_LoadBlock": "a0c92720",
+   "_LoadConstants": "a0c927c0",
+   "_LoadFunction": "a0c92980",
+   "_LoadHeader": "a0c92ce0",
+   "_LoadLocals": "a0c92ee0",
+   "_LoadString": "a0c93040",
+   "_LoadVector": "a0c930b0",
+   "_TestSize": "a0c93180",
+   "_luaU_undump": "a0c931f0"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_LoadBlock": "a0c92720",
+   "_LoadConstants": "a0c927c0",
+   "_LoadFunction": "a0c92980",
+   "_LoadHeader": "a0c92ce0",
+   "_LoadLocals": "a0c92ee0",
+   "_LoadString": "a0c93040",
+   "_LoadVector": "a0c930b0",
+   "_TestSize": "a0c93180"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lvm.c": {
+  "category": "library",
+  "functions": {
+   "_Arith": "a0c8d3d0",
+   "_callTMres": "a0c8d5b0",
+   "_call_binTM": "a0c8d630",
+   "_call_orderTM": "a0c8d6b0",
+   "_get_compTM": "a0c8d730",
+   "_luaV_concat": "a0c8d7b0",
+   "_luaV_equalval": "a0c8da90",
+   "_luaV_getnotable": "a0c8f1b0",
+   "_luaV_gettable": "a0c8f210",
+   "_luaV_index": "a0c8f280",
+   "_luaV_lessthan": "a0c8f2f0",
+   "_luaV_settable": "a0c8f360",
+   "_luaV_strcmp": "a0c8f4b0",
+   "_luaV_tonumber": "a0c8f530",
+   "_luaV_tostring": "a0c8f580"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {
+   "_callTMres": "a0c8d5b0",
+   "_call_binTM": "a0c8d630",
+   "_call_orderTM": "a0c8d6b0",
+   "_get_compTM": "a0c8d730",
+   "_luaV_getnotable": "a0c8f1b0",
+   "_luaV_index": "a0c8f280",
+   "_luaV_strcmp": "a0c8f4b0"
+  },
+  "profile": "c"
+ },
+ "third_party/lua-5.0/src/lzio.c": {
+  "category": "library",
+  "functions": {
+   "_luaZ_fill": "a0c8cd00",
+   "_luaZ_init": "a0c8cd40",
+   "_luaZ_lookahead": "a0c8cd70",
+   "_luaZ_openspace": "a0c8cdc0",
+   "_luaZ_read": "a0c8ce00"
+  },
+  "include": [
+   "third_party/lua-5.0/include",
+   "third_party/lua-5.0/src"
+  ],
+  "locals": {},
+  "profile": "c"
+ }
+}

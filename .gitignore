@@ -1,0 +1,13 @@
+# Never commit any part of the game
+*.exe
+*.dll
+*.package
+*.pdb
+*.i64
+*.idb
+*.gpr
+*.rep/
+local.json
+toolchain/
+build/
+__pycache__/

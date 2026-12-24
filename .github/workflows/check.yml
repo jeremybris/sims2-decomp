@@ -1,0 +1,60 @@
+name: check
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["progress/**", "docs/index.html"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  match:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Protected files
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != github.repository_owner
+        shell: bash
+        run: |
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" -- .github tools config/fingerprints.csv config/profiles.json config/toolchain.json progress docs/index.html)
+          if [ -n "$changed" ]; then echo "::error::These files need a maintainer: $changed"; exit 1; fi
+      - uses: actions/cache@v4
+        with:
+          path: toolchain
+          key: toolchain-${{ hashFiles('config/toolchain.json') }}
+      - run: python tools/get_compiler.py
+      - name: Verify matches
+        run: python tools/check.py --write
+      - uses: actions/upload-artifact@v4
+        with:
+          name: progress
+          path: |
+            README.md
+            progress/history.json
+            docs/index.html
+  publish:
+    needs: match
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: progress
+      - name: Commit updated progress
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md progress/history.json docs/index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Update progress"
+          git push
