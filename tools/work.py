@@ -1,0 +1,129 @@
+"""Batch work for several people or agents at once. Needs your own plain copy of the game.
+
+  packet CLASS [--max BYTES] [--limit N]   write work/CLASS.md: open functions of one class
+  classes [--count N]                      list classes with the most small open functions
+  test MANIFEST                            compile and compare; changes no project file
+  integrate MANIFEST..                     record what matches (one person at a time)
+
+Class tables come from work/vtables.json: {address: [type name, offset, [functions]]}.
+A manifest is [{"source": path, "profile": name, "functions": {decorated name: address}}].
+"""
+import argparse
+import collections
+import itertools
+import json
+import re
+import types
+
+import capstone
+
+import project
+import ts2
+from coff import functions
+from game import Game
+
+WORK = project.ROOT / "work"
+MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+
+
+def owners():
+    """Map each virtual function to the class that most likely defines it."""
+    tables = json.loads((WORK / "vtables.json").read_text())
+    seen = collections.defaultdict(list)
+    for name, off, fs in tables.values():
+        for slot, f in enumerate(fs):
+            seen[f].append((len(fs), name, slot, off))
+    out = {}
+    for f, uses in seen.items():
+        if len({u[2] for u in uses}) == 1:  # one slot everywhere, so not a merged duplicate
+            _, name, slot, off = min(uses)
+            out[f] = (name[4:].rstrip("@"), slot, off)
+    return out
+
+
+def open_functions():
+    done = {int(a, 16) for u in project.load("units.json").values() for a in u["functions"].values()}
+    index = project.load_index()
+    by = collections.defaultdict(list)
+    for f, (name, slot, off) in owners().items():
+        if f in index and f not in done:
+            by[name].append((off, slot, f, index[f][0]))
+    return by
+
+
+def listing(game, a, size, names):
+    code = game.read(a, a + size)
+    refs = {a + o: t for o, _, t in game.refs(a, code)}
+    for i in MD.disasm(code, a):
+        note = next((names.get(t) for p, t in refs.items() if i.address <= p < i.address + i.size and t in names), None)
+        yield f"{i.address - a:3x}  {i.mnemonic} {i.op_str}" + (f"   ; {note}" if note else "")
+
+
+def cmd_classes(args):
+    by = open_functions()
+    rows = sorted(((sum(1 for x in v if 16 < x[3] <= 200), k) for k, v in by.items() if re.match(r"cTS\w+$", k)), reverse=True)
+    print("\n".join(f"{n:4} {k}" for n, k in rows[:args.count]))
+
+
+def cmd_packet(args):
+    game, by = Game(), open_functions()
+    names = {int(v, 16): k for k, v in project.load("symbols.json").items()}
+    rows = [r for r in sorted(by[args.cls]) if 5 < r[3] <= args.max][:args.limit]
+    mac = sorted({m for m in re.findall(r"_ZNK?%d%s(\d+\w+)" % (len(args.cls), args.cls), (WORK / "mac.sym").read_text(errors="replace"))})
+    out = [f"# {args.cls}", "", "Method names in the Mac version (order unknown): " + (", ".join(mac) or "none"), ""]
+    for off, slot, a, size in rows:
+        out += [f"## {a:08x}  {size} bytes, vtable at offset {off}, slot {slot}, profile "
+                + ("cpp_size" if a % 16 else "cpp (or cpp_size)"), "```", *listing(game, a, size, names), "```", ""]
+    WORK.mkdir(exist_ok=True)
+    (WORK / f"{args.cls}.md").write_text("\n".join(out), encoding="utf8")
+    print(f"work/{args.cls}.md: {len(rows)} functions, {sum(r[3] for r in rows)} bytes")
+
+
+def cmd_test(args):
+    game, index = Game(), project.load_index()
+    good = total = 0
+    for unit in json.load(open(args.manifest)):
+        try:
+            built = {f.name: f for f in functions(project.compile_unit(unit["source"], unit))}
+        except RuntimeError as e:
+            print(str(e)[:1500])
+            total += len(unit["functions"])
+            continue
+        for name, at in unit["functions"].items():
+            total += 1
+            a, f = int(at, 16), built.get(name)
+            if not f:
+                print(f"MISSING {name}; compiled: {[n for n in built if name[:12] in n] or list(built)[:12]}")
+                continue
+            if not ts2.compare(game, f, a) and len(f.code) == index[a][0]:
+                good += 1
+                continue
+            print(f"DIFFERS {name} at {at}: yours {len(f.code)} bytes, game {index[a][0]}   (yours | game)")
+            mine = [f"{i.mnemonic} {i.op_str}" for i in MD.disasm(f.code, a)]
+            want = [f"{i.mnemonic} {i.op_str}" for i in MD.disasm(game.read(a, a + index[a][0]), a)]
+            for x, y in itertools.zip_longest(mine, want, fillvalue=""):
+                print(f"  {x:44} {' ' if x == y else '|'} {y}")
+    print(f"{good} of {total} match")
+
+
+def cmd_integrate(args):
+    for m in args.manifests:
+        for u in json.load(open(m)):
+            ts2.cmd_add(types.SimpleNamespace(source=u["source"], names=[f"{n}={a}" for n, a in u["functions"].items()],
+                                              profile=u["profile"], include=None, category="game", locate=False))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    s = p.add_subparsers(required=True)
+    c = s.add_parser("classes"); c.set_defaults(run=cmd_classes); c.add_argument("--count", type=int, default=30)
+    c = s.add_parser("packet"); c.set_defaults(run=cmd_packet); c.add_argument("cls")
+    c.add_argument("--max", type=int, default=200); c.add_argument("--limit", type=int, default=25)
+    c = s.add_parser("test"); c.set_defaults(run=cmd_test); c.add_argument("manifest")
+    c = s.add_parser("integrate"); c.set_defaults(run=cmd_integrate); c.add_argument("manifests", nargs="+")
+    a = p.parse_args()
+    a.run(a)
+
+
+if __name__ == "__main__":
+    main()

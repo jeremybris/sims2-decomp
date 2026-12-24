@@ -11,3 +11,4 @@ local.json
 toolchain/
 build/
 __pycache__/
+work/
