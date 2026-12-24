@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <list>
+#include <map>
 #include <set>
 #include <unordered_set>
 #include <utility>
@@ -50,7 +51,7 @@ public:
     virtual void Win19();
     virtual void Win20();
     virtual void Win21();
-    virtual void Win22();
+    virtual bool Win22(cIGZWin* window);  // guess
     virtual void Win23();
     virtual void Win24();
     virtual void Win25();
@@ -131,9 +132,14 @@ public:
     virtual cIGZWin* GetFocusParent();  // guess
     virtual void Win101();
     virtual void Plot();  // guess
+    virtual void Win103();  // guess
+    virtual void Win104();  // guess
 };
 
-class cIGZWinMessageFilter : public cIGZUnknown {};
+class cIGZWinMessageFilter : public cIGZUnknown {
+public:
+    virtual bool Filter(uint32 flags, cGZMessage& message);  // guess
+};
 
 class cIGZWinMsgBox : public cIGZUnknown {  // guess
 public:
@@ -229,15 +235,16 @@ public:
     virtual void Mgr60();
     virtual void Mgr61();
     virtual void Mgr62();
-    virtual void Mgr63();
+    virtual bool Mgr63(uint32 data1, uint32 data2);  // guess
     virtual void Mgr64();
     virtual bool DestroyWindowAbsolute(cIGZWin* window) = 0;
-    virtual void Mgr66();
+    virtual bool Mgr66();  // guess
     virtual bool IsWindowOrParentInCondemnedList(cIGZWin* window) = 0;
-    virtual void IncrementBusyCount() = 0;
-    virtual void DecrementBusyCount() = 0;
+    virtual long IncrementBusyCount() = 0;  // guess
+    virtual long DecrementBusyCount() = 0;  // guess
     virtual void TickAllWindows() = 0;
     virtual bool RunKeyFilters(cGZMessage& message) = 0;
+    virtual void Mgr72(uint32 key, uint32 value);  // guess
 };
 
 class cIGZKeyboard {  // guess
@@ -269,6 +276,7 @@ public:
 class cRZStopwatch {  // guess
 public:
     void Restart();
+    uint32 GetElapsed() const;  // guess
     char mUnknown00[0x18];
 };
 
@@ -496,6 +504,16 @@ public:
     virtual void GZUnregisterKeyFilter(cIGZWinMessageFilter* filter);
     virtual bool IsModal();
     virtual long GZMsgBox(const cIGZString& title, const cIGZString& text, uint32 style, bool unknown, uint32 id);
+    virtual bool Mgr63(uint32 data1, uint32 data2);  // guess
+    virtual void Mgr64();
+    virtual bool DestroyWindowAbsolute(cIGZWin* window);
+    virtual bool Mgr66();  // guess
+    virtual bool IsWindowOrParentInCondemnedList(cIGZWin* window);
+    virtual long IncrementBusyCount();  // guess
+    virtual long DecrementBusyCount();  // guess
+    virtual void TickAllWindows();
+    virtual bool RunKeyFilters(cGZMessage& message);
+    virtual void Mgr72(uint32 key, uint32 value);  // guess
 
     typedef std::pair<cIGZWin*, cGZMessage> PostedMessage;
 
@@ -519,8 +537,8 @@ public:
     bool mNeedsPlot;                            // 0x194
     long mBusyCount;                            // 0x198
     std::list<cIGZWin*> mCondemnedWindows;      // 0x19c
-    uint32 mNextSerial;                         // 0x1a4
-    uint32 mUnknown1a8[2];
+    uint32 mNextSerial;
+    std::map<uint32, uint32> mUnknown1a8;  // guess
     std::list<cKeyFilterRef> mKeyFilters;       // 0x1b0
     std::set<cIGZWin*> mTickList;               // 0x1b8
     std::set<cIGZWin*>::iterator mTickIterator;  // 0x1c0
@@ -938,4 +956,114 @@ bool cGZWinMgrBase::OnTick(uint32 unknown) {
     ProcessPostedMessages();
     TickAllWindows();
     return true;
+}
+
+bool cGZWinMgrBase::QueryInterface(uint32 id, void** out) {
+    if (id != 0x5a4)
+        return cRZSystemService::QueryInterface(id, out);
+    *out = this;
+    AddRef();
+    return true;
+}
+
+bool cGZWinMgrBase::Mgr63(uint32 data1, uint32 data2) {
+    return GZWinMsgPost_Keyboard(0xf, data1, data2);
+}
+
+void cGZWinMgrBase::Mgr64() {
+    for (std::unordered_set<cIGZWin*>::iterator it = mValidWindows.begin(); it != mValidWindows.end(); ++it)
+        (*it)->Win104();
+}
+
+bool cGZWinMgrBase::DestroyWindowAbsolute(cIGZWin* window) {
+    bool wasValid = IsWindowValid(window);
+    cIGZWin* parent = 0;
+    CleanUpWindowReferences(window);
+    if (wasValid)
+        parent = window->GetParent();
+    if (IsWindowValid(parent))
+        return parent->Win22(window);
+    if (wasValid) {
+        window->AddRef();
+        window->Shutdown();
+        window->Release();
+        return true;
+    }
+    return false;
+}
+
+static long sMgr66Count;
+
+bool cGZWinMgrBase::Mgr66() {
+    if (sMgr66Count <= 0) {
+        sMgr66Count++;
+        if (mBusyCount <= 0) {
+            for (std::list<cIGZWin*>::iterator it = mCondemnedWindows.begin(); it != mCondemnedWindows.end(); ++it)
+                DestroyWindowAbsolute(*it);
+            mCondemnedWindows.clear();
+        }
+        sMgr66Count--;
+        return true;
+    }
+    return false;
+}
+
+bool cGZWinMgrBase::IsWindowOrParentInCondemnedList(cIGZWin* window) {
+    for (cIGZWin* condemned : mCondemnedWindows) {
+        for (cIGZWin* w = window; w; w = w->GetParent()) {
+            if (w == condemned)
+                return true;
+        }
+    }
+    return false;
+}
+
+long cGZWinMgrBase::IncrementBusyCount() {
+    return ++mBusyCount;
+}
+
+long cGZWinMgrBase::DecrementBusyCount() {
+    if (mBusyCount <= 0) {
+        mBusyCount = 0;
+        return 0;
+    }
+    mBusyCount--;
+    if (mBusyCount == 0)
+        Mgr66();
+    return mBusyCount;
+}
+
+void cGZWinMgrBase::TickAllWindows() {
+    if (!mTickList.empty()) {
+        uint32 elapsed = mStopwatch.GetElapsed();
+        std::set<cIGZWin*>::iterator end = mTickList.end();
+        for (mTickIterator = mTickList.begin(); mTickIterator != end; ) {
+            cIGZWin* window = *mTickIterator;
+            ++mTickIterator;
+            SendMessageToTarget(window, 0x1c, elapsed, 0, 0);
+        }
+    }
+}
+
+bool cGZWinMgrBase::RunKeyFilters(cGZMessage& message) {
+    for (cKeyFilterRef& filter : mKeyFilters) {
+        if (filter->Filter(0, message))
+            return true;
+    }
+    return false;
+}
+
+bool DispatchKeyMessage(cIGZWin* window, cGZMessage* message) {
+    if (window) {
+        if (window->DoMessage(*message))
+            return true;
+        if (DispatchKeyMessage(window->GetParent(), message))
+            return true;
+        return false;
+    }
+    return false;
+}
+
+void cGZWinMgrBase::Mgr72(uint32 key, uint32 value) {  // guess
+    mUnknown1a8[key] = value;
 }
