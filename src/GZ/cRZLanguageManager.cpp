@@ -1,6 +1,11 @@
+#include <array>
 #include <list>
+#include <map>
 #include <set>
+#include <string>
+#include <unordered_map>
 
+#include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
 extern "C" __declspec(dllimport) uint16 __stdcall GetUserDefaultLangID();
@@ -12,7 +17,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual void Unknown03();
+    virtual bool Init();  // guess
     virtual bool Shutdown();  // guess
     virtual void Unknown05(); virtual void Unknown06(); virtual void Unknown07(); virtual void Unknown08();
     virtual void Unknown09(); virtual void Unknown10(); virtual void Unknown11(); virtual void Unknown12();
@@ -90,16 +95,34 @@ public:
     virtual uint32 Release();
     virtual ~cRZUnknownMT();
 
-    uint32 mUnknown04[6];
+    uint32 mUnknown04;
 };
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
+    cRZSystemService(uint32 unknownA, uint32 unknownB);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual ~cRZSystemService();
+
+    uint32 mUnknown0c;
+    uint32 mUnknown10;
+    uint32 mUnknown14;
+    unsigned char mUnknown18;
 };
+
+class cIGZCOM : public cIGZUnknown {  // guess
+public:
+    virtual bool GetClassObject(uint32 classID, uint32 interfaceID, void** out);  // guess
+};
+
+class cIGZServiceManager : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03(cIGZSystemService* service);  // guess
+};
+
+cIGZServiceManager* GetServiceManager();
 
 class cRZLanguageManager;
 bool LoadLanguageStrings(cRZLanguageManager* manager, uint32 languageID);  // guess
@@ -107,6 +130,7 @@ void ConvertToSystemEncoding(cIGZString& name);                            // gu
 
 class cRZLanguageManager : public cIGZLanguageManager, public cRZSystemService {
 public:
+    cRZLanguageManager();
     virtual ~cRZLanguageManager();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -148,11 +172,34 @@ public:
     virtual void GetAllAvailableLanguagesIntoStringList(std::list<cRZString>& names);
     virtual void GetAllAvailableLanguagesIntoIntList(std::list<uint32>& ids);
 
+    uint32 mUnknown20;  // guess
     std::set<long> mAvailableLanguages;
     uint32 mCurrentLanguage;
     uint32 mCurrentCountry;
     cRZLanguageUtility mUtility;
 };
+
+cRZLanguageManager::cRZLanguageManager()
+    : cRZSystemService(0x441e5070, 0xffd23940),
+      mUnknown20(0),
+      mCurrentLanguage(1),
+      mCurrentCountry(0x36) {
+    mUtility.Init();
+    mUtility.SetLanguage(1);
+    mUtility.SetCountry(0x36);
+}
+
+bool __stdcall RegisterLanguageManager(cIGZCOM* com) {  // guess
+    cIGZServiceManager* manager = GetServiceManager();
+    cIGZSystemService* service = 0;
+    com->GetClassObject(0x252294e9, 0x287fb697, reinterpret_cast<void**>(&service));
+    if (service) {
+        manager->Unknown03(service);
+        if (service)
+            service->Release();
+    }
+    return true;
+}
 
 bool cRZLanguageManager::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -837,6 +884,25 @@ bool cRZLanguageManager::GetCountryIDFromCountryLocalName(cIGZString& name, uint
     return false;
 }
 
+cRZLanguageUtility* cRZLanguageManager::GetLanguageUtility(uint32 languageID) {
+    if (!languageID)
+        languageID = mCurrentLanguage;
+    if (languageID == mCurrentLanguage)
+        return &mUtility;
+    return 0;
+}
+
+void cRZLanguageManager::GetAllAvailableLanguagesIntoStringList(std::list<cRZString>& names) {  // guess
+    names.clear();
+    for (uint32 languageID = 1; languageID <= 0x2c; ++languageID) {
+        if (GetNextAvailableLanguage(languageID)) {
+            cRZString name;
+            GetLanguageEnglishName(name, languageID);
+            names.push_back(name);
+        }
+    }
+}
+
 cRZLanguageUtility* cRZLanguageManager::GetNewLanguageUtility(uint32 languageID) {
     cRZLanguageUtility* utility = new cRZLanguageUtility;
     utility->AddRef();
@@ -869,3 +935,123 @@ void cRZLanguageManager::GetAllAvailableLanguagesIntoIntList(std::list<uint32>& 
     for (std::set<long>::iterator it = mAvailableLanguages.begin(); it != mAvailableLanguages.end(); ++it)
         ids.push_back(*it);
 }
+
+class cIGZInputContext : public cIGZUnknown {  // guess
+public:
+    virtual void Context03(); virtual void Context04(); virtual void Context05();
+    virtual void Context06(); virtual void Context07(); virtual void Context08();
+    virtual void Context09(); virtual void Context10(); virtual void Context11();
+    virtual void Context12(); virtual void Context13(); virtual void Context14();
+    virtual void Context15(); virtual void Context16(); virtual void Context17();
+    virtual void Context18(); virtual void Context19(); virtual void Context20();
+    virtual void Context21(); virtual void Context22(); virtual void Context23();
+    virtual void Context24(); virtual void Context25(); virtual void Context26();
+    virtual void Context27();
+    virtual void Context28(void* a, void* b, void* c, long d, void* e, void* f);  // guess
+};
+
+struct cGZLanguageInputContextRef {  // guess
+    cGZLanguageInputContextRef();
+    ~cGZLanguageInputContextRef();
+    cIGZInputContext* mPtr;  // guess
+};
+
+class cIGZInputContextSystem : public cIGZUnknown {  // guess
+public:
+    virtual void System03(); virtual void System04(); virtual void System05();
+    virtual bool IsActive();  // guess
+};
+
+void HandleInputEvent(void* arg1, long arg2, uint32 arg3, void* arg4, void* arg5, void* arg6, void* arg7, bool* handled) {  // guess
+    cGZLanguageInputContextRef context;
+    if (context.mPtr) {
+        cIGZInputContextSystem* service = 0;
+        if (context.mPtr->QueryInterface(0x287fb697, reinterpret_cast<void**>(&service))) {
+            if (service->IsActive()) {
+                if (arg2 == -1) {
+                    switch (arg3) {
+                    case 5:
+                    case 7:
+                        arg2 = 5;
+                        break;
+                    case 4:
+                        arg2 = 6;
+                        break;
+                    case 3:
+                        arg2 = 3;
+                        break;
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 6:
+                        arg2 = 2;
+                        break;
+                    }
+                }
+                context.mPtr->Context28(arg6, arg7, arg1, arg2, arg4, arg5);
+                *handled = false;
+            }
+        }
+        if (service)
+            service->Release();
+    }
+}
+
+class cLanguageListEntry {  // guess
+public:
+    ~cLanguageListEntry();
+    bool operator==(const cLanguageListEntry& other) const;
+    bool operator<(const cLanguageListEntry& other) const;
+
+    unsigned char mUnknown00[0x38];
+};
+
+struct cGZMessage {  // guess
+    cGZMessage() : mType(0), mData1(0), mData2(0), mData3(0) {}
+    cGZMessage(const cGZMessage& other) : mType(other.mType), mData1(other.mData1), mData2(other.mData2), mData3(other.mData3) {}
+    bool operator==(const cGZMessage& other) const { return mType == other.mType; }
+    bool operator<(const cGZMessage& other) const { return mType < other.mType; }
+    uint32 mType;
+    uint32 mData1;
+    uint32 mData2;
+    uint32 mData3;
+};
+
+class cIGZMessage2;
+
+class cIGZMessageTarget2 : public cIGZUnknown {  // guess
+public:
+    virtual bool DoMessage(cIGZMessage2* message);  // guess
+};
+
+template <class T>
+class cRZAutoPtr : public cRZAutoRefCount<T> {  // guess
+public:
+    cRZAutoPtr() {}
+    cRZAutoPtr(T* object) {
+        this->mPtr = object;
+        if (object)
+            object->AddRef();
+    }
+    cRZAutoPtr(const cRZAutoPtr& other) : cRZAutoRefCount<T>(other) {
+        if (this->mPtr)
+            this->mPtr->AddRef();
+    }
+    cRZAutoPtr& operator=(const cRZAutoPtr& other) {
+        if (&other != this)
+            cRZAutoRefCount<T>::operator=(other.mPtr);
+        return *this;
+    }
+    using cRZAutoRefCount<T>::operator=;
+};
+
+struct cTSGroupHash {  // guess
+    size_t operator()(uint32 value) const { return value; }
+};
+
+template class std::map<int, int>;
+template class std::list<cGZMessage>;
+template class std::list<cLanguageListEntry>;
+template class std::list<std::pair<std::string, std::array<char, 0x20>>>;
+template class std::unordered_map<unsigned int, std::list<cRZAutoPtr<cIGZMessageTarget2>>, cTSGroupHash>;
+template void std::basic_string<char>::reserve(std::basic_string<char>::size_type);
