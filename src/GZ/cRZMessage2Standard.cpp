@@ -1,9 +1,49 @@
-#include "cRZAutoRefCount.h"
+﻿#include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
-class cIGZString : public cIGZUnknown {
+void* FastAllocate(size_t size);  // guess
+void FastFree(void* ptr);  // guess
+
+class cIGZOStream {  // guess
+public:
+    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04();
+    virtual void U05(uint32 value);  // guess
+    virtual void U06(); virtual void U07(); virtual void U08();
+    virtual void U09(uint32 value);  // guess
+    virtual void U0A(); virtual void U0B(); virtual void U0C(); virtual void U0D(); virtual void U0E();
+    virtual void U0F(void* value);  // guess
+};
+
+class cIGZIStream {  // guess
+public:
+    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03(); virtual void U04();
+    virtual void U05(void* value);  // guess
+    virtual void U06(); virtual void U07(); virtual void U08();
+    virtual void U09(void* value);  // guess
+    virtual void U0A(); virtual void U0B(); virtual void U0C(); virtual void U0D(); virtual void U0E();
+    virtual void U0F(void* value);  // guess
 };
 
 class cIGZSerializable : public cIGZUnknown {
+public:
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+};
+
+class cITSResourceFactory {  // guess
+public:
+    virtual void U00(); virtual void U01(); virtual void U02();
+    virtual bool CreateInstance(uint32 clsid, uint32 iid, void** out);  // guess
+};
+
+cITSResourceFactory* GetResourceFactory();
+
+class cIGZMessage2NetStandard : public cIGZUnknown {  // guess
+public:
+    virtual cIGZSerializable* GetSerializable() = 0;  // guess
+    virtual bool GetFlag() const = 0;  // guess
+    virtual void SetFlag(bool value) = 0;  // guess
 };
 
 class cIGZMessage2 : public cIGZUnknown {
@@ -103,6 +143,128 @@ public:
     cRZAutoRefCount<cIGZSerializable> mExtra;
 };
 
+class cRZMessage2NetStandard : public cIGZMessage2NetStandard,  // guess
+                              public cIGZSerializable,
+                              public cRZMessage2Standard {
+public:
+    cRZMessage2NetStandard();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual cIGZSerializable* GetSerializable();  // guess
+    virtual bool GetFlag() const;  // guess
+    virtual void SetFlag(bool value);  // guess
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
+    virtual ~cRZMessage2NetStandard();
+
+    bool mUnknown34;  // guess
+};
+
+cRZMessage2NetStandard::~cRZMessage2NetStandard() {}
+
+uint32 cRZMessage2NetStandard::AddRef() {
+    return cRZMessage2Standard::AddRef();
+}
+
+uint32 cRZMessage2NetStandard::Release() {
+    return cRZMessage2Standard::Release();
+}
+
+bool cRZMessage2NetStandard::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+    case 0x9b522635:
+        *out = this;
+        static_cast<cIGZMessage2NetStandard*>(this)->AddRef();
+        return true;
+    case 0xe4fda3d4:
+        *out = static_cast<cIGZSerializable*>(this);
+        static_cast<cIGZMessage2NetStandard*>(this)->AddRef();
+        return true;
+    default:
+        return cRZMessage2Standard::QueryInterface(id, out);
+    }
+}
+
+cIGZSerializable* cRZMessage2NetStandard::GetSerializable() {
+    return this;
+}
+
+bool cRZMessage2NetStandard::GetFlag() const {
+    return mUnknown34;
+}
+
+void cRZMessage2NetStandard::SetFlag(bool value) {
+    mUnknown34 = value;
+}
+
+uint32 cRZMessage2NetStandard::GetGZCLSID() {
+    return 0xfa198bb2;
+}
+
+bool cRZMessage2NetStandard::Write(cIGZOStream& stream) {
+    stream.U05(mFlags);
+    stream.U09(mType);
+    if (GetHasData1())
+        stream.U09(mData[0]);
+    if (GetHasData2())
+        stream.U09(mData[1]);
+    if (GetHasData3())
+        stream.U09(mData[2]);
+    if (GetHasExtra()) {
+        uint32 clsid = mExtra->GetGZCLSID();
+        stream.U09(clsid);
+        mExtra->Write(stream);
+    }
+    if (GetHasString())
+        stream.U0F(mString);
+    if (GetHasData4())
+        stream.U09(mData[3]);
+    return true;
+}
+
+bool cRZMessage2NetStandard::Read(cIGZIStream& stream) {
+    SetExtra(0);
+    SetString(0);
+    stream.U05(&mFlags);
+    stream.U09(&mType);
+    if (GetHasData1())
+        stream.U09(&mData[0]);
+    if (GetHasData2())
+        stream.U09(&mData[1]);
+    if (GetHasData3())
+        stream.U09(&mData[2]);
+    if (GetHasExtra()) {
+        uint32 clsid;
+        stream.U09(&clsid);
+        if (clsid) {
+            cIGZSerializable* extra = 0;
+            if (GetResourceFactory()->CreateInstance(clsid, 0xe4fda3d4, (void**)&extra)) {
+                extra->Read(stream);
+                SetExtra(extra);
+                extra->Release();
+            } else {
+                SetExtra(0);
+            }
+        } else {
+            SetExtra(0);
+        }
+    }
+    if (GetHasString()) {
+        cRZString* name = new cRZString;
+        if (name) {
+            stream.U0F(name);
+            SetString(name);
+        } else {
+            SetString(0);
+        }
+    }
+    if (GetHasData4())
+        stream.U09(&mData[3]);
+    return true;
+}
+
 cRZMessage2Standard::cRZMessage2Standard() : mRefCount(0), mFlags(0), mType(0) {}
 
 cRZMessage2Standard::~cRZMessage2Standard() {}
@@ -138,6 +300,11 @@ bool cRZMessage2Standard::Create(uint32 id, void** out) const {
     }
     delete message;
     return false;
+}
+
+void cRZMessage2Standard::SetData4(uint32 data) {
+    mFlags |= 0x10;
+    mData[3] = data;
 }
 
 void cRZMessage2Standard::SetType(uint32 type) {
@@ -189,4 +356,13 @@ bool cRZMessage2Standard::GetExtra(uint32 id, void** out) const {
 void cRZMessage2Standard::SetExtra(cIGZSerializable* extra) {
     mFlags = extra ? (mFlags | 0x20) : (mFlags & ~0x20);
     mExtra = extra;
+}
+
+void* cRZMessage2Standard::operator new(size_t size) {
+    return FastAllocate(size);
+}
+
+void cRZMessage2Standard::operator delete(void* ptr) {
+    if (ptr)
+        FastFree(ptr);
 }
