@@ -3895,6 +3895,33 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSNHoodOccupantManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?ClearApplicationSpecificDataInAllOccupants@cTSNHoodOccupantManager@@UAEXXZ": "a04a85f0",
+   "?CreateFloraOccupant@cTSNHoodOccupantManager@@UAEPAVcITSNHoodFloraOccupant@@XZ": "a04a8f50",
+   "?CreatePropOccupant@cTSNHoodOccupantManager@@UAEPAVcITSNHoodPropOccupant@@XZ": "a04a8ef0",
+   "?CreateRoadOccupant@cTSNHoodOccupantManager@@UAEPAVcITSNHoodRoadOccupant@@XZ": "a04a8fb0",
+   "?CreateRoadOccupantWithModel@cTSNHoodOccupantManager@@UAEPAVcITSNHoodRoadOccupantWithModel@@XZ": "a04a9010",
+   "?GetGZCLSID@cTSNHoodOccupantManager@@UAEIXZ": "a04a9250",
+   "?GetOccupantTypeForProduct@cTSNHoodOccupantManager@@UAEHPAVcITSProductNeighborhoodObject@@@Z": "a04a9430",
+   "?Init@cTSNHoodOccupantManager@@UAE_NXZ": "a04a9ad0",
+   "?InsertOccupant@cTSNHoodOccupantManager@@UAE_NPAVcITSNHoodOccupant@@@Z": "a04a9d20",
+   "?OccupantHasBeenModified@cTSNHoodOccupantManager@@UAEXPAVcITSNHoodOccupant@@@Z": "a04aa070",
+   "?QueryInterface@cTSNHoodOccupantManager@@UAE_NIPAPAX@Z": "a04aa090",
+   "?Save@cTSNHoodOccupantManager@@UAE_NXZ": "a04aac50",
+   "?Write@cTSNHoodOccupantManager@@UAE_NAAVcIGZOStream@@@Z": "a04ab6f0"
+  },
+  "locals": {
+   "__ehhandler$?CreateFloraOccupant@cTSNHoodOccupantManager@@UAEPAVcITSNHoodFloraOccupant@@XZ": "a0d29ac4",
+   "__ehhandler$?CreatePropOccupant@cTSNHoodOccupantManager@@UAEPAVcITSNHoodPropOccupant@@XZ": "a0d29ac4",
+   "__ehhandler$?CreateRoadOccupant@cTSNHoodOccupantManager@@UAEPAVcITSNHoodRoadOccupant@@XZ": "a0d1ec77",
+   "__ehhandler$?CreateRoadOccupantWithModel@cTSNHoodOccupantManager@@UAEPAVcITSNHoodRoadOccupantWithModel@@XZ": "a0d3fde7",
+   "__ehhandler$?InsertOccupant@cTSNHoodOccupantManager@@UAE_NPAVcITSNHoodOccupant@@@Z": "a0d39178",
+   "__ehhandler$?Save@cTSNHoodOccupantManager@@UAE_NXZ": "a0d1f0ad"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSNHoodTerrain.cpp": {
   "category": "game",
   "functions": {
