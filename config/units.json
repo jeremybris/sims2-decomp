@@ -5247,6 +5247,29 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolObject.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolObject@@UAEPAXI@Z": "a0679d22",
+   "?Activate@cTSUserToolObject@@UAEXXZ": "a067b193",
+   "?DeleteObject@cTSUserToolObject@@UAE_NPAVcITSObject@@@Z": "a078e9e6",
+   "?GetID@cTSUserToolObject@@UAEIXZ": "a067b9b7",
+   "?OnDrag@cTSUserToolObject@@UAE_NHHHH@Z": "a078e67b",
+   "?OnIdle@cTSUserToolObject@@UAEXXZ": "a078ec6d",
+   "?OnMoveA@cTSUserToolObject@@UAEXH@Z": "a078ec25",
+   "?OnMoveB@cTSUserToolObject@@UAEXH@Z": "a078ec49",
+   "?OnUpdate@cTSUserToolObject@@UAEXH@Z": "a078ec75",
+   "?Prepare@cTSUserToolObject@@UAE_NXZ": "a067bf51",
+   "?SetLocation@cTSUserToolObject@@UAEXABUcLocation@@@Z": "a067ebca",
+   "?SetLocked@cTSUserToolObject@@UAEX_N@Z": "a078eca1",
+   "?ShowCursor@cTSUserToolObject@@UAEX_N@Z": "a078e766",
+   "?Shutdown@cTSUserToolObject@@UAE_NXZ": "a067f38a"
+  },
+  "locals": {
+   "__ehhandler$?ShowCursor@cTSUserToolObject@@UAEX_N@Z": "a0d1fdfd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolWallpaper.cpp": {
   "category": "game",
   "functions": {
