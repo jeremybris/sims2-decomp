@@ -340,7 +340,7 @@ public:
     virtual void SetSpeedGlobal(int speed) = 0;
     virtual int ComputeTimeOfDay() = 0;
     virtual void Unknown51() {}
-    virtual void Spend(int amount) = 0;
+    virtual void AdjustFunds(int amount) = 0;  // guess
     virtual void Unknown53() {}
     virtual void SetBusinessInfo(cITSBusinessInfo* info) = 0;
 };
@@ -411,7 +411,7 @@ public:
     virtual int GetSpeed();
     virtual void SetSpeedGlobal(int speed);
     virtual int ComputeTimeOfDay();
-    virtual void Spend(int amount);
+    virtual void AdjustFunds(int amount);  // guess
     virtual void SetBusinessInfo(cITSBusinessInfo* info);
     virtual ~cTSSimulator();
 
@@ -715,7 +715,7 @@ int cTSSimulator::ComputeTimeOfDay() {
     return hour >= 19 ? 2 : 1;
 }
 
-void cTSSimulator::Spend(int amount) {
+void cTSSimulator::AdjustFunds(int amount) {
     if (mFunds) mFunds += amount;
     if (mFunds2) mFunds2 += amount;
 }

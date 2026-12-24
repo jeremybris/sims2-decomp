@@ -2821,7 +2821,7 @@
    "?SetSpeedGlobal@cTSSimulator@@UAEXH@Z": "a0482620",
    "?SetTicks@cTSSimulator@@UAEXH@Z": "a04822d0",
    "?Shutdown@cTSSimulator@@UAEXXZ": "a04826e0",
-   "?Spend@cTSSimulator@@UAEXH@Z": "a04805f0",
+   "?AdjustFunds@cTSSimulator@@UAEXH@Z": "a04805f0",
    "?WriteExpensesReport@cTSSimulator@@UAEXHPAVITSExpenseReport@@@Z": "a0480cb0",
    "?WriteHistory@cTSSimulator@@UAEXPAVITSExpenseReport@@@Z": "a0480d00"
   },
