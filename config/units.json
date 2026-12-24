@@ -822,6 +822,7 @@
    "?CharHeight@cGZFont@@UAEJPBXK@Z": "a090b66c",
    "?CharWidth@cGZFont@@UAEJPBXK@Z": "a090b672",
    "?Clear@cGZCharCache@@QAEXXZ": "a090b6ba",
+   "?FinalRelease@cGZFont@@QAEXXZ": "a090c7a4",
    "?GetAdvanceScaling@cGZFont@@UBEXAAM0@Z": "a090cbb9",
    "?GetAdvanceWidth@cGZFont@@UAEJPBXK@Z": "a090cbd2",
    "?GetCharData@cGZFont@@UAEPAUCachedBitmapData@@I@Z": "a090cc39",

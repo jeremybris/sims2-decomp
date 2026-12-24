@@ -216,7 +216,7 @@ public:
     virtual void SetRenderer(cGZBufferFontRenderer* renderer) = 0;
     virtual void Unknown56() = 0;
     virtual bool Unknown57(uint32 a) = 0;  // guess
-    virtual void Unknown58() = 0;
+    virtual ~cIGZFont();
     virtual void Unknown59() = 0;
     virtual void Unknown60() = 0;
     virtual cGZCharCache* Unknown61() = 0;  // guess
@@ -407,6 +407,11 @@ uint32 cGZFont::Release() {
         return --mRefCount;
     FinalRelease();
     return 0;
+}
+
+void cGZFont::FinalRelease() {
+    Shutdown();
+    delete this;
 }
 
 // Not matching yet.
