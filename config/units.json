@@ -4941,6 +4941,37 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSBusinessInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Find_lower_bound@F@?$_Tree@V?$_Tmap_traits@FUcCustomerData@@U?$less@F@std@@V?$allocator@U?$pair@$$CBFUcCustomerData@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBFUcCustomerData@@@std@@PAX@std@@@1@ABF@Z": "a041e1f0",
+   "??$_Find_lower_bound@F@?$_Tree@V?$_Tmap_traits@FUcEmployeeData@@U?$less@F@std@@V?$allocator@U?$pair@$$CBFUcEmployeeData@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBFUcEmployeeData@@@std@@PAX@std@@@1@ABF@Z": "a041e1f0",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcCustomerData@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcEmployeeData@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a015dc50",
+   "?GetCurrentProfitAndLossData@cTSBusinessInfo@@UAEAAUcProfitAndLossEntry@@XZ": "a047c3c0",
+   "?GetCustomerIds@cTSBusinessInfo@@UAEXAAV?$vector@FV?$allocator@F@std@@@std@@@Z": "a047c440",
+   "?GetEmployeeIds@cTSBusinessInfo@@UAEXAAV?$vector@FV?$allocator@F@std@@@std@@@Z": "a047c520",
+   "?GetGZCLSID@cTSBusinessInfo@@UAEIXZ": "a047c3b0",
+   "?GetName@cTSBusinessInfo@@UAE_NAAVcIGZString@@@Z": "a047c680",
+   "?GetTotal@cTSBusinessInfo@@UAEJJI@Z": "a047c6f0",
+   "?HasCustomerData@cTSBusinessInfo@@UAE_NF@Z": "a047c7a0",
+   "?HasEmployeeData@cTSBusinessInfo@@UAE_NF@Z": "a047c7e0",
+   "?QueryInterface@cTSBusinessInfo@@UAE_NIPAPAX@Z": "a047c820",
+   "?RemoveCustomerData@cTSBusinessInfo@@UAE_NF@Z": "a047d350",
+   "?RemoveEmployeeData@cTSBusinessInfo@@UAE_NF@Z": "a047d3b0",
+   "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcCustomerData@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBFUcCustomerData@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcCustomerData@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a015feb0",
+   "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcEmployeeData@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBFUcEmployeeData@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcEmployeeData@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a015feb0",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcCustomerData@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBFUcCustomerData@@@std@@PAX@2@@Z": "a0160320",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcEmployeeData@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBFUcEmployeeData@@@std@@PAX@2@@Z": "a0160320",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcCustomerData@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBFUcCustomerData@@@std@@PAX@2@PAU32@@Z": "a0160370",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcEmployeeData@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBFUcEmployeeData@@@std@@PAX@2@PAU32@@Z": "a0160370",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcCustomerData@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBFUcCustomerData@@@std@@PAX@2@@Z": "a0160390",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFUcEmployeeData@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBFUcEmployeeData@@@std@@PAX@2@@Z": "a0160390",
+   "?_Xlength@?$vector@FV?$allocator@F@std@@@std@@CAXXZ": "a01443b0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSCatalog.cpp": {
   "category": "game",
   "functions": {
