@@ -350,6 +350,23 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZDBPFIndexModifiable.cpp": {
+  "category": "game",
+  "functions": {
+   "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcGZDBRecordInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$cRZFastSTLAllocatorThreadSafe@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@1@V21@@Z": "a09a6910",
+   "?AddRecord@cGZDBPFIndexModifiable@@UAEXABUcGZPersistResourceKey@@ABUcGZDBRecordInfo@@@Z": "a09a7cd0",
+   "?DeleteRecord@cGZDBPFIndexModifiable@@UAE_NABUcGZPersistResourceKey@@AAUcGZDBRecordInfo@@_N2@Z": "a09a9320",
+   "?GetMemoryFootprint@cGZDBPFIndexModifiable@@UAEIXZ": "a09ac720",
+   "?GetTotalCompressedBytes@cGZDBPFIndexModifiable@@UAEIXZ": "a09acc10",
+   "?MarkRecordsCommitted@cGZDBPFIndexModifiable@@UAEXXZ": "a09ad810",
+   "?SetDecompressedSize@cGZDBPFIndexModifiable@@UAEXABUcGZPersistResourceKey@@I@Z": "a09afdb0",
+   "?Write@cGZDBPFIndexModifiable@@UAEXPAUcGZDBPFIndexRecordTGI@@PAVcIGZPersistDBSegmentNamespace@@@Z": "a09b1030",
+   "?WriteDiskCompressedSet@cGZDBPFIndexModifiable@@UAEXAAV?$vector@IV?$allocator@I@std@@@std@@PAVcIGZPersistDBSegmentNamespace@@H@Z": "a09b1320",
+   "?insert@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcGZDBRecordInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$cRZFastSTLAllocatorThreadSafe@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@@$0A@@std@@@std@@QAE?AU?$pair@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@@std@@_N@2@$$QAU?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@2@@Z": "a09b2c90"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZDBSDFRecord.cpp": {
   "category": "game",
   "functions": {
