@@ -1,4 +1,12 @@
 {
+ "src/GZ/FastAllocate.cpp": {
+  "category": "game",
+  "functions": {
+   "?FastAllocate@@YAPAXI@Z": "a01be3b0"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/SetEnvironmentValue.cpp": {
   "category": "game",
   "functions": {
