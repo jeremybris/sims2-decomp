@@ -6931,6 +6931,35 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSUIBridge.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcTSUIBridge@@UAEPAXI@Z": "a061681f",
+   "?AppendFamilyMembers@cTSUIBridge@@UAEHPAVcIGZUnknownList@@@Z": "a0616860",
+   "?AppendObjectInteractionsContainer@cTSUIBridge@@UAE_NPAVcITSPerson@@PAVcITSObject@@PAVcITSInteractionList@@@Z": "a0616930",
+   "?CreateObjectInteractionsContainer@cTSUIBridge@@UAE_NPAVcITSPerson@@PAVcITSObject@@IPAPAX@Z": "a0616a2d",
+   "?GetNumContacts@cTSUIBridge@@UAEHPAVcITSPerson@@@Z": "a061764a",
+   "?GetPerson@cTSUIBridge@@UAEPAVcITSPerson@@J@Z": "a0617755",
+   "?GetPersonRelationInfo@cTSUIBridge@@UAE_NPAVcITSPerson@@PAVcIGZUnknownList@@@Z": "a0617772",
+   "?GetSelectableSims@cTSUIBridge@@UAE_NPAVcIGZUnknownList@@@Z": "a0617859",
+   "?GetSelectedPerson@cTSUIBridge@@UAEPAVcITSPerson@@XZ": "a06178b7",
+   "?GetZodiacSignString@cTSUIBridge@@UAE_NPAVcITSNeighbor@@PAVcIGZString@@@Z": "a06178d4",
+   "?QueryInterface@cTSUIBridge@@UAE_NIPAPAX@Z": "a06180d3",
+   "?Release@cTSUIBridge@@UAEIXZ": "a0618149",
+   "?SelectPersonByGUID@cTSUIBridge@@UAE_NJ@Z": "a06181ad",
+   "?SimulationRate@cTSUIBridge@@UAEHXZ": "a061825c",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy@?$vector@PAVcITSNeighbor@@V?$allocator@PAVcITSNeighbor@@@std@@@std@@AAEXXZ": "a01441c5"
+  },
+  "locals": {
+   "__ehhandler$?AppendObjectInteractionsContainer@cTSUIBridge@@UAE_NPAVcITSPerson@@PAVcITSObject@@PAVcITSInteractionList@@@Z": "a0d50a4b",
+   "__ehhandler$?CreateObjectInteractionsContainer@cTSUIBridge@@UAE_NPAVcITSPerson@@PAVcITSObject@@IPAPAX@Z": "a0d50a9c",
+   "__ehhandler$?GetNumContacts@cTSUIBridge@@UAEHPAVcITSPerson@@@Z": "a0d50b53",
+   "__ehhandler$?GetPersonRelationInfo@cTSUIBridge@@UAE_NPAVcITSPerson@@PAVcIGZUnknownList@@@Z": "a0d50b74"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUICollectionsSupport.cpp": {
   "category": "game",
   "functions": {
