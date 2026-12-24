@@ -727,6 +727,41 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZMessageQueue2.cpp": {
+  "category": "game",
+  "functions": {
+   "??$?0VcRZMessageRef@@@?$_List_node_emplace_op2@V?$allocator@U?$_List_node@VcRZMessageRef@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_List_node@VcRZMessageRef@@PAX@std@@@1@$$QAVcRZMessageRef@@@Z": "a0141503",
+   "??$_Emplace@VcRZMessageRef@@@?$list@VcRZMessageRef@@V?$allocator@VcRZMessageRef@@@std@@@std@@QAEPAU?$_List_node@VcRZMessageRef@@PAX@1@QAU21@$$QAVcRZMessageRef@@@Z": "a01416fa",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@VcRZMessageRef@@PAX@std@@@std@@@?$_List_node@VcRZMessageRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcRZMessageRef@@PAX@std@@@1@PAU01@@Z": "a014199c",
+   "??$_Freenode@V?$allocator@U?$_List_node@VcRZMessageRef@@PAX@std@@@std@@@?$_List_node@VcRZMessageRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcRZMessageRef@@PAX@std@@@1@PAU01@@Z": "a01419de",
+   "??1?$_List_node_emplace_op2@V?$allocator@U?$_List_node@VcRZMessageRef@@PAX@std@@@std@@@std@@QAE@XZ": "a0141f0c",
+   "??_GcGZMessageQueue2@@UAEPAXI@Z": "a0c66e59",
+   "??_GcRZMessageRef@@QAEPAXI@Z": "a0142196",
+   "?GetAnywhereMessage@cGZMessageQueue2@@UAE_NABVcIGZMessage2@@PAPAV2@@Z": "a0c67453",
+   "?GetBackMessage@cGZMessageQueue2@@UAE_NPAPAVcIGZMessage2@@@Z": "a0c674b9",
+   "?GetBackMessageBlock@cGZMessageQueue2@@UAE_NPAPAVcIGZMessage2@@@Z": "a0c6750a",
+   "?GetFrontMessage@cGZMessageQueue2@@UAE_NPAPAVcIGZMessage2@@@Z": "a0c6753f",
+   "?GetFrontMessageBlock@cGZMessageQueue2@@UAE_NPAPAVcIGZMessage2@@@Z": "a0c6758e",
+   "?PeekAnywhereMessage@cGZMessageQueue2@@UAE_NABVcIGZMessage2@@PAPAV2@@Z": "a0c67862",
+   "?PeekAnywhereType@cGZMessageQueue2@@UAE_NK@Z": "a0c678ba",
+   "?PeekBackMessage@cGZMessageQueue2@@UAE_NPAPAVcIGZMessage2@@@Z": "a0c678fc",
+   "?PeekFrontMessage@cGZMessageQueue2@@UAE_NPAPAVcIGZMessage2@@@Z": "a0c67972",
+   "?PushBack@cGZMessageQueue2@@UAEXPAVcIGZMessage2@@@Z": "a0c679e6",
+   "?PushFront@cGZMessageQueue2@@UAEXPAVcIGZMessage2@@@Z": "a0c67a3e",
+   "?QueryInterface@cGZMessageQueue2@@UAE_NIPAPAX@Z": "a0c67a98",
+   "?Release@cGZMessageQueue2@@UAEIXZ": "a0c67b34",
+   "?RemoveAll@cGZMessageQueue2@@UAEIXZ": "a0c67b4b",
+   "?RemoveAllFound@cGZMessageQueue2@@UAEIABVcIGZMessage2@@@Z": "a0c67b72",
+   "?RemoveAllFound@cGZMessageQueue2@@UAEIK@Z": "a0c67bd3",
+   "?RemoveFirstFound@cGZMessageQueue2@@UAE_NK@Z": "a0c67cb7",
+   "?RemoveFirstMatch@cGZMessageQueue2@@UAE_NABVcIGZMessage2@@@Z": "a0c67c63",
+   "?_Unchecked_erase@?$list@VcRZMessageRef@@V?$allocator@VcRZMessageRef@@@std@@@std@@AAEPAU?$_List_node@VcRZMessageRef@@PAX@2@QAU32@@Z": "a01b955e",
+   "?clear@?$list@VcRZMessageRef@@V?$allocator@VcRZMessageRef@@@std@@@std@@QAEXXZ": "a01444b1",
+   "?erase@?$list@VcRZMessageRef@@V?$allocator@VcRZMessageRef@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@VcRZMessageRef@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@VcRZMessageRef@@@std@@@std@@@2@@Z": "a01444e3"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZMessageServer.cpp": {
   "category": "game",
   "functions": {
