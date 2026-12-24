@@ -75,17 +75,21 @@ The `classes` and `packet` commands of `work.py` need tables extracted from the 
 
 ## How pull requests are merged
 
-A pull request is merged automatically when all of these are true:
+For an automatic review, open a ready-for-review PR from your fork against current `main`. Put `Closes #NUMBER` on its own line in the PR description, using your confirmed, unexpired claim. Complete the template yourself. Keep each PR to one claimed address.
 
-- GitHub's check passes.
+The maintainer's local reviewer checks for new contributions every five minutes while online. It can merge when all of these are true:
+
+- GitHub's match check passes for the current head, no other checks are failing or pending, and no reviewer has requested changes.
 - It only adds or changes files in `src/`, `include/`, `config/units.json` and `config/symbols.json`.
-- It adds matches, loses none and doesn't change names that are already recorded.
+- It adds the claimed match, loses none and preserves recorded names, addresses, build settings and categories.
 - Nobody else has reserved the functions it matches. The maintainer's own AI agents leave reserved functions alone too.
 - Every box in the pull request text is ticked.
 - A review finds no sign of copied source, invented helpers or unrelated changes. An AI agent (Claude) does this for the maintainer.
 
 Other allowed changes wait for the maintainer. Documentation and naming fixes are welcome.
-For tools or other maintainer-only files, open an issue first. CI rejects external PRs touching those paths. Keep a pull request under 3,000 added lines, in plain ASCII. The review isn't constant, so it can take a day or more. If you are new here, GitHub also holds your first check until it's approved.
+For tools or other maintainer-only files, open an issue first. CI rejects external PRs touching those paths. Keep a pull request under 3,000 added lines, in plain ASCII. GitHub can require a maintainer to approve a first-time contributor's workflow run. If main changes during review, update your branch and wait for the new check. When the reviewer is offline, its review is inconclusive, or a maintainer adds the `hold` label, the PR waits. Please keep the claim open until merge.
+
+A successful main build publishes the live progress page. If the checked-in totals are stale, the maintainer agent opens a separate generated update and verifies its exact contents and checks before merging it. Leave the generated files out of contributor PRs.
 
 ## Licence
 
