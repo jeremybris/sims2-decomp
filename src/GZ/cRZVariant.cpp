@@ -346,6 +346,18 @@ bool cRZVariant::IsUndefined() const {
     return mType == 0;
 }
 
+void cRZVariant::Destroy() {
+    if (mType & 0x8000) {
+        delete[] static_cast<uint8*>(mValue.p);
+    } else if (mType == 0x10 && mValue.p) {
+        static_cast<cIGZUnknown*>(mValue.p)->Release();
+    }
+    mValue.words[0] = 0;
+    mValue.words[1] = 0;
+    mType = 0;
+    mCount = 0;
+}
+
 bool cRZVariant::Erase() {
     Destroy();
     return true;

@@ -3371,6 +3371,7 @@
    "?AddRef@cRZVariant@@UAEIXZ": "a09c8622",
    "?CreateCopy@cRZVariant@@UBE_NPAPAVcIGZVariant@@@Z": "a09c9e86",
    "?CreateValString@cRZVariant@@UBE_NPAPAVcIGZString@@KD@Z": "a09c9eb6",
+   "?Destroy@cRZVariant@@QAEXXZ": "a09c9f0d",
    "?Erase@cRZVariant@@UAE_NXZ": "a09c9f48",
    "?GetValBool@cRZVariant@@UBE_NAA_N@Z": "a09c9f55",
    "?GetValBool@cRZVariant@@UBE_NXZ": "a09c9fa8",
