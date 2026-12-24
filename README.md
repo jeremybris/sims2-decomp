@@ -84,6 +84,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents are welcome and should read [A
 
 ## Credits
 
+This project was inspired by the [Fallout: New Vegas decompilation](https://github.com/momusdigital/fnv_decomp).
+
 - Function boundaries started from the list published by [pc_decomp_ts2](https://github.com/phys-winner/pc_decomp_ts2) and are corrected as functions match.
 - [sims2_mac_decomp](https://github.com/ChrisNonyminus/sims2_mac_decomp) publishes original names from the Mac version, useful for naming.
 - [gzcom-dll](https://github.com/nsgomez/gzcom-dll) (LGPL-2.1) documents SimCity 4's interfaces, which share an engine with this game. Many engine method names, parameter types and the order of methods come from it.
