@@ -5154,6 +5154,27 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSEffectsExtension.cpp": {
+  "category": "game",
+  "functions": {
+   "?DumpStatus@cTSEffectsExtension@@UAEXXZ": "a0cc5810",
+   "?FindEffect@cTSEffectsExtension@@UAE_NPBDAAV?$vector@FV?$allocator@F@std@@@std@@@Z": "a0cc5b90",
+   "?HasActiveEffects@cTSEffectsExtension@@UAE_NXZ": "a0cc5e40",
+   "?RemoveEffect@cTSEffectsExtension@@UAE_NPAVcITSVisualEffect@@@Z": "a0cc65d0",
+   "?SetEffectsHidden@cTSEffectsExtension@@UAEX_N@Z": "a0cc6820",
+   "?SetEffectsPaused@cTSEffectsExtension@@UAEX_N@Z": "a0cc67e0",
+   "?SetFloatParams@cTSEffectsExtension@@UAEXHPBMH@Z": "a0cc6870",
+   "?SetUnknownParam@cTSEffectsExtension@@UAEXHPAVcIGZUnknown@@@Z": "a0cc68c0",
+   "?StopEffects@cTSEffectsExtension@@UAEX_NI@Z": "a0cc6900",
+   "?UnbindEffects@cTSEffectsExtension@@UAEXXZ": "a0cc6990",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a01603f0"
+  },
+  "locals": {
+   "__ehhandler$?DumpStatus@cTSEffectsExtension@@UAEXXZ": "a0d1ce65"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectsManager.cpp": {
   "category": "game",
   "functions": {
