@@ -1,4 +1,5 @@
 // cTSRoute, second part: goal list, path section and portal queries.
+#include <map>
 #include <vector>
 #include "IGZUnknown.h"
 
@@ -7,6 +8,19 @@ class cITSPerson;
 struct cTilePt {
     int x;
     int y;
+    int Direction(cTilePt* other);  // guess
+    void Rotate(cTilePt* out, short dir);  // guess
+};
+
+class cUnknownPortalTransform {  // guess
+public:
+    cTilePt* Transform(cTilePt* out, cTilePt* in);
+    int m00;
+    int m04;
+    char pad08[0x10];
+    int m18;
+    int m1c;
+    int m20;
 };
 
 struct cTSRouteGoal {
@@ -20,26 +34,72 @@ struct cTSRouteGoal {
     };
     short slot;        // guess
     short containerId; // guess
-    short pad18;
+    uint16 pad18;
     bool usable;       // guess
     bool blocked;      // guess
 };
 
+long RouteHelper(void* person, short raw, short value, void* target, void* routingSlot, int slot);  // guess
+
+struct cStartLocation {  // guess
+    float m00;
+    float m04;
+    int m08;
+    int m0C;
+    int m10;
+    int m14;
+    float m18;
+};
+
+class cHitRandom {  // guess
+public:
+    int Next(int n);
+};
+
+class cTSPersonGlobals {  // guess
+public:
+    virtual void P00(); virtual void P01(); virtual void P02(); virtual void P03(); virtual void P04();
+    virtual void P05(); virtual void P06(); virtual void P07(); virtual void P08(); virtual void P09();
+    virtual void P10(); virtual void P11(); virtual void P12(); virtual void P13(); virtual void P14();
+    virtual void P15(); virtual void P16(); virtual void P17(); virtual void P18(); virtual void P19();
+    virtual void P20(); virtual void P21(); virtual void P22(); virtual void P23(); virtual void P24();
+    virtual void P25(); virtual void P26(); virtual void P27(); virtual void P28(); virtual void P29();
+    virtual void P30(); virtual void P31(); virtual void P32(); virtual void P33(); virtual void P34();
+    virtual void P35(); virtual void P36(); virtual void P37(); virtual void P38(); virtual void P39();
+    virtual void P40(); virtual void P41(); virtual void P42(); virtual void P43(); virtual void P44();
+    virtual void P45(); virtual void P46(); virtual void P47(); virtual void P48(); virtual void P49();
+    virtual void P50(); virtual void P51(); virtual void P52(); virtual void P53(); virtual void P54();
+    virtual cHitRandom* GetRandom();
+};
+cTSPersonGlobals* GetPersonGlobals();
+
 struct cTSRoutePortalInfo {  // guess
-    char pad0[0xa];
+    int m00;   // guess
+    int m04;   // guess
+    short m08; // guess
     short mA;  // guess
-    short pad0c;
+    short m0C; // guess
     uint16 mB; // guess
-    char pad10[4];
+    short m10; // guess
+    short m12; // guess
 };
 
 struct cPathNode {
-    char pad0[0x40];
+    float x;         // guess
+    float y;         // guess
+    short level;     // guess
+    char pad0a[0x36];
     int type;
     short kind;
     short objectId;  // guess
     short pad48;
     short slot;      // guess
+};
+
+struct cTSWantImages {  // guess
+    cTSWantImages() : m00(0), m04(0) {}
+    int m00;
+    int m04;
 };
 
 class cIPath : public cIGZUnknown {
@@ -83,7 +143,7 @@ public:
     virtual void Target010();
     virtual void Target011();
     virtual void Target012();
-    virtual short GetValue(int index);  // guess
+    virtual int GetValue(int index);  // guess
     virtual void Target014();
     virtual void Target015();
     virtual void Target016();
@@ -106,7 +166,7 @@ public:
     virtual void Target033();
     virtual void Target034();
     virtual void Target035();
-    virtual void Target036();
+    virtual short Target036();  // guess
     virtual void Target037();
     virtual void Target038();
     virtual void Target039();
@@ -617,9 +677,9 @@ public:
     virtual void Slot04();
     virtual void Slot05();
     virtual void Slot06();
-    virtual void Slot07();
+    virtual long Slot07();
     virtual void Slot08();
-    virtual void Slot09();
+    virtual long Slot09(cTSRouteGoal* goal);  // guess
     virtual void Slot10();
     virtual void Slot11();
     virtual void Slot12();
@@ -732,13 +792,28 @@ public:
     virtual void Set34(const cTilePt& pos);  // guess
     virtual void Set40(float v);  // guess
     virtual void Set44(float v);  // guess
+    virtual ~cTSRoute();
+    virtual void* GetUnknown8C();  // guess
+    virtual float GetUnknownConst();  // guess
+    virtual bool GetUnknown5A();  // guess
+    virtual void SetUnknown5A(bool v);  // guess
+    virtual cIPath* GetPath();  // guess
+    virtual void Set124(short v);  // guess
+    virtual void Set126(short v);  // guess
+    virtual void SetUnknown18(short v);  // guess
+    virtual void SetWantImages(short id, const cTSWantImages& value);  // guess
+    virtual bool GetWantImages(short id, cTSWantImages* out);  // guess
+    virtual long Slot07();
+    virtual long Slot09(cTSRouteGoal* goal);  // guess
+    bool CollectStartLocations(std::vector<cStartLocation>* out, bool select);  // guess
 
     void* mSlot;             // guess
     void* mPerson;           // guess
     cTargetObject* mTarget;  // guess
     cLocatedObject* mLocated; // guess
     long mCurrentGoal;       // guess
-    char pad18[8];  // guess
+    short mUnknown18;  // guess
+    char pad1A[6];  // guess
     short m20;  // guess
     char pad22[0xa];  // guess
     cTilePt m2c;  // guess
@@ -746,9 +821,14 @@ public:
     char pad3c[4];  // guess
     float m40;  // guess
     float m44;  // guess
-    char pad48[0x22];  // guess
+    char pad48[0x12];  // guess
+    bool mUnknown5A;  // guess
+    char pad5B[1];  // guess
+    void* mUnknown5C;  // guess
+    char pad60[0xa];  // guess
     short mWalkingStyle;     // guess
-    char pad6c[0x50];  // guess
+    char pad6c[0x20];  // guess
+    char mUnknown8C[0x30];  // guess
     uint32 mRefCount;  // guess
     short mStart[4];  // guess
     std::vector<cTSRouteGoal> mGoals;  // guess
@@ -773,9 +853,208 @@ public:
     bool m116;  // guess
     char pad117[5];  // guess
     long m11C;  // guess
-    char pad120[0xc];  // guess
+    char pad120[4];  // guess
+    short mUnknown124;  // guess
+    short mUnknown126;  // guess
+    char pad128[4];  // guess
     uint32 mIndex;  // guess
+    char pad130[4];  // guess
+    std::map<short, cTSWantImages> mWantImages;  // guess
 };
+
+cTSRoute::~cTSRoute() {  // guess: stub, not matching yet
+    cIPath* path = mPath;
+    if (path) {
+        mPath = 0;
+        static_cast<cIGZUnknown*>(path)->Release();
+    }
+    void* slot = mSlot;
+    if (slot) {
+        mSlot = 0;
+        static_cast<cIGZUnknown*>(slot)->Release();
+    }
+    void* person = mPerson;
+    if (person) {
+        mPerson = 0;
+        static_cast<cIGZUnknown*>(person)->Release();
+    }
+    cTargetObject* target = mTarget;
+    if (target) {
+        mTarget = 0;
+        reinterpret_cast<cIGZUnknown*>(target)->Release();
+    }
+    cLocatedObject* located = mLocated;
+    if (located) {
+        mLocated = 0;
+        reinterpret_cast<cIGZUnknown*>(located)->Release();
+    }
+    void* unk = mUnknown5C;
+    if (unk) {
+        mUnknown5C = 0;
+        static_cast<cIGZUnknown*>(unk)->Release();
+    }
+}
+
+void* cTSRoute::GetUnknown8C() {
+    return mUnknown8C;
+}
+
+float cTSRoute::GetUnknownConst() {
+    return 3.0f;
+}
+
+bool cTSRoute::GetUnknown5A() {
+    return mUnknown5A;
+}
+
+void cTSRoute::SetUnknown5A(bool v) {
+    mUnknown5A = v;
+}
+
+cIPath* cTSRoute::GetPath() {
+    return mPath;
+}
+
+void cTSRoute::Set124(short v) {
+    mUnknown124 = v;
+}
+
+void cTSRoute::Set126(short v) {
+    mUnknown126 = v;
+}
+
+void cTSRoute::SetUnknown18(short v) {
+    mUnknown18 = v;
+}
+
+void cTSRoute::SetWantImages(short id, const cTSWantImages& value) {
+    mWantImages[id] = value;
+}
+
+bool cTSRoute::GetWantImages(short id, cTSWantImages* out) {
+    std::map<short, cTSWantImages>::iterator it = mWantImages.find(id);
+    if (it == mWantImages.end()) return false;
+    *out = it->second;
+    return true;
+}
+
+long cTSRoute::Slot09(cTSRouteGoal* goal) {
+    if (!mPerson) return -1;
+    if (!mTarget) return -1;
+    int value = mTarget->GetValue(1);
+    int direction = (short)value;
+    cTilePt* tile = mLocated->GetTile();
+    if (goal->pos.y != tile->y || goal->pos.x != tile->x) {
+        direction = mLocated->GetTile()->Direction(&goal->pos);
+    }
+    cTargetObject* target = mTarget;
+    void* person = mPerson;
+    return RouteHelper(person, value, direction, target, GetRoutingSlot(), goal->slot);
+}
+
+// Not matching yet.
+long cTSRoute::Slot07() {
+    std::vector<cStartLocation> list;
+    long result = -1;
+    if (CollectStartLocations(&list, false)) {
+        int count = (int)list.size();
+        if (count == 1) {
+            result = list[0].m10;
+        } else if (count > 1) {
+            cTSPersonGlobals* globals = GetPersonGlobals();
+            if (globals) {
+                cHitRandom* random = globals->GetRandom();
+                int pick = random->Next(count);
+                result = list[pick].m10;
+            }
+        }
+    }
+    return result;
+}
+
+bool cTSRoute::CollectStartLocations(std::vector<cStartLocation>* out, bool select) {
+    if (mGoals.empty()) return false;
+    if (!mTarget) return false;
+    float maxScore = mGoals[0].score;
+    int usableCount = 0;
+    for (std::vector<cTSRouteGoal>::iterator it = mGoals.begin(); it != mGoals.end(); ++it) {
+        if (!it->blocked) {
+            usableCount++;
+            maxScore = std::max(maxScore, it->score);
+        }
+    }
+    if (usableCount == 0) return false;
+    float threshold = maxScore - 1.0f;
+    static const float kScale = 1.0f / 65536.0f;
+    int index = 0;
+    for (std::vector<cTSRouteGoal>::iterator it = mGoals.begin(); it != mGoals.end(); ++it, ++index) {
+        if (it->blocked) continue;
+        if (it->score >= threshold || select) {
+            float x = (float)it->pos.y * kScale;
+            float y = (float)it->pos.x * kScale;
+            int packed = 0;
+            if (it->pad18 != 0 && it->containerId != 0) {
+                packed = ((int)it->containerId << 16) | it->pad18;
+            }
+            cStartLocation loc;
+            loc.m00 = x;
+            loc.m04 = y;
+            loc.m08 = mTarget->Target036() - 1;
+            loc.m10 = index;
+            loc.m14 = packed;
+            loc.m18 = it->score;
+            out->push_back(loc);
+            it->usable = true;
+        } else {
+            it->usable = false;
+        }
+    }
+    return true;
+}
+
+
+unsigned char ReadPortal(cIPath* path, uint32 index, cTSRoutePortalInfo* info, int type) {
+    if (!path) return 0;
+    if ((int)index < 0) return 0;
+    if (index >= path->GetCount()) return 0;
+    cPathNode* node = path->GetNode(index);
+    if (node->type != type) return 0;
+    int x = (int)(node->x * 65536.0f);
+    int y = (int)(node->y * 65536.0f);
+    info->m00 = y;
+    info->m04 = x;
+    info->mA = node->objectId;
+    info->mB = node->kind;
+    info->m08 = node->level + 1;
+    info->m0C = node->slot;
+    info->m10 = node->pad48;
+    info->m12 = (short)node->type;
+    return 1;
+}
+
+class cUnknownRouteThunk {  // guess
+public:
+    unsigned short Target();
+    unsigned short Wrapper();
+};
+
+unsigned short cUnknownRouteThunk::Wrapper() {
+    return Target();
+}
+
+cTilePt* cUnknownPortalTransform::Transform(cTilePt* out, cTilePt* in) {
+    const float inv = 1.0f / 65536.0f;
+    const float tile = 65536.0f;
+    int y = (int)(((float)in->y * inv - (float)m04 * inv) * tile);
+    int y2 = (int)(((float)y * inv - (float)m1c * inv) * tile);
+    int x = (int)(((float)in->x * inv - (float)m00 * inv) * tile);
+    int x2 = (int)(((float)x * inv - (float)m18 * inv) * tile);
+    cTilePt mid;
+    mid.y = y2;
+    mid.x = x2;
+    mid.Rotate(out, (short)((8 - m20) % 8));
+    return out;
+}
 
 bool cTSRoute::GetCurrentPathSection(uint32* start, uint32* end, short* style, float* a, float* b, long* c, float* d,
                                      float* e, float* f, float* g, float* h) {
