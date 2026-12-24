@@ -4,6 +4,7 @@
 #include <map>
 
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 struct cSndCounter {
     long mValue;
@@ -79,7 +80,17 @@ public:
     virtual bool HandleEvent(cIGZSndEventStd* e); // guess
 };
 
-class cIGZSndUpdateTarget : public cIGZUnknown {};
+class cIGZSndUpdateTarget : public cIGZUnknown {
+public:
+    virtual void Update(uint32 v); // guess
+};
+
+class cIGZSndUpdateTargetEx : public cIGZUnknown { // guess
+public:
+    virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
+    virtual void U08(); virtual void U09(); virtual void U10(); virtual void U11();
+    virtual uint32 GetId(); // guess
+};
 
 class cIGZSndRenderer : public cIGZUnknown {
 public:
@@ -106,7 +117,9 @@ public:
 
 class cSndQueue {
 public:
-    virtual void U00(); virtual void U01(); virtual void U02();
+    virtual bool QueryInterface(uint32 id, void** out); // guess
+    virtual uint32 AddRef(); // guess
+    virtual uint32 Release(); // guess
     virtual void Add(cSndData* d); // guess
     virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07(); virtual void U08();
     virtual void U09(); virtual void U10(); virtual void U11(); virtual void U12(); virtual void U13();
@@ -114,17 +127,30 @@ public:
     virtual bool GetNext(cSndMessage** out); // guess
 };
 
-class cSndLock {
+class cRZCriticalSection {
 public:
+    cRZCriticalSection(); // guess
     virtual void Unknown00();
     virtual void Lock();
     virtual void Unlock();
+    ~cRZCriticalSection(); // guess
     void* mHandle;
 };
 
 class cRZStopwatch {
 public:
+    cRZStopwatch(); // guess
+    cRZStopwatch(uint32 v); // guess
+    ~cRZStopwatch(); // guess
     unsigned int GetElapsed() const;
+    void Start(); // guess
+    void Restart(); // guess
+    uint32 mValue;    // 0x0 // guess
+    uint32 mPad4;     // 0x4 // guess
+    uint32 mTimeLo;   // 0x8 // guess
+    uint32 mTimeHi;   // 0xc // guess
+    uint32 mStateLo;  // 0x10 // guess
+    uint32 mStateHi;  // 0x14 // guess
 };
 
 class cSndThing2 {
@@ -147,10 +173,12 @@ typedef bool (*EnumerateTargetsCallback)(cIGZSndUpdateTarget*, uint32, void*);
 bool SndFindCallback(cIGZSndUpdateTarget*, uint32, void*); // guess
 bool SndUpdateCallback(cIGZSndUpdateTarget*, uint32, void*); // guess
 
+class cIGZSnd3DListenerEx;
+
 class cIGZSndSys : public cIGZUnknown {
 public:
     virtual void Unknown03();
-    virtual void Unknown04();
+    virtual cIGZSnd3DListenerEx* GetListenerEx(); // guess
     virtual bool DoEvent(uint32 id, cIGZString* s, uint32 a, uint32 b, uint32 c, uint32 d);
     virtual bool DoEvent6(uint32 id, cIGZUnknown* u, uint32 a, uint32 b, uint32 c, uint32 d);
     virtual bool DoEvent5(uint32 id, uint32 a, uint32 b, uint32 c, uint32 d);
@@ -204,6 +232,10 @@ public:
     virtual void Unknown03();
     virtual void Unknown04();
     virtual int GetServicePriority(); // guess
+    virtual void Unknown05(); // guess
+    virtual void Unknown06(); // guess
+    virtual bool StartSnd(); // guess
+    virtual bool StopSnd(); // guess
 };
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
@@ -211,11 +243,44 @@ public:
 };
 class cIGZSnd3DListener : public cIGZUnknown {
 public:
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual bool StartSnd(); // guess
+    virtual bool StopSnd(); // guess
     virtual void CommitListener(); // guess
+    virtual void GetVec3(float* a, float* b, float* c); // guess
+    virtual bool SetVec3(float a, float b, float c); // guess
+    virtual void GetVec6(float* a, float* b, float* c, float* d, float* e, float* f); // guess
+    virtual bool SetVec6(float a, float b, float c, float d, float e, float f); // guess
+    virtual cIGZSnd3DListenerEx* GetListenerEx(); // guess
 };
-class cIGZSnd3DListenerEx : public cIGZUnknown {};
+class cIGZSnd3DListenerEx : public cIGZUnknown {
+public:
+    virtual void GetExVec3(float* a, float* b, float* c); // guess
+    virtual bool SetExVec3(float a, float b, float c); // guess
+    virtual void GetExAll(float* a, float* b, float* c, float* d, float* e, float* f,
+                          float* g, float* h, float* i, float* j, float* k, float* l); // guess
+    virtual bool SetExAll(float a, float b, float c, float d, float e, float f,
+                          float g, float h, float i, float j, float k, float l); // guess
+    virtual void GetExF12(float* out); // guess
+    virtual bool SetExF12(float v); // guess
+    virtual void GetExF13(float* out); // guess
+    virtual bool SetExF13(float v); // guess
+    virtual void GetExF14(float* out); // guess
+    virtual bool SetExF14(float v); // guess
+};
+
+class cIGZService : public cIGZUnknown { // guess
+public:
+    virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06();
+    virtual const char* GetPath(); // guess
+};
+
+class cServiceRef {
+public:
+    cServiceRef(); // guess
+    ~cServiceRef() { Release(); } // guess
+    void Release(); // guess
+    cIGZService* mPtr; // guess
+};
 
 struct cSndCountScope {
     cSndCountScope(cSndCounter& c) : mCounter(c) { ++mCounter; }
@@ -225,9 +290,9 @@ struct cSndCountScope {
 
 class cSndGuard {
 public:
-    cSndGuard(cSndLock& lock) : mLock(lock) { mLock.Lock(); }
+    cSndGuard(cRZCriticalSection& lock) : mLock(lock) { mLock.Lock(); }
     ~cSndGuard() { mLock.Unlock(); }
-    cSndLock& mLock;
+    cRZCriticalSection& mLock;
 };
 
 class cGZSndSys : public cIGZSndSys, public cIGZSystemService, public cIGZMessageTarget2,
@@ -280,6 +345,23 @@ public:
     virtual int GetServicePriority();
     virtual bool DoMessage(cSndMessage* msg);
     virtual void CommitListener();
+    virtual bool StartSnd(); // guess
+    virtual bool StopSnd(); // guess
+    virtual cIGZSnd3DListenerEx* GetListenerEx(); // guess
+    virtual void GetVec3(float* a, float* b, float* c); // guess
+    virtual bool SetVec3(float a, float b, float c); // guess
+    virtual void GetVec6(float* a, float* b, float* c, float* d, float* e, float* f); // guess
+    virtual bool SetVec6(float a, float b, float c, float d, float e, float f); // guess
+    virtual void GetExVec3(float* a, float* b, float* c); // guess
+    virtual bool SetExVec3(float a, float b, float c); // guess
+    virtual void GetExAll(float* a, float* b, float* c, float* d, float* e, float* f,
+                          float* g, float* h, float* i, float* j, float* k, float* l); // guess
+    virtual void GetExF12(float* out); // guess
+    virtual bool SetExF12(float v); // guess
+    virtual void GetExF13(float* out); // guess
+    virtual bool SetExF13(float v); // guess
+    virtual void GetExF14(float* out); // guess
+    virtual bool SetExF14(float v); // guess
 
     void ForEachTarget(EnumerateTargetsCallback cb, uint32 v, void* context); // guess
 
@@ -289,46 +371,91 @@ public:
 
     bool mPathSet;               // 0x14
     cRZString mDataDirectory;    // 0x18
-    cSndQueue* mQueue;           // 0x38
+    cRZAutoRefCount<cSndQueue> mQueue; // 0x38
     uint32 mRefCount;            // 0x3c
-    char mPad40[5];
+    uint32 mId;                  // 0x40 // guess
+    bool mFlag44;                // 0x44 // guess
     bool mFlag45;                // 0x45
-    char mPad46[0x1a];
+    cRZStopwatch mEmbeddedStopwatch; // 0x48 // guess
     cRZStopwatch* mStopwatch;    // 0x60
     cSndThing* mThing;           // 0x64
-    cSndLock mEventLock;         // 0x68
+    cRZCriticalSection mEventLock; // 0x68
     bool mUpdatesEnabled;        // 0x70
     TargetList mTargetsA;        // 0x74
     TargetList mTargetsB;        // 0x7c
     TargetList mPendingA;        // 0x84
     TargetList mPendingB;        // 0x8c
     TargetList mPendingRemove;   // 0x94
-    cSndCounter mTargetBusy;// 0x9c
+    cSndCounter mTargetBusy; // 0x9c
     int mPadA0;
-    cSndLock mTargetLock;        // 0xa4
+    cRZCriticalSection mTargetLock; // 0xa4
     RendererList mRenderers;     // 0xac
     cSndCounter mRendererBusy; // 0xb4
-    cSndLock mRendererLock;      // 0xb8
+    cRZCriticalSection mRendererLock; // 0xb8
     HandlerList mHandlers;       // 0xc0
     HandlerList mHandlersToAdd;  // 0xc8
     HandlerList mHandlersToRemove; // 0xd0
     cSndCounter mDispatching; // 0xd8
     cSndCounter mFlushing;  // 0xdc
-    cSndLock mHandlerLock;       // 0xe0
+    cRZCriticalSection mHandlerLock; // 0xe0
     std::map<cRZString, uint32> mExtensions; // 0xe8
     std::list<cSndRef<cIGZUnknown> > mReleaseList; // 0xf0
     cSndCounter mReleaseBusy; // 0xf8
-    cSndLock mReleaseLock;       // 0xfc
-    cIGZUnknown* mCache104;
-    cIGZUnknown* mCache108;
+    cRZCriticalSection mReleaseLock; // 0xfc
+    cRZAutoRefCount<cIGZUnknown> mCache104; // 0x104
+    cRZAutoRefCount<cIGZUnknown> mCache108; // 0x108
     uint32 mMasterVolume;        // 0x10c
-    char mPad110[0x3c];
+    float mF0;                   // 0x110 // guess
+    float mF1;                   // 0x114 // guess
+    float mF2;                   // 0x118 // guess
+    float mF3;                   // 0x11c // guess
+    float mF4;                   // 0x120 // guess
+    float mF5;                   // 0x124 // guess
+    float mF6;                   // 0x128 // guess
+    float mF7;                   // 0x12c // guess
+    float mF8;                   // 0x130 // guess
+    float mF9;                   // 0x134 // guess
+    float mF10;                  // 0x138 // guess
+    float mF11;                  // 0x13c // guess
+    float mF12;                  // 0x140 // guess
+    float mF13;                  // 0x144 // guess
+    float mF14;                  // 0x148 // guess
     bool mShuttingDown;          // 0x14c
     bool mTestMode;              // 0x14d
 };
 
 // Defined so that the vtable, and with it the deleting destructor, is emitted here.
-cGZSndSys::cGZSndSys() {}
+cGZSndSys::cGZSndSys() // Not matching yet
+    : mPathSet(false)
+    , mQueue()
+    , mRefCount(0)
+    , mId(0x23cecba0)
+    , mFlag44(true)
+    , mFlag45(false)
+    , mEmbeddedStopwatch(4)
+    , mStopwatch(0)
+    , mThing(0)
+    , mUpdatesEnabled(true)
+    , mTargetBusy()
+    , mPadA0(0)
+    , mRendererBusy()
+    , mDispatching()
+    , mFlushing()
+    , mReleaseBusy()
+    , mCache104()
+    , mCache108()
+    , mMasterVolume(0x400)
+    , mF0(0.0f), mF1(0.0f), mF2(0.0f), mF3(0.0f), mF4(1.0f), mF5(0.0f)
+    , mF6(0.0f), mF7(0.0f), mF8(0.0f), mF9(0.0f), mF10(0.0f), mF11(0.0f)
+    , mF12(0.0f), mF13(1.0f), mF14(0.0f)
+    , mShuttingDown(false)
+    , mTestMode(false) {
+    cServiceRef service;
+    if (service.mPtr) {
+        cRZString path(service.mPtr->GetPath());
+        SetDataDirectory(path);
+    }
+}
 
 bool cGZSndSys::QueryInterface(uint32 riid, void** out) {
     if (riid == 1) {
@@ -792,4 +919,247 @@ void cGZSndSys::CommitListener() {
     }
     --mRendererBusy;
     mRendererLock.Unlock();
+}
+
+uint32 cGZSndSys::AddRef() {
+    return ++mRefCount;
+}
+
+bool cGZSndSys::DoMessage(cSndMessage* msg) { // Not matching yet
+    if (msg->GetType() == 0xdb53383b) {
+        bool result = false;
+        cRZAutoRefCount<cIGZSndEventStd> e;
+        result = msg->QueryInterface(0x5b523ba4, (void**)&e.mPtr);
+        if (result && e) {
+            if (NumRenderers() != 0) result = DoEvent1(e);
+        } else {
+            result = false;
+        }
+        return result;
+    }
+    return false;
+}
+
+bool cGZSndSys::StartSnd() { // Not matching yet
+    return true;
+}
+
+bool cGZSndSys::StopSnd() { // Not matching yet
+    return true;
+}
+
+cIGZSnd3DListenerEx* cGZSndSys::GetListenerEx() {
+    return static_cast<cIGZSnd3DListenerEx*>(this);
+}
+
+void cGZSndSys::GetVec3(float* a, float* b, float* c) {
+    *a = mF0;
+    *b = mF1;
+    *c = mF2;
+}
+
+bool cGZSndSys::SetVec3(float a, float b, float c) {
+    mF0 = a;
+    mF1 = b;
+    mF2 = c;
+    cSndGuard guard(mRendererLock);
+    ++mRendererBusy;
+    for (RendererList::iterator it = mRenderers.begin(); it != mRenderers.end(); ++it) {
+        cSndRef<cIGZSnd3DListener> l;
+        if (it->mPtr->QueryInterface(0x406077d2, (void**)&l.mPtr)) l->SetVec3(a, b, c);
+    }
+    --mRendererBusy;
+    return true;
+}
+
+void cGZSndSys::GetVec6(float* a, float* b, float* c, float* d, float* e, float* f) {
+    *a = mF3;
+    *b = mF4;
+    *c = mF5;
+    *d = mF6;
+    *e = mF7;
+    *f = mF8;
+}
+
+bool cGZSndSys::SetVec6(float a, float b, float c, float d, float e, float f) { // Not matching yet
+    mF3 = a;
+    mF4 = b;
+    mF5 = c;
+    mF6 = d;
+    mF7 = e;
+    mF8 = f;
+    cSndGuard guard(mRendererLock);
+    ++mRendererBusy;
+    for (RendererList::iterator it = mRenderers.begin(); it != mRenderers.end(); ++it) {
+        cSndRef<cIGZSnd3DListener> l;
+        if (it->mPtr->QueryInterface(0x406077d2, (void**)&l.mPtr)) l->SetVec6(a, b, c, d, e, f);
+    }
+    --mRendererBusy;
+    return true;
+}
+
+void cGZSndSys::GetExVec3(float* a, float* b, float* c) {
+    *a = mF9;
+    *b = mF10;
+    *c = mF11;
+}
+
+bool cGZSndSys::SetExVec3(float a, float b, float c) {
+    mF9 = a;
+    mF10 = b;
+    mF11 = c;
+    cSndGuard guard(mRendererLock);
+    ++mRendererBusy;
+    for (RendererList::iterator it = mRenderers.begin(); it != mRenderers.end(); ++it) {
+        cSndRef<cIGZSnd3DListenerEx> l;
+        if (it->mPtr->QueryInterface(0x5b30e7b3, (void**)&l.mPtr)) l->SetExVec3(a, b, c);
+    }
+    --mRendererBusy;
+    return true;
+}
+
+void cGZSndSys::GetExAll(float* a, float* b, float* c, float* d, float* e, float* f,
+                         float* g, float* h, float* i, float* j, float* k, float* l) {
+    *a = mF0;
+    *b = mF1;
+    *c = mF2;
+    *g = mF3;
+    *h = mF4;
+    *i = mF5;
+    *j = mF6;
+    *k = mF7;
+    *l = mF8;
+    *d = mF9;
+    *e = mF10;
+    *f = mF11;
+}
+
+void cGZSndSys::GetExF12(float* out) {
+    *out = mF12;
+}
+
+bool cGZSndSys::SetExF12(float v) {
+    mF12 = v;
+    mRendererLock.Lock();
+    ++mRendererBusy;
+    for (RendererList::iterator it = mRenderers.begin(); it != mRenderers.end(); ++it) {
+        cSndRef<cIGZSnd3DListenerEx> l;
+        if (it->mPtr->QueryInterface(0x5b30e7b3, (void**)&l.mPtr)) l->SetExF12(v);
+    }
+    --mRendererBusy;
+    mRendererLock.Unlock();
+    return true;
+}
+
+void cGZSndSys::GetExF13(float* out) {
+    *out = mF13;
+}
+
+bool cGZSndSys::SetExF13(float v) {
+    mF13 = v;
+    mRendererLock.Lock();
+    ++mRendererBusy;
+    for (RendererList::iterator it = mRenderers.begin(); it != mRenderers.end(); ++it) {
+        cSndRef<cIGZSnd3DListenerEx> l;
+        if (it->mPtr->QueryInterface(0x5b30e7b3, (void**)&l.mPtr)) l->SetExF13(v);
+    }
+    --mRendererBusy;
+    mRendererLock.Unlock();
+    return true;
+}
+
+void cGZSndSys::GetExF14(float* out) {
+    *out = mF14;
+}
+
+bool cGZSndSys::SetExF14(float v) {
+    mF14 = v;
+    mRendererLock.Lock();
+    ++mRendererBusy;
+    for (RendererList::iterator it = mRenderers.begin(); it != mRenderers.end(); ++it) {
+        cSndRef<cIGZSnd3DListenerEx> l;
+        if (it->mPtr->QueryInterface(0x5b30e7b3, (void**)&l.mPtr)) l->SetExF14(v);
+    }
+    --mRendererBusy;
+    mRendererLock.Unlock();
+    return true;
+}
+
+bool SndFindCallback(cIGZSndUpdateTarget* target, uint32 id, void* context) {
+    bool result = false;
+    cIGZSndUpdateTargetEx* found = 0;
+    if (target->QueryInterface(0x206077d2, (void**)&found) && found->GetId() == id) {
+        *(cIGZSndUpdateTargetEx**)context = found;
+    } else {
+        result = true;
+    }
+    if (found) found->Release();
+    return result;
+}
+
+bool SndUpdateCallback(cIGZSndUpdateTarget* target, uint32 v, void* context) {
+    target->Update(v);
+    return true;
+}
+
+bool cGZSndSys::GetExtensionDefaultDataSourceClassIdMappingExtension(uint32 index, cIGZString* ext) {
+    std::map<cRZString, uint32>::iterator it;
+    {
+        cRZString key(*ext);
+        it = mExtensions.find(key);
+    }
+    for (; index != 0; --index) {
+        if (it == mExtensions.end()) return false;
+        ++it;
+    }
+    if (it != mExtensions.end()) {
+        ext->Copy(it->first);
+        return true;
+    }
+    return false;
+}
+
+void cGZSndSys::Unknown48() { // Not matching yet
+    mEventLock.Lock();
+    mTargetLock.Lock();
+    ++mTargetBusy;
+    {
+        std::list<cIGZSndUpdateTargetEx*> list;
+        for (TargetList::iterator it = mTargetsA.begin(); it != mTargetsA.end(); ++it) {
+            cIGZUnknown* p = 0;
+            if (it->mPtr->QueryInterface(0x206077d2, (void**)&p)) {
+                list.push_back((cIGZSndUpdateTargetEx*)p);
+            }
+            if (p) p->Release();
+        }
+        for (TargetList::iterator it = mTargetsB.begin(); it != mTargetsB.end(); ++it) {
+            cIGZUnknown* p = 0;
+            if (it->mPtr->QueryInterface(0x206077d2, (void**)&p)) {
+                list.push_back((cIGZSndUpdateTargetEx*)p);
+            }
+            if (p) p->Release();
+        }
+        while (!list.empty()) {
+            cIGZSndUpdateTargetEx* p = list.front();
+            p->U09();
+            list.pop_front();
+        }
+        --mTargetBusy;
+    }
+    mTargetLock.Unlock();
+    return mEventLock.Unlock();
+}
+
+uint32 gSndLastTime; // guess
+
+void SndTimerCallback(cGZSndSys* sys) {
+    uint32 now = sys->GetElapsedTime();
+    uint32 delta = now - gSndLastTime;
+    if (now < gSndLastTime) delta = 0;
+    sys->Update(delta);
+    gSndLastTime = now;
+}
+
+cGZSndSys::~cGZSndSys() { // Not matching yet
+    DisableUpdates();
 }
