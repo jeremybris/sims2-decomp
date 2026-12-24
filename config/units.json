@@ -6931,6 +6931,40 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSTreeProperties.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Assign_counted_range@PAE@?$vector@EV?$allocator@E@std@@@std@@AAEXPAEI@Z": "a041bb70",
+   "??_GcTSTreeProperties@@UAEPAXI@Z": "a041be70",
+   "?Copy@cTSTreeProperties@@UAEXPAVcITSTreeProperties@@@Z": "a041bfb0",
+   "?CountLabels@cTSTreeProperties@@UAEJJ@Z": "a041c0b0",
+   "?GetDescription@cTSTreeProperties@@UAEXAAVcIGZString@@@Z": "a041c390",
+   "?GetFile@cTSTreeProperties@@UAEPAVcITSFile@@XZ": "a041c3b0",
+   "?GetGZCLSID@cTSTreeProperties@@UAEIXZ": "a041c3d0",
+   "?GetLabel@cTSTreeProperties@@UAEXJFAAVcIGZString@@@Z": "a041c3e0",
+   "?GetListName@cTSTreeProperties@@UAEXHAAVcIGZString@@@Z": "a041c570",
+   "?GetParamExpectedFromCaller@cTSTreeProperties@@UAE_NF@Z": "a041c5b0",
+   "?GetStrings@cTSTreeProperties@@UAEPAVcITSStringList@@J@Z": "a041c5e0",
+   "?Init@cTSTreeProperties@@UAE_NPAVcITSBehaviors@@G@Z": "a041c620",
+   "?Load@cTSTreeProperties@@UAEXXZ": "a041c6f0",
+   "?QueryInterface@cTSTreeProperties@@UAE_NIPAPAX@Z": "a041c740",
+   "?Release@cTSTreeProperties@@UAEIXZ": "a041ca70",
+   "?Save@cTSTreeProperties@@UAEXXZ": "a041cb90",
+   "?SetDescription@cTSTreeProperties@@UAEXABVcIGZString@@@Z": "a041cf00",
+   "?SetLabel@cTSTreeProperties@@UAEXJFABVcIGZString@@@Z": "a041cf20",
+   "?SetParamExpectedFromCaller@cTSTreeProperties@@UAEXF_N@Z": "a041d070",
+   "?Write@cTSTreeProperties@@UAE_NAAVcIGZOStream@@@Z": "a041d0b0",
+   "?_Xlength@?$vector@EV?$allocator@E@std@@@std@@CAXXZ": "a01443b0"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSTreeProperties@@UAEPAXI@Z": "a0d18b00",
+   "__ehhandler$?Copy@cTSTreeProperties@@UAEXPAVcITSTreeProperties@@@Z": "a0d190bd",
+   "__ehhandler$?GetLabel@cTSTreeProperties@@UAEXJFAAVcIGZString@@@Z": "a0d1ce65",
+   "__ehhandler$?SetLabel@cTSTreeProperties@@UAEXJFABVcIGZString@@@Z": "a0d1958d",
+   "__ehhandler$?Write@cTSTreeProperties@@UAE_NAAVcIGZOStream@@@Z": "a0d3935c"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSUIBridge.cpp": {
   "category": "game",
   "functions": {
