@@ -56,7 +56,7 @@ Most of the code so far was written by AI agents (Anthropic's Claude models), ru
 
 ## What you need
 
-1. Your own copy of the game. Matching reads a plain copy of its executable. **This project does not supply one, and does not provide or accept tools or instructions for bypassing copy protection.** Keep yours private.
+1. Your own copy of the game. Writing new matches needs a plain (unencrypted) copy of its executable; the file as Steam installs it is encrypted, so the tools can't read it. **This project does not supply a plain copy, and does not provide or accept tools or instructions for bypassing copy protection.** Please don't ask for or post them in issues or pull requests. Whether you may make one yourself depends on the law where you live and the game's licence. Keep yours private. You don't need the game to check existing matches or improve the docs.
 2. Windows, Python 3.10 or newer, and the Windows 10 or 11 SDK.
 3. The compiler: `python tools/get_compiler.py` fetches the pinned version from Microsoft. Microsoft's licence terms apply to it.
 
