@@ -1,8 +1,10 @@
 #include <algorithm>
 #include <map>
+#include <new>
 #include <vector>
 
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 class cIGZString;
 class cIGZFont;
@@ -10,6 +12,7 @@ class cIGZFont;
 class cIGZBuffer : public cIGZUnknown {};
 
 struct cRZColor {
+    cRZColor() : mValue(0xff000000) {}
     cRZColor(const cRZColor& other) : mValue(other.mValue) {}
 
     uint32 mValue;
@@ -25,6 +28,7 @@ struct cGZMessage {
 template <class T>
 class cTSRowRef {  // guess
 public:
+    cTSRowRef() : mPtr(0) {}
     cTSRowRef(T* other) : mPtr(other) {
         if (mPtr) mPtr->AddRef();
     }
@@ -71,7 +75,7 @@ public:
 class cIGZWin : public cIGZMessageTarget {
 public:
     virtual bool Init();  // guess
-    virtual void Unknown05();
+    virtual bool Shutdown();  // guess
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
@@ -130,9 +134,9 @@ public:
     virtual void SetHeight(uint32 height);    // guess
     virtual void Unknown62();
     virtual void Unknown63();
-    virtual void Unknown64();
+    virtual void Unknown64(long a, long b, long c, long d);  // guess
     virtual void Unknown65();
-    virtual void Unknown66();
+    virtual void Unknown66(uint32 x, uint32 y);  // guess
     virtual void Unknown67();
     virtual void Unknown68();
     virtual void Unknown69();
@@ -149,7 +153,7 @@ public:
     virtual void Unknown80();
     virtual void Unknown81();
     virtual void Unknown82();
-    virtual void Unknown83();
+    virtual void Unknown83(uint32 mask, bool set);  // guess
     virtual void Unknown84();
     virtual void Unknown85();
     virtual void Unknown86();
@@ -181,6 +185,7 @@ public:
     virtual uint32 Release();
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();  // guess
+    virtual bool Shutdown();  // guess
     virtual cGZWin* GetNotificationTarget();  // guess
     virtual bool AddChild(cGZWin* child);     // guess
     virtual bool RemoveChild(cGZWin* child);  // guess
@@ -190,6 +195,22 @@ public:
     virtual uint32 GetID();                   // guess
     virtual void SetID(uint32 id);            // guess
     virtual void Invalidate();                // guess
+    virtual void Unknown106();
+    virtual void Unknown107();
+    virtual void Unknown108();
+    virtual void Unknown109();
+    virtual void Unknown110();
+    virtual void Unknown111();
+    virtual void Unknown112();
+    virtual void Unknown113();
+    virtual void Unknown114();
+    virtual void Unknown115();
+    virtual void Unknown116();
+    virtual void Unknown117();
+    virtual void Unknown118();
+    virtual void Unknown119();
+    virtual void Unknown120(uint32 a, uint32 b, uint32 c);  // guess
+    void SetArea(long x, long y, long width, long height);  // guess
     bool IsVisible();                         // guess
 
     char mUnknown04[0xf4];
@@ -223,30 +244,105 @@ public:
 // Sends a control notification to a window.
 void SendNotification(cGZWin* target, uint32 type, uint32 command, uint32 id, uint32 data);  // guess
 
+class cTSSound : public cIGZUnknown {  // guess
+public:
+    virtual void Sound3(); virtual void Sound4(); virtual void Sound5(); virtual void Sound6();
+    virtual void Sound7(); virtual void Sound8(); virtual void Sound9(); virtual void Sound10();
+    virtual void PlayEvent(uint32 a, uint32 b, long c, long d, long e);  // guess
+};
+
+cTSSound* GetSound();  // guess
+uint32 HashName(const char* name, bool flag);  // guess
+
+struct cTSWinListBoxElement {  // guess
+    ~cTSWinListBoxElement();
+    cRZString mFormattedText;
+    cRZString mText;
+    cTSRowRef<cIGZBuffer> mImage;
+    void* mUserData;
+    bool mFlag;
+    char mUnknown49[3];
+    cIGZFont* mFont;
+    uint32 mWidth;
+    cRZColor mColors[4];
+    int mAlignment;
+};
+
+struct cTSWinListBoxElementDtor {  // guess: emits the element destructor
+    ~cTSWinListBoxElementDtor();
+    cRZString mFormattedText;
+    cRZString mText;
+    cTSRowRef<cIGZBuffer> mImage;
+    void* mUserData;
+    bool mFlag;
+    char mUnknown49[3];
+    cIGZFont* mFont;
+    uint32 mWidth;
+    cRZColor mColors[4];
+    int mAlignment;
+};
+
+struct cTSWinListBoxElementHolder {  // guess: emits the element-vector helpers
+    ~cTSWinListBoxElementHolder();
+    std::vector<cTSWinListBoxElement> mElements;
+};
+
 class cTSWinListBoxRow : public cGZWin {  // guess
 public:
     cTSWinListBoxRow(uint32 id);
+    virtual ~cTSWinListBoxRow();
+    virtual bool Init();  // guess
+    virtual bool Shutdown();  // guess
     uint32 GetRowID();         // guess
     uint32 GetElementCount();  // guess
+    uint32 GetElementCountImpl();  // guess
     bool AddElement(cIGZBuffer* image, void* userData, int alignment, uint32 width, bool flag);  // guess
     bool AddElement(const cIGZString& text, void* userData, cIGZFont* font, int alignment, uint32 width,
                     cRZColor* colors);                                                           // guess
     void SetColumnWidth(uint32 column, uint32 width);                                            // guess
+    bool SetColumnWidthEx(uint32 column, uint32 width);                                          // guess
     void SetEnabled(bool enabled);                                                               // guess
+    void SetEnabledFlag(bool enabled);                                                           // guess
     void SetSelected(bool selected);                                                             // guess
+    void SetSelectedImpl(bool selected);                                                         // guess
     bool IsSelected();                                                                           // guess
+    int GetRowState();                                                                           // guess
     bool GetElementText(uint32 column, cIGZString& text);                                        // guess
     bool GetElementImage(uint32 column, cIGZBuffer*& image);                                     // guess
+    bool GetElementImageImpl(uint32 column, cIGZBuffer*& image);                                 // guess
     bool GetElementUserData(uint32 column, void*& userData);                                     // guess
+    bool GetElementUserDataImpl(uint32 column, void*& userData);                                 // guess
     bool SetElementText(uint32 column, const cIGZString& text);                                  // guess
     bool SetElementImage(uint32 column, cIGZBuffer* image);                                      // guess
+    bool SetElementImageImpl(uint32 column, cIGZBuffer* image);                                  // guess
     bool SetElementUserData(uint32 column, void* userData);                                      // guess
+    bool SetElementUserDataImpl(uint32 column, void* userData);                                  // guess
     void SetSelectedFillColor(cRZColor color, bool enable);                                      // guess
+    void SetSelectedFillColorImpl(cRZColor color, bool enable);                                  // guess
     void SetBGNormalColor(cRZColor color, bool enable);                                          // guess
+    void SetBGNormalColorImpl(cRZColor color, bool enable);                                      // guess
     void SetBGHilitedColor(cRZColor color, bool enable);                                         // guess
+    void SetBGHilitedColorImpl(cRZColor color, bool enable);                                     // guess
     void SetBGDisabledColor(cRZColor color, bool enable);                                        // guess
+    void SetBGDisabledColorImpl(cRZColor color, bool enable);                                    // guess
+    cRZString FormatText(cIGZFont* font, const cRZString& text, uint32 width);                   // guess
+    void* DeleteRow(int flags);                                                                  // guess
 
-    char mUnknownF8[0x38];
+    std::vector<cTSWinListBoxElement> mElements;
+    bool mSelected;                 // guess
+    bool mUnknown105;               // guess
+    bool mDisabled;                 // guess
+    bool mHasSelectedFillColor;     // guess
+    bool mHasBGNormalColor;         // guess
+    bool mHasBGHilitedColor;        // guess
+    bool mHasBGDisabledColor;       // guess
+    char mUnknown10B;               // guess
+    cRZColor mBGNormalColor;        // guess
+    cRZColor mBGDisabledColor;      // guess
+    cRZColor mBGHilitedColor;       // guess
+    uint32 mTotalWidth;             // guess
+    uint32 mRowID;                  // guess
+    cRZColor mDefaultTextColors[4]; // guess
 };
 
 struct cTSWinListBoxColumn {  // guess
@@ -265,14 +361,6 @@ struct cTSWinListBoxSort {  // guess
     uint32 mColumn;
     bool mAscending;
     SortFunction mCompare;
-};
-
-class cTSWinListBoxRowOrder {  // guess
-public:
-    cTSWinListBoxRowOrder(const std::vector<cTSWinListBoxSort>& sorts) : mSorts(sorts) {}
-    bool operator()(const cTSRowRef<cTSWinListBoxRow>& a, const cTSRowRef<cTSWinListBoxRow>& b) const;
-
-    std::vector<cTSWinListBoxSort> mSorts;
 };
 
 class cITSWinListBox : public cIGZUnknown {
@@ -398,13 +486,18 @@ public:
     virtual void ClearSort();
     virtual void Sort();
     virtual bool AddSort(uint32 column, bool ascending, SortFunction compare);
+    virtual void Unknown64(long a, long b, long c, long d);  // guess
 
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();  // guess
     void ScrollTo(int row);
+    void ScrollToImpl(int row);  // guess
     void UpdateScrollbar();  // guess
     void SortRows();
+    void ResetRowIDs();  // guess
     bool IsSelectedRow(int row, std::vector<int>::iterator* where);
+    bool IsSelectedRowImpl(int row, std::vector<int>::iterator* where);  // guess
+    void PlaySound(const char* name);  // guess
 
     std::vector<cTSRowRef<cTSWinListBoxRow> > mRows;
     std::vector<cTSWinListBoxColumn> mColumns;
@@ -554,22 +647,9 @@ bool cTSWinListBox::RemoveAllRows(bool notify) {
     return true;
 }
 
-// Not matching yet
-void cTSWinListBox::SortRows() {
-    if (mSorts.size() && mRows.size()) {
-        mSelectedRows.clear();
-        mRowsByID.clear();
-        std::sort(mRows.begin(), mRows.end(), cTSWinListBoxRowOrder(mSorts));
-        for (uint32 i = 0; i < mRows.size(); i++) {
-            cTSWinListBoxRow* row = mRows[i];
-            if (row) {
-                row->SetID(i);
-                if (row->IsSelected()) mSelectedRows.push_back(i);
-                if (row->GetRowID()) mRowsByID[row->GetRowID()] = i;
-            }
-        }
-        mScrollbarDirty = true;
-    }
+// guess: stands in for a function not yet written
+void cTSWinListBox::ResetRowIDs() {
+    mRowsByID.clear();
 }
 
 bool cTSWinListBox::RemoveRow(uint32 index) {
@@ -828,4 +908,175 @@ bool cTSWinListBox::Init() {
         return true;
     }
     return cGZWin::Init();
+}
+
+cTSWinListBoxElementDtor::~cTSWinListBoxElementDtor() {}
+
+cTSWinListBoxElementHolder::~cTSWinListBoxElementHolder() {}
+
+void* cTSWinListBoxRow::DeleteRow(int flags) {
+    this->cTSWinListBoxRow::~cTSWinListBoxRow();
+    if (flags & 1) {
+        ::operator delete(this, sizeof(cTSWinListBoxRow));
+    }
+    return this;
+}
+
+bool cTSWinListBoxRow::Init() {
+    if (cGZWin::Init()) Unknown83(4, true);
+    return true;
+}
+
+bool cTSWinListBoxRow::Shutdown() {
+    mElements.clear();
+    return cGZWin::Shutdown();
+}
+
+uint32 cTSWinListBoxRow::GetElementCountImpl() {
+    return mElements.size();
+}
+
+bool cTSWinListBoxRow::GetElementImageImpl(uint32 column, cIGZBuffer*& image) {
+    if (column < mElements.size()) {
+        image = mElements[column].mImage;
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinListBoxRow::GetElementUserDataImpl(uint32 column, void*& userData) {
+    if (column < mElements.size()) {
+        userData = mElements[column].mUserData;
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinListBoxRow::IsSelected() {
+    return mSelected;
+}
+
+int cTSWinListBoxRow::GetRowState() {
+    if (mDisabled) return 3;
+    if (mSelected) return 1;
+    return mUnknown105 ? 2 : 0;
+}
+
+void cTSWinListBoxRow::SetEnabledFlag(bool enabled) {
+    mDisabled = !enabled;
+    Unknown104();
+}
+
+void cTSWinListBoxRow::SetSelectedImpl(bool selected) {
+    mSelected = selected;
+    Unknown104();
+}
+
+void cTSWinListBoxRow::SetSelectedFillColorImpl(cRZColor color, bool enable) {
+    mHasSelectedFillColor = enable;
+    if (enable) {
+        Unknown120(color.mValue >> 16, color.mValue >> 8, color.mValue);
+    }
+}
+
+void cTSWinListBoxRow::SetBGNormalColorImpl(cRZColor color, bool enable) {
+    mHasBGNormalColor = enable;
+    if (enable) mBGNormalColor = color;
+}
+
+void cTSWinListBoxRow::SetBGHilitedColorImpl(cRZColor color, bool enable) {
+    mHasBGHilitedColor = enable;
+    if (enable) mBGHilitedColor = color;
+}
+
+void cTSWinListBoxRow::SetBGDisabledColorImpl(cRZColor color, bool enable) {
+    mHasBGDisabledColor = enable;
+    if (enable) mBGDisabledColor = color;
+}
+
+// Not matching yet
+bool cTSWinListBoxRow::SetColumnWidthEx(uint32 column, uint32 width) {
+    if (column < mElements.size()) {
+        cTSWinListBoxElement& element = mElements[column];
+        cIGZFont* font = element.mFont;
+        element.mWidth = width;
+        if (font) {
+            cRZString&& text = FormatText(font, element.mText, width);
+            std::string& dst = static_cast<std::string&>(element.mFormattedText);
+            std::string& src = static_cast<std::string&>(text);
+            if (&dst != &src) dst.assign(src.c_str(), src.size());
+        }
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinListBoxRow::SetElementImageImpl(uint32 column, cIGZBuffer* image) {
+    if (column < mElements.size()) {
+        mElements[column].mImage = image;
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinListBoxRow::SetElementUserDataImpl(uint32 column, void* userData) {
+    if (column < mElements.size()) {
+        mElements[column].mUserData = userData;
+        return true;
+    }
+    return false;
+}
+
+void cTSWinListBox::PlaySound(const char* name) {
+    if (!name) return;
+    if (!GetSound()) return;
+    cTSSound* sound = GetSound();
+    sound->PlayEvent(1, HashName(name, false) | 0xff000000, 0, 0, 0);
+}
+
+void cTSWinListBox::ScrollToImpl(int row) {
+    SetTopRow(row);
+    if (mScrollbar) mScrollbar->SetValue(row, false);
+    Invalidate();
+}
+
+void cTSWinListBox::Unknown64(long a, long b, long c, long d) {
+    cGZWin::SetArea(a, b, c, d);
+    if (mScrollbar) {
+        mScrollbar->AsIGZWin()->SetHeight(mRowHeight * mVisibleRows + mTextGutterY * 2);
+        mScrollbar->AsIGZWin()->Unknown66(GetWidth() - mScrollbar->AsIGZWin()->GetWidth(), 0);
+    }
+}
+
+// Not matching yet
+bool cTSWinListBox::IsSelectedRowImpl(int row, std::vector<int>::iterator* where) {
+    bool found = false;
+    std::vector<int>::iterator it = std::find(mSelectedRows.begin(), mSelectedRows.end(), row);
+    if (it != mSelectedRows.end()) {
+        found = true;
+        if (where) *where = it;
+    }
+    return found;
+}
+
+// Not matching yet
+bool cTSWinListBox::AddRowElement(uint32 index, const cIGZString& text, cRZColor* colors, cIGZFont* font,
+                                  void* userData) {
+    if (index >= mRows.size()) return false;
+    {
+        cTSRowRef<cTSWinListBoxRow> row(mRows[index]);
+        if (!row) return false;
+        uint32 count = row->GetElementCount();
+        if (count == mColumns.size()) return false;
+        if (!font) font = mDefaultFont;
+        uint32 widthColumn = row->GetElementCount();
+        uint32 alignmentColumn = row->GetElementCount();
+        if (!row->AddElement(text, userData, font, mColumns[alignmentColumn].mAlignment,
+                             mColumns[widthColumn].mWidth, colors)) {
+            return false;
+        }
+    }
+    mNeedsSort = true;
+    Invalidate();
+    return true;
 }
