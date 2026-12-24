@@ -18,14 +18,39 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
 4. Write it in `src/`, then compare: `python tools/ts2.py try src/file.cpp FunctionName a0123450`
 5. Record it, using the compiler's decorated name that `try` prints: `python tools/ts2.py add src/file.cpp "?Name@@YAXXZ=a0123450"`
 
-   Choose the settings with `--profile`. A function that starts on an address ending in 0 usually needs `cpp`. Any other address, or `pop ecx` used to clean up after a call, means `cpp_size`.
+   Choose the settings with `--profile`:
+
+   | What you see | Profile |
+   |---|---|
+   | Starts on an address ending in 0 | `cpp`, or `cpp_noeh` for engine classes (`cGZ*`, `cRZ*`) |
+   | Any other address, or `pop ecx` used to clean up after a call | `cpp_size`, or `cpp_size_noeh` for engine classes |
+   | Web or sound class where even tiny functions start with `push ebp; mov ebp, esp` | `cpp_size_noeh_fp` |
+
+   If the function uses `fs:[0]`, it handles exceptions, so it needs `cpp` or `cpp_size` whatever its class.
 6. Run `python tools/check.py`, then open a pull request.
+
+Stuck on a few bytes? See [docs/matching-notes.md](docs/matching-notes.md).
+
+## Match several functions at once
+
+List them in a manifest, for example `work/cTSFoo.json` (`work/` is ignored by git):
+
+```json
+[{"source": "src/TS/cTSFoo.cpp", "profile": "cpp", "functions": {"?Name@cTSFoo@@UAEXXZ": "a0123450"}}]
+```
+
+- `python tools/work.py test work/cTSFoo.json` compiles and compares them without changing the project.
+- `python tools/work.py integrate work/cTSFoo.json` records the ones that match.
+
+The `classes` and `packet` commands of `work.py` need tables extracted from the game that aren't in this repository, and there is no tool here to make them yet. You don't need them to contribute.
 
 ## Rules
 
 - Never commit or post game files, machine code or disassembly.
-- No leaked source or confidential material, and no code copied from projects whose licence doesn't allow it. Names from public symbol lists are fine; say where they came from.
-- No inline assembly, raw bytes or tricks to steer the compiler.
-- Put shared types in `include/`; don't redefine them per file.
+- No leaked source or confidential material, and no code copied from projects whose licence doesn't allow it. Names, types and method order from public sources are fine; say where they came from.
+- No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `goto`, pragmas or `noinline` added just to make bytes match.
+- No invented functions. If a function only matches when the file has a helper that the game doesn't, it isn't matched yet. An empty constructor marked `// guess` is fine when it only makes the compiler emit a class's tables.
+- Real functions that don't match yet may stay in the source with a `// Not matching yet` comment. Don't record them.
+- Use the shared types in `include/` where they exist, and never copy the string class into a source file. Many existing files still declare their own interfaces; moving those into shared headers is welcome.
 - Mark guessed names with `// guess`.
 - `tools/`, `.github/`, the fingerprints, compiler settings and progress files are changed by maintainers. If `add` corrects a function boundary in `config/fingerprints.csv`, open an issue with the address.

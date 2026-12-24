@@ -17,14 +17,26 @@ These numbers update after every change to `main`. The full page is [docs/index.
 
 ## Status
 
-Early, but the compiler and its main settings are confirmed on real game code. The game mixes two styles, chosen per source file:
+Early, but the compiler and its settings are confirmed on real gameplay, interface, engine, sound and web code. All of it uses Microsoft C++ 14.40 with `/GS-`, SSE2 and C++14 sized deletes. Other settings differ per source file:
 
-| Profile | Main option | Where |
+| Profile | Main options | Where |
 |---|---|---|
-| `cpp` | `/O2` (speed) | Much of the core game and graphics code |
-| `cpp_size` | `/O1 /Oi` (size) | Most interface code, plus parts of audio and gameplay |
+| `cpp` | `/O2 /EHsc` | Much of the gameplay code, including the SimAntics scripting engine |
+| `cpp_size` | `/O1 /Oi /EHsc` | Much of the game's interface code, some gameplay |
+| `cpp_noeh` | `/O2`, no exceptions | Speed-optimised engine classes (`cGZ*`, `cRZ*`) |
+| `cpp_size_noeh` | `/O1 /Oi`, no exceptions | Most other engine classes, including the window controls |
+| `cpp_size_noeh_fp` | `/O1 /Oy-`, no exceptions | Web, HTML and some sound classes, which keep frame pointers |
+| `c` | `/O2` | Lua 5.0, built from its public source |
 
-Both use Microsoft C++ 14.40 with `/GS- /EHsc`, SSE2 and C++14 sized deletes. Lua 5.0 is built from public source with the `c` profile.
+Known limits:
+
+- Many names, member layouts and types are guesses, marked `// guess`. Placeholder names such as `Method107` mean the real name isn't known.
+- Most files still declare the interfaces they need themselves instead of sharing headers.
+- A small number of recorded matches (34 on 24 December 2026) only compile to the right bytes because the file also has a helper function that isn't in the game, marked "stands in for". Two files also use `throw()` in a way that may not be original. These are due to be replaced, and new ones aren't accepted.
+
+## How this was written
+
+Most of the code so far was written by AI agents (Anthropic's Claude models), run by the maintainer. Every counted function is compiled and compared with the game's code by the tools here, whoever wrote it. That check proves the machine code is the same. It doesn't prove that names, comments or types are what the original authors used.
 
 ## Target
 
@@ -42,7 +54,7 @@ You do not need the game to run `python tools/check.py`, which is the same check
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents are welcome and should read [AGENTS.md](AGENTS.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents are welcome and should read [AGENTS.md](AGENTS.md). [docs/matching-notes.md](docs/matching-notes.md) collects what we have learned about getting functions to match.
 
 ## How matches are checked
 
@@ -58,13 +70,19 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents are welcome and should read [A
 | `config/symbols.json` | Known names and their addresses |
 | `config/fingerprints.csv` | The function list and hashes |
 | `tools/` | Commands and checks |
+| `docs/` | Progress page and matching notes |
 
 ## Credits
 
 - Function boundaries started from the list published by [pc_decomp_ts2](https://github.com/phys-winner/pc_decomp_ts2) and are corrected as functions match.
 - [sims2_mac_decomp](https://github.com/ChrisNonyminus/sims2_mac_decomp) publishes original names from the Mac version, useful for naming.
+- [gzcom-dll](https://github.com/nsgomez/gzcom-dll) (LGPL-2.1) documents SimCity 4's interfaces, which share an engine with this game. Many engine method names, parameter types and the order of methods come from it.
+- [Las Marionetas](https://github.com/OmniBlade/LasMarionetas) (GPL-2.0), a Sims 2 reimplementation, was used as a reference for names and types.
+- Only facts such as names, types and method order were taken from the projects above, not their code or comments.
 - Lua 5.0 is copyright Tecgraf, PUC-Rio; see `third_party/lua-5.0/COPYRIGHT`.
 
 ## Legal
+
+No licence has been chosen for this repository yet. Lua keeps its own licence.
 
 This is an unofficial fan project for research and preservation. It is not affiliated with or endorsed by Electronic Arts or Maxis; The Sims is their trademark. The repository contains no game files, assets or executables.
