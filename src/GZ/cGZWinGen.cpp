@@ -1,0 +1,763 @@
+#include <map>
+#include "cRZString.h"
+
+class cIGZWin;
+class cIGZWinMgr;
+class cIGZBuffer : public cIGZUnknown {};  // guess
+class cIGZCursor;
+
+struct cGZMessage {  // guess
+    cGZMessage(uint32 type, uint32 data1, uint32 data2, uint32 data3)
+        : mType(type), mData1(data1), mData2(data2), mData3(data3) {}
+
+    uint32 mType;  // guess
+    uint32 mData1;  // guess
+    uint32 mData2;  // guess
+    uint32 mData3;  // guess
+};
+
+struct cRZRect {  // guess
+    long mLeft;  // guess
+    long mTop;  // guess
+    long mRight;  // guess
+    long mBottom;  // guess
+};
+
+class cIGZWin : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cGZMessage& message);  // guess
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual cIGZWinMgr* GetWindowManager();  // guess
+    virtual void Win7();
+    virtual void Win8();
+    virtual void Win9();
+    virtual void Win10();
+    virtual cIGZWin* GetParentWin();  // guess
+    virtual void Win12();
+    virtual void Win13();
+    virtual void Win14();
+    virtual void Win15();
+    virtual void Win16();
+    virtual void Win17();
+    virtual void Win18();
+    virtual bool AddChild(cIGZWin* child);
+    virtual bool ChildRemove(cIGZWin* child);  // guess
+    virtual bool RemoveChild(cIGZWin* child);
+    virtual void Win22();
+    virtual void Win23();
+    virtual bool GetChildFlag(uint32 id);  // guess
+    virtual void Win25();
+    virtual void Win26();
+    virtual void Win27();
+    virtual void Win28();
+    virtual void Win29();
+    virtual void Win30();
+    virtual void Win31();
+    virtual void Win32();
+    virtual void Win33();
+    virtual void Win34();
+    virtual void Win35();
+    virtual void Win36();
+    virtual void Win37();
+    virtual cIGZWin* GetChildFromID(uint32 id);
+    virtual void Win39();
+    virtual void Win40();
+    virtual void Win41();
+    virtual void Win42();
+    virtual void Win43();
+    virtual void Win44();
+    virtual void Win45();
+    virtual void Win46();
+    virtual void Win47();
+    virtual void Win48();
+    virtual long GetW();  // guess
+    virtual long GetH();  // guess
+    virtual void Win51();
+    virtual void Win52();
+    virtual void Win53();
+    virtual void Win54();
+    virtual void Win55();
+    virtual void Win56();
+    virtual void Win57();
+    virtual void Win58();
+    virtual void Win59();
+    virtual void Win60();
+    virtual void Win61();
+    virtual void Win62();
+    virtual void Win63();
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
+    virtual void Win65();
+    virtual void Win66();
+    virtual void Win67();
+    virtual void Win68();
+    virtual void Win69();
+    virtual void Win70();
+    virtual void Win71();
+    virtual void Win72();
+    virtual void Win73();
+    virtual void Win74();
+    virtual void Win75();
+    virtual void Win76();
+    virtual void Win77();
+    virtual void Win78();
+    virtual void SetID(uint32 id);  // guess
+    virtual void Win80();
+    virtual void Win81();
+    virtual void Win82();
+    virtual void SetFlag(uint32 flag, bool value);  // guess
+    virtual void Win84();
+    virtual void HideWindow();  // guess
+    virtual void Win86();
+    virtual void Win87();
+    virtual void Win88();
+    virtual void Win89();
+    virtual void Win90();
+    virtual void Win91();
+    virtual void Win92();
+    virtual void Win93();
+    virtual void Win94();
+    virtual void Win95();
+    virtual void Win96();
+    virtual void Win97();
+    virtual void Win98();
+    virtual void Win99();
+    virtual void Win100();
+    virtual void Win101();
+    virtual void Win102();
+    virtual void Win103();
+    virtual void Win104();
+    virtual void Win105();
+    virtual void Win106();
+    virtual void Win107();
+    virtual void Win108();
+    virtual void Win109();
+    virtual void Win110();
+    virtual void Win111();
+    virtual void Win112();
+    virtual void Win113();
+    virtual void Win114();
+    virtual void Win115();
+    virtual void Win116();
+    virtual void Win117();
+    virtual void Win118();
+    virtual void SetFillColor(uint32 color);  // guess
+    virtual void Win120();
+    virtual void Win121();
+    virtual void Win122();
+    virtual void Win123();
+    virtual void Win124();
+    virtual void Win125();
+    virtual void Win126();
+    virtual void Win127();
+    virtual void Win128();
+    virtual void Win129();
+    virtual void Win130();
+    virtual void Win131();
+    virtual void Win132();
+    virtual void Win133();
+    virtual void Win134();
+    virtual void Win135();
+    virtual void Win136();
+    virtual void Win137();
+    virtual void Win138();
+    virtual void Win139();
+    virtual void Win140();
+    virtual void Win141();
+    virtual void Win142();
+    virtual void Win143();
+    virtual void Win144();
+    virtual void Win145();
+    virtual void Win146();
+    virtual void Win147();
+    virtual void Win148();
+    virtual void Win149();
+    virtual void Win150();
+    virtual void Win151();
+    virtual void Win152();
+    virtual void Win153();
+    virtual void Win154();
+    virtual void Win155();
+    virtual void Win156();
+    virtual void Win157();
+    virtual void Win158();
+    virtual void Win159();
+    virtual void Win160();
+    virtual void Win161();
+    virtual void Win162();
+    virtual void Win163();
+    virtual void Win164();
+    virtual void Win165();
+    virtual void Win166();
+    virtual void Win167();
+    virtual void Win168();
+    virtual void Win169();
+    virtual void Win170();
+};
+
+// Smart pointer whose copy and assignment are inline.
+template <class T>
+class cRZWinGenRef {  // guess
+public:
+    cRZWinGenRef() : mPtr(0) {}
+    cRZWinGenRef(T* p) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
+    cRZWinGenRef(const cRZWinGenRef& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cRZWinGenRef() {
+        if (mPtr) mPtr->Release();
+    }
+    cRZWinGenRef& operator=(T* p) {
+        if (p != mPtr) {
+            if (p) p->AddRef();
+            if (mPtr) mPtr->Release();
+            mPtr = p;
+        }
+        return *this;
+    }
+    operator T*() const { return mPtr; }
+    T* operator->() const { return mPtr; }
+
+    T* mPtr;  // guess
+};
+
+class cIGZWinMgr : public cIGZUnknown {  // guess
+public:
+    virtual void Mgr3();
+    virtual void Mgr4();
+    virtual void Mgr5();
+    virtual void Mgr6();
+    virtual void Mgr7();
+    virtual void Mgr8();
+    virtual void Mgr9();
+    virtual void Mgr10();
+    virtual void Mgr11();
+    virtual void Mgr12();
+    virtual void Mgr13();
+    virtual void Mgr14();
+    virtual void Mgr15();
+    virtual void Mgr16();
+    virtual void Mgr17();
+    virtual void Mgr18();
+    virtual void Mgr19();
+    virtual void Mgr20();
+    virtual void DestroyWindow(cIGZWin* window);  // guess
+};
+
+class cIGZWinProc : public cIGZUnknown {  // guess
+public:
+    virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);  // guess
+    virtual bool DoWinMsg(cIGZWin* window, uint32 type, uint32 data1, uint32 data2, uint32 data3);  // guess
+};
+
+class cIGZWinFlatRect : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* AsIGZWin();
+    virtual void Rect4();
+    virtual void Rect5();
+    virtual void Rect6();
+    virtual void Rect7();
+    virtual void SetPattern(long color);  // guess
+    virtual void Rect9();
+    virtual void Rect10();
+    virtual void Rect11();
+    virtual void SetSecondStyle(long style);  // guess
+    virtual void Rect13();
+    virtual void Rect14();
+    virtual void Rect15();
+    virtual void Rect16();
+    virtual void Rect17();
+    virtual void SetStyle(long style);  // guess
+};
+
+class cIGZWinFactory : public cIGZUnknown {  // guess
+public:
+    virtual void Factory3();
+    virtual void Factory4();
+    virtual void Factory5();
+    virtual void Factory6();
+    virtual cIGZBuffer* GetBuffer(uint32 id);  // guess
+    virtual void Factory8();
+    virtual void Factory9();
+    virtual void Factory10();
+    virtual void Factory11();
+    virtual void Factory12();
+    virtual void Factory13();
+    virtual void Factory14();
+    virtual void Factory15();
+    virtual void Factory16();
+    virtual void Factory17();
+    virtual void Factory18();
+    virtual void Factory19();
+    virtual void Factory20();
+    virtual void Factory21();
+    virtual void Factory22();
+    virtual void Factory23();
+    virtual void Factory24();
+    virtual void Factory25();
+    virtual void Factory26();
+    virtual void Factory27();
+    virtual void Factory28();
+    virtual void Factory29();
+    virtual void Factory30();
+    virtual void Factory31();
+    virtual uint32 GetColor(uint32 id);  // guess
+};
+
+class cServiceRef {
+public:
+    void Release();
+    void* mPtr;  // guess
+};
+
+class cWinFactoryRef : public cServiceRef {  // guess
+public:
+    cWinFactoryRef();
+    ~cWinFactoryRef() { Release(); }
+    cIGZWinFactory* operator->() const { return static_cast<cIGZWinFactory*>(mPtr); }
+};
+
+class cITSResourceFactory : public cIGZUnknown {  // guess
+public:
+    virtual bool CreateInstance(uint32 classID, uint32 iid, void** out);
+};
+
+cITSResourceFactory* GetResourceFactory();
+
+class cGZWin : public cIGZWin {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool DoMessage(cGZMessage& message);
+    virtual bool Init();
+    virtual bool Shutdown();
+    bool IsVisible();
+    bool DispatchChildMessage(cGZMessage& message);  // guess
+    bool DefaultDoMessage(cGZMessage& message);      // guess
+
+    char mUnknown04[0xc];
+    uint32 mSerial;  // guess
+    char mUnknown14[0xe4];
+};
+
+class cGZWinGenTitleBar : public cIGZWin {  // guess
+public:
+    void SetButtonFlag(uint32 flag, bool value);  // guess
+};
+
+// Adjacent overloads get their vtable slots in reverse declaration order.
+class cIGZWinGen : public cIGZUnknown {
+public:
+    enum BGBltType { kBGBltType0 };  // guess
+    virtual void Gen3();
+    virtual uint32 GetCLSID() = 0;
+    virtual bool GetWinGenFlag(long flag) = 0;
+    virtual bool SetWinGenFlag(long flag, bool value) = 0;
+    virtual bool SetWinProc(cIGZWinProc* proc) = 0;
+    virtual void Gen8();
+    virtual bool GetWinProcAs(uint32 iid, void** out) = 0;
+    virtual bool GetUserArea(cRZRect& area) = 0;
+    virtual bool SetUserArea(const cRZRect& area) = 0;
+    virtual bool SetBackgroundBitmap(BGBltType type, cIGZBuffer* buffer) = 0;
+    virtual bool SetBackgroundBitmap(cIGZBuffer* buffer) = 0;
+    virtual bool GetBackgroundBitmap(BGBltType& type, cIGZBuffer*& buffer) = 0;
+    virtual bool GetBackgroundBitmap(cIGZBuffer** buffer) = 0;
+    virtual void Gen16();
+    virtual bool GetBackgroundBlitType(BGBltType& type) = 0;
+    virtual bool SetUserData(uint32 id, uint32 value) = 0;
+    virtual bool SetUserData(uint32 value) = 0;
+    virtual void SetUserData(uint32 id, cIGZUnknown* data) = 0;
+    virtual bool GetUserData(uint32 id, uint32& value) = 0;
+    virtual uint32 GetUserData() = 0;
+    virtual bool GetUserData(uint32 id, uint32 iid, void** out) = 0;
+    virtual void RemoveUserData(uint32 id) = 0;
+    virtual bool SetGutters(unsigned char x, unsigned char y) = 0;
+    virtual bool SetGutters(signed char left, signed char top, signed char right, signed char bottom) = 0;
+    virtual bool GetGutters(long& x, long& y) = 0;
+    virtual bool GetGutters(long& left, long& top, long& right, long& bottom) = 0;
+    virtual bool AddColorBar(long id, long style, long secondStyle, const cRZRect& area) = 0;
+    virtual bool AddDividerH(long id, long y) = 0;
+    virtual bool RemoveColorBar(long id) = 0;
+};
+
+class cGZWinGen : public cGZWin, public cIGZWinGen {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool DoMessage(cGZMessage& message);
+    virtual bool Init();
+    virtual bool Shutdown();
+
+    virtual uint32 GetCLSID();
+    virtual bool SetWinGenFlag(long flag, bool value);
+    virtual bool SetWinProc(cIGZWinProc* proc);
+    virtual bool GetWinProcAs(uint32 iid, void** out);
+    virtual bool GetUserArea(cRZRect& area);
+    virtual bool SetUserArea(const cRZRect& area);
+    virtual bool SetBackgroundBitmap(BGBltType type, cIGZBuffer* buffer);
+    virtual bool SetBackgroundBitmap(cIGZBuffer* buffer);
+    virtual bool GetBackgroundBitmap(BGBltType& type, cIGZBuffer*& buffer);
+    virtual bool GetBackgroundBitmap(cIGZBuffer** buffer);
+    virtual bool GetBackgroundBlitType(BGBltType& type);
+    virtual bool SetUserData(uint32 id, uint32 value);
+    virtual bool SetUserData(uint32 value);
+    virtual void SetUserData(uint32 id, cIGZUnknown* data);
+    virtual bool GetUserData(uint32 id, uint32& value);
+    virtual uint32 GetUserData();
+    virtual bool GetUserData(uint32 id, uint32 iid, void** out);
+    virtual void RemoveUserData(uint32 id);
+    virtual bool SetGutters(unsigned char x, unsigned char y);
+    virtual bool SetGutters(signed char left, signed char top, signed char right, signed char bottom);
+    virtual bool GetGutters(long& x, long& y);
+    virtual bool GetGutters(long& left, long& top, long& right, long& bottom);
+    virtual bool AddColorBar(long id, long style, long secondStyle, const cRZRect& area);
+    virtual bool AddDividerH(long id, long y);
+    virtual bool RemoveColorBar(long id);
+
+    void create_title_bar();                                   // guess
+    void destroy_title_bar();                                  // guess
+    void create_side_bar();                                    // guess
+    void destroy_side_bar();                                   // guess
+    void create_controls();                                    // guess
+    void place_controls();                                     // guess
+    void calc_user_area(long width, long height, cRZRect& area);
+
+    uint32 mFlags;  // guess
+    char mUnknown100[0x10];
+    cGZWinGenTitleBar* mTitleBar;  // guess
+    BGBltType mBlitType;  // guess
+    cIGZBuffer* mBackground;  // guess
+    cRZRect mUserArea;  // guess
+    cIGZWinProc* mWinProc;  // guess
+    uint32 mUnknown130;  // guess
+    unsigned char mGutterX;  // guess
+    unsigned char mGutterY;  // guess
+    uint32 mUnknown140;  // guess
+    std::map<uint32, cRZWinGenRef<cIGZUnknown> > mUserData;  // guess
+};
+
+bool cGZWinGen::QueryInterface(uint32 id, void** out) {
+    if (id == 0x5386d516) {
+        *out = static_cast<cIGZWinGen*>(this);
+        AddRef();
+        return true;
+    }
+    return cGZWin::QueryInterface(id, out);
+}
+
+bool cGZWinGen::DoMessage(cGZMessage& message) {
+    if (message.mType == 0xa2bf8ad8) {
+        if (message.mData1 == mSerial) {
+            place_controls();
+            return true;
+        }
+        return false;
+    }
+    if (message.mType >= 7 && message.mType <= 14) {
+        if (mWinProc) {
+            AddRef();
+            if (!mWinProc->DoWinProcMessage(this, message) && mWinProc) {
+                mWinProc->DoWinMsg(this, message.mType, message.mData1, message.mData2, message.mData3);
+            }
+            Release();
+        }
+        return cGZWin::DoMessage(message);
+    } else {
+        if (DispatchChildMessage(message)) return true;
+        if (mWinProc) {
+            AddRef();
+            if (mWinProc->DoWinProcMessage(this, message) ||
+                (mWinProc &&
+                 mWinProc->DoWinMsg(this, message.mType, message.mData1, message.mData2, message.mData3))) {
+                Release();
+                return true;
+            }
+            Release();
+        }
+        return DefaultDoMessage(message);
+    }
+}
+
+bool cGZWinGen::Init() {
+    if (!IsVisible()) {
+        cGZWin::Init();
+        cWinFactoryRef factory;
+        if (factory.mPtr && !mBackground) {
+            cIGZBuffer* buffer = factory->GetBuffer(0xe2b14588);
+            if (buffer) SetBackgroundBitmap(kBGBltType0, buffer);
+        }
+        if (!GetWinGenFlag(0x1000)) create_side_bar();
+        create_controls();
+        calc_user_area(GetW(), GetH(), mUserArea);
+        if (mWinProc) {
+            cGZMessage message(0xa2bf8ad0, 0, 0, 0);
+            if (!mWinProc->DoWinProcMessage(this, message) && mWinProc &&
+                !mWinProc->DoWinMsg(this, message.mType, 0, 0, 0)) {
+                return false;
+            }
+        }
+        place_controls();
+    }
+    return true;
+}
+
+bool cGZWinGen::Shutdown() {
+    if (IsVisible()) {
+        cRZWinGenRef<cGZWin> self(this);
+        HideWindow();
+        if (mTitleBar) {
+            ChildRemove(mTitleBar);
+            mTitleBar->Shutdown();
+            mTitleBar->Release();
+            mTitleBar = 0;
+        }
+        if (mBackground) {
+            mBackground->Release();
+            mBackground = 0;
+        }
+        if (mWinProc) {
+            cGZMessage message(0xa2bf8ad1, 0, 0, 0);
+            if (!mWinProc->DoWinProcMessage(this, message) && mWinProc) {
+                mWinProc->DoWinMsg(this, message.mType, 0, 0, 0);
+            }
+        }
+        SetWinProc(0);
+        mUserData.clear();
+        return cGZWin::Shutdown();
+    }
+    return true;
+}
+
+uint32 cGZWinGen::GetCLSID() {
+    return 0x4386d516;
+}
+
+// Not matching yet: this/flags registers are swapped and the game merges fewer tails.
+bool cGZWinGen::SetWinGenFlag(long flag, bool value) {
+    uint32 flags = mFlags;
+    if (value) {
+        flags |= flag;
+    } else {
+        flags &= ~flag;
+    }
+    mFlags = flags;
+    if (mTitleBar) {
+        switch (flag) {
+        case 0x400:
+            mTitleBar->SetButtonFlag(0x200, value);
+            return true;
+        case 0x100:
+            mTitleBar->SetButtonFlag(0x100, value);
+            return true;
+        case 0x200:
+            mTitleBar->SetButtonFlag(0x400, value);
+            return true;
+        case 0x40:
+            mTitleBar->SetButtonFlag(2, value);
+            return true;
+        case 0x20:
+            mTitleBar->SetButtonFlag(4, value);
+            return true;
+        case 0x10:
+            mTitleBar->SetButtonFlag(1, value);
+            return true;
+        }
+    }
+    if (flag == 0x1000) {
+        if (value) {
+            destroy_side_bar();
+        } else {
+            create_side_bar();
+        }
+        calc_user_area(GetW(), GetH(), mUserArea);
+        place_controls();
+    } else if (flag == 0x10000) {
+        if (value) {
+            create_title_bar();
+        } else {
+            destroy_title_bar();
+        }
+        calc_user_area(GetW(), GetH(), mUserArea);
+        place_controls();
+    }
+    return true;
+}
+
+bool cGZWinGen::SetWinProc(cIGZWinProc* proc) {
+    if (proc != mWinProc) {
+        if (mWinProc) {
+            cGZMessage message(0xa2bf8ad6, 0, 0, 0);
+            if (!mWinProc->DoWinProcMessage(this, message) && mWinProc) {
+                mWinProc->DoWinMsg(this, message.mType, message.mData1, message.mData2, message.mData3);
+            }
+            if (mWinProc) mWinProc->Release();
+        }
+        mWinProc = proc;
+        if (proc) {
+            cGZMessage message(0xa2bf8ad5, 0, 0, 0);
+            mWinProc->AddRef();
+            if (!mWinProc->DoWinProcMessage(this, message) && mWinProc) {
+                mWinProc->DoWinMsg(this, message.mType, message.mData1, message.mData2, message.mData3);
+            }
+            message.mType = 0xa2bf8ad8;
+            if (!mWinProc->DoWinProcMessage(this, message) && mWinProc) {
+                mWinProc->DoWinMsg(this, message.mType, message.mData1, message.mData2, message.mData3);
+            }
+        }
+    }
+    return true;
+}
+
+bool cGZWinGen::GetWinProcAs(uint32 iid, void** out) {
+    if (!mWinProc) return false;
+    return mWinProc->QueryInterface(iid, out);
+}
+
+bool cGZWinGen::GetUserArea(cRZRect& area) {
+    area = mUserArea;
+    return true;
+}
+
+bool cGZWinGen::SetUserArea(const cRZRect& area) {
+    mUserArea = area;
+    return true;
+}
+
+bool cGZWinGen::SetBackgroundBitmap(cIGZBuffer* buffer) {
+    if (buffer != mBackground) {
+        if (buffer) buffer->AddRef();
+        if (mBackground) mBackground->Release();
+        mBackground = buffer;
+    }
+    return true;
+}
+
+bool cGZWinGen::SetBackgroundBitmap(BGBltType type, cIGZBuffer* buffer) {
+    if (buffer != mBackground || type != mBlitType) {
+        if (buffer) buffer->AddRef();
+        if (mBackground) mBackground->Release();
+        mBackground = buffer;
+        mBlitType = type;
+    }
+    return true;
+}
+
+bool cGZWinGen::GetBackgroundBitmap(cIGZBuffer** buffer) {
+    if (buffer) {
+        *buffer = mBackground;
+        mBackground->AddRef();
+    }
+    return true;
+}
+
+bool cGZWinGen::GetBackgroundBitmap(BGBltType& type, cIGZBuffer*& buffer) {
+    type = mBlitType;
+    buffer = mBackground;
+    return true;
+}
+
+bool cGZWinGen::GetBackgroundBlitType(BGBltType& type) {
+    type = mBlitType;
+    return true;
+}
+
+void cGZWinGen::SetUserData(uint32 id, cIGZUnknown* data) {
+    std::pair<const uint32, cRZWinGenRef<cIGZUnknown> > entry(id, data);
+    RemoveUserData(id);
+    if (data) mUserData.insert(entry);
+}
+
+bool cGZWinGen::SetUserData(uint32 id, uint32 value) {
+    if (id) return false;
+    return SetUserData(value);
+}
+
+bool cGZWinGen::GetUserData(uint32 id, uint32 iid, void** out) {
+    std::map<uint32, cRZWinGenRef<cIGZUnknown> >::iterator it = mUserData.find(id);
+    if (it != mUserData.end()) return it->second->QueryInterface(iid, out);
+    return false;
+}
+
+bool cGZWinGen::GetUserData(uint32 id, uint32& value) {
+    if (id) return false;
+    value = GetUserData();
+    return true;
+}
+
+void cGZWinGen::RemoveUserData(uint32 id) {
+    std::map<uint32, cRZWinGenRef<cIGZUnknown> >::iterator it = mUserData.find(id);
+    if (it != mUserData.end()) mUserData.erase(it);
+}
+
+bool cGZWinGen::SetGutters(signed char left, signed char top, signed char right, signed char bottom) {
+    return SetGutters((unsigned char)left, (unsigned char)top);
+}
+
+bool cGZWinGen::SetGutters(unsigned char x, unsigned char y) {
+    mGutterX = x;
+    mGutterY = y;
+    return true;
+}
+
+bool cGZWinGen::GetGutters(long& left, long& top, long& right, long& bottom) {
+    left = mGutterX;
+    top = mGutterY;
+    right = mGutterX;
+    bottom = mGutterY;
+    return true;
+}
+
+bool cGZWinGen::GetGutters(long& x, long& y) {
+    x = mGutterX;
+    y = mGutterY;
+    return true;
+}
+
+bool cGZWinGen::AddColorBar(long id, long style, long secondStyle, const cRZRect& area) {
+    if (GetChildFlag(id)) return false;
+    cIGZWinFlatRect* bar;
+    if (GetResourceFactory()->CreateInstance(0xc2afa76e, 0xc2afa76f, reinterpret_cast<void**>(&bar))) {
+        cIGZWin* window = bar->AsIGZWin();
+        window->SetID(id);
+        window->SetArea(area.mLeft, area.mTop, area.mRight, area.mBottom);
+        cWinFactoryRef factory;
+        uint32 color = factory.mPtr ? factory->GetColor(0xbb5b2ec6) : 0;
+        uint32 pattern = factory.mPtr ? factory->GetColor(0xbb5b2ec7) : 0;
+        window->SetFlag(0x800, false);
+        window->SetFillColor(color);
+        bar->SetPattern((uint16)pattern);
+        bar->SetStyle((unsigned char)style);
+        bar->SetSecondStyle((unsigned char)secondStyle);
+        if (!AddChild(window)) {
+            GetWindowManager()->DestroyWindow(window);
+            bar->Release();
+            bar = 0;
+            return false;
+        }
+        bar->Release();
+        bar = 0;
+    }
+    return true;
+}
+
+bool cGZWinGen::AddDividerH(long id, long y) {
+    cRZRect area;
+    area.mLeft = mFlags & 0x10000 ? mGutterX + 7 : mGutterX - 1;
+    area.mTop = y;
+    area.mRight = GetW() - mGutterX;
+    area.mBottom = y + 8;
+    return AddColorBar(id, 3, 0xe, area);
+}
+
+bool cGZWinGen::RemoveColorBar(long id) {
+    cIGZWin* window = GetChildFromID(id);
+    if (window) {
+        RemoveChild(window);
+        return true;
+    }
+    return false;
+}
