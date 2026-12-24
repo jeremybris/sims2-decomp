@@ -7768,6 +7768,49 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSnapshotBin.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZString@@QAE@PBD@Z": "a014116d",
+   "??_GcTSWinProcSnapshotBin@@UAEPAXI@Z": "a07630e6",
+   "?ClearSnapshotList@cTSWinProcSnapshotBin@@UAEXXZ": "a0763127",
+   "?CreateThumbnail@cTSWinProcSnapshotBin@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a076313e",
+   "?DoMessage@cTSWinProcSnapshotBin@@UAE_NPAVcIGZMessage2@@@Z": "a076324c",
+   "?DoWinProcMessage@cTSWinProcSnapshotBin@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0764793",
+   "?GetSelectedThumbnailFilename@cTSWinProcSnapshotBin@@UAE_NAAVcIGZString@@@Z": "a07633d3",
+   "?Init@cTSWinProcSnapshotBin@@UAE_NPAX0@Z": "a076455b",
+   "?NumSnapshots@cTSWinProcSnapshotBin@@UAEIXZ": "a0763a6c",
+   "?QueryInterface@cTSWinProcSnapshotBin@@UAE_NIPAPAX@Z": "a0763a89",
+   "?ResetPage@cTSWinProcSnapshotBin@@QAEXXZ": "a0763a76",
+   "?SetAlbum@cTSWinProcSnapshotBin@@UAEXPAVcIAlbum@nTSUI@@@Z": "a0763b25",
+   "?SetSelectedThumbnailFilename@cTSWinProcSnapshotBin@@UAEXPBD@Z": "a0763c7c",
+   "?SetSelectedThumbnailIndex@cTSWinProcSnapshotBin@@UAEXI@Z": "a0763d12",
+   "?SetThumbnailID@cTSWinProcSnapshotBin@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0764406",
+   "?SetThumbnailItem@cTSWinProcSnapshotBin@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a076447d",
+   "?Shutdown@cTSWinProcSnapshotBin@@UAE_NPAX0@Z": "a0764ba4",
+   "?SnapshotFilename@cTSWinProcSnapshotBin@@UAEPBDI@Z": "a0764539",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?onCommand@cTSWinProcSnapshotBin@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0764af7",
+   "?onResize@cTSWinProcSnapshotBin@@UAEXXZ": "a0764c18"
+  },
+  "locals": {
+   "__ehhandler$?CreateThumbnail@cTSWinProcSnapshotBin@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d64544",
+   "__ehhandler$?DoMessage@cTSWinProcSnapshotBin@@UAE_NPAVcIGZMessage2@@@Z": "a0d1fdfd",
+   "__ehhandler$?DoWinProcMessage@cTSWinProcSnapshotBin@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d6476a",
+   "__ehhandler$?SetSelectedThumbnailFilename@cTSWinProcSnapshotBin@@UAEXPBD@Z": "a0d2226f",
+   "__ehhandler$?SetThumbnailID@cTSWinProcSnapshotBin@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d1ff9d",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcSnapshotBin@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d",
+   "__ehhandler$?Shutdown@cTSWinProcSnapshotBin@@UAE_NPAX0@Z": "a0d1bd7d"
+  },
+  "profile": "cpp_size"
+ },
  "third_party/lua-5.0/src/lapi.c": {
   "category": "library",
   "functions": {
