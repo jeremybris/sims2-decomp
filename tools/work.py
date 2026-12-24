@@ -81,6 +81,32 @@ def cmd_classes(args):
     print("\n".join(f"{n:4} {k}" for n, k in rows[:args.count]))
 
 
+def bases(game, cls):
+    """Direct and indirect bases of a class, as recorded in the game's type information."""
+    def u32(va):
+        return struct.unpack("<I", game.data_at(va, 4))[0]
+
+    def name(descriptor):
+        return re.sub(r"^\.\?A[VU]|@@$", "", game.string_at(descriptor + 8) or "?")
+
+    tables = json.loads((WORK / "vtables.json").read_text())
+    for va, (raw, _, _) in tables.items():
+        if raw[4:].rstrip("@") != cls:
+            continue
+        hierarchy = u32(u32(int(va, 16) - 4) + 16)
+        count, array = u32(hierarchy + 8), u32(hierarchy + 12)
+        out, stack = [], []
+        for k in range(count):
+            b = u32(array + 4 * k)
+            contained, offset, vbase = struct.unpack("<Iii", game.data_at(b + 4, 12))
+            stack = [n - 1 for n in stack if n > 0]
+            if k:
+                out.append("  " * len(stack) + name(u32(b)) + (" (virtual)" if vbase >= 0 else f" at +{offset:#x}"))
+            stack.append(contained)
+        return out
+    return []
+
+
 def is_thunk(game, a, size):
     """A compiler-made stub that only adjusts `this` and jumps on."""
     code = game.read(a, a + size)
@@ -92,7 +118,9 @@ def cmd_packet(args):
     names = {int(v, 16): k for k, v in project.load("symbols.json").items()}
     rows = [r for r in sorted(by[args.cls]) if 5 < r[3] <= args.max and not is_thunk(game, r[2], r[3])][:args.limit]
     mac = sorted({m for m in re.findall(r"_ZNK?%d%s(\d+\w+)" % (len(args.cls), args.cls), (WORK / "mac.sym").read_text(errors="replace"))})
-    out = [f"# {args.cls}", "", "Method names in the Mac version (order unknown): " + (", ".join(mac) or "none"), ""]
+    out = [f"# {args.cls}", "", "Method names in the Mac version (order unknown): " + (", ".join(mac) or "none"), "",
+           "Base classes, in declaration order (from the game itself, not a guess; indented = base of the base):",
+           "```", *bases(game, args.cls), "```", ""]
     for off, slot, a, size in rows:
         out += [f"## {a:08x}  {size} bytes, vtable at offset {off}, slot {slot}, profile "
                 + ("cpp_size" if a % 16 else "cpp (or cpp_size)"), "```", *listing(game, a, size, names), "```", ""]
