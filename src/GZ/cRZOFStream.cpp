@@ -17,27 +17,64 @@ public:
     virtual bool SetFloat64(double value) = 0;
     virtual bool SetRZCharStr(const char* text) = 0;
     virtual bool SetGZStr(const cIGZString& text) = 0;
-    virtual void Unknown16() = 0;
+    virtual void Unknown16(cIGZOStream* stream) = 0;
     virtual bool SetVoid(const void* data, unsigned long size) = 0;
     virtual bool GetError() = 0;
 };
 
+class cTSObjectSelection : public cIGZUnknown {  // guess
+};
+
+template <class T>
+class cRefHolder {  // guess
+public:
+    cRefHolder& operator=(T* other);  // guess
+    ~cRefHolder() {  // guess
+        if (mPtr) mPtr->Release();
+    }
+    T* mPtr;
+};
+
 class cRZOStream : public cIGZOStream {
 public:
+    virtual uint32 Release();
+    virtual cRefHolder<cTSObjectSelection>& SetSelection(cTSObjectSelection* selection);  // guess
+    virtual cTSObjectSelection* GetSelection();  // guess
+    virtual ~cRZOStream();
+    virtual bool SetNativeOrder(bool value);  // guess
+    virtual void Unknown16(cIGZOStream* stream);  // guess
+
     uint32 mRefCount;
     bool mbNativeOrder;  // guess
-    uint32 mUnknownC;    // guess
-    std::ostream* mStream;  // guess
+    char mPad09[3];  // guess
+    cRefHolder<cTSObjectSelection> mSelection;  // guess
 };
 
 class cRZTextOStream : public cRZOStream {
 public:
+    std::ostream* mStream;  // guess
     bool mbBinary;     // guess
     bool mbAutoFlush;  // guess
 };
 
+class cRZNullOStream : public cRZOStream {  // guess
+public:
+    cRZNullOStream();  // guess
+    virtual ~cRZNullOStream();
+};
+
+class cRZTextODSStream : public cRZTextOStream {  // guess
+public:
+    virtual bool SetRZCharStr(const char* text);
+};
+
+extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* text);  // guess
+
 extern const char* kSignedFormat;    // guess
 extern const char* kUnsignedFormat;  // guess
+extern const char* kSint64Format;    // guess
+extern const char* kUint64Format;    // guess
+extern const char* kFloatFormat;     // guess
 
 class cRZOFStream : public cRZTextOStream {
 public:
@@ -73,11 +110,14 @@ public:
     bool SetTextUint32(unsigned long value);              // guess
     bool SetBinaryGZStr(const cIGZString& text);          // guess
     bool SetTextGZStr(const cIGZString& text);            // guess
+    bool SetBinaryRZCharStr(const char* text);            // guess
     void WriteStringLength(uint32 length);                // guess
     bool SetBinarySint64(long long value);                // guess
     bool SetTextSint64(long long value);                  // guess
     bool SetBinaryUint64(unsigned long long value);       // guess
     bool SetTextUint64(unsigned long long value);         // guess
+    long Swap32(long value);                              // guess
+    long long Swap64(long long value);                    // guess
     bool SetBinaryFloat32(float value);                   // guess
     bool SetTextFloat32(float value);                     // guess
     bool SetBinaryFloat64(double value);                  // guess
@@ -235,4 +275,147 @@ bool cRZOFStream::SetVoid(const void* data, unsigned long size) {
 
 bool cRZOFStream::GetError() {
     return !mStream->good();
+}
+
+uint32 cRZOStream::Release() {
+    if (mRefCount > 1) {
+        mRefCount--;
+        return mRefCount;
+    }
+    delete this;
+    return 0;
+}
+
+cRefHolder<cTSObjectSelection>& cRZOStream::SetSelection(cTSObjectSelection* selection) {
+    return mSelection = selection;
+}
+
+cTSObjectSelection* cRZOStream::GetSelection() {
+    return mSelection.mPtr;
+}
+
+cRZOStream::~cRZOStream() {}
+
+bool cRZOStream::SetNativeOrder(bool value) {
+    mbNativeOrder = value;
+    return true;
+}
+
+void cRZOStream::Unknown16(cIGZOStream* stream) {
+    stream->Flush();
+}
+
+
+cRZNullOStream::cRZNullOStream() {}
+
+bool cRZTextODSStream::SetRZCharStr(const char* text) {
+    OutputDebugStringA(text);
+    return true;
+}
+
+void cRZOFStream::WriteStringLength(uint32 length) {
+    if (length != 0) {
+        unsigned char value = (unsigned char)(length & 0x7f);
+        length >>= 7;
+        while (length != 0) {
+            SetUint8((unsigned char)(value | 0x80));
+            value = (unsigned char)(length & 0x7f);
+            length >>= 7;
+        }
+        SetUint8(value);
+    } else {
+        SetUint8(0);
+    }
+}
+
+bool cRZOFStream::SetBinaryRZCharStr(const char* text) {
+    uint32 length = (uint32)strlen(text);
+    WriteStringLength(length);
+    if (length != 0)
+        return SetVoid(text, length);
+    return true;
+}
+
+bool cRZOFStream::SetTextFloat32(float value) {
+    cRZString text;
+    text.Sprintf(kFloatFormat, value);
+    return SetRZCharStr(text.ToChar());
+}
+
+bool cRZOFStream::SetTextFloat64(double value) {
+    cRZString text;
+    text.Sprintf(kFloatFormat, (float)value);
+    return SetRZCharStr(text.ToChar());
+}
+
+bool cRZOFStream::SetTextSint64(long long value) {
+    cRZString text;
+    text.Sprintf(kSint64Format, value);
+    return SetRZCharStr(text.ToChar());
+}
+
+bool cRZOFStream::SetTextUint64(unsigned long long value) {
+    cRZString text;
+    text.Sprintf(kUint64Format, value);
+    return SetRZCharStr(text.ToChar());
+}
+
+bool cRZOFStream::SetBinarySint32(long value) {
+    long temp;
+    if (mbNativeOrder)
+        temp = value;
+    else
+        temp = (long)_byteswap_ulong((unsigned long)value);
+    return SetVoid(&temp, 4);
+}
+
+bool cRZOFStream::SetBinaryUint32(unsigned long value) {
+    unsigned long temp;
+    if (mbNativeOrder)
+        temp = value;
+    else
+        temp = _byteswap_ulong(value);
+    return SetVoid(&temp, 4);
+}
+
+long cRZOFStream::Swap32(long value) {
+    if (!mbNativeOrder)
+        value = (long)_byteswap_ulong((unsigned long)value);
+    return value;
+}
+
+bool cRZOFStream::SetBinarySint16(short value) {
+    short temp;
+    if (mbNativeOrder)
+        temp = value;
+    else
+        temp = (short)(_byteswap_ulong((unsigned long)(uint16)value) >> 16);
+    return SetVoid(&temp, 2);
+}
+
+bool cRZOFStream::SetBinaryUint16(uint16 value) {
+    uint16 temp;
+    if (mbNativeOrder)
+        temp = value;
+    else
+        temp = (uint16)(_byteswap_ulong((unsigned long)value) >> 16);
+    return SetVoid(&temp, 2);
+}
+
+bool cRZOFStream::SetBinarySint64(long long value) {
+    long long temp;
+    if (mbNativeOrder)
+        temp = value;
+    else
+        temp = Swap64(value);
+    return SetVoid(&temp, 8);
+}
+
+bool cRZOFStream::SetBinaryUint64(unsigned long long value) {
+    unsigned long long temp;
+    if (mbNativeOrder)
+        temp = value;
+    else
+        temp = (unsigned long long)Swap64((long long)value);
+    return SetVoid(&temp, 8);
 }
