@@ -1,4 +1,5 @@
 #include <float.h>
+#include <math.h>
 #include <set>
 #include <vector>
 
@@ -60,7 +61,7 @@ public:
     virtual void Unknown43();
     virtual void Unknown44();
     virtual void Unknown45();
-    virtual void Unknown46();
+    virtual float Unknown46();  // guess
     virtual void Unknown47();
     virtual void Unknown48();
     virtual void Unknown49();
@@ -585,9 +586,14 @@ public:
 };
 
 struct cPlannerTuning {  // guess
+    void Init(const short* id);  // guess
+    void AdjustOffset(float* x, float* y, float angle, const void* info);  // guess
     ~cPlannerTuning() {}
 
-    int mUnknown[3];
+    int mUnknown0;
+    short mUnknown4;
+    short mUnknown6;
+    float mUnknown8;
 };
 
 static const float kRoutingTimeLimit = 0.01f;  // guess
@@ -617,19 +623,19 @@ public:
     virtual void Shutdown();
     virtual void Unknown05();
     virtual void OnPreSimulate();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
+    virtual void Unknown07(bool value);
+    virtual bool Unknown08();
+    virtual void Unknown09(bool value);
+    virtual bool Unknown10();
+    virtual bool Unknown11();
     virtual bool HasReachedRoutingTimeLimit();
     virtual void BeginTimingRouting(short id);
     virtual void EndTimingRouting(short id);
-    virtual void Unknown15();
-    virtual void Unknown16();
+    virtual void Unknown15(int value);
+    virtual int Unknown16();
     virtual void SetTuningConstant(int which, float value);
     virtual float GetTuningConstant(int which);
-    virtual void Unknown19();
+    virtual cIPathPlanner* Unknown19();
     virtual void AddObjectWithDirtyFootprint(short id);
     virtual void RemoveObjectWithDirtyFootprint(short id);
     virtual void Unknown22();
@@ -665,11 +671,19 @@ public:
     virtual uint32 Release();
     virtual void Shutdown();
     virtual void OnPreSimulate();
+    virtual void Unknown07(bool value);
+    virtual bool Unknown08();
+    virtual void Unknown09(bool value);
+    virtual bool Unknown10();
+    virtual bool Unknown11();
     virtual bool HasReachedRoutingTimeLimit();
     virtual void BeginTimingRouting(short id);
     virtual void EndTimingRouting(short id);
+    virtual void Unknown15(int value);
+    virtual int Unknown16();
     virtual void SetTuningConstant(int which, float value);
     virtual float GetTuningConstant(int which);
+    virtual cIPathPlanner* Unknown19();
     virtual void AddObjectWithDirtyFootprint(short id);
     virtual void RemoveObjectWithDirtyFootprint(short id);
     virtual bool AddObjectRectangle(uint32 id, float x1, float y1, float x2, float y2, int room, float cost, ePassabilityState state, void* callback, void* data, bool flag);
@@ -776,6 +790,44 @@ bool cTSRouteManager::QueryInterface(uint32 id, void** out) {
             return true;
     }
     return false;
+}
+
+uint32 cTSRouteManager::AddRef() {
+    return ++mRefCount;
+}
+
+void cITSRouteManager::Unknown05() {}
+
+void cTSRouteManager::Unknown07(bool value) {
+    mUnknown10 = value;
+}
+
+bool cTSRouteManager::Unknown08() {
+    return mUnknown10;
+}
+
+void cTSRouteManager::Unknown09(bool value) {
+    mEnableRoutingLimits = value;
+}
+
+bool cTSRouteManager::Unknown10() {
+    return mEnableRoutingLimits;
+}
+
+bool cTSRouteManager::Unknown11() {
+    return mIsSetup;
+}
+
+void cTSRouteManager::Unknown15(int value) {
+    mUnknown20 = value;
+}
+
+int cTSRouteManager::Unknown16() {
+    return mUnknown20;
+}
+
+cIPathPlanner* cTSRouteManager::Unknown19() {
+    return mPlanner.mPtr;
 }
 
 uint32 cTSRouteManager::Release() {
@@ -1013,4 +1065,22 @@ bool cTSRouteManager::RemovePostRectangles(uint32 id) {
 bool cTSRouteManager::RemoveCurvedPoolRectangles(uint32 id) {
     if (!mIsSetup) return false;
     return mPlanner->RemoveRectangles(kOwnerCurvedPool, id);
+}
+
+void cPlannerTuning::Init(const short* id) {
+    mUnknown4 = 0;
+    mUnknown8 = 0.0f;
+    if (!id) return;
+    cITSObjectManager* objects = GetNeighborhoodSystem()->GetObjectManager();
+    cITSObject* object = objects->GetObject(*id);
+    if (!object) return;
+    mUnknown4 = *id;
+    mUnknown8 = object->Unknown46();
+}
+
+void cPlannerTuning::AdjustOffset(float* x, float* y, float angle, const void* info) {
+    float scale = mUnknown8;
+    if (scale == 0.0f || angle == kNoDirection || ((reinterpret_cast<const uint16*>(info)[2]) & 0x200) != 0) return;
+    *x -= (float)sin(angle) * scale;
+    *y -= (float)cos(angle) * scale;
 }
