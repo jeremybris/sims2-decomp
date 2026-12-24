@@ -318,6 +318,50 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSNHoodTerrain.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Find_last@E@?$_Hash@V?$_Umap_traits@EUcPaintInfo@@V?$_Uhash_compare@EU?$hash@E@std@@U?$equal_to@E@2@@std@@V?$allocator@U?$pair@$$CBEUcPaintInfo@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBEUcPaintInfo@@@std@@PAX@std@@@1@ABEI@Z": "a04ac4e0",
+   "??_GcTSNHoodTerrain@@UAEPAXI@Z": "a04ad290",
+   "?GetCellAt@cTSNHoodTerrain@@UAEXMMAAH0@Z": "a04ae780",
+   "?GetKey@cTSNHoodTerrain@@UAE?AUcResourceKey@@XZ": "a04af5d0",
+   "?GetMinAndMaxHeights@cTSNHoodTerrain@@UAEXABUcTerrainRect@@AAM1@Z": "a04af650",
+   "?GetNormal@cTSNHoodTerrain@@UAEXIIAAUcVector3@@@Z": "a04af700",
+   "?GetPaintAlpha@cTSNHoodTerrain@@UAEEIII@Z": "a04af7b0",
+   "?GetPaintData@cTSNHoodTerrain@@UAEPAXE@Z": "a04af760",
+   "?GetPaintFlag@cTSNHoodTerrain@@UAE_NE@Z": "a04b04a0",
+   "?GetPaintName@cTSNHoodTerrain@@UAE_NEAAVcIGZString@@@Z": "a04af810",
+   "?GetPaintPath@cTSNHoodTerrain@@UAE_NEAAVcIGZString@@@Z": "a04af5f0",
+   "?GetPaintsAtVertex@cTSNHoodTerrain@@UAEXIIAAV?$vector@EV?$allocator@E@std@@@std@@@Z": "a04af870",
+   "?GetPaintsInArea@cTSNHoodTerrain@@UAEXABUcTerrainRect@@AAV?$vector@EV?$allocator@E@std@@@std@@@Z": "a04af8f0",
+   "?GetTerrainType@cTSNHoodTerrain@@UAE_NAAVcIGZString@@@Z": "a04afbf0",
+   "?GetTerrainVertexHeight@cTSNHoodTerrain@@UAEMII@Z": "a04afc10",
+   "?GetType@cTSNHoodTerrain@@UAEIXZ": "a04af2d0",
+   "?Init@cTSNHoodTerrain@@UAE_NXZ": "a04afc30",
+   "?IsCompletelyLandTile@cTSNHoodTerrain@@UAE_NII@Z": "a04affc0",
+   "?IsCompletelyWaterTile@cTSNHoodTerrain@@UAE_NII@Z": "a04b0030",
+   "?IsInBounds@cTSNHoodTerrain@@UAE_NMM@Z": "a04b00a0",
+   "?IsIniFileRead@cTSNHoodTerrain@@UAE_NXZ": "a04b0290",
+   "?IsTriangleHidden@cTSNHoodTerrain@@UAE_NAAUtTriangle@@@Z": "a04b00e0",
+   "?IsWaterVertex@cTSNHoodTerrain@@UAE_NII@Z": "a04b0110",
+   "?QueryInterface@cTSNHoodTerrain@@UAE_NIPAPAX@Z": "a04b05b0",
+   "?QueryInterface@cTSNHoodTerrain@@W7AE_NIPAPAX@Z": "a04b0602",
+   "?QueryInterface@cTSNHoodTerrain@@WBA@AE_NIPAPAX@Z": "a04b060a",
+   "?QueryInterface@cTSNHoodTerrain@@WM@AE_NIPAPAX@Z": "a04b0612",
+   "?SetKey@cTSNHoodTerrain@@UAE_NABUcResourceKey@@@Z": "a04b21d0",
+   "?SetResourceType@cTSNHoodTerrain@@UAE_NI@Z": "a04b2630",
+   "?SetTerrainType@cTSNHoodTerrain@@UAE_NABVcIGZString@@@Z": "a04b24b0",
+   "?SetTriangleHideStatus@cTSNHoodTerrain@@UAEXAAUtTriangle@@_N1@Z": "a04b25a0",
+   "?Shutdown@cTSNHoodTerrain@@UAE_NXZ": "a04b2640",
+   "?UpdateNormals@cTSNHoodTerrain@@UAEX_N@Z": "a04b29c0",
+   "?WaterDepth@cTSNHoodTerrain@@UAEMII@Z": "a04b2d50",
+   "?Write@cTSNHoodTerrain@@UAE_NAAVIGZOStream@@@Z": "a04b2fb0"
+  },
+  "locals": {
+   "__ehhandler$??_GcTSNHoodTerrain@@UAEPAXI@Z": "a0d18b40"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSNeighbor.cpp": {
   "category": "game",
   "functions": {
