@@ -46,6 +46,7 @@ class cRZString : public std::string, public cIGZString {
 public:
     cRZString() : mRefCount(0) {}
     cRZString(const char* text) : std::string(text), mRefCount(0) {}
+    cRZString(const std::string& text) : std::string(text), mRefCount(0) {}
     cRZString(const char* text, uint32 length) : std::string(text, length), mRefCount(0) {}
     cRZString(uint32 count, char c) : std::string(count, c), mRefCount(0) {}
     cRZString(const cIGZString& other) : std::string(other.Data(), other.Strlen()), mRefCount(0) {}
