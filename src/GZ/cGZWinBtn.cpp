@@ -1,7 +1,12 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 
-struct cGZMessage;
+struct cGZMessage {
+    uint32 mType;
+    uint32 mID;
+    uint32 mData1;
+    uint32 mData2;
+};
 
 struct cRZRect {  // guess
     long Width() const { return mRight - mLeft; }
@@ -29,7 +34,26 @@ public:
     virtual void Buffer8();
     virtual uint32 GetWidth();   // guess
     virtual uint32 GetHeight();  // guess
+    virtual void Buffer11();
+    virtual const cRZRect* GetDefaultRect();  // guess
 };
+
+class cIGZGraphics : public cIGZUnknown {  // guess
+public:
+    virtual void G3(); virtual void G4(); virtual void G5(); virtual void G6();
+    virtual void G7(); virtual void G8(); virtual void G9(); virtual void G10();
+    virtual void G11(); virtual void G12(); virtual void G13(); virtual void G14();
+    virtual void G15(); virtual void G16(); virtual void G17(); virtual void G18();
+    virtual void G19(); virtual void G20(); virtual void G21(); virtual void G22();
+    virtual void G23(); virtual void G24(); virtual void G25(); virtual void G26();
+    virtual void G27(); virtual void G28(); virtual void G29(); virtual void G30();
+    virtual void G31(); virtual void G32(); virtual void G33(); virtual void G34();
+    virtual void G35(); virtual void G36(); virtual void G37(); virtual void G38();
+    virtual void DrawBitmap(cIGZBuffer* buffer, const cRZRect* rect1, const cRZRect* rect2);  // guess
+};
+
+void DrawHelper(cIGZGraphics* graphics, cIGZBuffer* buffer, const cRZRect* rect1,
+                const cRZRect* rect2, long mode);  // guess
 
 class cIGZFont : public cIGZUnknown {  // guess
 public:
@@ -51,6 +75,15 @@ public:
     virtual void Sys3();
     virtual void Sys4();
     virtual cIGZFont* GetFont(uint32 style);  // guess
+    virtual void Sys6();
+    virtual cIGZBuffer* GetBuffer(uint32 id);  // guess
+    virtual void Sys8(); virtual void Sys9(); virtual void Sys10(); virtual void Sys11();
+    virtual void Sys12(); virtual void Sys13(); virtual void Sys14(); virtual void Sys15();
+    virtual void Sys16(); virtual void Sys17(); virtual void Sys18(); virtual void Sys19();
+    virtual void Sys20(); virtual void Sys21(); virtual void Sys22(); virtual void Sys23();
+    virtual void Sys24(); virtual void Sys25(); virtual void Sys26(); virtual void Sys27();
+    virtual void Sys28();
+    virtual uint32 GetSoundID(long index);  // guess
 };
 
 cIGZFontSys* GZFontSys();  // guess
@@ -80,7 +113,7 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual void Win6();
-    virtual void Win7();
+    virtual cIGZWin* Win7();  // guess
     virtual void Win8();
     virtual void Win9();
     virtual void Win10();
@@ -137,7 +170,7 @@ public:
     virtual void SetH(long height);  // guess
     virtual void SetSize(long width, long height);  // guess
     virtual void Win63();
-    virtual void Win64();
+    virtual void Win64(long a, long b, long c, long d);  // guess
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -156,7 +189,7 @@ public:
     virtual void Win80();
     virtual void Win81();
     virtual bool IsFlagSet(long flag);              // guess
-    virtual void SetFlag(long flag, long value);     // guess
+    virtual long SetFlag(long flag, long value);     // guess
     virtual void Win84();
     virtual void HideWindow();  // guess
     virtual void Win86();
@@ -165,7 +198,7 @@ public:
     virtual void Win89();
     virtual void Win90();
     virtual void Win91();
-    virtual void Win92();
+    virtual void Win92(long arg);  // guess
     virtual void Win93();
     virtual void Win94();
     virtual void Win95();
@@ -234,14 +267,14 @@ public:
     virtual void Win158();
     virtual void Win159();
     virtual void Win160();
-    virtual void Win161();
+    virtual bool Win161(cIGZWin* arg1, cIGZWin* arg2);  // guess
     virtual void Win162();
     virtual void Win163();
     virtual void Win164();
     virtual void Win165();
     virtual void Win166();
     virtual void Win167();
-    virtual void Win168();
+    virtual void Win168(uint32 a, uint32 b, uint32 c, uint32 d, uint32 e);  // guess
     virtual void Win169();
     virtual void Win170();
     virtual void Win171();
@@ -251,24 +284,40 @@ public:
 class cGZWin : public cIGZWin {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual bool DoMessage(cGZMessage& message);  // guess
+    virtual bool Init();  // guess
+    virtual bool Shutdown();  // guess
+    virtual long SetFlag(long flag, long value);  // guess
+    virtual void Win92(long arg);  // guess
     bool IsVisible();
+    void SetArea(long left, long top, long right, long bottom);  // guess
+    long GetUnknown10();  // guess
+    void SetUnknown10(long value);  // guess
+    cIGZWin* GetUnknown60Ptr();  // guess
+    void CallUnknown60(cIGZWin* target);  // guess
 
     char mUnknown04[0x30];
     cRZRect mArea;  // guess
-    char mUnknown44[0xb4];
+    char mUnknown48[0x18];
+    uint32 mID;  // guess
+    char mUnknown64[0x28];
+    cIGZGraphics* mGraphics;  // guess
+    char mUnknown90[0x5c];
+    long mStateE8;  // guess
+    char mUnknownF0[0xc];
 };
 
 // Adjacent overloads get their vtable slots in reverse declaration order.
 class cIGZWinBtn : public cIGZUnknown {
 public:
-    virtual void Btn3();
-    virtual void Btn4();
+    virtual cGZWin* AsIGZWin() = 0;  // guess
+    virtual bool get_btn_flag(long flag) = 0;  // guess
     virtual bool SetBtnFlag(long flag, bool value) = 0;
     virtual bool ToggleOn() = 0;
     virtual bool ToggleOff() = 0;
-    virtual void Btn8();
+    virtual bool IsChecked() = 0;  // guess
     virtual bool SetChecked(bool checked) = 0;
-    virtual void Btn10();
+    virtual bool IsChecked2() = 0;  // guess
     virtual void Btn11();
     virtual bool SetStyle(long style) = 0;
     virtual bool SetStyle(long style, cIGZBuffer* buffer, const cRZRect* rect) = 0;
@@ -304,18 +353,29 @@ public:
     virtual bool GetTipColor(long index, unsigned char& r, unsigned char& g, unsigned char& b) = 0;
     virtual bool Flash(unsigned long count, unsigned long interval) = 0;
     virtual bool SetSoundID(long index, unsigned long id) = 0;
+    virtual unsigned long GetSoundID(long index) = 0;  // guess
+    virtual void SetUnknown10(long value) = 0;  // guess
+    virtual long GetUnknown10() = 0;  // guess
+    virtual bool SetUnknown60(cIGZWin* target) = 0;  // guess
+    virtual cIGZWin* GetUnknown60() = 0;  // guess
+    virtual bool NotifyCheckedEvent() = 0;  // guess
+    virtual bool NotifyUncheckedEvent() = 0;  // guess
 };
 
 class cGZWinBtn : public cIGZWinBtn, public cGZWin {
 public:
+    cGZWinBtn();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-
+    virtual cGZWin* AsIGZWin();  // guess
+    virtual bool get_btn_flag(long flag);  // guess
     virtual bool SetBtnFlag(long flag, bool value);
     virtual bool ToggleOn();
     virtual bool ToggleOff();
+    virtual bool IsChecked();  // guess
     virtual bool SetChecked(bool checked);
+    virtual bool IsChecked2();  // guess
     virtual bool SetStyle(long style);
     virtual bool SetStyle(long style, cIGZBuffer* buffer, const cRZRect* rect);
     virtual long GetImageW();
@@ -350,11 +410,28 @@ public:
     virtual bool GetTipColor(long index, unsigned char& r, unsigned char& g, unsigned char& b);
     virtual bool Flash(unsigned long count, unsigned long interval);
     virtual bool SetSoundID(long index, unsigned long id);
+    virtual unsigned long GetSoundID(long index);  // guess
+    virtual void SetUnknown10(long value);  // guess
+    virtual long GetUnknown10();  // guess
+    virtual bool SetUnknown60(cIGZWin* target);  // guess
+    virtual cIGZWin* GetUnknown60();  // guess
+    virtual bool NotifyCheckedEvent();  // guess
+    virtual bool NotifyUncheckedEvent();  // guess
+
+    virtual bool DoMessage(cGZMessage& message);  // guess
+    virtual bool Init();  // guess
+    virtual bool Shutdown();  // guess
+    virtual void Win64(long a, long b, long c, long d);  // guess
+    virtual long SetFlag(long flag, long value);  // guess
+    virtual void Win92(long arg);  // guess
+    virtual bool Win161(cIGZWin* arg1, cIGZWin* arg2);  // guess
 
     bool set_btn_flag(long flag, bool value);
-    bool get_btn_flag(long flag);
+    bool GetFlag(long flag);  // guess
     bool on_layout(long width, long height);
     void hide_tip();
+    void after_target_changed();  // guess
+    bool Draw();  // guess
     static void flash_callback(void* data);  // guess
     cIGZTimer& Timer() { return mTimer; }
 
@@ -374,7 +451,9 @@ public:
     long mStyle;
     long mImageStyle;  // guess
     cRZRect mImageRect;
-    char mUnknown178[0xc];
+    long mUnknown178;  // guess
+    long mUnknown17C;  // guess
+    long mUnknown180;  // guess
     cRZAutoRefCount<cIGZBuffer> mBuffer;
     cRZString mTipText;
     long mUnknown1a8;
@@ -682,5 +761,195 @@ bool cGZWinBtn::Flash(unsigned long count, unsigned long interval) {
 
 bool cGZWinBtn::SetSoundID(long index, unsigned long id) {
     mSoundIDs[index] = id;
+    return true;
+}
+
+cGZWin* cGZWinBtn::AsIGZWin() {
+    return this;
+}
+
+bool cGZWinBtn::get_btn_flag(long flag) {
+    return GetFlag(flag);
+}
+
+bool cGZWinBtn::SetBtnFlag(long flag, bool value) {
+    return set_btn_flag(flag, value);
+}
+
+bool cGZWinBtn::IsChecked() {
+    return GetFlag(1);
+}
+
+bool cGZWinBtn::IsChecked2() {
+    return GetFlag(1);
+}
+
+unsigned long cGZWinBtn::GetSoundID(long index) {
+    return mSoundIDs[index];
+}
+
+void cGZWinBtn::SetUnknown10(long value) {
+    cGZWin::SetUnknown10(value);
+}
+
+long cGZWinBtn::GetUnknown10() {
+    return cGZWin::GetUnknown10();
+}
+
+cIGZWin* cGZWinBtn::GetUnknown60() {
+    return cGZWin::GetUnknown60Ptr();
+}
+
+bool cGZWinBtn::NotifyCheckedEvent() {
+    Win168(mID, 3, 0x287259f6, GetUnknown10(), GetFlag(1));
+    return true;
+}
+
+bool cGZWinBtn::NotifyUncheckedEvent() {
+    Win168(mID, 3, 0x287259f0, GetUnknown10(), 0);
+    return true;
+}
+
+// Not matching yet
+bool cGZWinBtn::SetUnknown60(cIGZWin* target) {
+    long width;
+    long height;
+    cGZWin::CallUnknown60(target);
+    if (target->Win7()) {
+        SetBtnFlag(4, true);
+        after_target_changed();
+        height = GetH();
+        width = GetW();
+    } else {
+        SetBtnFlag(4, false);
+        height = GetH();
+        width = GetW();
+    }
+    return on_layout(width, height);
+}
+
+void cGZWinBtn::Win64(long a, long b, long c, long d) {
+    long width = c - a;
+    long height = d - b;
+    if (width < 0) width = 0;
+    if (height < 0) height = 0;
+    cGZWin::SetArea(a, b, a + width, b + height);
+    on_layout(width, height);
+}
+
+// Not matching yet
+long cGZWinBtn::SetFlag(long flag, long value) {
+    long old = mStateE8;
+    long result = cGZWin::SetFlag(flag, value);
+    if (mStateE8 != old) {
+        --flag;
+        if (flag == 1) {
+            on_layout(GetW(), GetH());
+            Invalidate();
+        }
+    }
+    return result;
+}
+
+void cGZWinBtn::Win92(long arg) {
+    cGZWin::Win92(arg);
+    SetUnknown60(GetUnknown60());
+}
+
+bool cGZWinBtn::Win161(cIGZWin* arg1, cIGZWin* arg2) {
+    if (arg2 != static_cast<cGZWin*>(this)) {
+        set_btn_flag(0x2000, false);
+        set_btn_flag(0x1000, false);
+        hide_tip();
+    }
+    return true;
+}
+
+bool cGZWinBtn::DoMessage(cGZMessage& message) {
+    if (message.mType == 0xc7ec278e) {
+        on_layout(GetW(), GetH());
+        if (mFlashCount) {
+            if (mFlashCount == 0xffffffff) mFlashCount--;
+            if (mFlashCount == 0xfffffffe) mFlashCount = 0xffffffff;
+            else mFlashCount--;
+        } else if (Timer().IsRunning()) {
+            Timer().Stop();
+        }
+        return true;
+    }
+    return cGZWin::DoMessage(message);
+}
+
+bool cGZWinBtn::Init() {
+    if (IsVisible()) return true;
+    cGZWin::Init();
+    cIGZFontSys* sys = GZFontSys();
+    if (GetFlag(4) && !mFont && sys) {
+        unsigned long style = mFontStyle ? mFontStyle : 0x68963c4c;
+        SetFont(sys->GetFont(style));
+    }
+    if (mStyle == 0) {
+        cIGZBuffer* buffer = 0;
+        if (sys) buffer = sys->GetBuffer(0xe8963ef1);
+        if (buffer) {
+            SetStyle(2, buffer, buffer->GetDefaultRect());
+        } else {
+            SetStyle(2, 0, 0);
+        }
+    }
+    if (GetFlag(0x20)) {
+        FitSizeToContent();
+    }
+    if (sys) {
+        for (long i = 0; i < 3; i++) {
+            if (!mSoundIDs[i]) {
+                SetSoundID(i, sys->GetSoundID(i));
+            }
+        }
+    }
+    return true;
+}
+
+bool cGZWinBtn::Shutdown() {
+    if (IsVisible()) {
+        if (Timer().IsRunning()) Timer().Stop();
+        hide_tip();
+        HideWindow();
+        mBuffer = 0;
+        mFont = 0;
+        cGZWin::Shutdown();
+    }
+    return true;
+}
+
+cGZWin* CreateGZWinBtn() {  // guess
+    return new cGZWinBtn;
+}
+
+// Not matching yet
+bool cGZWinBtn::Draw() {
+    cRZRect areaRect;
+    cRZRect drawRect;
+    long width = mImageRect.mRight - mImageRect.mLeft;
+    long height = mImageRect.mBottom - mImageRect.mTop;
+    drawRect.mLeft = mUnknown178;
+    drawRect.mTop = mImageRect.mTop;
+    drawRect.mRight = mUnknown178 + width;
+    drawRect.mBottom = mImageRect.mBottom;
+    if (!GetFlag(0x20) || GetFlag(4)) {
+        if (mArea.Width() != width && mStyle != 4) {
+            areaRect.mLeft = mUnknown178;
+            areaRect.mTop = mImageRect.mTop;
+            areaRect.mRight = mUnknown178 + width / 3;
+            areaRect.mBottom = mImageRect.mTop + height / 3;
+            DrawHelper(mGraphics, mBuffer, &areaRect, &mArea, 1);
+            return true;
+        }
+    }
+    areaRect.mLeft = mArea.mLeft + mUnknown17C;
+    areaRect.mTop = mArea.mTop + mUnknown180;
+    areaRect.mRight = areaRect.mLeft + width;
+    areaRect.mBottom = areaRect.mTop + height;
+    mGraphics->DrawBitmap(mBuffer, &drawRect, &areaRect);
     return true;
 }
