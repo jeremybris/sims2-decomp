@@ -6,7 +6,7 @@ refs hash: where each address field is, what kind it is and which address it rea
 import hashlib
 import struct
 
-from coff import ABS32, REL32
+from coff import SECREL
 
 
 def _h(b):
@@ -24,11 +24,14 @@ def digest(code, refs):
 
 def from_object(func, base, lookup):
     """Fingerprint a compiled function as if linked at `base`. Returns (hashes, missing names)."""
-    refs, missing = [], []
+    refs, missing, code = [], [], bytearray(func.code)
     for r in func.refs:
         target = base + r.fixed if r.fixed is not None else lookup(r)
         if target is None:
             missing.append(r.key)
             continue
+        if r.kind == SECREL:
+            struct.pack_into("<I", code, r.offset, (target + r.addend) & 0xFFFFFFFF)
+            continue
         refs.append((r.offset, r.kind, target + r.addend))
-    return (None if missing else digest(func.code, refs)), missing
+    return (None if missing else digest(code, refs)), missing

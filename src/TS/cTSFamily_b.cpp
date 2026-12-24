@@ -837,6 +837,7 @@ public:
     virtual void* History();
     virtual int FriendCount();
     virtual void AddFriend(uint32 id);
+    virtual void GetFriends(tFriendSetOut& friends);
     virtual void RemoveAllFriends();
     virtual cITSFamilyHistory* GetHistoryResource();
     virtual void SetNewLot(bool value);
@@ -1348,6 +1349,20 @@ void cTSFamily::AddFriend(uint32 id) {
 void cTSFamily::RemoveAllFriends() {
     mFriends.clear();
     mFriendCount = 0;
+}
+
+void cTSFamily::GetFriends(tFriendSetOut& friends) {
+    friends.clear();
+    if (IsFriendCountDirty()) {
+        cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+        if (system) {
+            cITSNeighborManager* manager = system->GetNeighborManager();
+            if (manager) manager->UpdateFriends(this);
+        }
+        SetFriendCountDirty(false);
+    }
+    for (tFriendSet::iterator it = mFriends.begin(), end = mFriends.end(); it != end; ++it) friends.insert(*it);
+    mFriendCount = mFriends.size();
 }
 
 cITSFamilyHistory* cTSFamily::GetHistoryResource() {

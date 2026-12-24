@@ -3,6 +3,7 @@ import collections
 import struct
 
 ABS32, REL32 = 0x06, 0x14
+SECREL = 0x0B  # offset of a thread-local variable: a plain number, not an address
 Ref = collections.namedtuple("Ref", "offset kind key local fixed addend")
 Func = collections.namedtuple("Func", "name code refs problem")
 
@@ -47,7 +48,7 @@ def functions(path):
             off, si, kind = struct.unpack_from("<IIH", d, relptr + 10 * q)
             name, value, sec, _, cls = syms[si]
             addend = struct.unpack_from("<i", code, off)[0]
-            if kind not in (ABS32, REL32):
+            if kind not in (ABS32, REL32, SECREL):
                 problem = f"relocation type {kind:#x} is not supported"
                 continue
             if sec == -1:  # absolute symbol such as __except_list: a plain constant
