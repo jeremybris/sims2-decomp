@@ -97,6 +97,8 @@ def cmd_add(args):
     funcs = {f.name: f for f in functions(project.compile_unit(args.source, unit)) if f.code and not f.problem}
     given = {k: int(v, 16) for k, v in (x.rsplit("=", 1) for x in args.names)}
     locals_, placed, refused = {}, {}, {}
+    copies = {k: int(v, 16) for k, v in unit.get("copies", {}).items()}
+    recorded = lambda k: copies[k] if k in copies else int(symbols[k], 16) if k in symbols else None
     old = {k: int(v, 16) for k, v in unit["functions"].items()}
     queue = [(k, v) for k, v in {**old, **given}.items()]
     if args.locate:
@@ -121,12 +123,16 @@ def cmd_add(args):
             if r.fixed is not None:
                 clash = clash or (None if target == base + r.fixed else "internal jump")
                 continue
-            known = new.get((r.local, r.key)) or (locals_.get(r.key) if r.local else
-                                                  int(symbols[r.key], 16) if r.key in symbols else None)
-            if known not in (None, target):
+            known = new.get((r.local, r.key)) or (locals_.get(r.key) if r.local else recorded(r.key))
+            if known not in (None, target) and not r.local and r.key not in copies \
+                    and is_copy(game, funcs, r.key, target):
+                copies[r.key] = target
+            elif known not in (None, target):
                 clash = f"{r.key} would be both {known:08x} and {target:08x}"
             new[(r.local, r.key)] = target
-        known = int(symbols[name], 16) if name in symbols else base
+        if name in symbols and int(symbols[name], 16) != base and name not in copies and is_copy(game, funcs, name, base):
+            copies[name] = base
+        known = base if recorded(name) is None else recorded(name)
         if clash or (name not in old and known != base):
             refused[name] = clash or "name already used at another address"
             continue
@@ -134,19 +140,22 @@ def cmd_add(args):
         for (local, key), t in new.items():
             if local:
                 locals_[key] = t
-            else:
+            elif key not in copies:
                 symbols[key] = f"{t:08x}"
             queue.append((key, t))
         fix_extent(game, index, base, len(f.code))
     ok = {}
     for name, base in placed.items():
         got, missing = from_object(funcs[name], base, lambda r: locals_.get(r.key) if r.local
-                                   else int(symbols[r.key], 16))
+                                   else recorded(r.key))
         if got == index[base][1:] and len(funcs[name].code) == index[base][0]:
             ok[name] = f"{base:08x}"
         else:
             refused[name] = "fingerprint differs"
     unit["functions"], unit["locals"] = ok, {k: f"{v:08x}" for k, v in locals_.items()}
+    unit.pop("copies", None)
+    if any(k in ok for k in copies):
+        unit["copies"] = {k: f"{v:08x}" for k, v in copies.items() if k in ok}
     if ok:
         units[args.source] = unit
         project.save("units.json", units)
@@ -158,6 +167,12 @@ def cmd_add(args):
     gone = set(old) - set(ok)
     if gone:
         raise SystemExit(f"Lost earlier matches: {sorted(gone)}")
+
+
+def is_copy(game, funcs, name, base):
+    """The game has some standard library functions twice, once for the engine and once for the
+    game code. Accept a second address only if this file's own copy of the function matches there."""
+    return "@std@@" in name and name in funcs and MAIN[0] <= base < MAIN[1] and not compare(game, funcs[name], base)
 
 
 def fix_extent(game, index, base, size):

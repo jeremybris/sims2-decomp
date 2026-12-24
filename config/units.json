@@ -514,6 +514,9 @@
  },
  "src/GZ/cRZString.cpp": {
   "category": "game",
+  "copies": {
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBD@Z": "a01adad0"
+  },
   "functions": {
    "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
    "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
@@ -589,6 +592,7 @@
    "?Sprintf@cRZString@@UAAPAVcIGZString@@PBDZZ": "a01ad6f7",
    "?SprintfVaList@cRZString@@UAEPAVcIGZString@@PBDPAD@Z": "a01ad713",
    "?Strcat@cRZString@@QAEPAVcIGZString@@PBD@Z": "a01ad812",
+   "?Strcpy@cRZString@@QAEPAVcIGZString@@PBD@Z": "a01ad827",
    "?Strlen@cRZString@@UBEIXZ": "a0149d00",
    "?ToChar@cRZString@@UBEPBDXZ": "a01acd4f",
    "?Trim@cRZString@@QAEXXZ": "a01ad83c",
@@ -607,6 +611,7 @@
    "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z": "a01ad999",
    "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBD@Z": "a01ad9f4",
    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z": "a01ada98",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBD@Z": "a01adad0",
    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
    "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@I@Z": "a01adb3e",
    "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z": "a01adb63",

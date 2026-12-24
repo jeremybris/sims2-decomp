@@ -41,6 +41,11 @@ def check_unit(item, index, symbols):
     except RuntimeError as e:
         return source, {}, [str(e)]
     good, errors = {}, []
+    copies = unit.get("copies", {})
+    for name in copies:
+        if "@std@@" not in name or unit["functions"].get(name) != copies[name]:
+            errors.append(f"{source}: {name}: a second copy must be a standard library function matched in this file")
+    symbols = {**symbols, **copies}
     for name, at in unit["functions"].items():
         base, f = int(at, 16), built.get(name)
         if not f or base not in index:

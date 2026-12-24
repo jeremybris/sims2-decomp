@@ -208,7 +208,7 @@ def cmd_packet(args):
     print(f"work/{args.cls}.md: {len(rows)} functions, {sum(r[3] for r in rows)} bytes")
 
 
-def conflicts(game, f, base, symbols, text):
+def conflicts(game, f, base, symbols, text, built):
     """Names that this function would put at a second address. Learns new names as it goes."""
     actual = {o: t for o, _, t in game.refs(base, game.read(base, base + len(f.code)))}
     out = []
@@ -220,16 +220,19 @@ def conflicts(game, f, base, symbols, text):
         if mine is not None and game.data_at(target, len(mine)) != mine:
             out.append(f"string {mine[:60]!r} is {game.data_at(target, 80).split(bytes(1))[0]!r} in the game")
             continue
-        if symbols.setdefault(r.key, target) != target:
+        if symbols.setdefault(r.key, target) != target and ts2.is_copy(game, built, r.key, target):
+            symbols[r.key] = target
+        elif symbols[r.key] != target:
             out.append(f"uses {r.key} for {target:08x}, but that name is {symbols[r.key]:08x}")
     return out
 
 
 def cmd_test(args):
     game, index = Game(), project.load_index()
-    symbols = {k: int(v, 16) for k, v in project.load("symbols.json").items()}
+    recorded = {k: int(v, 16) for k, v in project.load("symbols.json").items()}
     good = total = 0
     for unit in json.load(open(args.manifest)):
+        symbols = dict(recorded)
         try:
             obj = project.compile_unit(unit["source"], unit)
             built, text = {f.name: f for f in functions(obj)}, literals(obj)
@@ -244,7 +247,7 @@ def cmd_test(args):
                 print(f"MISSING {name}; compiled: {[n for n in built if name[:12] in n] or list(built)[:12]}")
                 continue
             if not ts2.compare(game, f, a) and len(f.code) == index[a][0]:
-                clash = conflicts(game, f, a, symbols, text)
+                clash = conflicts(game, f, a, symbols, text, built)
                 good += not clash
                 for c in clash:
                     print(f"CONFLICT {name}: {c}")
