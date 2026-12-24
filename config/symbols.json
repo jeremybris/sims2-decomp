@@ -296,6 +296,7 @@
  "??_C@_0P@PJFAGLMH@invalid?5option@": "a0ea1514",
  "?AddRef@cTSBadgeBase@@UAEIXZ": "a0148fb0",
  "?AddRef@cTSObjectPart4@@UAEIXZ": "a0578d30",
+ "?Assign@tStringData@@QAEXPBD@Z": "a0154bb0",
  "?Attach@cNeighborhoodMember@@QAEXPAVcTSNeighborhoodPart12@@H@Z": "a01c0458",
  "?CanUseCached@cTSUIThumbnailService@@QAE_NPAVcITSObject@@@Z": "a072c984",
  "?Clear@cTSItemList@@QAEXXZ": "a0176f00",
