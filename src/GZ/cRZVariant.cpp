@@ -528,6 +528,15 @@ bool cRZVariant::GetValUint64(uint64& val) const {
     return result;
 }
 
+void cRZVariant::set_val_Uint64(uint64 val) {
+    if (mType != 8) {
+        if (mType != 0)
+            Destroy();
+        mType = 8;
+    }
+    memcpy(&mValue, &val, sizeof(val));
+}
+
 void cRZVariant::SetValUint64(uint64 val) {
     set_val_Uint64(val);
 }
