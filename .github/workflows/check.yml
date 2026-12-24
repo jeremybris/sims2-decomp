@@ -2,7 +2,6 @@ name: check
 on:
   push:
     branches: [main]
-    paths-ignore: ["progress/**", "docs/index.html"]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -32,29 +31,20 @@ jobs:
       - run: python tools/get_compiler.py
       - name: Verify matches
         run: python tools/check.py --write
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
-          name: progress
-          path: |
-            README.md
-            progress/history.json
-            docs/index.html
+          path: docs
   publish:
     needs: match
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: progress
-      - name: Commit updated progress
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md progress/history.json docs/index.html
-          git diff --cached --quiet && exit 0
-          git commit -m "Update progress"
-          git push
+      - id: deploy
+        uses: actions/deploy-pages@v4

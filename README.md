@@ -13,7 +13,7 @@ A matching decompilation of The Sims 2 Legacy Collection for Windows. The goal i
 Sims 2 code written by contributors: 3,083 functions. Public library source: 400 functions.
 <!-- /progress -->
 
-These numbers update after every change to `main`. The full page is [docs/index.html](docs/index.html).
+The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after every change to `main`. The table above is refreshed with each round of matches.
 
 ## Status
 
