@@ -3776,6 +3776,52 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSLotInfo_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Emplace_reallocate@ABUsLotUnit@@@?$vector@UsLotUnit@@V?$allocator@UsLotUnit@@@std@@@std@@AAEPAUsLotUnit@@QAU2@ABU2@@Z": "a017aa80",
+   "??$_Find_lower_bound@F@?$_Tree@V?$_Tmap_traits@FGU?$less@F@std@@V?$allocator@U?$pair@$$CBFG@std@@@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBFG@std@@PAX@std@@@1@ABF@Z": "a04051c0",
+   "?AddUnit@cTSLotInfo@@UAE_NJJ@Z": "a04c8f10",
+   "?GetBoundingRectForRoads@cTSLotInfo@@UAEXAAUcRZRect@@@Z": "a04c9300",
+   "?GetDescription@cTSLotInfo@@UAE_NAAVcIGZString@@@Z": "a04c9690",
+   "?GetGZCLSID@cTSLotInfo@@UAEIXZ": "a04c91f0",
+   "?GetLotStringset@cTSLotInfo@@UAE_NJIIPAPAX@Z": "a04c9550",
+   "?GetMaxUnits@cTSLotInfo@@UAEDXZ": "a04c9610",
+   "?GetObjectValue@cTSLotInfo@@UAEJF@Z": "a04c9710",
+   "?GetParentLotInfo@cTSLotInfo@@UAEPAVcITSLotInfo@@XZ": "a04c9200",
+   "?GetUnitCount@cTSLotInfo@@UAEJXZ": "a04c96b0",
+   "?GetUnitID@cTSLotInfo@@UAEJJ@Z": "a04c9910",
+   "?GetUnitObjectID@cTSLotInfo@@UAEJJ@Z": "a04c98b0",
+   "?GetUnitOwnerID@cTSLotInfo@@UAEJJ@Z": "a04c9850",
+   "?GetUnitRent@cTSLotInfo@@UAEJJ@Z": "a04c9780",
+   "?GetUnknown90@cTSLotInfo@@UAEJXZ": "a04c9650",
+   "?GetUnknown98@cTSLotInfo@@UAEJXZ": "a04c9660",
+   "?GetZoneType@cTSLotInfo@@UAEHXZ": "a04c9c50",
+   "?IsSaved@cTSLotInfo@@UAE_NXZ": "a04c9cc0",
+   "?LoadLotInfoTextData@cTSLotInfo@@UAE_NJI@Z": "a04c9db0",
+   "?RemoveUnit@cTSLotInfo@@UAE_NJ@Z": "a04ca750",
+   "?RemoveUnitByObject@cTSLotInfo@@UAE_NJ@Z": "a04ca6b0",
+   "?RotationRelativeToCreation@cTSLotInfo@@UAEEXZ": "a04cafc0",
+   "?SaveLotInfoTextData@cTSLotInfo@@UAE_NJI@Z": "a04cafe0",
+   "?SetLotSkirtPaintName@cTSLotInfo@@UAEXABVcIGZString@@@Z": "a04cb4f0",
+   "?SetParentLotID@cTSLotInfo@@UAEXJ@Z": "a04cb1d0",
+   "?SetUnitOwnerID@cTSLotInfo@@UAE_NFF@Z": "a04cb130",
+   "?SetUnitRent@cTSLotInfo@@UAE_NFF@Z": "a04cb700",
+   "?SetUnknown4C@cTSLotInfo@@UAEXJ@Z": "a04cb5d0",
+   "?SetUnknown90@cTSLotInfo@@UAEXE@Z": "a04cb540",
+   "?SetUnknown94@cTSLotInfo@@UAEXJ@Z": "a04cb5a0",
+   "?SetUnknown98@cTSLotInfo@@UAEXJ@Z": "a04cb570",
+   "?Write@cTSLotInfo@@UAE_NAAVcIGZOStream@@@Z": "a04cb8f0",
+   "?_Xlength@?$vector@UsLotUnit@@V?$allocator@UsLotUnit@@@std@@@std@@CAXXZ": "a01443b0"
+  },
+  "locals": {
+   "__ehhandler$?GetLotStringset@cTSLotInfo@@UAE_NJIIPAPAX@Z": "a0d18d8d",
+   "__ehhandler$?IsSaved@cTSLotInfo@@UAE_NXZ": "a0d218cd",
+   "__ehhandler$?LoadLotInfoTextData@cTSLotInfo@@UAE_NJI@Z": "a0d4167d",
+   "__ehhandler$?SaveLotInfoTextData@cTSLotInfo@@UAE_NJI@Z": "a0d18d8d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSNHoodDataContext.cpp": {
   "category": "game",
   "functions": {
