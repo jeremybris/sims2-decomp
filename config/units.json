@@ -5082,6 +5082,38 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSRoute_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddGoal@cTSRoute@@UAEXABUcTSRouteGoal@@@Z": "a04e0e40",
+   "?ClearCurrentGoal@cTSRoute@@UAEXXZ": "a04e1be0",
+   "?CountGoals@cTSRoute@@UAEJXZ": "a04e20a0",
+   "?CurrentSubGoalObjectID@cTSRoute@@UAE_NPAF0@Z": "a04e2420",
+   "?Get115@cTSRoute@@UAE_NXZ": "a04e57d0",
+   "?Get116@cTSRoute@@UAE_NXZ": "a04e5810",
+   "?GetCurrentGoal@cTSRoute@@UAEPAUcTSRouteGoal@@XZ": "a04e41c0",
+   "?GetCurrentPathSection@cTSRoute@@UAE_NPAI0PAFPAM2PAJ22222@Z": "a04e41f0",
+   "?GetNthGoal@cTSRoute@@UAEPAUcTSRouteGoal@@J@Z": "a04e4400",
+   "?GetPortalInfo@cTSRoute@@UAE_NIPAUcTSRoutePortalInfo@@@Z": "a04e4440",
+   "?HasCurrentGoal@cTSRoute@@UAE_NXZ": "a04e5200",
+   "?IsPersonAlreadyAtGoal@cTSRoute@@UAE_NPAVcITSPerson@@_N@Z": "a04e5300",
+   "?IsPersonAtContainmentGoal@cTSRoute@@UAE_NPAVcITSPerson@@_N@Z": "a04e54f0",
+   "?IsPersonSittingOnChairGoal@cTSRoute@@UAE_NPAVcITSPerson@@_N@Z": "a04e5570",
+   "?NumPointsInPath@cTSRoute@@UAEIXZ": "a04e5d70",
+   "?ResetGoals@cTSRoute@@UAEXXZ": "a04e5e60",
+   "?Set10C@cTSRoute@@UAEXM@Z": "a04e7d80",
+   "?Set116@cTSRoute@@UAEX_N@Z": "a04e80d0",
+   "?Set11C@cTSRoute@@UAEXJ@Z": "a04e80c0",
+   "?Set20@cTSRoute@@UAEXF@Z": "a04e80b0",
+   "?Set2C@cTSRoute@@UAEXABUcTilePt@@@Z": "a04e7e90",
+   "?Set34@cTSRoute@@UAEXABUcTilePt@@@Z": "a04e8020",
+   "?Set40@cTSRoute@@UAEXM@Z": "a020c6d0",
+   "?Set44@cTSRoute@@UAEXM@Z": "a020c6e0",
+   "?SkipPathPoint@cTSRoute@@UAEXXZ": "a04e80f0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSSimSystem.cpp": {
   "category": "game",
   "functions": {
