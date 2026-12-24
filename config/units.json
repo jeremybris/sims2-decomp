@@ -7494,6 +7494,48 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSMainToolbar.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Free_non_head@V?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@std@@@?$_List_node@VcDialogRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@1@PAU01@@Z": "a0213db2",
+   "??$_Freenode@V?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@std@@@?$_List_node@VcDialogRef@@PAX@std@@SAXAAV?$allocator@U?$_List_node@VcDialogRef@@PAX@std@@@1@PAU01@@Z": "a0213e55",
+   "??_GcDialogRef@@QAEPAXI@Z": "a021450d",
+   "?GetCachedWindow@cTSMainToolbar@@UAEPAVcIGZWin@@I@Z": "a061e248",
+   "?GetGZCLSID@cTSMainToolbar@@UAEIXZ": "a061e129",
+   "?GetSelectedSim@cTSMainToolbar@@UAEIXZ": "a061e388",
+   "?GetUserToolUndoManager@cTSMainToolbar@@UAEPAVcITSUndoManager@@XZ": "a061e32f",
+   "?InitForNewLot@cTSMainToolbar@@UAE_NXZ": "a061e6db",
+   "?IsDirty@cTSMainToolbar@@UAE_NXZ": "a061b94c",
+   "?IsSimLocked@cTSMainToolbar@@UAE_NXZ": "a061fc1e",
+   "?Load@cTSMainToolbar@@UAE_NPAVcITSObjectFileRef@@@Z": "a06208e5",
+   "?LockSim@cTSMainToolbar@@UAEXXZ": "a061fe0f",
+   "?OnTick@cTSMainToolbar@@UAE_NI@Z": "a062013a",
+   "?QueryInterface@cTSMainToolbar@@UAE_NIPAPAX@Z": "a0620275",
+   "?Read@cTSMainToolbar@@UAE_NAAVcIGZIStream@@@Z": "a06202da",
+   "?Save@cTSMainToolbar@@UAE_NPAVcITSObjectFileRef@@@Z": "a061fddd",
+   "?SetApplicationFocusState@cTSMainToolbar@@UAEX_N@Z": "a0620bd9",
+   "?SetMode@cTSMainToolbar@@UAEXH_N0@Z": "a062190a",
+   "?SetSimulatorPaused@cTSMainToolbar@@UAEX_N0@Z": "a06217a6",
+   "?SetUCPWindow@cTSMainToolbar@@UAEXPAVcIGZWin@@@Z": "a0621b33",
+   "?Shutdown@cTSMainToolbar@@UAE_NXZ": "a062232a",
+   "?UnlockSim@cTSMainToolbar@@UAEXXZ": "a0622462",
+   "?Write@cTSMainToolbar@@UAE_NAAVcIGZOStream@@@Z": "a062255c",
+   "?clear@?$list@VcDialogRef@@V?$allocator@VcDialogRef@@@std@@@std@@QAEXXZ": "a0234773",
+   "?erase@?$list@VcDialogRef@@V?$allocator@VcDialogRef@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@VcDialogRef@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@VcDialogRef@@@std@@@std@@@2@@Z": "a02223ee"
+  },
+  "locals": {
+   "__ehhandler$??_GcDialogRef@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$?GetCachedWindow@cTSMainToolbar@@UAEPAVcIGZWin@@I@Z": "a0d513c6",
+   "__ehhandler$?GetUserToolUndoManager@cTSMainToolbar@@UAEPAVcITSUndoManager@@XZ": "a0d513e4",
+   "__ehhandler$?LockSim@cTSMainToolbar@@UAEXXZ": "a0d1b5b4",
+   "__ehhandler$?OnTick@cTSMainToolbar@@UAE_NI@Z": "a0d1fdfd",
+   "__ehhandler$?SetMode@cTSMainToolbar@@UAEXH_N0@Z": "a0d4a699",
+   "__ehhandler$?SetSimulatorPaused@cTSMainToolbar@@UAEX_N0@Z": "a0d1b65a",
+   "__ehhandler$?Shutdown@cTSMainToolbar@@UAE_NXZ": "a0d1b5d5",
+   "__ehhandler$?UnlockSim@cTSMainToolbar@@UAEXXZ": "a0d1b5b4"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSUIModeCinematic.cpp": {
   "category": "game",
   "functions": {
