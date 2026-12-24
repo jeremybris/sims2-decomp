@@ -164,6 +164,36 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZPersistDBSegment.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZPersistDBSegment@@UAEPAXI@Z": "a099b990",
+   "?AbortRecord@cGZPersistDBSegment@@UAEXPAPAVcIGZPersistDBRecord@@@Z": "a099dd70",
+   "?AbortRecord@cGZPersistDBSegment@@UAE_NPAVcIGZPersistDBRecord@@@Z": "a099cd90",
+   "?CloseRecord@cGZPersistDBSegment@@UAE_NPAPAVcIGZPersistDBRecord@@@Z": "a099ba10",
+   "?CloseRecord@cGZPersistDBSegment@@UAE_NPAVcIGZPersistDBRecord@@@Z": "a099bb10",
+   "?CreateNewRecord@cGZPersistDBSegment@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@@Z": "a099bad0",
+   "?DeleteRecord@cGZPersistDBSegment@@UAE_NABUcGZPersistResourceKey@@@Z": "a099ba90",
+   "?FinalRelease@cGZPersistDBSegment@@UAEXXZ": "a099bba0",
+   "?GetRecordChangeID@cGZPersistDBSegment@@UAE_NABUcGZPersistResourceKey@@AAI@Z": "a099cdd0",
+   "?GetRecordCount@cGZPersistDBSegment@@UAEIPAVcIGZPersistResourceKeyFilter@@@Z": "a099ce10",
+   "?GetRecordSize@cGZPersistDBSegment@@UAEIABUcGZPersistResourceKey@@@Z": "a099ce40",
+   "?GetResourceKeyList@cGZPersistDBSegment@@UAEIPAVcIGZPersistResourceKeyList@@PAVcIGZPersistResourceKeyFilter@@@Z": "a099ce70",
+   "?GetSegmentChangeID@cGZPersistDBSegment@@UAEIXZ": "a099ceb0",
+   "?Lock@cGZPersistDBSegment@@UAE_NXZ": "a099cef0",
+   "?OpenRecord@cGZPersistDBSegment@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@I@Z": "a099cf00",
+   "?QueryInterface@cGZPersistDBSegment@@UAE_NIPAPAX@Z": "a099cf70",
+   "?ReadRecord@cGZPersistDBSegment@@UAEIABUcGZPersistResourceKey@@PAXAAI@Z": "a099d010",
+   "?Release@cGZPersistDBSegment@@UAEIXZ": "a099d070",
+   "?SetNamespace@cGZPersistDBSegment@@UAEXPAVcIGZPersistDBSegmentNamespace@@@Z": "a01d4540",
+   "?Shutdown@cGZPersistDBSegment@@UAE_NXZ": "a099de70",
+   "?TestForRecord@cGZPersistDBSegment@@UAE_NABUcGZPersistResourceKey@@@Z": "a099deb0",
+   "?Unlock@cGZPersistDBSegment@@UAE_NXZ": "a099def0",
+   "?WriteRecord@cGZPersistDBSegment@@UAE_NABUcGZPersistResourceKey@@PAXI@Z": "a099df00"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZPersistDBSerialRecord.cpp": {
   "category": "game",
   "functions": {
