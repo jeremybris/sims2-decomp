@@ -55,7 +55,7 @@ def write(stats):
         "| | Matched | Total | Progress |", "|---|---:|---:|---:|",
         f"| Code (bytes) | {m['bytes']:,} | {t['bytes']:,} | **{pct(m, t, 'bytes')}** |",
         f"| Functions | {m['functions']:,} | {t['functions']:,} | {pct(m, t, 'functions')} |", "",
-        f"Sims 2 code written by contributors: {stats['game']['functions']:,} functions. "
+        f"Functions matched from contributor source: {stats['game']['functions']:,}. "
         f"Public library source: {stats['library']['functions']:,} functions."])
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf8")
@@ -95,7 +95,7 @@ th:first-child{{text-align:left}}thead th{{color:var(--dim);font-size:.875rem}}
 <h1>The Sims 2 decompilation</h1><p>Legacy Collection for Windows, build of 7 April 2025</p>
 <div class="big">{pct(m, t, 'bytes')}</div>{bar(m['bytes'], t['bytes'])}
 <p>{m['bytes']:,} of {t['bytes']:,} bytes and {m['functions']:,} of {t['functions']:,} functions compile to the same machine code as the game.</p>
-<p>{s['game']['functions']:,} are Sims 2 functions written by contributors; {s['library']['functions']:,} come from public library source.</p>
+<p>{s['game']['functions']:,} come from contributor source and {s['library']['functions']:,} come from public library source.</p>
 <h2>By function size</h2><div class="wrap"><table><thead><tr><th>Bytes</th><th>Matched</th><th>Functions</th><th>Share of bytes</th></tr></thead><tbody>{bands}</tbody></table></div>
 <h2>History</h2><div class="wrap"><table><thead><tr><th>Date</th><th>Functions</th><th>Bytes</th><th>Progress</th></tr></thead><tbody>{log}</tbody></table></div>
 <p>Unofficial fan project, not affiliated with or endorsed by Electronic Arts.</p>
