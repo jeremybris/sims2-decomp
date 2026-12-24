@@ -12,10 +12,10 @@ class cIGZOStream : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Unknown05(uint8 value);  // guess
     virtual void Unknown06();
     virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void Unknown08(int value);  // guess
     virtual void SetUint32(uint32 value);  // guess
     virtual void Unknown10();
     virtual void Unknown11();
@@ -138,8 +138,7 @@ extern const cVector3 kDefaultNormal;  // guess
 struct cPaintWeight {
     uint8 mPaint;
     uint8 mUnknown1;
-    uint8 mAlpha;
-    uint8 mUnknown3;
+    uint16 mAlpha;  // guess: low byte is alpha, high byte unknown
 };
 struct cVertexPaint {
     cPaintWeight mWeights[3];
@@ -155,13 +154,74 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
+    virtual uint32 GetGZCLSID();
     virtual ~c2DArray() {}
+    void SetSize(uint32 width, uint32 height);  // guess
 
     uint32 mRefCount;  // guess
     uint32 mWidth;     // guess
     uint32 mHeight;    // guess
     std::vector<T> mCells;
 };
+
+template <class T>
+bool c2DArray<T>::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 1) return false;
+    *out = this;
+    AddRef();
+    return true;
+}
+
+template <class T>
+uint32 c2DArray<T>::AddRef() {
+    return ++mRefCount;
+}
+
+template <class T>
+uint32 c2DArray<T>::Release() {
+    uint32 count = --mRefCount;
+    if (count) return count;
+    delete this;
+    return 0;
+}
+
+template <>
+bool c2DArray<uint8>::Write(cIGZOStream& stream) {
+    uint32 clsid = GetGZCLSID();
+    stream.SetUint32(clsid);
+    stream.SetUint32(1);
+    cRZString type("c2DArray");
+    stream.SetType(&type);
+    stream.Unknown08(mWidth);
+    stream.Unknown08(mHeight);
+    int count = (int)(mCells.end() - mCells.begin());
+    for (int i = 0; i < count; ++i) stream.Unknown05(*(mCells.begin() + i));
+    return true;
+}
+
+template <>
+bool c2DArray<float>::Write(cIGZOStream& stream) {
+    uint32 clsid = GetGZCLSID();
+    stream.SetUint32(clsid);
+    stream.SetUint32(1);
+    cRZString type("c2DArray");
+    stream.SetType(&type);
+    stream.Unknown08(mWidth);
+    stream.Unknown08(mHeight);
+    int count = (int)(mCells.end() - mCells.begin());
+    for (int i = 0; i < count; ++i) stream.SetFloat32(mCells[i]);
+    return true;
+}
+
+template <>
+uint32 c2DArray<float>::GetGZCLSID() {
+    return 0x6b943b43;
+}
+
+template class c2DArray<float>;
 }
 
 struct cCurvePoint {  // guess
@@ -241,6 +301,27 @@ public:
     cTerrainEntry* mCapacity;
 };
 
+class cCheatCommand {  // guess
+public:
+    cCheatCommand() { mUnknown04 = 0; mRefCount = 0; }
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Unknown0c();
+    virtual void Execute(void* arg);
+    uint32 mUnknown04;
+    uint32 mRefCount;
+};
+
+class cTerrainTypeChangeCheat : public cCheatCommand {  // guess
+public:
+    virtual const char* GetTypeName();  // guess
+};
+
+const char* cTerrainTypeChangeCheat::GetTypeName() {  // guess
+    return "terrainType";
+}
+
 class cRZUnknown : public cIGZUnknown {
 public:
     cRZUnknown();
@@ -248,6 +329,10 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual ~cRZUnknown();
+    virtual void Unknown10();
+    virtual void Unknown14();
+    virtual void UpdateRegion(const cTerrainRect& rect);  // guess
+    uint32 RefCount();
     uint32 mRefCount;
 };
 
@@ -262,7 +347,7 @@ public:
     virtual void GetMinAndMaxHeights(const cTerrainRect& rect, float& min, float& max) = 0;
     virtual void GetCellAt(float x, float z, int& cellX, int& cellZ) = 0;  // guess
     virtual void GetNormal(uint32 x, uint32 z, cVector3& out) = 0;
-    virtual void Unknown15() = 0;
+    virtual void Unknown15(float value) = 0;
     virtual void Unknown16() = 0;
     virtual float WaterDepth(uint32 x, uint32 z) = 0;
     virtual void UpdateNormals(bool force) = 0;
@@ -288,8 +373,8 @@ public:
     virtual bool IsCompletelyWaterTile(uint32 x, uint32 z) = 0;
     virtual bool IsCompletelyLandTile(uint32 x, uint32 z) = 0;
     virtual uint32 Unknown40(int value) = 0;
-    virtual void Unknown41() = 0;
-    virtual void Unknown42() = 0;
+    virtual void Unknown41(const cTerrainRect& rect, float delta) = 0;
+    virtual void Unknown42(const cTerrainRect& rect, float height) = 0;
     virtual bool IsInBounds(float x, float z) = 0;  // guess
 };
 
@@ -303,7 +388,7 @@ public:
     virtual bool SetType(uint32 type);
     virtual bool SetGroup(uint32 group);
     virtual bool SetInstance(uint32 instance);
-    virtual uint32 GetRefCount() const;
+    virtual uint32 GetRefCount();
 };
 
 class cIGZMessage2;
@@ -311,6 +396,59 @@ class cIGZMessage2;
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
     virtual bool DoMessage(cIGZMessage2* message);
+};
+
+class cTSWantMessage {  // guess
+public:
+    void* operator new(size_t size);
+    cTSWantMessage();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Unknown0c();
+    virtual void Unknown10();
+    virtual void SetMessageID(uint32 id);  // guess
+    virtual void Unknown18();
+    virtual void Unknown1c();
+    virtual void Unknown20();
+    virtual void Unknown24();
+    virtual void Unknown28();
+    virtual void SetParam1(int value);  // guess
+    virtual void Unknown30();
+    virtual void Unknown34();
+    virtual void Unknown38();
+    virtual void Unknown3c();
+    virtual void SetParam2(int value);  // guess
+    virtual void Unknown44();
+    virtual void Unknown48();
+    virtual void Unknown4c();
+    virtual void Unknown50();
+    virtual void SetParam3(int value);  // guess
+    uint8 mData[0x28];
+};
+
+class cTSMessageServer {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Unknown04();
+    virtual void Unknown08();
+    virtual void Unknown0c();
+    virtual void SendMessage(cTSWantMessage* message, int priority);  // guess
+};
+
+cTSMessageServer* GetMessageServer();
+
+template <>
+class cRZAutoRefCount<cTSWantMessage> {  // guess
+public:
+    explicit cRZAutoRefCount(cTSWantMessage* ptr) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cRZAutoRefCount() {
+        if (mPtr) mPtr->Release();
+    }
+    cTSWantMessage* operator->() const { return mPtr; }
+    cTSWantMessage* mPtr;
 };
 
 class cTerrainMessageRegistration {
@@ -342,13 +480,17 @@ public:
     virtual void GetMinAndMaxHeights(const cTerrainRect& rect, float& min, float& max);
     virtual void GetCellAt(float x, float z, int& cellX, int& cellZ);
     virtual void GetNormal(uint32 x, uint32 z, cVector3& out);
+    virtual void Unknown15(float value);
     virtual float WaterDepth(uint32 x, uint32 z);
     virtual void UpdateNormals(bool force);
+    virtual void UpdateRegion(const cTerrainRect& rect);  // guess
     virtual bool Save();
     virtual bool SetTerrainType(const cIGZString& name);
     virtual bool GetTerrainType(cIGZString& name);
     virtual void SetTriangleHideStatus(tTriangle& triangle, bool hide, bool notify);
     virtual bool IsTriangleHidden(tTriangle& triangle);
+    virtual void Unknown41(const cTerrainRect& rect, float delta);
+    virtual void Unknown42(const cTerrainRect& rect, float height);
     virtual void GetPaintsAtVertex(uint32 x, uint32 z, std::vector<uint8>& out);
     virtual void GetPaintsInArea(const cTerrainRect& rect, std::vector<uint8>& out);
     virtual uint8 GetPaintAlpha(uint32 paint, uint32 x, uint32 z);
@@ -366,6 +508,7 @@ public:
     virtual cResourceKey GetKey();
     virtual bool SetKey(const cResourceKey& key);
     virtual bool SetType(uint32 type);
+    virtual uint32 GetRefCount();
 
     static void ReadIniFile();
     static void AddPaintInfo(const cRZString& key, const cRZString& value, void* context);
@@ -374,6 +517,7 @@ public:
         mInverseTileWidth = 1.0f / width;
     }
     void SetSizeRelatedParameters(uint32 width, uint32 height);
+    void SetPaintWeight(uint32 x, uint32 z, uint16 paint, float alpha);  // guess
     void InitTerrainElevationLayer();  // guess
     void InitVertexPropertyLayer();    // guess
     void InitPaint();                  // guess
@@ -403,8 +547,8 @@ public:
     cTerrainEntryVector mUnknown84;
     cTerrainTypeInfo* mTerrainType;
     cTerrainEntryVector mUnknown94;
-    cRZAutoRefCount<cTerrainLayer<float> > mHeights;
-    cRZAutoRefCount<cTerrainLayer<uint8> > mHidden;
+    cRZAutoRefCount<nTSWorld::c2DArray<float> > mHeights;
+    cRZAutoRefCount<nTSWorld::c2DArray<uint8> > mHidden;
     cTerrainMessageRegistration mMessages;
     cResourceKey mKey;
 };
@@ -468,12 +612,12 @@ bool cTSNHoodTerrain::Shutdown() {
     mPaints.clear();
     mUnknown6c.clear();
     mUnknown78.clear();
-    cTerrainLayer<uint8>* hidden = mHidden.mPtr;
+    nTSWorld::c2DArray<uint8>* hidden = mHidden.mPtr;
     if (hidden) {
         mHidden.mPtr = 0;
         hidden->Release();
     }
-    cTerrainLayer<float>* heights = mHeights.mPtr;
+    nTSWorld::c2DArray<float>* heights = mHeights.mPtr;
     if (heights) {
         mHeights.mPtr = 0;
         heights->Release();
@@ -482,7 +626,96 @@ bool cTSNHoodTerrain::Shutdown() {
 }
 
 float cTSNHoodTerrain::GetTerrainVertexHeight(uint32 x, uint32 z) {
-    return mHeights->mData[z * mHeights->mStride + x];
+    return mHeights->mCells[z * mHeights->mWidth + x];
+}
+
+// Not matching yet
+void cTSNHoodTerrain::SetTerrainVertexHeight(uint32 x, uint32 z, float height, bool update) {
+    cTSNHoodTerrain* self = this;
+    if (x < mVertexWidth && z < mVertexHeight) {
+        uint32 index = z * mHeights->mWidth + x;
+        float* data = &mHeights->mCells[0];
+        if (data[index] != height) {
+            data[index] = height;
+            if (update) self->SendMessageA(0x6c09445c, x, z, 0);
+        }
+    }
+}
+
+void cTSNHoodTerrain::Unknown41(const cTerrainRect& rect, float delta) {
+    uint32 left = rect.left;
+    uint32 top = rect.top;
+    uint32 right = rect.right;
+    uint32 bottom = rect.bottom;
+    for (uint32 x = left; x <= right; ++x) {
+        for (uint32 z = top; z <= bottom; ++z) {
+            float height = GetTerrainVertexHeight(x, z);
+            float newHeight = height + delta;
+            SetTerrainVertexHeight(x, z, newHeight, true);
+        }
+    }
+    UpdateRegion(rect);
+    cTSMessageServer* server = GetMessageServer();
+    {
+        cRZAutoRefCount<cTSWantMessage> msg(new cTSWantMessage());
+        msg->SetMessageID(0xac3a02d9);
+        msg->SetParam1(0);
+        msg->SetParam2(0);
+        msg->SetParam3(0);
+        server->SendMessage(msg.mPtr, 0);
+    }
+    PostMessageA(0x0fb96150, 0, 0, 0);
+}
+
+void cTSNHoodTerrain::Unknown42(const cTerrainRect& rect, float height) {
+    uint32 left = rect.left;
+    uint32 top = rect.top;
+    uint32 right = rect.right;
+    uint32 bottom = rect.bottom;
+    for (uint32 x = left; x <= right; ++x) {
+        for (uint32 z = top; z <= bottom; ++z) {
+            SetTerrainVertexHeight(x, z, height, true);
+        }
+    }
+    UpdateRegion(rect);
+    cTSMessageServer* server = GetMessageServer();
+    {
+        cRZAutoRefCount<cTSWantMessage> msg(new cTSWantMessage());
+        msg->SetMessageID(0xac3a02d9);
+        msg->SetParam1(0);
+        msg->SetParam2(0);
+        msg->SetParam3(0);
+        server->SendMessage(msg.mPtr, 0);
+    }
+    PostMessageA(0x0fb96150, 0, 0, 0);
+}
+
+// Not matching yet
+void cTSNHoodTerrain::UpdateRegion(const cTerrainRect& rect) {
+    uint32 left = rect.left;
+    uint32 right = rect.right;
+    uint32 top = rect.top;
+    uint32 bottom = rect.bottom;
+    --left;
+    if (left <= right) {
+        --top;
+        for (uint32 x = left; x <= right; ++x) {
+            for (uint32 z = top; z <= bottom; ++z) {
+                {
+                    cTSMessageServer* server = GetMessageServer();
+                    cRZAutoRefCount<cTSWantMessage> msg(new cTSWantMessage());
+                    msg->SetMessageID(0x2bfb06fa);
+                    msg->SetParam1(x);
+                    msg->SetParam2(z);
+                    msg->SetParam3(0);
+                    server->SendMessage(msg.mPtr, 0);
+                }
+                PostMessageA(0x2bfb06fa, x, z, 1);
+                PostMessageA(0x0bfb0707, x, z, 0);
+                PostMessageA(0x0bfb0707, x, z, 1);
+            }
+        }
+    }
 }
 
 void cTSNHoodTerrain::GetMinAndMaxHeights(const cTerrainRect& rect, float& min, float& max) {
@@ -510,6 +743,41 @@ void cTSNHoodTerrain::GetNormal(uint32 x, uint32 z, cVector3& out) {
         out = mNormals.mBegin[z * mVertexWidth + x];
     else
         out = kDefaultNormal;
+}
+
+// Not matching yet
+void cTSNHoodTerrain::SetPaintWeight(uint32 x, uint32 z, uint16 paint, float alpha) {
+    uint16 value = (uint16)(alpha * 255.0f + 1.0f);
+    cVertexPaint& vertex = mPaints.mBegin[mVertexWidth * z + x];
+    for (int i = 0; i < 3; ++i) {
+        if (!vertex.mWeights[i].mPaint) {
+            vertex.mWeights[i].mAlpha = value;
+            vertex.mWeights[i].mPaint = (uint8)paint;
+            return;
+        }
+        if (vertex.mWeights[i].mPaint == paint) {
+            if (vertex.mWeights[i].mAlpha < value) vertex.mWeights[i].mAlpha = value;
+            return;
+        }
+    }
+    uint16 minAlpha = vertex.mWeights[0].mAlpha;
+    int minIndex = 0;
+    if (vertex.mWeights[1].mAlpha < minAlpha) {
+        minAlpha = vertex.mWeights[1].mAlpha;
+        minIndex = 1;
+    }
+    if (vertex.mWeights[2].mAlpha < minAlpha) {
+        minAlpha = vertex.mWeights[2].mAlpha;
+        minIndex = 2;
+    }
+    if (value > minAlpha) {
+        vertex.mWeights[minIndex].mPaint = (uint8)paint;
+        vertex.mWeights[minIndex].mAlpha = value;
+    }
+}
+
+void cTSNHoodTerrain::Unknown15(float value) {
+    mSeaLevel = value;
 }
 
 float cTSNHoodTerrain::WaterDepth(uint32 x, uint32 z) {
@@ -541,7 +809,7 @@ bool cTSNHoodTerrain::GetTerrainType(cIGZString& name) {
 
 void cTSNHoodTerrain::SetTriangleHideStatus(tTriangle& triangle, bool hide, bool notify) {
     uint8 mask = (triangle.which != 0) + 1;
-    uint8& flags = mHidden->mData[mHidden->mStride * triangle.z + triangle.x];
+    uint8& flags = mHidden->mCells[mHidden->mWidth * triangle.z + triangle.x];
     bool hidden = (flags & mask) != 0;
     if (hidden != hide) {
         if (hide)
@@ -557,7 +825,7 @@ void cTSNHoodTerrain::SetTriangleHideStatus(tTriangle& triangle, bool hide, bool
 }
 
 bool cTSNHoodTerrain::IsTriangleHidden(tTriangle& triangle) {
-    uint8 flags = mHidden->mData[mHidden->mStride * triangle.z + triangle.x];
+    uint8 flags = mHidden->mCells[mHidden->mWidth * triangle.z + triangle.x];
     uint8 mask = (triangle.which != 0) + 1;
     return (flags & mask) != 0;
 }
@@ -593,7 +861,7 @@ uint8 cTSNHoodTerrain::GetPaintAlpha(uint32 paint, uint32 x, uint32 z) {
         const cPaintWeight* weight = vertex.mWeights;
         for (int i = 0; i < 3; ++i, ++weight) {
             if (!weight->mPaint) break;
-            if (weight->mPaint == paint) return weight->mAlpha;
+            if (weight->mPaint == paint) return (uint8)weight->mAlpha;
         }
     }
     return 0;
@@ -635,14 +903,14 @@ bool cTSNHoodTerrain::IsIniFileRead() {
 }
 
 bool cTSNHoodTerrain::IsWaterVertex(uint32 x, uint32 z) {
-    if (x < mVertexWidth && z < mVertexHeight) return mSeaLevel > mHeights->mData[z * mHeights->mStride + x];
+    if (x < mVertexWidth && z < mVertexHeight) return mSeaLevel > mHeights->mCells[z * mHeights->mWidth + x];
     return false;
 }
 
 bool cTSNHoodTerrain::IsCompletelyWaterTile(uint32 x, uint32 z) {
     if (x < mWidth && z < mHeight) {
-        int stride = mHeights->mStride;
-        const float* data = mHeights->mData;
+        int stride = mHeights->mWidth;
+        const float* data = &mHeights->mCells[0];
         if (mSeaLevel > data[z * stride + x] && mSeaLevel > data[(z + 1) * stride + x] && mSeaLevel > data[(z + 1) * stride + x + 1])
             return mSeaLevel > data[z * stride + x + 1];
     }
@@ -651,8 +919,8 @@ bool cTSNHoodTerrain::IsCompletelyWaterTile(uint32 x, uint32 z) {
 
 bool cTSNHoodTerrain::IsCompletelyLandTile(uint32 x, uint32 z) {
     if (x < mWidth && z < mHeight) {
-        int stride = mHeights->mStride;
-        const float* data = mHeights->mData;
+        int stride = mHeights->mWidth;
+        const float* data = &mHeights->mCells[0];
         if (!(mSeaLevel > data[z * stride + x]) && !(mSeaLevel > data[(z + 1) * stride + x]) && !(mSeaLevel > data[(z + 1) * stride + x + 1]))
             return !(mSeaLevel > data[z * stride + x + 1]);
     }
@@ -675,6 +943,10 @@ bool cTSNHoodTerrain::SetKey(const cResourceKey& key) {
 bool cTSNHoodTerrain::SetType(uint32 type) {
     mKey.mType = type;
     return true;
+}
+
+uint32 cTSNHoodTerrain::GetRefCount() {
+    return RefCount();
 }
 
 // Not matching yet
