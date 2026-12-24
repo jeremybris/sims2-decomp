@@ -487,6 +487,22 @@ uint32 cGZWinTreeView::Release() {
     return 0;
 }
 
+void cGZWinTreeView::SetTVFlag(uint32 flag, bool value) {
+    if (value) {
+        if (!(mFlags & flag)) {
+            mFlags |= flag;
+            mbDirty = true;
+            Invalidate();
+        }
+    } else {
+        if (mFlags & flag) {
+            mFlags &= ~flag;
+            mbDirty = true;
+            Invalidate();
+        }
+    }
+}
+
 bool cGZWinTreeView::GetTVFlag(uint32 flag) {
     return (mFlags & flag) != 0;
 }
@@ -738,6 +754,12 @@ bool cGZWinTreeView::SetNodeInfo(long nodeHandle, const TV_NodeInfo& info) {
         return true;
     }
     return false;
+}
+
+const cIGZString& cGZWinTreeView::GetNodeText(long nodeHandle) {
+    GZWinTreeView_TreeNode* node = FindNode(nodeHandle);
+    if (node) return node->mText;
+    return mEmptyText;
 }
 
 bool cGZWinTreeView::SetNodeText(long nodeHandle, const cIGZString& text) {

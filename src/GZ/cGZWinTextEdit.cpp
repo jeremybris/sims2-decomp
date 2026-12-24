@@ -103,6 +103,10 @@ struct cRZCaseInsensitiveTraits : public std::char_traits<char> {};  // guess
 typedef std::basic_string<char, cRZCaseInsensitiveTraits> cRZCaseInsensitiveString;  // guess
 
 int GetInputMethodType();
+uint32 GetCharacterCount(const char* text, uint32 length, int inputType);                      // guess
+uint32 GetComposedCharacterCount(const char* text, uint32 length, int inputType);              // guess
+uint16 GetFirstCharacter(const char* text, uint32& length, int inputType);                     // guess
+bool IsCombiningCharacter(uint16 character);                                                   // guess
 uint32 GetCharacterCountForLength(const char* text, uint32 length, uint32 maxLength, int inputType);  // guess
 uint32 GetCharacterCountForWidth(const char* text, uint32 length, uint32 maxWidth, int inputType);   // guess
 uint32 GetNextCharacterLength(const char* text, uint32 length, int inputType);                       // guess
@@ -789,6 +793,19 @@ bool cGZWinTextEdit::ScrollToEnd() {
     return false;
 }
 
+bool cGZWinTextEdit::ScrollPageUp() {
+    if (mFirstLine) {
+        if (mFirstLine >= mVisibleLines)
+            mFirstLine -= mVisibleLines;
+        else
+            mFirstLine = 0;
+        SetScrollBarValues(false);
+        Invalidate();
+        return true;
+    }
+    return false;
+}
+
 bool cGZWinTextEdit::ScrollPageDown() {
     long remaining = mLineLengths.size() - mVisibleLines - mFirstLine;
     if (remaining > 0) {
@@ -878,6 +895,53 @@ bool cGZWinTextEdit::SetText(const char* text, uint32 length, bool notify) {
     if (notify) NotifyParent(mID, 0x9b1552d8, static_cast<cIGZWinTextEdit*>(this), 0, 0);
     ClearFlag(0x40000);
     return true;
+}
+
+static uint32 CountCharacters(const cRZString& text, int inputType) {  // guess
+    return GetCharacterCount(text.c_str(), text.size(), inputType);
+}
+
+static long FindNewLine(const char* text, uint32 length) {  // guess
+    for (const char* it = text; it < text + length; ++it) {
+        if (*it == '\n') return it - text;
+    }
+    return -1;
+}
+
+uint32 cGZWinTextEdit::InsertText(const char* text, uint32 length, uint32 index) {
+    if (index > mText.size()) index = mText.size();
+    cRZString string(text, length);
+    uint32 removed = RemoveBadCharacters(string);
+    if (removed + FixBadCharacterComposition(string, mText, index)) GZPlaySound(0);
+    uint32 count = string.size();
+    if (count) {
+        if (mMaxPixelWidth > 0) {
+            uint32 existing = CountCharacters(mText, mInputType);
+            uint32 remaining = count;
+            if (existing && IsCombiningCharacter(GetFirstCharacter(text, remaining, mInputType))) existing--;
+            count = GetCharacterCountForWidth(text, count, mMaxPixelWidth - existing, mInputType);
+        } else {
+            count = GetCharacterCountForLength(text, count, mMaxLength - mText.size(), mInputType);
+        }
+        if (count) {
+            if (mLineLengths.empty()) AddFirstLineLength();
+            mText.insert(index, string.c_str(), count);
+            IncrementInsertionPositionByComposedCharacter(
+                GetComposedCharacterCount(string.c_str(), count, mInputType));
+            if (GetFlag(1)) {
+                if ((mFlags & 2) || index < mText.size() || FindNewLine(string.c_str(), count) >= 0) {
+                    uint32 line;
+                    uint32 column;
+                    GetLineAndColumnFromIndex(line, column, index);
+                    CalculateAllLineLengths(line - 1);
+                    GetLineAndColumnFromIndex(mLine, mColumn, mIndex);
+                    SetScrollBarValues(true);
+                }
+                UpdateScrollBarsAndWindowPosition();
+            }
+        }
+    }
+    return count;
 }
 
 uint32 cGZWinTextEdit::InsertText(const char* text, uint32 length, uint32 line, uint32 column) {

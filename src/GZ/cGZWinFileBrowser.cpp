@@ -777,6 +777,35 @@ void cGZWinFileBrowser::SetButtonBuffer(uint32 type, cIGZBuffer* buffer) {
     }
 }
 
+void cGZWinFileBrowser::SetIconBuffer(uint32 type, cIGZBuffer* buffer) {
+    if (type < 4 && buffer != mpIconBuffers[type]) {
+        if (buffer) {
+            buffer->AddRef();
+        }
+        if (mpIconBuffers[type]) {
+            mpIconBuffers[type]->Release();
+        }
+        mpIconBuffers[type] = buffer;
+        if (type == 0) {
+            if (mpButton128) {
+                mpButton128->SetImage(buffer);
+            }
+        } else if (type == 1) {
+            if (mpButton12C) {
+                mpButton12C->SetImage(buffer);
+            }
+        } else if (type == 2) {
+            if (mpButton114) {
+                mpButton114->SetImage(buffer);
+            }
+        } else if (type == 3) {
+            if (mpButton118) {
+                mpButton118->SetImage(buffer);
+            }
+        }
+    }
+}
+
 bool cGZWinFileBrowser::SetInitialDirectory(const cIGZString& directory) {
     cRZString path(directory);
     bool exists = DirectoryExists(path);
@@ -816,6 +845,30 @@ bool cGZWinFileBrowser::GetSelection(Selection& selection) {
         }
     }
     return true;
+}
+
+bool cGZWinFileBrowser::SetSelection(const cIGZString& path) {
+    char drive[256];
+    char folder[256];
+    char name[256];
+    char extension[256];
+    cRZString directory;
+    _splitpath(path.ToChar(), drive, folder, name, extension);
+    directory.assign(drive);
+    directory.append(folder);
+    if (DirectoryExists(directory)) {
+        mSelectionDirectory = directory;
+        mSelectionName.assign(name);
+        mSelectionName.append(extension);
+        mSelectionPath = mSelectionDirectory;
+        mSelectionPath.append(mSelectionName);
+        mSelectionType = 2;
+        mDirectory = directory;
+        mbDirty = true;
+        Invalidate();
+        return true;
+    }
+    return false;
 }
 
 uint32 cGZWinFileBrowser::GetFilterCount(uint32 set) {
@@ -1081,6 +1134,21 @@ uint32 cGZWinFileBrowser::GetColor(uint32 index) {
 
 long cGZWinFileBrowser::GetBackgroundTransparent() {
     return mbBackgroundTransparent;
+}
+
+bool cGZWinFileBrowser::SetBackgroundImage(cIGZBuffer* buffer) {
+    if (buffer != mpBackgroundImage) {
+        if (buffer) {
+            buffer->AddRef();
+        }
+        if (mpBackgroundImage) {
+            mpBackgroundImage->Release();
+        }
+        mpBackgroundImage = buffer;
+        mbDirty = true;
+        Invalidate();
+    }
+    return true;
 }
 
 bool cGZWinFileBrowser::SetImageID(uint32 id) {

@@ -108,7 +108,7 @@ public:
     virtual void TreeUnknown12();
     virtual void TreeUnknown13();
     virtual void TreeUnknown14();
-    virtual void RunTree(cITSTreeTable* table, int a, int tree, int id, int count,
+    virtual bool RunTree(cITSTreeTable* table, int a, uint16 tree, uint16 id, int count,
                          short* params, int b, int c);  // guess
 };
 
@@ -426,7 +426,7 @@ public:
     virtual bool IsOffLot();  // guess
     virtual void PersonUnknown52();
     virtual void PersonUnknown53();
-    virtual bool IsUnselectable();  // guess
+    virtual bool IsSelected();  // guess
     virtual void PersonUnknown55();
     virtual void PersonUnknown56();
     virtual void PersonUnknown57();
@@ -762,6 +762,11 @@ struct cRoomRecord {  // guess
 typedef std::unordered_set<long> tObjectSet;
 typedef std::vector<std::pair<tObjectSet::const_iterator, tObjectSet::const_iterator> > tObjectRanges;
 
+class tInstanceList : public std::vector<cRefHolder<cITSObject> > {  // guess
+public:
+    tInstanceList() {}
+};
+
 class cIEdithObjectModule : public cIGZUnknown {
 public:
     virtual bool Init();
@@ -795,7 +800,7 @@ public:
     virtual std::list<cITSObject*>* GetObjectList();
     virtual cRoomRecord* GetRoomRecord(int index);
     virtual std::vector<cITSObject*>* GetObjectTable();
-    virtual std::vector<cITSObject*>* GetInstances(cITSSelector* selector);
+    virtual tInstanceList* GetInstances(cITSSelector* selector);
     virtual void ModuleUnknown035();
     virtual bool IsAnySimActive();
     virtual bool IsSelectableSimAwakeVisibleAndInWorld();
@@ -907,7 +912,7 @@ public:
     virtual std::list<cITSObject*>* GetObjectList();
     virtual cRoomRecord* GetRoomRecord(int index);
     virtual std::vector<cITSObject*>* GetObjectTable();
-    virtual std::vector<cITSObject*>* GetInstances(cITSSelector* selector);
+    virtual tInstanceList* GetInstances(cITSSelector* selector);
     virtual bool IsAnySimActive();
     virtual bool IsSelectableSimAwakeVisibleAndInWorld();
     virtual bool ShouldLiveModeStop();
@@ -945,7 +950,7 @@ public:
     uint32 mUnknown1a44[3];
     std::vector<short> mKillQueue;                         // 0x1a50
     std::vector<uint32> mKillWhenUnusedQueue;               // 0x1a5c
-    std::map<long, std::vector<cITSObject*>*> mInstances;  // 0x1a68
+    std::map<long, tInstanceList*> mInstances;  // 0x1a68
     std::vector<cITSPerson*> mPeople;                      // 0x1a70
     std::vector<cITSPerson*> mSelectablePeople;            // 0x1a7c
     std::vector<long> mList1a88;
@@ -1047,11 +1052,10 @@ bool cEdithObjectModule::InitForNewLot() {
     return true;
 }
 
-// Not matching yet; kept because it decides how the container helpers are inlined here.
 bool cEdithObjectModule::AggregateAdd(uint32 id, cIEdithObjectModuleAggregate* aggregate) {
     std::unordered_map<uint32, cRefHolder<cIEdithObjectModuleAggregate> >::iterator it = mAggregates.find(id);
     if (it != mAggregates.end()) return false;
-    mAggregates.insert(std::make_pair(id, cRefHolder<cIEdithObjectModuleAggregate>(aggregate)));
+    mAggregates.insert(std::pair<const uint32, cRefHolder<cIEdithObjectModuleAggregate> >(id, aggregate));
     return true;
 }
 
@@ -1106,7 +1110,7 @@ void cEdithObjectModule::FlushKillQueue() {
 }
 
 bool cEdithObjectModule::HasObjectWithSelector(long guid) {
-    std::map<long, std::vector<cITSObject*>*>::iterator it = mInstances.find(guid);
+    std::map<long, tInstanceList*>::iterator it = mInstances.find(guid);
     if (it != mInstances.end()) return !it->second->empty();
     return false;
 }
@@ -1153,12 +1157,12 @@ std::vector<cITSObject*>* cEdithObjectModule::GetObjectTable() {
     return &mObjectTable;
 }
 
-// Not matching yet; kept because it decides how the container helpers are inlined here.
-std::vector<cITSObject*>* cEdithObjectModule::GetInstances(cITSSelector* selector) {
+// Not matching yet: the game calls map::operator[] here, which is inlined until AddObject is written.
+tInstanceList* cEdithObjectModule::GetInstances(cITSSelector* selector) {
     long guid = selector->GetGUID();
-    std::map<long, std::vector<cITSObject*>*>::iterator it = mInstances.find(guid);
+    std::map<long, tInstanceList*>::iterator it = mInstances.find(guid);
     if (it != mInstances.end()) return it->second;
-    std::vector<cITSObject*>* instances = new std::vector<cITSObject*>;
+    tInstanceList* instances = new tInstanceList;
     mInstances[guid] = instances;
     return instances;
 }
@@ -1194,10 +1198,36 @@ cITSPerson* cEdithObjectModule::GetSelectedPerson() {
     return 0;
 }
 
+cITSPerson* cEdithObjectModule::AdvanceSelectedPerson() {
+    if (!mSelectablePeople.empty()) {
+        cITSPerson* next = 0;
+        std::vector<cITSPerson*>::iterator it = mSelectablePeople.begin();
+        std::vector<cITSPerson*>::iterator end = mSelectablePeople.end();
+        while (it != end) {
+            if ((*it++)->IsSelected()) break;
+        }
+        if (it == end) it = mSelectablePeople.begin();
+        if (it != end) {
+            std::vector<cITSPerson*>::iterator current = it;
+            do {
+                if (!(*current)->IsHidden()) {
+                    next = *current;
+                    break;
+                }
+                ++current;
+                if (current == mSelectablePeople.end()) current = mSelectablePeople.begin();
+            } while (current != it);
+        }
+        SetSelectedPerson(next);
+        return next;
+    }
+    return 0;
+}
+
 cITSObject* cEdithObjectModule::GetObjectByGUID(long guid) {
     cITSSelector* selector = GetNeighborhoodSystem()->GetObjectFolder()->GetSelectorByGUID(guid);
     if (selector) {
-        std::vector<cITSObject*>* instances = GetInstances(selector);
+        tInstanceList* instances = GetInstances(selector);
         if (!instances->empty()) return instances->front();
     }
     return 0;
@@ -1224,6 +1254,21 @@ std::vector<cITSPerson*>* cEdithObjectModule::GetSelectablePeople() {
 
 void* cEdithObjectModule::GetList1a88() {
     return &mList1a88;
+}
+
+int cEdithObjectModule::GetObjectsWithAdsForMotiveSet(uint32 mask, long motive, tObjectRanges& out) {
+    if (motive >= 13) return 0;
+    out.clear();
+    int total = 0;
+    uint32 bit = 1;
+    for (int i = 0; i < 16; i++, bit <<= 1) {
+        if (mask & bit) {
+            const tObjectSet& objects = mObjectAds[motive][i];
+            out.push_back(std::make_pair(objects.begin(), objects.end()));
+            total += objects.size();
+        }
+    }
+    return total;
 }
 
 void cEdithObjectModule::FillInMotiveArrayWithObjectsWithAds(long* counts, long motive) {
@@ -1263,6 +1308,19 @@ void cEdithObjectModule::BroadcastMessage(int type, int a, int b, int c, int d) 
     case 2:
         BroadcastMessage(cRZString(sBroadcastName2), a, b, c, d);
         break;
+    }
+}
+
+void cEdithObjectModule::BroadcastMessage(const cIGZString& name, int a, int b, int c, int d) {
+    short params[4] = {(short)a, (short)b, (short)c, (short)d};
+    for (std::list<cITSObject*>::iterator it = mObjectList.begin(), end = mObjectList.end(); it != end; ++it) {
+        cITSTreeTable* table = (*it)->GetTreeTable();
+        uint16 tree = table->FindTree(name, 0, 0);
+        if (tree) {
+            cITSObject* object = *it;
+            cITSTreeSim* sim = object->GetTreeSim();
+            sim->RunTree(table, 0, tree, object->GetID(), 4, params, 0, 0);
+        }
     }
 }
 
