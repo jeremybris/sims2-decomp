@@ -380,7 +380,8 @@ public:
 };
 
 static inline bool FlagsMatch(unsigned short flags, unsigned long wanted, short mask) {  // guess
-    return !(flags & 4) && (short)(wanted & mask) == (short)(flags & mask);
+    if (flags & 4) return false;
+    return (short)(wanted & mask) == (short)(flags & mask);
 }
 
 bool cTSInventory::QueryInterface(uint32 id, void** out) {
@@ -535,7 +536,6 @@ tTokenIterator cTSInventory::FindNextSingularToken(short index, unsigned long fl
     return it;
 }
 
-// Not matching yet.
 tTokenIterator cTSInventory::FindNextSingularTokenOfGUID(long guid, short index, short flags, short mask,
                                                          bool reverse, unsigned short type) {
     tTokenIterator it;
@@ -544,21 +544,26 @@ tTokenIterator cTSInventory::FindNextSingularTokenOfGUID(long guid, short index,
         cTSItemList::reverse_iterator rit(cTSInventory::FindSingularTokenAtIndex(index));
         while (rit != mSingularTokens.rend()) {
             long tokenGuid = (*rit)->GetGUID();
-            unsigned short tokenFlags = (*rit)->GetFlags();
-            bool matches = (tokenFlags & 4) ? false : (short)(flags & mask) == (short)(tokenFlags & mask);
-            short tokenType = (*rit)->GetType();
-            if (tokenGuid == guid && matches && tokenType == (short)type) break;
+            bool matches = FlagsMatch((*rit)->GetFlags(), flags, mask);
+            bool typeMatches = (*rit)->GetType() == type;
+            if (tokenGuid == guid && matches && typeMatches) break;
             ++rit;
         }
-        it = rit == mSingularTokens.rend() ? mSingularTokens.end() : rit.base() - 1;
+        if (rit == mSingularTokens.rend())
+            it = mSingularTokens.end();
+        else
+            it = rit.base() - 1;
     } else {
-        it = cTSInventory::FindSingularTokenAtIndex(index < 0 ? 0 : index);
+        if (index < 0) index = 0;
+        if (index >= 0 && index < mSingularTokens.size())
+            it = mSingularTokens.begin() + index;
+        else
+            it = mSingularTokens.end();
         while (it != mSingularTokens.end()) {
             long tokenGuid = (*it)->GetGUID();
-            unsigned short tokenFlags = (*it)->GetFlags();
-            bool matches = (tokenFlags & 4) ? false : (short)(flags & mask) == (short)(tokenFlags & mask);
-            short tokenType = (*it)->GetType();
-            if (tokenGuid == guid && matches && tokenType == (short)type) break;
+            bool matches = FlagsMatch((*it)->GetFlags(), flags, mask);
+            bool typeMatches = (*it)->GetType() == type;
+            if (tokenGuid == guid && matches && typeMatches) break;
             ++it;
         }
     }

@@ -4523,6 +4523,7 @@
    "?FindCountedToken@cTSInventory@@UAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@V?$cAutoPtr@VcITSInventoryToken@@@@@std@@@std@@@std@@JF@Z": "a04e9730",
    "?FindCountedTokenAtIndex@cTSInventory@@UAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@V?$cAutoPtr@VcITSInventoryToken@@@@@std@@@std@@@std@@F@Z": "a04e9790",
    "?FindNextCountedTokenOfCategory@cTSInventory@@UAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@V?$cAutoPtr@VcITSInventoryToken@@@@@std@@@std@@@std@@JF@Z": "a04e97d0",
+   "?FindNextSingularTokenOfGUID@cTSInventory@@UAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@V?$cAutoPtr@VcITSInventoryToken@@@@@std@@@std@@@std@@JFFF_NG@Z": "a04e9960",
    "?FindSingularToken@cTSInventory@@UAEPAVcITSInventoryToken@@AAVcITSInventoryTokenFilter@@@Z": "a04e9ad0",
    "?FindSingularTokenAtIndex@cTSInventory@@UAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@V?$cAutoPtr@VcITSInventoryToken@@@@@std@@@std@@@std@@F@Z": "a04e9b10",
    "?GetGZCLSID@cTSInventory@@UAEIXZ": "a04e9bb0",
