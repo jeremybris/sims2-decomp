@@ -4584,6 +4584,22 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/Expansion.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsExpansionInstalled@@YA_NI@Z": "a0b39490"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/GetCurrentGroupID.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetCurrentGroupID@@YAIXZ": "a054a3a0"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cEdithMTObject.cpp": {
   "category": "game",
   "functions": {

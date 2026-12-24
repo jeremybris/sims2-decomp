@@ -2281,6 +2281,7 @@
  "?GetGroupId@cTSPersistSystem@@UAEIPBD@Z": "a01dffb0",
  "?GetHitMan@@YAPAVcIHitMan@@XZ": "a09c5a31",
  "?GetInputMethodType@@YAHXZ": "a01a9200",
+ "?GetInstalledExpansionFlags@@YAIXZ": "a0b39380",
  "?GetInstance@cTSNeighborhoodDataImportExportContext@@UAEIXZ": "a0247f60",
  "?GetKey@cTSNeighborhoodDataImportExportContext@@UAEXAAUcTSContextKey@@@Z": "a04749f0",
  "?GetKeyByProduct@@YA_NPAXAAUcGZPersistResourceKey@@@Z": "a0b613e0",
