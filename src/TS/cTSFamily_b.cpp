@@ -44,6 +44,19 @@ public:
     T* mPtr;
 };
 
+class cIGZAllocator : public IGZUnknown {  // guess
+public:
+    virtual void* Allocate(size_t size);  // guess
+    virtual void Free(void* ptr);  // guess
+};
+
+cIGZAllocator* GetAllocator();  // guess
+
+__forceinline cIGZAllocator* Allocator() {  // guess
+    static cIGZAllocator* sAllocator = GetAllocator();
+    return sAllocator;
+}
+
 // The engine's allocator for standard containers.
 template <class T>
 class cRZAllocator {
@@ -52,8 +65,8 @@ public:
     cRZAllocator() {}
     template <class U>
     cRZAllocator(const cRZAllocator<U>&) {}
-    T* allocate(size_t count);
-    void deallocate(T* ptr, size_t count);
+    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
+    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
     bool operator==(const cRZAllocator&) const { return true; }
     bool operator!=(const cRZAllocator&) const { return false; }
 };
