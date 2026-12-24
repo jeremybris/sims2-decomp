@@ -6478,6 +6478,7 @@
    "_mark": "a0c894b0",
    "_reallymarkobject": "a0c89da0",
    "_sweeplist": "a0c89e20",
+   "_traversestack": "a0c89ef0",
    "_traversetable": "a0c89fe0"
   },
   "include": [
