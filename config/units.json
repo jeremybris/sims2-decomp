@@ -2647,6 +2647,7 @@
    "?GetRowUserData@cGZWinGrid@@UAEPAXJ@Z": "a0945805",
    "?GetVisibleColumnAndRowCount@cGZWinGrid@@UAE_NAAM0@Z": "a0945aec",
    "?IsCellVisible@cGZWinGrid@@UAE_NJJ@Z": "a0945ea0",
+   "?IsOnTop@cGZWin@@QAE_NXZ": "a0930f07",
    "?IsWindowACellWindow@cGZWinGrid@@UAE_NPAVcIGZWin@@IPAJ1@Z": "a0945f74",
    "?MakeCellVisible@cGZWinGrid@@UAE_NJJ@Z": "a0945fdd",
    "?SetBackgroundImage@cGZWinGrid@@UAE_NPAVcIGZUnknown@@@Z": "a09489d9",

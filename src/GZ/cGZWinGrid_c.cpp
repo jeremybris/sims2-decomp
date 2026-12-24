@@ -100,7 +100,7 @@ public:
     virtual void Win26();
     virtual void Win27();
     virtual void Win28();
-    virtual void Win29();
+    virtual cIGZWin* GetTopChild();  // guess
     virtual void Win30();
     virtual void Win31();
     virtual void Win32();
@@ -292,7 +292,8 @@ public:
     void BringToTop();   // guess
     void SendToBottom(); // guess
 
-    char mUnknown04[8];
+    cIGZWin* mpParent;  // guess
+    char mUnknown08[4];
     uint32 mRefCount;  // guess
     char mUnknown10[0x24];
     cRZRect mArea;                // guess
@@ -300,6 +301,10 @@ public:
     cIGZBuffer* mWinBuffer;       // guess
     char mUnknown88[0x70];
 };
+
+bool cGZWin::IsOnTop() {
+    return mpParent->GetTopChild() == this;
+}
 
 class cIGZWinScrollBar : public cIGZUnknown {  // guess
 public:
