@@ -7160,6 +7160,38 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSWantInstance.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWantInstance@@UAEPAXI@Z": "a054e6a0",
+   "?GetHelpText@cTSWantInstance@@UAEXAAVcIGZString@@@Z": "a054fab0",
+   "?GetNeighborIDForSubject@cTSWantInstance@@UAEFXZ": "a054fad0",
+   "?GetObjectGUIDForSubject@cTSWantInstance@@UAEIXZ": "a054fae0",
+   "?GetObjectSelectorForSubject@cTSWantInstance@@UAEPAVcITSObjectSelector@@XZ": "a054fb00",
+   "?GetPassedCheckTree@cTSWantInstance@@UAEHXZ": "a05503a0",
+   "?GetPrimaryIcon@cTSWantInstance@@UAE?AUcGZPersistResourceKey@@XZ": "a054fb90",
+   "?GetSecondaryIcon@cTSWantInstance@@UAE?AUcGZPersistResourceKey@@XZ": "a054fc30",
+   "?GetSubjectObjectIconIndex@cTSWantInstance@@UAEHXZ": "a054fdf0",
+   "?GetWantDefinition@cTSWantInstance@@UAEPAVcITSWantDefinition@@XZ": "a054fe00",
+   "?IsLocked@cTSWantInstance@@UAE_NXZ": "a054fed0",
+   "?IsPurgeable@cTSWantInstance@@UAE_NXZ": "a0550820",
+   "?IsPurged@cTSWantInstance@@UAE_NXZ": "a054ff80",
+   "?QueryInterface@cTSWantInstance@@UAE_NIPAPAX@Z": "a05503c0",
+   "?Release@cTSWantInstance@@UAEIXZ": "a0550690",
+   "?Sanitize@cTSWantInstance@@UAEXXZ": "a05506c0",
+   "?SetLocked@cTSWantInstance@@UAEX_N@Z": "a05506f0",
+   "?SetNeighborIDForSubject@cTSWantInstance@@UAEXF@Z": "a0550710",
+   "?SetPassedCheckTree@cTSWantInstance@@UAEXH@Z": "a0550730",
+   "?SetPurgeable@cTSWantInstance@@UAEX_N@Z": "a0550790",
+   "?SetPurged@cTSWantInstance@@UAEX_N@Z": "a0550770",
+   "?Write@cTSWantInstance@@UAE_NAAVcIGZOStream@@@Z": "a0550830"
+  },
+  "locals": {
+   "?__global_delete@@YAXPAXI@Z": "a0140fe0",
+   "__ehhandler$??_GcTSWantInstance@@UAEPAXI@Z": "a0d18b00"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSWantSimulator.cpp": {
   "category": "game",
   "copies": {
