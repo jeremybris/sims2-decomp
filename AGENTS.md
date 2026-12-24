@@ -29,6 +29,7 @@ Without it, stop and ask before the first public step.
 6. Before submission, merge upstream main, recheck each claim's status, then run `python tools/check.py` and
    `python tools/check_rules.py`. Verify that every claimed address was added and no match was lost.
    Recording can also add identical or library functions beside yours. That's fine unless someone else reserved them.
+   Every function you wrote must be recorded or have `// Not matching yet` right before it; the review holds a pull request otherwise.
    Never hand-edit hashes, addresses or progress. Only stage `src/`, `include/`, `config/units.json` and
    `config/symbols.json`. If a function changes `config/fingerprints.csv`, leave that function out and
    open an issue with its address.

@@ -89,6 +89,7 @@ The maintainer's reviewer looks every five minutes while its computer is online.
 - Nobody else has reserved the functions it matches. Extra matches that recording adds beside yours are fine. The maintainer's own AI agents leave reserved functions alone too.
 - Every box in the pull request text is ticked.
 - It has under 3,000 added lines, at most 30 files and 120 KB of changes, in plain ASCII.
+- Every function you write is either recorded or has `// Not matching yet` right before it.
 - A review finds no sign of copied source, invented helpers or unrelated changes. An AI agent (Claude) does this for the maintainer.
 
 You don't have to keep up with `main`: the reviewer updates your branch when it's behind, unless there is a conflict. It also starts the check for first-time contributors when only the files above changed.
