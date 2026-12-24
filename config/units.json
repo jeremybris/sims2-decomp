@@ -6733,6 +6733,46 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSUICollectionsSupport.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@V?$cAutoPtr@VcITSBinInfo@@@@@std@@@std@@YAXPAV?$cAutoPtr@VcITSBinInfo@@@@QAV1@AAV?$allocator@V?$cAutoPtr@VcITSBinInfo@@@@@0@@Z": "a02226cc",
+   "??$_Destroy_range@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@YAXPAV?$cAutoPtr@VcITSSimFragment@@@@QAV1@AAV?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@0@@Z": "a02226cc",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cAutoPtr@VcIGZUnknown@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cAutoPtr@VcIGZUnknown@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cAutoPtr@VcIGZUnknown@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cAutoPtr@VcIGZUnknown@@@@@std@@PAX@1@@Z": "a05f206d",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@1@@Z": "a071fd97",
+   "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tmap_traits@UcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a05f209e",
+   "??$_Find_lower_bound@UcGZPersistResourceKey@@@?$_Tree@V?$_Tmap_traits@UcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@std@@@1@ABUcGZPersistResourceKey@@@Z": "a05f20ce",
+   "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@std@@@1@PAU01@@Z": "a071fdc8",
+   "??$_Lower_bound_duplicate@UcGZPersistResourceKey@@@?$_Tree@V?$_Tmap_traits@UcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@@3@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a05f2130",
+   "??4?$cAutoPtr@VcITSResource@@@@QAEAAV0@PAVcITSResource@@@Z": "a0142080",
+   "??McGZPersistResourceKey@@QBE_NABU0@@Z": "a05f24ad",
+   "??_G?$cAutoPtr@VcITSBinInfo@@@@QAEPAXI@Z": "a021450d",
+   "??_G?$cAutoPtr@VcITSSimFragment@@@@QAEPAXI@Z": "a021450d",
+   "??_GcTSUICollectionsSupport@@UAEPAXI@Z": "a07207f9",
+   "?CopyCollectionFragments@cTSUICollectionsSupport@@UAE_NPAVcITSBinInfo@@PAV?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@Z": "a072123f",
+   "?GetCollectionBins@cTSUICollectionsSupport@@UAE_NPAV?$vector@V?$cAutoPtr@VcITSBinInfo@@@@V?$allocator@V?$cAutoPtr@VcITSBinInfo@@@@@std@@@std@@PAVcITSBinFilter@@_N@Z": "a07211a8",
+   "?GetCollectionBinsByType@cTSUICollectionsSupport@@UAE_NPAV?$vector@V?$cAutoPtr@VcITSBinInfo@@@@V?$allocator@V?$cAutoPtr@VcITSBinInfo@@@@@std@@@std@@I@Z": "a072116b",
+   "?GetCollectionFragments@cTSUICollectionsSupport@@UAEPAV?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@PAVcITSBinInfo@@@Z": "a07211f8",
+   "?GetIconCount@cTSUICollectionsSupport@@UAEJXZ": "a07213c3",
+   "?GetIconResourceKey@cTSUICollectionsSupport@@UAE_NIAAUcGZPersistResourceKey@@@Z": "a07213cd",
+   "?GetKeyFromProduct@cTSUICollectionsSupport@@UAE_NPAXAAUcGZPersistResourceKey@@@Z": "a0721e69",
+   "?GetObjectFromKey@cTSUICollectionsSupport@@UAE_NABUcGZPersistResourceKey@@PAPAX@Z": "a0721e7b",
+   "?GetProductFromKey@cTSUICollectionsSupport@@UAE_NABUcGZPersistResourceKey@@PAPAX@Z": "a0721e57",
+   "?IsInCollection@cTSUICollectionsSupport@@UAE_NPAVcITSBinInfo@@ABUcGZPersistResourceKey@@@Z": "a07217d6",
+   "?MoveCollection@cTSUICollectionsSupport@@UAEHIHPAV?$vector@V?$cAutoPtr@VcITSBinInfo@@@@V?$allocator@V?$cAutoPtr@VcITSBinInfo@@@@@std@@@std@@@Z": "a07217ef",
+   "?QueryInterface@cTSUICollectionsSupport@@UAE_NIPAPAX@Z": "a0721956",
+   "?Shutdown@cTSUICollectionsSupport@@UAE_NXZ": "a0721dde",
+   "?clear@?$_Tree@V?$_Tmap_traits@IV?$cAutoPtr@VcIGZUnknown@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cAutoPtr@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a05f3d13",
+   "?clear@?$_Tree@V?$_Tmap_traits@UcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@V?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0721f25",
+   "?clear@?$vector@V?$cAutoPtr@VcITSBinInfo@@@@V?$allocator@V?$cAutoPtr@VcITSBinInfo@@@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?clear@?$vector@V?$cAutoPtr@VcITSSimFragment@@@@V?$allocator@V?$cAutoPtr@VcITSSimFragment@@@@@std@@@std@@QAEXXZ": "a0225aac"
+  },
+  "locals": {
+   "__ehhandler$??_G?$cAutoPtr@VcITSBinInfo@@@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_G?$cAutoPtr@VcITSSimFragment@@@@QAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUIDialogManager.cpp": {
   "category": "game",
   "functions": {
