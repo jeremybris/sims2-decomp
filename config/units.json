@@ -4632,6 +4632,26 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSArchiveReader.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSArchiveReader@@UAEPAXI@Z": "a0cc9d20",
+   "?GetArchiveVersion@cTSArchiveReader@@UAEIXZ": "a0cca7e0",
+   "?GetPackageFileCount@cTSArchiveReader@@UAE_NAAK@Z": "a0cca8b0",
+   "?GetPackageFileInfo@cTSArchiveReader@@UAE_NKAAVcIGZString@@AAK00AA_NAAVcTSCrc128@@0@Z": "a0ccaa00",
+   "?GetRequiredCodeVersion@cTSArchiveReader@@UAEIXZ": "a0ccab40",
+   "?GetRequiredPackageCount@cTSArchiveReader@@UAE_NAAK@Z": "a0ccabe0",
+   "?GetRequiredPackageInfo@cTSArchiveReader@@UAE_NKAAVcIGZString@@@Z": "a0ccac10",
+   "?GetRequiredProductCount@cTSArchiveReader@@UAE_NAAK@Z": "a0ccab60",
+   "?GetRequiredProductInfo@cTSArchiveReader@@UAE_NKAAVcIGZString@@@Z": "a0ccab90",
+   "?QueryInterface@cTSArchiveReader@@UAE_NIPAPAX@Z": "a0ccb5f0",
+   "?Release@cTSArchiveReader@@UAEIXZ": "a0ccb9e0"
+  },
+  "locals": {
+   "__ehhandler$?GetPackageFileInfo@cTSArchiveReader@@UAE_NKAAVcIGZString@@AAK00AA_NAAVcTSCrc128@@0@Z": "a0d1967d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSAudioAmbienceManager.cpp": {
   "category": "game",
   "functions": {
