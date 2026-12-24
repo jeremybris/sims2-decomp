@@ -365,6 +365,7 @@
    "?FriendCount@cTSFamily@@UAEHXZ": "a049e0d0",
    "?Funds@cTSFamily@@UAEHXZ": "a049e110",
    "?GetClothingList@cTSFamily@@UAEXAAV?$vector@V?$tFamilyPtr@VcITSFamilyItem@@@@V?$allocator@V?$tFamilyPtr@VcITSFamilyItem@@@@@std@@@std@@@Z": "a049e270",
+   "?GetFriends@cTSFamily@@UAEXAAV?$set@IU?$less@I@std@@V?$cRZAllocator@I@@@std@@@Z": "a049e3b0",
    "?GetHistoryResource@cTSFamily@@UAEPAVcITSFamilyHistory@@XZ": "a049eed0",
    "?GetJewelryList@cTSFamily@@UAEXAAV?$vector@V?$tFamilyPtr@VcITSFamilyItem@@@@V?$allocator@V?$tFamilyPtr@VcITSFamilyItem@@@@@std@@@std@@@Z": "a049e5c0",
    "?HasBaby@cTSFamily@@UAE_NXZ": "a049eeb0",
@@ -393,6 +394,7 @@
    "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$tFamilyPtr@VcITSFamilyItem@@@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$tFamilyPtr@VcITSFamilyItem@@@@@std@@PAX@2@PAU32@@Z": "a0160370",
    "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$tFamilyPtr@VcITSFamilyItem@@@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@V?$tFamilyPtr@VcITSFamilyItem@@@@@std@@PAX@2@@Z": "a0160390",
    "?_Throw_tree_length_error@std@@YAXXZ": "a0144162",
+   "?deallocate@?$cRZAllocator@U?$_Tree_node@IPAX@std@@@@QAEXPAU?$_Tree_node@IPAX@std@@I@Z": "a0197100",
    "?find@?$_Tree@V?$_Tmap_traits@UcGZPersistResourceKey@@V?$tFamilyPtr@VcITSFamilyItem@@@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@V?$tFamilyPtr@VcITSFamilyItem@@@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@V?$tFamilyPtr@VcITSFamilyItem@@@@@std@@@std@@@std@@@2@ABUcGZPersistResourceKey@@@Z": "a04a14b0"
   },
   "locals": {
