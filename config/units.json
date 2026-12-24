@@ -5110,6 +5110,20 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSCameraSmoothSims1Controller.cpp": {
+  "category": "game",
+  "functions": {
+   "?ClampDistanceAlongCurve@cTSCameraSmoothSims1Controller@@UAEMM@Z": "a0b46e90",
+   "?DoMessage@cTSCameraSmoothSims1Controller@@UAE_NAAUcGZMessage@@@Z": "a0b46fa0",
+   "?RestoreCameraPosition@cTSCameraSmoothSims1Controller@@UAEXH@Z": "a0b4a760",
+   "?SaveCameraPosition@cTSCameraSmoothSims1Controller@@UAEXH@Z": "a0b4a920",
+   "?SetSubjectPosition@cTSCameraSmoothSims1Controller@@UAEXABUcVector3@@@Z": "a0b4aeb0"
+  },
+  "locals": {
+   "__ehhandler$?SaveCameraPosition@cTSCameraSmoothSims1Controller@@UAEXH@Z": "a0d39178"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSCatalog.cpp": {
   "category": "game",
   "functions": {
