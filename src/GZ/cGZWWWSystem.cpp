@@ -194,7 +194,7 @@ struct Cookie {  // guess
 bool FileExists(const cIGZString& path);  // guess
 bool DeleteTreeFile(cIGZString& path);  // guess
 // guess: existing out-of-line string comparison used by this unit.
-__declspec(noinline) bool StringNotEqual(const std::string& left, const std::string& right);  // guess
+bool StringNotEqual(const std::string& left, const std::string& right);  // guess
 
 class cRZCookieManager {  // guess
 public:
@@ -333,7 +333,7 @@ public:
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
-    __declspec(noinline) virtual uint32 AddRef();
+    virtual uint32 AddRef();
 };
 
 class cGZWWWSystem : public cIGZMessageTarget2, public cIGZWWWSystem, public cRZSystemService {
@@ -878,10 +878,6 @@ void cGZWWWSystem::RemoveAllURLHandlers() {
         handler->Release();
     }
     handlers.clear();
-}
-
-uint32 cRZSystemService::AddRef() {
-    return cRZUnknownMT::AddRef();
 }
 
 void cGZWWWSystem::WWW12(bool useCookies) {

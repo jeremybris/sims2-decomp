@@ -638,7 +638,7 @@ public:
     cRZAutoRefCount<cIGZUnknown> mScrollbarImage2Horizontal;   // guess
 };
 
-cGZWinTextEdit::cGZWinTextEdit() {}  // guess: stands in for a function not yet written
+cGZWinTextEdit::cGZWinTextEdit() {}  // guess: stands in for the constructor, so the vtables are emitted
 
 bool cGZWinTextEdit::QueryInterface(uint32 id, void** out) {
     if (id == 0x231a1c57) {

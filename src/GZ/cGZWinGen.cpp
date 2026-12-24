@@ -4,7 +4,27 @@
 
 class cIGZWin;
 class cIGZWinMgr;
-class cIGZBuffer : public cIGZUnknown {};  // guess
+
+class cIGZBuffer : public cIGZUnknown {  // guess
+public:
+    virtual bool Init(long width, long height, uint32 colorType, uint32 bits);  // guess
+    virtual bool Shutdown();
+    virtual bool Uninitialize();  // guess
+    virtual bool Lock(uint32 flags);  // guess
+    virtual bool Unlock(uint32 flags);  // guess
+    virtual bool IsLocked();  // guess
+    virtual uint32 Width();  // guess
+    virtual uint32 Height();  // guess
+    virtual void Buffer11();
+    virtual void Buffer12();
+    virtual void Buffer13();
+    virtual void Buffer14();
+    virtual void Buffer15();
+    virtual void Buffer16();
+    virtual void Buffer17();
+    virtual bool Fill(uint32 color, const struct cRZRect* clip);  // guess
+};
+
 class cIGZCursor;
 
 struct cGZMessage {  // guess
@@ -18,6 +38,10 @@ struct cGZMessage {  // guess
 };
 
 struct cRZRect {  // guess
+    cRZRect() {}
+    cRZRect(long left, long top, long right, long bottom)
+        : mLeft(left), mTop(top), mRight(right), mBottom(bottom) {}
+
     long mLeft;  // guess
     long mTop;  // guess
     long mRight;  // guess
@@ -277,7 +301,7 @@ class cIGZWinFactory : public cIGZUnknown {  // guess
 public:
     virtual void Factory3();
     virtual void Factory4();
-    virtual void Factory5();
+    virtual cIGZWin* Factory5(uint32 id);  // guess
     virtual void Factory6();
     virtual cIGZBuffer* GetBuffer(uint32 id);  // guess
     virtual void Factory8();
@@ -318,6 +342,29 @@ public:
     cWinFactoryRef();
     ~cWinFactoryRef() { Release(); }
     cIGZWinFactory* operator->() const { return static_cast<cIGZWinFactory*>(mPtr); }
+};
+
+struct cGZVideoMode {  // guess
+    uint32 mColorType;  // guess
+    uint32 mBits;  // guess
+};
+
+class cIGZGraphicSystem : public cIGZUnknown {  // guess
+public:
+    virtual bool CreateBuffer(cIGZBuffer** buffer);  // guess
+    virtual void Graphic4();
+    virtual void Graphic5();
+    virtual void Graphic6();
+    virtual void Graphic7();
+    virtual void Graphic8();
+    virtual const cGZVideoMode& GetVideoMode();  // guess
+};
+
+class cGraphicSystemRef : public cServiceRef {  // guess
+public:
+    cGraphicSystemRef();
+    ~cGraphicSystemRef() { Release(); }
+    cIGZGraphicSystem* operator->() const { return static_cast<cIGZGraphicSystem*>(mPtr); }
 };
 
 class cITSResourceFactory : public cIGZUnknown {  // guess
@@ -372,15 +419,17 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual void SetArea(long left, long top, long right, long bottom);
+    virtual bool Init();
     virtual bool Shutdown();
     virtual bool Win101();
     virtual bool GetTitleBarThing(cIGZUnknown** out);
     virtual bool GetTitleBarDefaults(long& a, long& b, long& c, long& d);
     bool SetButtonFlag(uint32 flag, bool value);  // guess
-    __declspec(noinline) bool IsButtonFlagSet(uint32 flag);  // guess
+    bool IsButtonFlagSet(uint32 flag);  // guess
     bool SetField118(cIGZWin* window);  // guess
     void LayoutButtons();  // guess
     void BasePaint();  // guess
+    bool CreateButton(uint32 id, cIGZBuffer* image, const cRZRect& area, cIGZWinFlatRect** button);  // guess
 
     uint32 mFlags2;  // guess
     cIGZWin* mField118;  // guess
@@ -932,16 +981,72 @@ bool cGZWinGenTitleBar::GetTitleBarDefaults(long& a, long& b, long& c, long& d) 
     return true;
 }
 
-bool cGZWinGenTitleBar::IsButtonFlagSet(uint32 flag) {
-    return (mFlags2 & flag) != 0;
-}
-
 bool cGZWinGenTitleBar::SetField118(cIGZWin* window) {
     if (mField118 != window) {
         if (window) window->AddRef();
         if (mField118) mField118->Release();
         mField118 = window;
         Win105();
+    }
+    return true;
+}
+
+// Not matching yet: the game calls IsButtonFlagSet instead of inlining it.
+bool cGZWinGenTitleBar::Init() {
+    if (!IsVisible()) {
+        cWinFactoryRef factory;
+        if (!factory.mPtr) return false;
+        cIGZWin* font = factory->Factory5(0xe2b14587);
+        if (!font) font = factory->Factory5(0x68963c4c);
+        SetField118(font);
+
+        cRZAutoRefCount<cIGZBuffer> buffer;
+        buffer = factory->GetBuffer(0xe2b14589);
+        if (!buffer) {
+            cGraphicSystemRef graphics;
+            cIGZBuffer* created;
+            graphics->CreateBuffer(&created);
+            buffer = created;
+            created->Release();
+            if (!buffer) return false;
+            const cGZVideoMode& mode = graphics->GetVideoMode();
+            if (!buffer->Init(0x40, 0x40, mode.mColorType, mode.mBits)) return false;
+            if (!buffer->Lock(0x8001)) return false;
+            buffer->Fill(0xffffffff, 0);
+            buffer->Unlock(0x8001);
+        }
+
+        cRZString name;
+        uint32 height = buffer->Height() / 4;
+        cRZRect area(0, 0, buffer->Width(), height);
+        if (mButton130) {
+            mButton130->Release();
+            mButton130 = 0;
+        }
+        if (!CreateButton(0x42b7c353, buffer, area, &mButton130)) return false;
+        mButton130->AsIGZWin()->SetFlag(1, IsButtonFlagSet(1));
+        mButton130->AsIGZWin()->SetFlag(2, !IsButtonFlagSet(0x100));
+        area.mTop += height;
+        area.mBottom += height;
+
+        if (mButton138) {
+            mButton138->Release();
+            mButton138 = 0;
+        }
+        if (!CreateButton(0x42b7c355, buffer, area, &mButton138)) return false;
+        mButton138->AsIGZWin()->SetFlag(1, IsButtonFlagSet(4));
+        mButton138->AsIGZWin()->SetFlag(2, !IsButtonFlagSet(0x400));
+        area.mTop += height;
+        area.mBottom += height;
+
+        if (mButton134) {
+            mButton134->Release();
+            mButton134 = 0;
+        }
+        if (!CreateButton(0x42b7c354, buffer, area, &mButton134)) return false;
+        mButton134->AsIGZWin()->SetFlag(1, IsButtonFlagSet(2));
+        mButton134->AsIGZWin()->SetFlag(2, !IsButtonFlagSet(0x200));
+        cGZWin::Init();
     }
     return true;
 }
@@ -1015,6 +1120,7 @@ bool cGZWinGenTitleBar::SetButtonFlag(uint32 flag, bool value) {
     return true;
 }
 
+// Not matching yet: the game calls IsButtonFlagSet instead of inlining it.
 bool cGZWinGenTitleBar::Win101() {
     BasePaint();
     if (mField118) {
@@ -1027,4 +1133,8 @@ bool cGZWinGenTitleBar::Win101() {
         }
     }
     return true;
+}
+
+bool cGZWinGenTitleBar::IsButtonFlagSet(uint32 flag) {
+    return (mFlags2 & flag) != 0;
 }

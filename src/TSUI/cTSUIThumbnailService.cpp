@@ -1,53 +1,16 @@
+#include <list>
+#include <map>
+#include <unordered_map>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
 
-// STLport map<cRZString, uint32>.
-struct sGroupNode {  // guess
-    int mBase[4];
-    int mKey[8];
-    uint32 mValue;
+struct cRZStringLessNoCase {  // guess: compares without case, like the game's copy at a0725865
+    bool operator()(const cRZString& a, const cRZString& b) const { return _stricmp(a.c_str(), b.c_str()) < 0; }
 };
 
-struct sGroupIterator {  // guess
-    sGroupIterator(sGroupNode* node) : mNode(node) {}
-    bool operator!=(const sGroupIterator& other) const { return mNode != other.mNode; }
-    sGroupNode* mNode;
-};
-
-struct sGroupMap {  // guess
-    sGroupNode* Find(const cRZString& key) throw();
-    sGroupIterator find(const cRZString& key) { return sGroupIterator(Find(key)); }
-    sGroupIterator end() { return sGroupIterator(mHeader); }
-    void clear();
-
-    sGroupNode* mHeader;
-    int mCount;
-};
-
-struct sIntList {  // guess
-    void clear();
-    int mUnknown[3];
-};
-
-// STLport list.
-struct sFactoryNode {  // guess
-    sFactoryNode* mNext;
-    sFactoryNode* mPrev;
-    int mValue;
-};
-
-struct sFactoryIterator {  // guess
-    sFactoryIterator(sFactoryNode* node) : mNode(node) {}
-    sFactoryNode* mNode;
-};
-
-struct sFactoryList {  // guess
-    void clear();
-    sFactoryIterator erase(sFactoryNode* where);
-
-    sFactoryNode* mHead;
-};
+typedef std::map<cRZString, uint32, cRZStringLessNoCase> tGroupMap;
+typedef std::list<int> tFactoryList;
 
 struct sResourceKey {  // guess
     sResourceKey() {}
@@ -211,27 +174,32 @@ public:
 
 cITSStateRegistry* GetStateRegistry();
 
-__forceinline sGroupIterator FindLanguageGroup(sGroupMap& map) {  // guess
+__forceinline tGroupMap::iterator FindLanguageGroup(tGroupMap& map) {  // guess
     cRZString name(GetTSGlobals()->GetLanguage()->GetName());
     return map.find(name);
 }
 
-class cStateItemPtr {  // guess
+// Smart pointer that lets go of its object before handing out its address.
+template <class T>
+class cRZAutoPtr {  // guess
 public:
-    cStateItemPtr() : mPtr(0) {}
-    ~cStateItemPtr() {
+    cRZAutoPtr() : mPtr(0) {}
+    ~cRZAutoPtr() {
         if (mPtr) mPtr->Release();
     }
-    cITSStateItem** AsPPObj() {
+    cRZAutoPtr& operator=(T* other);
+    T** AsPPObj() {
         if (mPtr) {
-            cITSStateItem* old = mPtr;
+            T* old = mPtr;
             mPtr = 0;
             old->Release();
         }
         return &mPtr;
     }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
 
-    cITSStateItem* mPtr;
+    T* mPtr;
 };
 
 class cIGZBuffer : public cIGZUnknown {};
@@ -338,7 +306,7 @@ public:
 
 class cIGZSystemService {  // guess
 public:
-    virtual void U00(); virtual void U01(); virtual void U02(); virtual void U03();
+    virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void U03();
     virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07(const sResourceKey& key);
     virtual void U08();
     virtual bool U09(uint32 a, uint32 b, uint32 iid, void** out);  // guess
@@ -358,22 +326,7 @@ public:
 
 extern const uint32 gStateKeyType;  // guess
 
-struct sStateNode {  // guess
-    char mUnknown00[0xc];
-    cIGZSystemService* mService;
-};
-
-struct sStateIterator {  // guess
-    sStateNode* mNode;
-};
-
-struct sStateMap {  // guess
-    long mUnknown00;
-    void* mEnd;
-    char mUnknown08[0x18];
-
-    sStateIterator Find(const uint32& key) throw();
-};
+typedef std::unordered_map<uint32, cRZAutoRefCount<cIGZSystemService> > tStateMap;  // guess
 
 class cITSResourceFactory {  // guess
 public:
@@ -388,11 +341,6 @@ public:
     void Attach(cIGZMessageTarget2* target, int value);  // guess
     void RemoveAll(cIGZMessageTarget2* target, int value);  // guess
     int mUnknown[2];
-};
-
-class cRendererHolder {  // guess
-public:
-    void Assign(cITSStateRenderer* value);  // guess
 };
 
 class cTSUIThumbnailService : public cTSUIService,
@@ -470,14 +418,15 @@ public:
     void RegisterKey(uint32 a, uint32 b);  // guess
     void UnregisterKey(uint32 a, uint32 b);  // guess
 
-    cITSStateRenderer* mRenderer;
+    cRZAutoPtr<cITSStateRenderer> mRenderer;
     cTerrainMessageRegistration mMessageRegistration;
-    sFactoryList mFactories;
-    int mUnknown24[3];
-    sGroupMap mGroups;
-    sGroupMap mSimGroups;
-    sIntList mIntList;
-    sStateMap mStateMap;
+    tFactoryList mFactories;
+    int mUnknown28[2];
+    tGroupMap mGroups;
+    tGroupMap mSimGroups;
+    std::map<uint32, cRZAutoRefCount<cIGZUnknown> > mUnknown40;  // guess
+    int mUnknown48;
+    tStateMap mStateMap;
     uint32 mLotGroup;
     uint32 mUnknown70;
     uint32 mCustomLotGroup;
@@ -486,18 +435,6 @@ public:
     bool mUnknown80;
     char mUnknown81[3];
 };
-
-__declspec(noinline) cTSUIService::~cTSUIService() {}
-
-bool cTSUIService::QueryInterface(uint32 id, void** out) {
-    if (!out) return false;
-    if (id == 0xbd09a11) {
-        *out = this;
-        AddRef();
-        return true;
-    }
-    return false;
-}
 
 cTSUIThumbnailService::cTSUIThumbnailService() {}
 
@@ -520,12 +457,7 @@ bool cTSUIThumbnailService::QueryInterface(uint32 id, void** out) {
 bool cTSUIThumbnailService::ServiceUnknown03() {
     mMessageRegistration.Attach(static_cast<cIGZMessageTarget2*>(this), 0);
     cITSResourceFactory* factory = GetResourceFactory();
-    cITSStateRenderer* old = mRenderer;
-    if (old) {
-        mRenderer = 0;
-        old->Release();
-    }
-    factory->CreateInstance(0x2c323bec, 0x2c323be7, (void**)&mRenderer);
+    factory->CreateInstance(0x2c323bec, 0x2c323be7, (void**)mRenderer.AsPPObj());
     RegisterKey(0x6c27daeb, 0x6c27daef);
     RegisterKey(0x4d4edf8e, 0x4d4ee395);
     RegisterKey(0x2c3ce109, 0x8c3ce95a);
@@ -544,15 +476,15 @@ bool cTSUIThumbnailService::ServiceUnknown03() {
     RegisterKey(0xc7ea87b, 0xc7e9a76);
     RegisterKey(0xad533a3c, 0x4d533edd);
     RegisterKey(0x6f84a1b4, 0x4f84a091);
-    mUnknown24[1] = 0;
-    mUnknown24[2] = 0x1e8480;
+    mUnknown28[0] = 0;
+    mUnknown28[1] = 0x1e8480;
     return true;
 }
 
 bool cTSUIThumbnailService::ServiceUnknown04() {
     mGroups.clear();
     mSimGroups.clear();
-    ((cRendererHolder*)&mRenderer)->Assign(0);
+    mRenderer = 0;
     UnregisterKey(0x6c27daeb, 0x6c27daef);
     UnregisterKey(0x4d4edf8e, 0x4d4ee395);
     UnregisterKey(0x2c3ce109, 0x8c3ce95a);
@@ -572,9 +504,9 @@ bool cTSUIThumbnailService::ServiceUnknown04() {
     UnregisterKey(0xad533a3c, 0x4d533edd);
     UnregisterKey(0x6f84a1b4, 0x4f84a091);
     mMessageRegistration.RemoveAll(static_cast<cIGZMessageTarget2*>(this), 0);
-    mUnknown24[1] = 0;
+    mUnknown28[0] = 0;
     mFactories.clear();
-    mIntList.clear();
+    mUnknown40.clear();
     return true;
 }
 
@@ -582,13 +514,11 @@ bool cTSUIThumbnailService::RemoveFactory(int factory) {
     if (!factory) {
         mFactories.clear();
     } else {
-        sFactoryNode* end = mFactories.mHead;
-        sFactoryNode* node = end->mNext;
-        while (node != end) {
-            if (node->mValue == factory)
-                node = mFactories.erase(node).mNode;
+        for (tFactoryList::iterator it = mFactories.begin(), end = mFactories.end(); it != end;) {
+            if (*it == factory)
+                it = mFactories.erase(it);
             else
-                node = node->mNext;
+                ++it;
         }
     }
     return true;
@@ -617,18 +547,18 @@ bool cTSUIThumbnailService::GetThumbnailData(uint32 instance, uint32 a, uint32 b
 
 bool cTSUIThumbnailService::GetThumbnail(uint32 instance, uint32 iid, void** out) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mSimGroups);
+        tGroupMap::iterator it = FindLanguageGroup(mSimGroups);
         if (it != mSimGroups.end())
-            return GetRecord(0x8c3ce95a, it.mNode->mValue, instance, 0, iid, (uint32)out, 0, 0);
+            return GetRecord(0x8c3ce95a, it->second, instance, 0, iid, (uint32)out, 0, 0);
     }
     return false;
 }
 
 bool cTSUIThumbnailService::Invalidate(uint32 instance) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mSimGroups);
+        tGroupMap::iterator it = FindLanguageGroup(mSimGroups);
         if (it != mSimGroups.end())
-            return InvalidateRecord(0x8c3ce95a, it.mNode->mValue, instance, 0);
+            return InvalidateRecord(0x8c3ce95a, it->second, instance, 0);
     }
     return false;
 }
@@ -650,8 +580,8 @@ bool cTSUIThumbnailService::GetObjectThumbnail(cThumbnailObject* obj, uint32 a, 
 
 bool cTSUIThumbnailService::GetGuidImage(uint32 guid, uint32 a, uint32 b, uint32 c) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mGroups);
-        if (it != mGroups.end()) return GetRecord(0x6c27daef, it.mNode->mValue, guid, 0, a, b, 0, c);
+        tGroupMap::iterator it = FindLanguageGroup(mGroups);
+        if (it != mGroups.end()) return GetRecord(0x6c27daef, it->second, guid, 0, a, b, 0, c);
     }
     return false;
 }
@@ -671,8 +601,8 @@ bool cTSUIThumbnailService::GetObjectImage(cThumbnailObject* obj, uint32 a, void
 
 bool cTSUIThumbnailService::GetGuidImageSimple(uint32 guid, uint32 a, void** b) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mGroups);
-        if (it != mGroups.end()) return GetRecord(0x6c27daef, it.mNode->mValue, guid, 0, a, (uint32)b, 0, 0);
+        tGroupMap::iterator it = FindLanguageGroup(mGroups);
+        if (it != mGroups.end()) return GetRecord(0x6c27daef, it->second, guid, 0, a, (uint32)b, 0, 0);
     }
     return false;
 }
@@ -699,10 +629,10 @@ bool cTSUIThumbnailService::InvalidateObject(cThumbnailObject* obj) {
 
 bool cTSUIThumbnailService::InvalidateGuid(uint32 guid) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mGroups);
+        tGroupMap::iterator it = FindLanguageGroup(mGroups);
         if (it != mGroups.end()) {
-            InvalidateRecord(0x6c27daef, it.mNode->mValue, guid, 0);
-            InvalidateRecord(0x4d4ee395, it.mNode->mValue, guid, 0);
+            InvalidateRecord(0x6c27daef, it->second, guid, 0);
+            InvalidateRecord(0x4d4ee395, it->second, guid, 0);
             return true;
         }
     }
@@ -733,8 +663,8 @@ bool cTSUIThumbnailService::GetObjectShadowImage(cThumbnailObject* obj, uint32 a
 
 bool cTSUIThumbnailService::GetGuidShadowImage(uint32 guid, uint32 a, void** b) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mGroups);
-        if (it != mGroups.end()) return GetRecord(0x4d4ee395, it.mNode->mValue, guid, 0, a, (uint32)b, 0, 0);
+        tGroupMap::iterator it = FindLanguageGroup(mGroups);
+        if (it != mGroups.end()) return GetRecord(0x4d4ee395, it->second, guid, 0, a, (uint32)b, 0, 0);
     }
     return false;
 }
@@ -873,7 +803,7 @@ bool cTSUIThumbnailService::InvalidateCAS(uint32 a, uint32 b) {
 
 bool cTSUIThumbnailService::GetStateThumbnail(uint32 id, uint32 a, uint32 b) {
     if (GetStateRegistry()) {
-        cStateItemPtr item;
+        cRZAutoPtr<cITSStateItem> item;
         if (GetStateRegistry()->Create(id, 0x6f1568e, item.AsPPObj(), 0, 0)) return item.mPtr->Draw(a, b);
     }
     return false;
@@ -922,9 +852,9 @@ bool cTSUIThumbnailService::GetCachedObjectThumbnail(cThumbnailObject* obj, uint
 
 bool cTSUIThumbnailService::Unknown37(uint32 a, uint32 b, uint32 c, uint32 d, uint32 e) {
     if (!mRenderer) return false;
-    sStateIterator it = mStateMap.Find(gStateKeyType);
-    if (it.mNode == (sStateNode*)mStateMap.mEnd) return false;
-    cIGZSystemService* service = it.mNode->mService;
+    tStateMap::iterator it = mStateMap.find(gStateKeyType);
+    if (it == mStateMap.end()) return false;
+    cIGZSystemService* service = it->second;
     cRZString name;
     mRenderer->U15(a);
     mRenderer->U17(b * 2, c * 2);

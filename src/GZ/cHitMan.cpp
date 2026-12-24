@@ -521,7 +521,7 @@ public:
     void (*mUnknownA0)(uint32, uint32);           // guess
     std::map<uint32, void*> mMapA4;              // guess
     ControlGroupMap mMapAC;                      // guess
-    std::list<int> mListB4;                      // guess
+    HitListMap mHitLists;                        // guess
     GroupMap mGroups;                            // guess
     char mUnknownC4[0x5c];
 };
@@ -569,7 +569,7 @@ bool cHitMan::Shutdown() {
         mSems.clear();
         mSegments.clear();
         mMap80.clear();
-        mListB4.clear();
+        mHitLists.clear();
         mRef48 = 0;
         mRef50 = 0;
         mbInitialized = false;
@@ -1020,12 +1020,12 @@ int cHitMan::Hit42() {
 }
 
 void cHitMan::Hit44(uint32 id, cIHitList* value) {
-    HitListMap& map = *reinterpret_cast<HitListMap*>(&mListB4);
+    HitListMap& map = mHitLists;
     map[id] = value;
 }
 
 bool cHitMan::Hit45(uint32 id, uint32 riid, void** out) {
-    HitListMap& map = *reinterpret_cast<HitListMap*>(&mListB4);
+    HitListMap& map = mHitLists;
     HitListMap::iterator it = map.find(id);
     if (it == map.end())
         return false;
@@ -1033,14 +1033,14 @@ bool cHitMan::Hit45(uint32 id, uint32 riid, void** out) {
 }
 
 void cHitMan::Hit46(uint32 id) {
-    HitListMap& map = *reinterpret_cast<HitListMap*>(&mListB4);
+    HitListMap& map = mHitLists;
     HitListMap::iterator it = map.find(id);
     if (it != map.end())
         map.erase(it);
 }
 
 uint32 cHitMan::Hit47(cIHitList* value) {
-    HitListMap& map = *reinterpret_cast<HitListMap*>(&mListB4);
+    HitListMap& map = mHitLists;
     for (HitListMap::iterator it = map.begin(); it != map.end(); ++it) {
         if (it->second == value)
             return it->first;

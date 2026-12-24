@@ -49,7 +49,7 @@ public:
     cRZString mEmpty;                   // guess
 };
 
-cRZCmdLine::cRZCmdLine() {}  // guess: stands in for a function not yet written
+cRZCmdLine::cRZCmdLine() {}  // guess: stands in for the constructor, so the vtables are emitted
 
 bool cRZCmdLine::QueryInterface(uint32 id, void** out) {
     switch (id) {

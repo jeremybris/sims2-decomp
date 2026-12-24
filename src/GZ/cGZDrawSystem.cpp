@@ -301,8 +301,6 @@ public:
     bool mbAlphaBlendPreferred;
 };
 
-cGZDrawSystem::cGZDrawSystem() {}  // guess: stands in for a function not yet written
-
 bool cGZDrawSystem::QueryInterface(uint32 id, void** out) {
     if (id == 0x4b2ea3b3) {
         *out = this;
