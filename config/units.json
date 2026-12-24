@@ -1506,6 +1506,41 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinSpinner.cpp": {
+  "category": "game",
+  "functions": {
+   "?ClearFontColor@cGZWinSpinner@@UAE_NJ@Z": "a095c83e",
+   "?GetButtonImageArea@cGZWinSpinner@@UAE_NAAUcRZRect@@@Z": "a095cdde",
+   "?GetFontColor@cGZWinSpinner@@UAE_NJAAK@Z": "a095cdf2",
+   "?GetFontColor@cGZWinSpinner@@UAE_NJAAVcRZColor@@@Z": "a095ce20",
+   "?GetFontStyle@cGZWinSpinner@@UAE_NAAK@Z": "a095ce3f",
+   "?GetGutters@cGZWinSpinner@@UAE_NAAE0@Z": "a095ce4d",
+   "?GetMinMax@cGZWinSpinner@@UAE_NAAJ0@Z": "a095ce64",
+   "?GetOutlineColor@cGZWinSpinner@@UAE_NJAAVcRZColor@@@Z": "a095ce7b",
+   "?GetOutlineColors@cGZWinSpinner@@UAE_NAAK000@Z": "a095ce91",
+   "?GetStepSize@cGZWinSpinner@@UAE_NAAJ@Z": "a095cefa",
+   "?GetTextAlignment@cGZWinSpinner@@UAE_NAAJ@Z": "a095cf08",
+   "?Init@cGZWinSpinner@@UAE_NXZ": "a095cf42",
+   "?QueryInterface@cGZWinSpinner@@UAE_NIPAPAX@Z": "a095d021",
+   "?SetButtonImage@cGZWinSpinner@@UAE_NPAVcIGZBuffer@@@Z": "a095d1a0",
+   "?SetButtonImageArea@cGZWinSpinner@@UAE_NABUcRZRect@@@Z": "a095d1cb",
+   "?SetFont@cGZWinSpinner@@UAE_NPAVcIGZFont@@@Z": "a095d1f3",
+   "?SetFontColor@cGZWinSpinner@@UAE_NJK@Z": "a095d232",
+   "?SetFontColor@cGZWinSpinner@@UAE_NJVcRZColor@@@Z": "a095d269",
+   "?SetFontStyle@cGZWinSpinner@@UAE_NK@Z": "a095d28e",
+   "?SetGutters@cGZWinSpinner@@UAE_NEE@Z": "a095d2c8",
+   "?SetImage@cGZWinSpinner@@UAE_NPAVcIGZBuffer@@PAUcRZRect@@@Z": "a095d2e6",
+   "?SetMinMax@cGZWinSpinner@@UAE_NJJ@Z": "a095d347",
+   "?SetOutlineColor@cGZWinSpinner@@UAE_NJABVcRZColor@@@Z": "a095d35a",
+   "?SetOutlineColors@cGZWinSpinner@@UAE_NKKKK@Z": "a095d37e",
+   "?SetSpinnerFlag@cGZWinSpinner@@UAE_NJ_N@Z": "a095d3e9",
+   "?SetSpinnerType@cGZWinSpinner@@UAE_NW4tSpinnerType@cIGZWinSpinner@@@Z": "a095d3f4",
+   "?SetTextAlignment@cGZWinSpinner@@UAE_NJ@Z": "a095d434",
+   "?Shutdown@cGZWinSpinner@@UAE_NXZ": "a095d4c8"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinText.cpp": {
   "category": "game",
   "functions": {
