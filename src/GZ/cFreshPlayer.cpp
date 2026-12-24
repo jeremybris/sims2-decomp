@@ -1,3 +1,4 @@
+#include <stdlib.h>
 #include <string>
 
 #include "cRZString.h"
@@ -47,6 +48,7 @@ public:
     virtual void Unknown00();
     virtual void Lock();    // guess
     virtual void Unlock();  // guess
+    long IsLocked();        // guess
     char mData[0x1c];
 };
 
@@ -90,6 +92,7 @@ public:
 class cRZRandom {  // guess
 public:
     void Seed(uint32 seed);
+    char mData[0x18];
 };
 
 class cRZPath {  // guess
@@ -117,6 +120,12 @@ public:
 
 class cFreshPlayer;
 
+class cFreshScoreCell {  // guess
+public:
+    char mUnknown00[0x68];
+    long mUnknown68;
+};
+
 class cFreshScore {
 public:
     cFreshScore();
@@ -143,7 +152,7 @@ public:
     uint32 mUnknown38[2];
     long mXPos;  // guess
     long mZPos;  // guess
-    char mUnknown48[0x4000];
+    cFreshScoreCell* mCells[64][64];  // guess
 };
 
 class cFreshCellPlayer {
@@ -160,6 +169,8 @@ public:
     virtual void Cell07();
     virtual void Cell08();
     virtual void SetVolume(long volume);  // guess
+    virtual bool Cell09();  // guess
+    virtual bool Cell10();  // guess
     char mData[0x4c];
 };
 
@@ -174,6 +185,7 @@ public:
     virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24();
     virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29();
     virtual void AddUpdateTarget(cIGZSndUpdateTarget* target, long period);  // guess
+    virtual void RemoveUpdateTarget(cIGZSndUpdateTarget* target);  // guess
 };
 cTSSound* GetSound();
 
@@ -274,8 +286,22 @@ public:
     virtual void UpdateListener(long x, long z);
     virtual bool CellIsInSelectionArea(long row, long column);
     virtual bool StopNoLock();
+    virtual void Player54();  // guess
+    virtual void Player55();  // guess
+    virtual void Player56();  // guess
+    virtual void Player57();  // guess
+    virtual void Player58();  // guess
+    virtual long Player59();  // guess
+    virtual void Player60();  // guess
+    virtual long Player61();  // guess
+    virtual bool Player62();  // guess
+    virtual void Player63();  // guess
+    virtual long Player64();  // guess
 
     void UpdatePlayerInfo();
+    void UpdateFade();  // guess
+    long GetBeatTime(long beat);  // guess
+    long GetTempoDelay(long index, long divisor);  // guess
     static void VolumeFadeTimerCallback(void* data);  // guess
 
     bool mbInitialized;        // guess
@@ -307,9 +333,7 @@ public:
     long mListenerX;           // guess
     long mListenerZ;           // guess
     cFreshCellPlayer* mCells[64][64];  // guess
-    long mUnknown4074;
-    std::string mDataDir;              // guess
-    long mUnknown4090;
+    cRZString mDataDir;                // guess
     long mZoom;                // guess
     long mUnknown4098;
     bool mbUnknown409C;
@@ -332,6 +356,14 @@ public:
 };
 
 cFreshPlayer::cFreshPlayer() {}  // guess
+
+cFreshPlayer::~cFreshPlayer() {
+    if (mpRandom) {
+        delete mpRandom;
+        mpRandom = 0;
+    }
+    Shutdown();
+}
 
 bool cFreshPlayer::QueryInterface(uint32 id, void** out) {
     if (id != 0xdc1cf595)
@@ -677,7 +709,208 @@ void cFreshPlayer::SetUnknown409C(bool value) {
     mbUnknown409C = value;
 }
 
+bool cFreshPlayer::CellIsInSelectionArea(long row, long column) {
+    if (abs(row - mZPos) <= mMaxDistanceRow) {
+        return abs(column - mXPos) <= mMaxDistanceColumn;
+    }
+    return false;
+}
+
 void cFreshPlayer::UpdateListener(long x, long z) {
     mListenerX = x;
     mListenerZ = z;
+}
+
+bool cFreshPlayer::Init() {
+    cFreshLock lock(gFreshCriticalSection);
+    bool result = true;
+    if (!mbInitialized) {
+        mUnknown5C = -1;
+        mUnknown60 = -1;
+        mUnknown64 = -1;
+        mUnknown68 = -1;
+        mVolume = mpScore->mVolume;
+        mXPos = 1;
+        mZPos = 1;
+        mUnknown30 = 1;
+        mUnknown48 = mpScore->mUnknown10;
+        mUnknown4C = mpScore->mUnknown14;
+        mMaxDistanceColumn = mpScore->mMaxDistanceColumn;
+        mMaxDistanceRow = mpScore->mMaxDistanceRow;
+        for (long row = 0; row < mpScore->mRows; row++) {
+            for (long column = 0; column < mpScore->mColumns; column++) {
+                void* cell = mpScore->GetCell(row, column, 0);
+                if (cell) {
+                    cFreshCellPlayer* player = new cFreshCellPlayer(this);
+                    player->SetCell(cell);
+                    mCells[row][column] = player;
+                }
+            }
+        }
+        mSelectedCount = 0;
+        for (long row = 0; row < mpScore->mRows; row++) {
+            for (long column = 0; column < mpScore->mColumns; column++) {
+                if (CellIsInSelectionArea(row, column))
+                    mSelectedCount++;
+            }
+        }
+        mbInitialized = result;
+    }
+    return result;
+}
+
+long cFreshPlayer::GetBeatTime(long beat) {  // guess
+    if (mTempo == 0)
+        return -1;
+    return (beat - mIntensity) * 60000 / mTempo;
+}
+
+extern long gFreshBeatTable[];  // guess
+
+long cFreshPlayer::GetTempoDelay(long index, long divisor) {  // guess
+    return gFreshBeatTable[index] / divisor;
+}
+
+bool cFreshPlayer::SetXPos(long position) {
+    if (!mbInitialized)
+        return true;
+    position = mpScore->mColumns * position / 1000;
+    if (mpScore->mbSnap)
+        position += mMaxDistanceColumn - position % (mMaxDistanceColumn * 2 + 1);
+    long maxColumn = mpScore->mColumns - mMaxDistanceColumn;
+    if (position >= maxColumn)
+        position = maxColumn - 1;
+    if (position < mMaxDistanceColumn)
+        position = mMaxDistanceColumn;
+    if (position < 0)
+        position = 0;
+    if (position >= mpScore->mColumns)
+        position = mpScore->mColumns - 1;
+    mXPos = position;
+    UpdatePlayerInfo();
+    return true;
+}
+
+bool cFreshPlayer::SetZPos(long position) {
+    if (!mbInitialized)
+        return true;
+    position = mpScore->mRows * position / 1000;
+    if (mpScore->mbSnap)
+        position += mMaxDistanceRow - position % (mMaxDistanceRow * 2 + 1);
+    long maxRow = mpScore->mRows - mMaxDistanceRow;
+    if (position >= maxRow)
+        position = maxRow - 1;
+    if (position < mMaxDistanceRow)
+        position = mMaxDistanceRow;
+    if (position > mpScore->mRows - 1)
+        position = mpScore->mRows - 1;
+    if (position < 0)
+        position = 0;
+    mZPos = position;
+    UpdatePlayerInfo();
+    return true;
+}
+
+long cFreshPlayer::Player59() {  // guess
+    long count = 0;
+    for (long row = 0; row < mpScore->mRows; row++) {
+        for (long column = 0; column < mpScore->mColumns; column++) {
+            cFreshCellPlayer* cell = mCells[row][column];
+            if (cell && cell->Cell10())
+                count++;
+        }
+    }
+    return count;
+}
+
+long cFreshPlayer::Player61() {  // guess
+    long count = 0;
+    for (long row = 0; row < mpScore->mRows; row++) {
+        for (long column = 0; column < mpScore->mColumns; column++) {
+            cFreshCellPlayer* cell = mCells[row][column];
+            if (cell && cell->Cell09())
+                count++;
+        }
+    }
+    return count;
+}
+
+bool cFreshPlayer::Player62() {  // guess
+    if (!mbInitialized)
+        return true;
+    if (!mbPlaying)
+        return false;
+    Player59();
+    Player61();
+    return true;
+}
+
+long cFreshPlayer::Player64() {  // guess
+    return mpScore->mUnknown14 * mZoom / 100;
+}
+
+bool cFreshPlayer::StopNoLock() {
+    if (mbInitialized && mbPlaying) {
+        if (GetSound())
+            GetSound()->RemoveUpdateTarget(this);
+        StopFade();
+        if (mpStopwatch) {
+            mpStopwatch->Stop();
+            delete mpStopwatch;
+            mpStopwatch = 0;
+        }
+        for (long row = 0; row < mpScore->mRows; row++) {
+            for (long column = 0; column < mpScore->mColumns; column++) {
+                if (mCells[row][column] && mCells[row][column]->Cell10())
+                    mCells[row][column]->Cell07();
+            }
+        }
+        mbPlaying = false;
+    }
+    return true;
+}
+
+void cFreshPlayer::UpdatePlayerInfo() {
+    bool used[32] = {};
+    mSelectedCount = 0;
+    mUnknown50 = 0;
+    for (long row = GetFirstSelectableRow(); row <= GetLastSelectableRow(); row++) {
+        for (long column = GetFirstSelectableColumn(); column <= GetLastSelectableColumn(); column++) {
+            cFreshScoreCell* cell = mpScore->mCells[row][column];
+            if (cell) {
+                long id = cell->mUnknown68;
+                if (id == 0 || !used[id]) {
+                    if (id != 0)
+                        used[id] = true;
+                    mUnknown50++;
+                }
+                mSelectedCount++;
+            }
+        }
+    }
+}
+
+void cFreshPlayer::UpdateFade() {  // guess
+    if (gFreshCriticalSection.IsLocked())
+        return;
+    cFreshLock lock(gFreshCriticalSection);
+    if (!mbFading)
+        return;
+    long volume = mVolume + mFadeStep;
+    if (volume < 0)
+        volume = 0;
+    if (volume > 1024)
+        volume = 1024;
+    SetVolumeNoLock(volume);
+    if (mFadeStep < 0 && volume <= mFadeTarget) {
+        StopFade();
+        if (mbStopAfterFade)
+            StopNoLock();
+    } else if (mFadeStep > 0 && volume >= mFadeTarget) {
+        StopFade();
+    }
+}
+
+void cFreshPlayer::VolumeFadeTimerCallback(void* data) {  // guess
+    static_cast<cFreshPlayer*>(data)->UpdateFade();
 }
