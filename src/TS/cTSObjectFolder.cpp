@@ -6,6 +6,7 @@
 // guess: class, member and method names here are inferred from behaviour.
 class cITSObjectSelector;
 class cITSObject;
+class cITSResource;
 
 class cITSNamedString {
 public:
@@ -120,7 +121,7 @@ class cITSObjectFile {
 public:
     virtual void File00();
     virtual void File01();
-    virtual void File02();
+    virtual void Release();
     virtual void File03();
     virtual void File04();
     virtual void File05();
@@ -382,7 +383,7 @@ class cITSObject : public cIGZSerializable {
 public:
     virtual void Obj06();
     virtual void Obj07();
-    virtual void Obj08();
+    virtual void Obj08(cITSResource* resource);
     virtual void Obj09();
     virtual void Obj10();
     virtual void Obj11();
@@ -442,6 +443,18 @@ public:
     virtual void Obj65();
     virtual int GetGUID();
 };
+
+class cITSResource : public cIGZUnknown {
+public:
+    virtual void Use(int a, int b);  // guess
+};
+
+class cITSResourceFactory : public cIGZUnknown {
+public:
+    virtual void GetResource(int type, int group, cITSResource** out);  // guess
+};
+
+cITSResourceFactory* GetResourceFactory();
 
 class ITSStateRegistry {
 public:
@@ -586,7 +599,8 @@ public:
 class cTerrainMessageRegistration {
 public:
     void Remove(cIGZMessageTarget2* target, int flags);
-    char mData[0xc];
+    char mData[8];
+    int mField08;  // guess
 };
 
 struct cTSGuidHash {
@@ -618,6 +632,10 @@ public:
     virtual int WriteBehavior(cITSSaveStream* stream, cITSThreadRef* thread);
     virtual void ReadBehavior(cITSLoadStream* stream, cITSBehavior** out);
 };
+
+struct HoleRecord {
+    char mData[0x58];
+};  // guess
 
 class cITSObjectFolder : public cIGZUnknown {
 public:
@@ -656,16 +674,26 @@ public:
     virtual bool HasUnloadedFiles();
     virtual cITSObjectFile* GetFileByID(int id);
     virtual cITSObjectSelector* GetGoHere37();
-    virtual void Folder38();
+    virtual cITSObjectSelector* Folder38();
     virtual cITSObjectSelector* GetGoHere39();
     virtual cITSObjectSelector* GetGoHere40();
     virtual cITSObjectSelector* GetGoHere41();
-    virtual void Folder42();
+    virtual cITSObjectSelector* Folder42();
     virtual bool IsSelectorGoHere(cITSObjectSelector* selector);
     virtual cITSObjectSelector* GetGoHere44();
     virtual cITSObjectSelector* GetGoHere45();
     virtual cITSObjectSelector* GetGoHere46();
     virtual cITSObjectSelector* GetGoHere47();
+    virtual cITSObjectSelector* Extra48();
+    virtual bool Extra49(cITSObjectSelector* selector);
+    virtual bool Extra50(cITSObjectSelector* selector);
+    virtual bool Extra51(cITSObjectSelector* selector);
+    virtual void Extra52();
+    virtual void Extra53();
+    virtual void Extra54(cITSObject* object);
+    virtual void Extra55(int a, int b);
+    virtual int Extra56();
+    virtual void Extra57(std::vector<HoleRecord>& other);
 };
 
 class cTSObjectFolder : public cITSBehaviorFinder, public cITSObjectFolder, public cIGZMessageTarget2 {
@@ -709,6 +737,15 @@ public:
     virtual cITSObjectSelector* GetGoHere45();
     virtual cITSObjectSelector* GetGoHere46();
     virtual cITSObjectSelector* GetGoHere47();
+    virtual cITSObjectSelector* Folder38();
+    virtual cITSObjectSelector* Folder42();
+    virtual cITSObjectSelector* Extra48();
+    virtual bool Extra49(cITSObjectSelector* selector);
+    virtual bool Extra50(cITSObjectSelector* selector);
+    virtual bool Extra51(cITSObjectSelector* selector);
+    virtual void Extra54(cITSObject* object);  // guess
+    virtual int Extra56();  // guess
+    virtual void Extra57(std::vector<HoleRecord>& other);
 
     void ShutdownMessages();
     void DestroyAllSelectors();
@@ -719,7 +756,7 @@ public:
     bool mFlag12;
     bool mFlag13;
     tPtr<cIGZUnknown> mService;
-    std::vector<cITSObjectFile*> mFiles;
+    std::vector<tPtr<cITSObjectFile> > mFiles;
     char mPad24[8];
     tSelectorMap mSelectorMap;
     char mPad4C[8];
@@ -728,7 +765,8 @@ public:
     cITSObjectSelector* mGlobalSelector;
     tSelectorList* mExtraSelectors;
     tSelectorMap* mExtraMap;
-    char mPad78[0x14];
+    std::vector<HoleRecord> mHoleRecords;
+    char mPad84[8];
     std::vector<int> mSaveTypes;
     cTerrainMessageRegistration mTerrain;
 };
@@ -1021,7 +1059,7 @@ void cTSObjectFolder::SuspendObjectFiles() {
 
 bool cTSObjectFolder::HasUnloadedFiles() {
     if (mInitialized) {
-        for (std::vector<cITSObjectFile*>::iterator it = mFiles.begin(); it != mFiles.end(); ++it) {
+        for (std::vector<tPtr<cITSObjectFile> >::iterator it = mFiles.begin(); it != mFiles.end(); ++it) {
             if ((*it)->GetState() != 2) return true;
         }
     }
@@ -1030,7 +1068,7 @@ bool cTSObjectFolder::HasUnloadedFiles() {
 
 cITSObjectFile* cTSObjectFolder::GetFileByID(int id) {
     if (mInitialized) {
-        for (std::vector<cITSObjectFile*>::iterator it = mFiles.begin(); it != mFiles.end(); ++it) {
+        for (std::vector<tPtr<cITSObjectFile> >::iterator it = mFiles.begin(); it != mFiles.end(); ++it) {
             if (*it && (*it)->GetFileID() == id) return *it;
         }
     }
@@ -1073,3 +1111,60 @@ bool cTSObjectFolder::IsSelectorGoHere(cITSObjectSelector* selector) {
     if (selector != GetGoHere39() && selector != GetGoHere40() && selector != GetGoHere41()) return false;
     return true;
 }
+
+uint32 cTSObjectFolder::AddRef() {
+    return ++mRefCount;
+}
+
+cITSObjectSelector* cTSObjectFolder::Folder38() {
+    return GetSelectorByGUID(0x7fd96b54);
+}
+
+cITSObjectSelector* cTSObjectFolder::Folder42() {
+    return GetSelectorByGUID(0x7fd96b54);
+}
+
+cITSObjectSelector* cTSObjectFolder::Extra48() {
+    return GetSelectorByGUID(0x6cd4a8bc);
+}
+
+bool cTSObjectFolder::Extra49(cITSObjectSelector* selector) {
+    return selector == GetGoHere44() || selector == GetGoHere45();
+}
+
+bool cTSObjectFolder::Extra50(cITSObjectSelector* selector) {
+    return selector == GetGoHere46();
+}
+
+bool cTSObjectFolder::Extra51(cITSObjectSelector* selector) {
+    return selector == Extra48();
+}
+
+__declspec(noinline) void cTSObjectFolder::ShutdownMessages() {
+    if (mInitialized) mFiles.clear();
+}
+
+void cTSObjectFolder::Extra57(std::vector<HoleRecord>& other) {
+    other = mHoleRecords;
+}
+
+int cTSObjectFolder::Extra56() {
+    return mTerrain.mField08;
+}
+
+void cTSObjectFolder::Extra54(cITSObject* object) {
+    int count = CountObjectSelectors();
+    for (int i = 0; i < count; i++) {
+        cITSObjectSelector* selector = GetNthSelector(i);
+        if (!selector) continue;
+        cITSObjectDefinition* definition = selector->GetDefinition();
+        if (!definition) continue;
+        int group = definition->GetData(0x5a);
+        if (!group) continue;
+        tPtr<cITSResource> resource;
+        GetResourceFactory()->GetResource(0x5a69d325, 0x5a69d324, resource.AsPPObj());
+        resource->Use(definition->GetData(0xca), group);
+        object->Obj08(resource);
+    }
+}
+
