@@ -20,7 +20,7 @@ For documentation fixes, skip the claim and game setup.
 | Code (bytes) | 537,218 | 12,185,770 | **4.41%** |
 | Functions | 6,278 | 63,931 | 9.82% |
 
-Sims 2 code written by contributors: 5,874 functions. Public library source: 404 functions.
+Functions matched from contributor source: 5,874. Public library source: 404 functions.
 <!-- /progress -->
 
 The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after a successful build on `main`. If these totals change, a checked pull request synchronizes the table and progress history. That update can take a few minutes or wait until the maintainer's reviewer is online.
