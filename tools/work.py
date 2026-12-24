@@ -227,6 +227,15 @@ def conflicts(game, f, base, symbols, text, built):
     return out
 
 
+def complete(f, a, size):
+    """True if this code, which equals the start of a longer list entry, is a whole function:
+    it ends in a return or jump, so nothing in it can continue into the rest of the entry."""
+    if not f.code or len(f.code) >= size:
+        return False
+    last = list(MD.disasm(f.code, a))[-1:]
+    return bool(last) and last[0].address + last[0].size == a + len(f.code) and last[0].mnemonic in ("ret", "jmp")
+
+
 def cmd_test(args):
     game, index = Game(), project.load_index()
     recorded = {k: int(v, 16) for k, v in project.load("symbols.json").items()}
@@ -246,7 +255,9 @@ def cmd_test(args):
             if not f:
                 print(f"MISSING {name}; compiled: {[n for n in built if name[:12] in n] or list(built)[:12]}")
                 continue
-            if not ts2.compare(game, f, a) and len(f.code) == index[a][0]:
+            if not ts2.compare(game, f, a) and (len(f.code) == index[a][0] or complete(f, a, index[a][0])):
+                if len(f.code) != index[a][0]:
+                    print(f"NOTE {name}: the list entry joins it with the next function; integrate will split it")
                 clash = conflicts(game, f, a, symbols, text, built)
                 good += not clash
                 for c in clash:
