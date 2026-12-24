@@ -63,7 +63,7 @@ public:
     virtual void Unknown03();
     virtual void Unknown04();
     virtual cTSTextureHandle Allocate(int a, int b, int c);  // guess
-    virtual void Unknown06();
+    virtual void ReleaseTexture(cTSTextureHandle handle);  // guess
     virtual int GetTextureHandle(cTSTextureHandle handle);  // guess
 };
 
@@ -86,6 +86,13 @@ public:
     cIGZGraphicDriver* mPtr;
 };
 extern bool sRenderTargetEnabled;  // guess
+extern float gEffectDensity;  // guess
+extern float gEffectDensityB;  // guess
+extern uint32 gEffectLODBias;  // guess
+extern uint32 gEffectLODLimit;  // guess
+extern bool gEffectFlag558;  // guess
+extern float gEffectValue564;  // guess
+extern bool gEffectFlag570;  // guess
 
 template <class T>
 class cAutoPtr {
@@ -164,6 +171,10 @@ public:
 class cTSEffectsParser : public virtual cParserBaseA, public virtual cParserBaseB {  // guess
 public:
     virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void SetPaused(bool paused);  // guess
 };
 
 class cIGZMessage2;
@@ -172,14 +183,56 @@ public:
     virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
+class cTSWantMessage : public cIGZUnknown {  // guess
+public:
+    static void* operator new(size_t size);
+    cTSWantMessage();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void SetType(uint32 type);  // guess
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26();
+    virtual void Unknown27();
+    virtual void Unknown28();
+    virtual void Unknown29();
+    virtual void Unknown30();
+    virtual void Unknown31();
+    virtual void Unknown32();
+    virtual void SetSender(cRZString* sender);  // guess
+
+    char mData[0x28];
+};
+
 class cTSMessageServer {  // guess
 public:
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void AddNotification(cIGZMessageTarget2* target, uint32 id);  // guess
+    virtual void Post(cTSWantMessage* message, int flags);  // guess
+    virtual void Unknown05();
     virtual void RemoveNotification(cIGZMessageTarget2* target, uint32 id);  // guess
 };
 cTSMessageServer* GetMessageServer();
@@ -203,6 +256,48 @@ struct cTSEffectKey {
 };
 
 typedef std::unordered_multimap<std::string, int> tEffectNameMap;  // guess
+
+struct XorHash {  // guess
+    unsigned int operator()(unsigned long long key) const {
+        return (unsigned int)key ^ (unsigned int)(key >> 32);
+    }
+};
+
+class cMapB80ClearHelper {  // guess
+public:
+    void Clear();
+};
+
+class cMapBA0ClearHelper {  // guess
+public:
+    void Clear();
+};
+
+class cITSEffectsObject {  // guess
+public:
+    virtual void Unknown00(); virtual void Unknown01(); virtual void Unknown02(); virtual void Unknown03();
+    virtual void Unknown04(); virtual void Unknown05(); virtual void Unknown06(); virtual void Unknown07();
+    virtual void Unknown08(); virtual void Unknown09(); virtual void Unknown10(); virtual void Unknown11();
+    virtual void Unknown12(); virtual void Unknown13(); virtual void Unknown14(); virtual void Unknown15();
+    virtual void Unknown16(); virtual void Unknown17(); virtual void Unknown18(); virtual void Unknown19();
+    virtual void Unknown20(); virtual void Unknown21(); virtual void Unknown22(); virtual void Unknown23();
+    virtual void Unknown24(); virtual void Unknown25(); virtual void Unknown26(); virtual void Unknown27();
+    virtual void Unknown28(); virtual void Unknown29(); virtual void Unknown30(); virtual void Unknown31();
+    virtual void Unknown32(); virtual void Unknown33(); virtual void Unknown34(); virtual void Unknown35();
+    virtual void Unknown36(); virtual void Unknown37(); virtual void Unknown38(); virtual void Unknown39();
+    virtual void Unknown40(); virtual void Unknown41(); virtual void Unknown42(); virtual void Unknown43();
+    virtual const char* GetName();  // guess
+};
+
+class cITSEffectsSystem {  // guess
+public:
+    virtual void Unknown00(); virtual void Unknown01(); virtual void Unknown02(); virtual void Unknown03();
+    virtual void Unknown04(); virtual void Unknown05(); virtual void Unknown06();
+    virtual bool IsActive();  // guess
+    virtual void Unknown08();
+    virtual cITSEffectsObject* GetObject();  // guess
+    virtual bool Unknown10();  // guess
+};
 
 class cTSEffectsCollection : public cITSEffectsCollection {
 public:
@@ -249,8 +344,8 @@ public:
     virtual void SetUnknownA60(int value) = 0;  // guess
     virtual void DoUpdate(uint32 realTime, uint32 gameTime) = 0;
     virtual void DoUpdate(float realTime, float gameTime) = 0;
-    virtual void Unknown21() = 0;
-    virtual void Unknown22() = 0;
+    virtual float* Unknown21() = 0;  // guess
+    virtual float* Unknown22() = 0;  // guess
     virtual void Unknown23() = 0;
     virtual int GetUnknownBCC() = 0;  // guess
     virtual void RegisterOverlayManager(int type, cITSOverlayManager* manager) = 0;
@@ -304,8 +399,8 @@ public:
     virtual void SetUnknownA60(int value);
     virtual void DoUpdate(uint32 realTime, uint32 gameTime);
     virtual void DoUpdate(float realTime, float gameTime);
-    virtual void Unknown21();
-    virtual void Unknown22();
+    virtual float* Unknown21();  // guess
+    virtual float* Unknown22();  // guess
     virtual void Unknown23();
     virtual int GetUnknownBCC();
     virtual void RegisterOverlayManager(int type, cITSOverlayManager* manager);
@@ -334,20 +429,31 @@ public:
 
     void ShutdownAllActiveEffects();
     void UpdateParticleDensity();  // guess
+    void SendUnknownWantMessage();  // guess
+    void SendWantMessage(const char* name);  // guess
+    void UpdateEffectMessage();  // guess
+    int FindMappedEffect(unsigned long long key);  // guess
+    void RefreshSettings();  // guess
 
     uint32 mRefCount;                        // 0x80
     int mState;                              // 0x84
     std::bitset<3> mFlags;                   // 0x88
     bool mUnknown8C;
     bool mIsLODFixed;                        // guess, 0x8d
-    char mUnknown8E[0x9d2];
+    char mUnknown8E[0x9ca];
+    bool mUnknownA58;                        // guess
+    bool mUnknownA59;                        // guess
+    char mUnknownA5A[2];
+    uint32 mUnknownA5C;                      // guess
     int mUnknownA60;
-    char mUnknownA64[0x10];
+    int mUnknownA64;                         // guess
+    float mUnknownA68;                       // guess
+    char mUnknownA6C[8];
     std::vector<cTSVisualEffect*> mEffects;  // 0xa74
     char mUnknownA80[0xc];
     std::vector<int> mActiveEffects;         // 0xa8c
     std::vector<int> mLiveEffects;           // 0xa98
-    void* mUnknownAA4;
+    cITSEffectsSystem* mUnknownAA4;          // guess
     cTSEffectsParser* mParser;               // 0xaa8
     std::list<cRZString> mEffectPaths;       // 0xaac
     std::list<cRZString> mParticlePaths;     // 0xab4
@@ -371,10 +477,11 @@ public:
     int mUnknownB20;
     char mUnknownB24[0x10];
     float mParticleDensity;                  // 0xb34
-    char mUnknownB38[8];
+    float mUnknownB38;                       // guess
+    float mUnknownB3C;                       // guess
     float mLODFraction;                      // 0xb40
     char mUnknownB44[0x3c];
-    std::unordered_map<int, int> mUnknownMapB80;       // guess
+    std::unordered_map<unsigned long long, int, XorHash> mUnknownMapB80;  // guess
     std::unordered_map<uint32, void*> mUnknownMapBA0;  // guess
     char mUnknownBC0[0xc];
     int mUnknownBCC;
@@ -386,6 +493,55 @@ public:
     cAutoPtr<cISceneNode> mScene;            // 0xc20
     cTSTextureHandle mRenderTarget;          // 0xc24
 };
+
+class cITSCheatSystem {  // guess
+public:
+    class cCheatCommand {  // guess
+    public:
+        virtual ~cCheatCommand() {}
+    };
+};
+
+class cTSCheatParser {  // guess
+public:
+    cTSCheatParser(int flag);
+    ~cTSCheatParser();
+    char mUnknown[0xa4];
+};
+
+class cTSEffectCheat : public cITSCheatSystem::cCheatCommand {
+public:
+    cTSEffectCheat(cTSEffectsManager* owner);  // guess: stub, not matching yet
+    char mUnknown04[0xc];
+    std::vector<cAutoPtr<cITSEffectsCollider>> mUnknown10;
+    cTSCheatParser mUnknown1C;
+    char mUnknownC0[0x1c];
+};
+
+class cTSEffectsManagerCheat : public cITSCheatSystem::cCheatCommand {
+public:
+    cTSEffectsManagerCheat(cTSEffectsManager* owner);  // guess: stub, not matching yet
+    char mUnknown04[0xc];
+    cTSCheatParser mUnknown10;
+};
+
+// Not matching yet.
+void RegisterEffectCheats(void*, cTSEffectsManager* owner) {  // guess
+    new cTSEffectCheat(owner);
+    new cTSEffectsManagerCheat(owner);
+}
+
+cTSEffectCheat::cTSEffectCheat(cTSEffectsManager* owner) : mUnknown1C(1) {  // guess: stub, not matching yet
+    for (int i = 0; i < 0xc; i++) mUnknown04[i] = 0;
+    (void)owner;
+}
+
+cTSEffectsManagerCheat::cTSEffectsManagerCheat(cTSEffectsManager* owner) : mUnknown10(1) {  // guess: stub, not matching yet
+    for (int i = 0; i < 0xc; i++) mUnknown04[i] = 0;
+    (void)owner;
+}
+
+
 
 const float kMaxLOD = 4.9999f;  // guess
 
@@ -401,6 +557,10 @@ inline int FloorToInt(float value) {  // guess
 }
 
 cTSEffectsManager::cTSEffectsManager() {}  // guess: stub, not matching yet
+
+cTSEffectsManager* CreateEffectsManager() {  // guess
+    return new cTSEffectsManager;
+}
 
 bool cTSEffectsManager::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -555,12 +715,99 @@ void cTSEffectsManager::SetUnknownA60(int value) {
     mUnknownA60 = value;
 }
 
+float* cTSEffectsManager::Unknown21() {
+    return &mParticleDensity;
+}
+
+float* cTSEffectsManager::Unknown22() {
+    return &mParticleDensity;
+}
+
 void cTSEffectsManager::DoUpdate(uint32 realTime, uint32 gameTime) {
     DoUpdate(realTime * 0.001f, gameTime * 0.001f);
 }
 
 int cTSEffectsManager::GetUnknownBCC() {
     return mUnknownBCC;
+}
+
+void cTSEffectsManager::SendUnknownWantMessage() {
+    cTSMessageServer* server = GetMessageServer();
+    if (server) {
+        cTSWantMessage* message = new cTSWantMessage;
+        message->SetType(0x697d01ed);
+        server->Post(message, 0);
+    }
+}
+
+// Not matching yet.
+void cTSEffectsManager::SendWantMessage(const char* name) {
+    cTSMessageServer* server = GetMessageServer();
+    if (server) {
+        cTSWantMessage* message = new cTSWantMessage;
+        message->SetType(0x4ba66b69);
+        if (name) message->SetSender(new cRZString(name));
+        else message->SetSender(new cRZString());
+        server->Post(message, 0);
+    }
+}
+
+void cTSEffectsManager::UpdateEffectMessage() {
+    mParser->SetPaused(mFlags[1]);
+    if (!mUnknownAA4->IsActive()) {
+        cITSEffectsObject* object = mUnknownAA4->GetObject();
+        SendWantMessage(object->GetName());
+    } else {
+        SendWantMessage(0);
+    }
+}
+
+void cTSEffectsManager::RefreshSettings() {  // guess
+    mParticleDensity = gEffectDensity;
+    mUnknownB38 = gEffectDensityB;
+    mUnknownB3C = 10000.0f;
+    uint32 oldLimit = mUnknownA5C;
+    mLODBias = (float)gEffectLODBias;
+    mUnknownA5C = gEffectLODLimit;
+    mUnknownA64 = !gEffectFlag558;
+    mUnknownA68 = gEffectValue564;
+    if (!gEffectFlag570) {
+        SetState(1);
+    } else if (mState == 1) {
+        SetState(0);
+    }
+    if (oldLimit != mUnknownA5C) {
+        mUnknownA59 = true;
+        UpdateParticleDensity();
+        mUnknownA59 = false;
+    }
+    if (mRenderTarget.mIndex != -1 && !sRenderTargetEnabled) {
+        cITSTextureManager* textures;
+        {
+            cPropertySetPtr driver;
+            textures = driver->GetTextureManager();
+        }
+        if (textures) textures->ReleaseTexture(mRenderTarget);
+        mRenderTarget.mIndex = -1;
+    }
+    mUnknownA58 = false;
+}
+
+// Not matching yet.
+int cTSEffectsManager::FindMappedEffect(unsigned long long key) {
+    auto range = mUnknownMapB80.equal_range(key);
+    int bestLOD = 0;
+    int index = -1;
+    for (std::unordered_map<unsigned long long, int, XorHash>::iterator it = range.first; it != range.second; ++it) {
+        int value = it->second;
+        int lod = mDescriptions[value].mLOD;
+        uint32 limit = mUnknownA5C;
+        if ((uint32)lod > limit) continue;
+        if (lod <= bestLOD) continue;
+        index = value;
+        bestLOD = lod;
+    }
+    return index;
 }
 
 void cTSEffectsManager::RegisterOverlayManager(int type, cITSOverlayManager* manager) {
@@ -683,7 +930,6 @@ int cTSEffectsManager::RenderTargetTextureHandle() {
     return -1;
 }
 
-// Not matching yet (the game calls both maps' clear() out of line).
 void cTSEffectsManager::ShutdownCollection() {
     cTSMessageServer* server = GetMessageServer();
     if (server) {
@@ -691,7 +937,7 @@ void cTSEffectsManager::ShutdownCollection() {
             server->RemoveNotification(this, mMessages[i].mID);
         }
     }
-    mUnknownMapB80.clear();
-    mUnknownMapBA0.clear();
+    reinterpret_cast<cMapB80ClearHelper*>(&mUnknownMapB80)->Clear();
+    reinterpret_cast<cMapBA0ClearHelper*>(&mUnknownMapBA0)->Clear();
     cTSEffectsCollection::ShutdownCollection();
 }
