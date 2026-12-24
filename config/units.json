@@ -4989,6 +4989,31 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSContentRegistry.cpp": {
+  "category": "game",
+  "functions": {
+   "??$find@X@?$_Hash@V?$_Umap_traits@UcTSCrc128@@UtSegmentRecord@cTSContentRegistry@@V?$_Uhash_compare@UcTSCrc128@@Uhash_cTSCrc128@@U?$equal_to@UcTSCrc128@@@std@@@std@@V?$allocator@U?$pair@$$CBUcTSCrc128@@UtSegmentRecord@cTSContentRegistry@@@std@@@5@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcTSCrc128@@UtSegmentRecord@cTSContentRegistry@@@std@@@std@@@std@@@1@ABUcTSCrc128@@@Z": "a0b56c10",
+   "?ComputeCRCForData@cTSContentRegistry@@UAE_NPAEPBEK_N@Z": "a0b57c10",
+   "?DeleteUserDataEntry@cTSContentRegistry@@UAEXABUcTSCrc128@@@Z": "a0b57d80",
+   "?GetProductKey@cTSContentRegistry@@UAE_NGAAUtStringKey@cITSContentRegistry@@@Z": "a0b58410",
+   "?IsRegisteredSegment@cTSContentRegistry@@UAE_NABUcTSCrc128@@@Z": "a0b58e70",
+   "?IsSegmentPartOfCustomContent@cTSContentRegistry@@UAE_NABVcIGZString@@@Z": "a0b58e90",
+   "?NumberOfProducts@cTSContentRegistry@@UAEIXZ": "a0b59800",
+   "?QueryInterface@cTSContentRegistry@@UAE_NIPAPAX@Z": "a0b59820",
+   "?SaveRegistry@cTSContentRegistry@@UAE_NXZ": "a0b59d60",
+   "?SaveRegistryForProduct@cTSContentRegistry@@UAE_NG@Z": "a0b59e70",
+   "?Shutdown@cTSContentRegistry@@UAE_NXZ": "a0b5a300",
+   "?UpdateOnSegmentAddition@cTSContentRegistry@@UAE_NPAVcIGZPersistDBSegment@@@Z": "a0b5a6f0",
+   "?UpdateOnSegmentRemoval@cTSContentRegistry@@UAE_NPAVcIGZPersistDBSegment@@@Z": "a0b57cc0",
+   "?VersionForSegment@cTSContentRegistry@@UAE_NPAVcIGZPersistDBSegment@@AAVcIGZString@@@Z": "a0b5aad0"
+  },
+  "locals": {
+   "__ehhandler$?IsSegmentPartOfCustomContent@cTSContentRegistry@@UAE_NABVcIGZString@@@Z": "a0d1958d",
+   "__ehhandler$?SaveRegistryForProduct@cTSContentRegistry@@UAE_NG@Z": "a0d18c5d",
+   "__ehhandler$?UpdateOnSegmentRemoval@cTSContentRegistry@@UAE_NPAVcIGZPersistDBSegment@@@Z": "a0d1967d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSEffectsManager.cpp": {
   "category": "game",
   "functions": {
