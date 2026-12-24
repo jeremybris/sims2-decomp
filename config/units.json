@@ -6896,6 +6896,32 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSVisualEffect.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetEffectTransform@cTSVisualEffect@@UAEXAAUcTSEffectsTransform@@@Z": "a0be9070",
+   "?GetSourceTransform@cTSVisualEffect@@UAEXAAUcTSEffectsTransform@@@Z": "a0be8fe0",
+   "?GetUnknownParam@cTSVisualEffect@@UAEPAVcIGZUnknown@@H@Z": "a0be90b0",
+   "?IsHidden@cTSVisualEffect@@UAE_NXZ": "a0be92a0",
+   "?IsPaused@cTSVisualEffect@@UAE_NXZ": "a0be92b0",
+   "?IsStarted@cTSVisualEffect@@UAE_NXZ": "a0be9260",
+   "?QueryInterface@cTSVisualEffect@@UAE_NIPAPAX@Z": "a0be9530",
+   "?Release@cTSVisualEffect@@UAEIXZ": "a0be9560",
+   "?SetEffectTransform@cTSVisualEffect@@UAEXABUcTSEffectsTransform@@@Z": "a0be99a0",
+   "?SetIsHidden@cTSVisualEffect@@UAEX_N@Z": "a0be98e0",
+   "?SetIsPaused@cTSVisualEffect@@UAEX_N@Z": "a0be9910",
+   "?SetIsVisible@cTSVisualEffect@@UAEX_N@Z": "a0be9930",
+   "?SetSourceTransform@cTSVisualEffect@@UAEXABUcTSEffectsTransform@@@Z": "a0be96e0",
+   "?SetStarted@cTSVisualEffect@@UAEX_N@Z": "a0be9640",
+   "?SetVectorParams@cTSVisualEffect@@UAE_NHPBMH@Z": "a0bea9e0",
+   "?Start@cTSVisualEffect@@UAEXH@Z": "a0beab90",
+   "?Stop@cTSVisualEffect@@UAEXH@Z": "a0beacd0"
+  },
+  "locals": {
+   "__ehhandler$?Start@cTSVisualEffect@@UAEXH@Z": "a0d39178"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSWantSimulator.cpp": {
   "category": "game",
   "copies": {

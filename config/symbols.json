@@ -2390,6 +2390,7 @@
  "?SetPathAttributes@@YAXABVcRZString@@H_N@Z": "a01c3505",
  "?SetPosition@cGZDBRecordPackedFile@@UAE_NI@Z": "a09afa20",
  "?SetProduct@cTSCatalogThumbnail@@QAEXPAVcITSProduct@@I_N@Z": "a07ce733",
+ "?SetRandomSeed@cTSVisualEffect@@QAEXH@Z": "a0be9590",
  "?SetRotation@cQuaternion@@QAEAAU1@ABUcVector3@@0@Z": "a01a6db0",
  "?SetScrollBarValues@cGZWinGrid@@QAEXXZ": "a0945e84",
  "?SetScrollBarValues@cGZWinTextEdit@@QAEX_N@Z": "a0951d68",
