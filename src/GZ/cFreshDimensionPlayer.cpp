@@ -1,5 +1,6 @@
 #include <list>
 #include <map>
+#include <unordered_map>
 
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
@@ -48,6 +49,32 @@ public:
     virtual bool Kill();
     virtual bool SetVol(long volume);
     virtual bool IsPlaying();           // guess
+    virtual void Cell11();  // guess
+    virtual void Cell12();  // guess
+    virtual void Cell13();  // guess
+    virtual void Cell14();  // guess
+    virtual bool Cell15(long value);  // guess
+    virtual bool Cell16(long x, long y, long z);  // guess
+    virtual bool Cell17(long first, long second);  // guess
+};
+
+template <>
+class cRZAutoRefCount<cFreshCellPlayer> {  // guess
+public:
+    cRZAutoRefCount() : mPtr(0) {}
+    cRZAutoRefCount& operator=(cFreshCellPlayer* other) {
+        if (other != mPtr) {
+            cFreshCellPlayer* old = mPtr;
+            if (other) other->AddRef();
+            mPtr = other;
+            if (old) old->Release();
+        }
+        return *this;
+    }
+    cFreshCellPlayer* operator->() const { return mPtr; }
+    operator cFreshCellPlayer*() const { return mPtr; }
+    cFreshCellPlayer** AsPPObj() { return &mPtr; }
+    cFreshCellPlayer* mPtr;
 };
 
 class cFreshScoreData : public cIGZUnknown {};  // guess
@@ -70,6 +97,27 @@ public:
     virtual long GetFirstSelectableColumn();
     virtual long GetLastSelectableColumn();
     virtual cFreshCellPlayer* GetCellPlayer(long row, long column, long layer);  // guess
+};
+
+struct cFreshPlayerCellData {  // guess
+    char mUnknown[0x68];  // guess
+    long mValue;  // guess
+};
+
+struct cFreshPlayerGrid {  // guess
+    char mUnknown[0x48];  // guess
+    cFreshPlayerCellData* mCells[0x1000];  // guess
+};
+
+class cFreshPlayer : public cIFreshScorePlayer {  // guess
+public:
+    void UpdatePlayerInfo();
+    uint32 mUnknown04[6];  // guess
+    cFreshPlayerGrid* mGrid;  // guess
+    uint32 mUnknown20[6];  // guess
+    uint32 mCount38;  // guess
+    uint32 mUnknown3C[5];  // guess
+    uint32 mCount50;  // guess
 };
 
 class cIGZSndUpdateTarget : public cIGZUnknown {
@@ -106,6 +154,7 @@ cITSResourceFactory* GetResourceFactory();
 
 class cRZStopwatch {
 public:
+    ~cRZStopwatch();  // guess
     void Halt();  // guess
     void Stop();
     void Restart();
@@ -174,12 +223,19 @@ public:
     virtual void Update(long unused);
 
     void UpdateCellPlayerMap();
-    void CalculateCellplayer3DPosition(cFreshCellPlayer* player);
+    bool UpdateCellPlayerMapCore();  // guess
+    void CalculateCellplayer3DPosition(cFreshCellPlayer* player);  // guess
+    bool CalculateCellplayer3DPositionBool(cFreshCellPlayer* player);  // guess
+    void* GetUnknown16C();  // guess
+    bool SetUnknownC4C8(long first, long second);  // guess
+    bool SetUnknown48(uint32 value);  // guess
+    void SetUnknown16C(const uint32* data);  // guess
 
     typedef std::map<uint32, cFreshRef<cIFreshScorePlayer> > ScoreMap;
     typedef std::map<uint32, cFreshRef<cFreshScoreData> > DataMap;
     typedef std::map<uint32, bool> EnabledMap;
     typedef std::map<uint32, cFreshRef<cFreshCellPlayer> > PlayerMap;
+    typedef std::map<uint32, cIFreshCell*> Unknown38Map;  // guess
     typedef std::list<cFreshCellPlayer*> PlayerList;
 
     uint32 mUnknown0C;
@@ -189,9 +245,19 @@ public:
     DataMap mScoreData;              // guess
     EnabledMap mEnabled;             // guess
     PlayerMap mPlayers;              // guess
-    uint32 mUnknown38[2];
+    Unknown38Map mUnknown38;         // guess
     PlayerList mPlaying;             // guess
-    uint32 mUnknown48[36];
+    uint32 mRows;                    // guess
+    uint32 mColumns;                 // guess
+    unsigned char mCellType;         // guess
+    unsigned char mCellGrid[3][3];   // guess
+    long mPosX[3][3];                // guess
+    long mPosY[3][3];                // guess
+    long mPosZ[3][3];                // guess
+    long mUnknownC8;                 // guess
+    long mUnknownCC;                 // guess
+    uint32 mSavedRow;                // guess
+    uint32 mSavedColumn;             // guess
     cRZStopwatch mStopwatch;         // guess
     long mStartTime;                 // guess
     long mLastTime;                  // guess
@@ -219,6 +285,130 @@ public:
 };
 
 cFreshDimensionPlayer::cFreshDimensionPlayer() {}  // guess
+
+cFreshDimensionPlayer::~cFreshDimensionPlayer() {}
+
+void* cFreshDimensionPlayer::GetUnknown16C() {  // guess
+    return (char*)this + 0x16c;
+}
+
+bool cFreshDimensionPlayer::SetUnknownC4C8(long first, long second) {  // guess
+    mPosZ[2][2] = first;
+    mUnknownC8 = second;
+    return true;
+}
+
+bool cFreshDimensionPlayer::SetUnknown48(uint32 value) {  // guess
+    if (value >= 3) return false;
+    mRows = value;
+    return true;
+}
+
+void cFreshDimensionPlayer::SetUnknown16C(const uint32* data) {  // guess
+    struct Tail16 { uint32 data[4]; };  // guess
+    *(Tail16*)((char*)this + 0x16c) = *(const Tail16*)data;
+}
+
+bool cFreshDimensionPlayer::UpdateCellPlayerMapCore() {  // guess
+    if (mSound && mSound->IsPaused())
+        return true;
+    mPlayers.clear();
+    mUnknownF8 = 0;
+    mTotalWeight = 0;
+    mDensity = 0;
+    for (ScoreMap::iterator it = mScores.begin(); it != mScores.end(); ++it) {
+        uint32 id = it->first;
+        if (!id)
+            continue;
+        EnabledMap::iterator enabled = mEnabled.find(id);
+        if (enabled == mEnabled.end() || !enabled->second)
+            continue;
+        mDensity++;
+        cIFreshScorePlayer* player = it->second;
+        if (!player)
+            continue;
+        player->GetScore(0);
+        long firstRow = player->GetFirstSelectableRow();
+        long lastRow = player->GetLastSelectableRow();
+        long firstColumn = player->GetFirstSelectableColumn();
+        long lastColumn = player->GetLastSelectableColumn();
+        for (long row = firstRow; row <= lastRow; row++) {
+            for (long column = firstColumn; column <= lastColumn; column++) {
+                cFreshCellPlayer* cellPlayer = player->GetCellPlayer(row, column, 0);
+                if (!cellPlayer)
+                    continue;
+                std::map<uint32, cFreshCellPlayer*>* rawPlayers = (std::map<uint32, cFreshCellPlayer*>*)&mPlayers;
+                (*rawPlayers)[mUnknownF8] = cellPlayer;
+                cIFreshCell* cell = cellPlayer->GetCell();
+                if (cell) {
+                    mUnknown38[mUnknownF8] = cell;
+                    mTotalWeight += cell->GetWeight();
+                }
+                mUnknownF8++;
+            }
+        }
+    }
+    return true;
+}
+
+void cFreshPlayer::UpdatePlayerInfo() {  // guess
+    bool seen[32] = {};
+    mCount38 = 0;
+    mCount50 = 0;
+    for (long row = GetFirstSelectableRow(); row <= GetLastSelectableRow(); row++) {
+        for (long column = GetFirstSelectableColumn(); column <= GetLastSelectableColumn(); column++) {
+            cFreshPlayerCellData* cell = mGrid->mCells[row * 64 + column];
+            if (!cell)
+                continue;
+            long value = cell->mValue;
+            if (value == 0 || !seen[value]) {
+                if (value != 0)
+                    seen[value] = true;
+                mCount50++;
+            }
+            mCount38++;
+        }
+    }
+}
+
+bool cFreshDimensionPlayer::CalculateCellplayer3DPositionBool(cFreshCellPlayer* player) {  // guess
+    uint32 count = 0;
+    for (uint32 row = 0; row < mRows + 1; row++) {
+        for (uint32 column = 0; column < mColumns + 1; column++) {
+            if (mCellGrid[row][column])
+                count++;
+        }
+    }
+    if (!count)
+        return false;
+    uint32 selectedRow = mSavedRow;
+    uint32 selectedColumn = mSavedColumn;
+    uint32 pick = mRandom.Next(count * 1000);
+    bool found = false;
+    for (uint32 row = 0; row < mRows + 1; row++) {
+        if (found)
+            break;
+        for (uint32 column = 0; column < mColumns + 1; column++) {
+            if (!mCellGrid[row][column])
+                continue;
+            if (row == mSavedRow && column == mSavedColumn)
+                continue;
+            if (pick < 1000) {
+                selectedRow = row;
+                selectedColumn = column;
+                found = true;
+                break;
+            }
+            pick -= 1000;
+        }
+    }
+    mSavedRow = selectedRow;
+    mSavedColumn = selectedColumn;
+    player->Cell15(mCellType);
+    player->Cell17(mUnknownC8, mUnknownCC);
+    player->Cell16(mPosX[selectedRow][selectedColumn], mPosY[selectedRow][selectedColumn], mPosZ[selectedRow][selectedColumn]);
+    return true;
+}
 
 bool cFreshDimensionPlayer::QueryInterface(uint32 id, void** out) {
     if (id == 1) {
@@ -429,4 +619,70 @@ void cFreshDimensionPlayer::Update(long unused) {
         if (*it)
             (*it)->Update();
     }
+}
+
+class cFreshStringKey : public cRZString {  // guess
+public:
+    cFreshStringKey& operator=(const cFreshStringKey& other);
+    long mField20;  // guess
+    long mField24;  // guess
+    long mField28;  // guess
+    long mField2C;  // guess
+    bool mFlag30;  // guess
+    bool mFlag31;  // guess
+};
+
+cFreshStringKey& cFreshStringKey::operator=(const cFreshStringKey& other) {  // guess
+    cRZString::operator=(other);
+    mField20 = other.mField20;
+    mField24 = other.mField24;
+    mField28 = other.mField28;
+    mField2C = other.mField2C;
+    mFlag30 = other.mFlag30;
+    mFlag31 = other.mFlag31;
+    return *this;
+}
+
+struct cFreshStringKeyHash {  // guess
+    long operator()(const cFreshStringKey& key) const {
+        const char* data = key.c_str();
+        long sum = 0;
+        long count = (long)key.length();
+        while (count > 0) {
+            sum += *data++;
+            --count;
+        }
+        return sum;
+    }
+};
+
+struct cFreshStringKeyEqual {  // guess
+    bool operator()(const cFreshStringKey& left, const cFreshStringKey& right) const {
+        return static_cast<const std::string&>(left) == static_cast<const std::string&>(right);
+    }
+};
+
+typedef std::unordered_map<cFreshStringKey, int, cFreshStringKeyHash, cFreshStringKeyEqual> cFreshStringKeyMap1;  // guess
+typedef std::unordered_map<cFreshStringKey, long, cFreshStringKeyHash, cFreshStringKeyEqual> cFreshStringKeyMap2;  // guess
+
+void ForceKeyMap1(cFreshStringKeyMap1& values, const cFreshStringKey& key) {  // guess
+    values[key] = 1;
+}
+
+void ForceKeyMap2(cFreshStringKeyMap2& values, const cFreshStringKey& key) {  // guess
+    values[key] = 2;
+}
+
+extern "C" void* _memmove(void*, const void*, unsigned int);
+
+struct cFreshSwapBlock {  // guess
+    char mData[24];  // guess
+    void Swap(cFreshSwapBlock& other);  // guess
+};
+
+void cFreshSwapBlock::Swap(cFreshSwapBlock& other) {  // guess
+    char temp[24];
+    _memmove(temp, this, 24);
+    _memmove(this, &other, 24);
+    _memmove(&other, temp, 24);
 }
