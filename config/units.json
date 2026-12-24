@@ -3006,6 +3006,51 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSEffectsManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??_EcTSEffectsManager@@W7AEPAXI@Z": "a0bc591d",
+   "?AddEffectResources@cTSEffectsManager@@UAEXABV?$vector@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@std@@@std@@@Z": "a0bc5b20",
+   "?AddFilePaths@cTSEffectsManager@@UAEXPBD0@Z": "a0bc5c10",
+   "?AppFlag@cTSEffectsManager@@UAE_NI@Z": "a0bc5d20",
+   "?DoUpdate@cTSEffectsManager@@UAEXII@Z": "a0bc6f80",
+   "?Flag@cTSEffectsManager@@UAE_NI@Z": "a0bc86c0",
+   "?GetEffectNames@cTSEffectsManager@@UAEHPAPADHHPBD@Z": "a0bc8c20",
+   "?GetStatsString@cTSEffectsManager@@UAEXAAVcIGZString@@@Z": "a0bc8cb0",
+   "?GetUnknownBCC@cTSEffectsManager@@UAEHXZ": "a0bc7340",
+   "?HasVisualEffect@cTSEffectsManager@@UAE_NPBD@Z": "a0bc8f00",
+   "?OverlayManager@cTSEffectsManager@@UAEPAVcITSOverlayManager@@H@Z": "a0bc9e10",
+   "?Parser@cTSEffectsManager@@UAEPAVcParserBaseB@@XZ": "a0bc9e80",
+   "?QueryInterface@cTSEffectsManager@@UAE_NIPAPAX@Z": "a0bc9ea0",
+   "?RegisterCollider@cTSEffectsManager@@UAEXPBDPAVcITSEffectsCollider@@@Z": "a0bc9f10",
+   "?RegisterConstraint@cTSEffectsManager@@UAEXPBDPAVcITSEffectsConstraint@@@Z": "a0bca070",
+   "?RegisterOverlayManager@cTSEffectsManager@@UAEXHPAVcITSOverlayManager@@@Z": "a0bca1d0",
+   "?Release@cTSEffectsManager@@UAEIXZ": "a0bca210",
+   "?RenderTargetTextureHandle@cTSEffectsManager@@UAEHXZ": "a0bca250",
+   "?Scene@cTSEffectsManager@@UAEPAVcISceneNode@@XZ": "a0bcbde0",
+   "?SetAppFlag@cTSEffectsManager@@UAEXI_N@Z": "a0bca340",
+   "?SetCurrentLOD@cTSEffectsManager@@UAEXI@Z": "a0bca380",
+   "?SetCurrentLODLerp@cTSEffectsManager@@UAEXM@Z": "a0bca470",
+   "?SetFilePaths@cTSEffectsManager@@UAEXPBD0@Z": "a0bca680",
+   "?SetFlag@cTSEffectsManager@@UAEXI_N@Z": "a0bca7c0",
+   "?SetScene@cTSEffectsManager@@UAEXPAVcISceneNode@@@Z": "a0bca920",
+   "?SetSceneAndRestart@cTSEffectsManager@@UAEXPAVcISceneNode@@@Z": "a0bca960",
+   "?SetState@cTSEffectsManager@@UAEXH@Z": "a0bca860",
+   "?SetUnknownA60@cTSEffectsManager@@UAEXH@Z": "a0bca580",
+   "?SetViewer@cTSEffectsManager@@UAEXPAVcIViewerRefNode@@@Z": "a0bca810",
+   "?Viewer@cTSEffectsManager@@UAEPAVcIViewerRefNode@@XZ": "a0bca330"
+  },
+  "locals": {
+   "??_EcTSEffectsManager@@UAEPAXI@Z": "a0bc5970",
+   "__ehhandler$?AddEffectResources@cTSEffectsManager@@UAEXABV?$vector@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@std@@@std@@@Z": "a0d22ce5",
+   "__ehhandler$?AddFilePaths@cTSEffectsManager@@UAEXPBD0@Z": "a0d570e5",
+   "__ehhandler$?RegisterCollider@cTSEffectsManager@@UAEXPBDPAVcITSEffectsCollider@@@Z": "a0d257cd",
+   "__ehhandler$?RegisterConstraint@cTSEffectsManager@@UAEXPBDPAVcITSEffectsConstraint@@@Z": "a0d257cd",
+   "__ehhandler$?RenderTargetTextureHandle@cTSEffectsManager@@UAEHXZ": "a0d1bd7d",
+   "__ehhandler$?SetFilePaths@cTSEffectsManager@@UAEXPBD0@Z": "a0d570e5"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSFamily.cpp": {
   "category": "game",
   "functions": {
