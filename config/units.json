@@ -3169,6 +3169,51 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSAudioAmbienceManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioAmbienceManager@@UAEPAXI@Z": "a022767e",
+   "?AddRef@cTSAudioAmbienceManager@@UAEIXZ": "a022769d",
+   "?IsFreshnessScoreLoaded@cTSAudioAmbienceManager@@UAE_NII@Z": "a02286e6",
+   "?IsPlaying@cTSAudioAmbienceManager@@UAE_NII@Z": "a02279cf",
+   "?LoadFreshnessScore@cTSAudioAmbienceManager@@UAE_NIII@Z": "a02279f4",
+   "?PlayFreshnessScore@cTSAudioAmbienceManager@@UAE_NII_N@Z": "a0227ad8",
+   "?QueryInterface@cTSAudioAmbienceManager@@UAE_NIPAPAX@Z": "a0227bbe",
+   "?Release@cTSAudioAmbienceManager@@UAEIXZ": "a0227c34",
+   "?SetFreshnessHighPassFilter@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0227c6d",
+   "?SetFreshnessLowPassFilter@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0227d5c",
+   "?SetFreshnessMinMaxDistances@cTSAudioAmbienceManager@@UAEXIIMM@Z": "a0227e4b",
+   "?SetFreshnessPositions@cTSAudioAmbienceManager@@UAEXIIPBUVector3@@I@Z": "a0227f5d",
+   "?SetFreshnessUnknown@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0228066",
+   "?SetFreshnessVolume@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0228224",
+   "?SetMinMaxDistance@cTSAudioAmbienceManager@@UAE_NIIMM@Z": "a0228155",
+   "?SetPitchMultiplier@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0228310",
+   "?SetPosition@cTSAudioAmbienceManager@@UAE_NIIMMM@Z": "a02281aa",
+   "?SetVolume@cTSAudioAmbienceManager@@UAE_NIIM@Z": "a0228186",
+   "?SetXAxisPosition@cTSAudioAmbienceManager@@UAE_NIIM@Z": "a02281fa",
+   "?Shutdown@cTSAudioAmbienceManager@@UAE_NXZ": "a02283ff",
+   "?StartSound@cTSAudioAmbienceManager@@UAE_NIPBDIII_N1M@Z": "a0228450",
+   "?StopFreshnessScore@cTSAudioAmbienceManager@@UAE_NII@Z": "a0228564",
+   "?StopSound@cTSAudioAmbienceManager@@UAE_NIIM@Z": "a0228633",
+   "?UnloadFreshnessScore@cTSAudioAmbienceManager@@UAE_NII@Z": "a0227900"
+  },
+  "locals": {
+   "__ehhandler$?IsFreshnessScoreLoaded@cTSAudioAmbienceManager@@UAE_NII@Z": "a0d1ff12",
+   "__ehhandler$?LoadFreshnessScore@cTSAudioAmbienceManager@@UAE_NIII@Z": "a0d1ff12",
+   "__ehhandler$?PlayFreshnessScore@cTSAudioAmbienceManager@@UAE_NII_N@Z": "a0d1ff12",
+   "__ehhandler$?SetFreshnessHighPassFilter@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0d1ff12",
+   "__ehhandler$?SetFreshnessLowPassFilter@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0d1ff12",
+   "__ehhandler$?SetFreshnessMinMaxDistances@cTSAudioAmbienceManager@@UAEXIIMM@Z": "a0d1ff12",
+   "__ehhandler$?SetFreshnessPositions@cTSAudioAmbienceManager@@UAEXIIPBUVector3@@I@Z": "a0d1ff12",
+   "__ehhandler$?SetFreshnessUnknown@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0d1ff12",
+   "__ehhandler$?SetFreshnessVolume@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0d1ff12",
+   "__ehhandler$?SetPitchMultiplier@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0d1ff12",
+   "__ehhandler$?StartSound@cTSAudioAmbienceManager@@UAE_NIPBDIII_N1M@Z": "a0d20589",
+   "__ehhandler$?StopFreshnessScore@cTSAudioAmbienceManager@@UAE_NII@Z": "a0d1ff12",
+   "__ehhandler$?UnloadFreshnessScore@cTSAudioAmbienceManager@@UAE_NII@Z": "a0d1ff12"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioEvent.cpp": {
   "category": "game",
   "functions": {
