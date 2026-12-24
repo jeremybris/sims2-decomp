@@ -7,10 +7,10 @@ A matching decompilation of The Sims 2 Legacy Collection for Windows. The goal i
 <!-- progress -->
 | | Matched | Total | Progress |
 |---|---:|---:|---:|
-| Code (bytes) | 79,870 | 12,196,524 | **0.65%** |
-| Functions | 401 | 62,081 | 0.65% |
+| Code (bytes) | 81,321 | 12,196,524 | **0.67%** |
+| Functions | 428 | 62,081 | 0.69% |
 
-Sims 2 code written by contributors: 0 functions. Public library source: 401 functions.
+Sims 2 code written by contributors: 27 functions. Public library source: 401 functions.
 <!-- /progress -->
 
 These numbers update after every change to `main`. The full page is [docs/index.html](docs/index.html).
