@@ -4564,6 +4564,30 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cSLTokenRecord.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetCookie@cSLTokenRecord@@UAEIXZ": "a09ba790",
+   "?GetFieldFloat32@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@AAMI@Z": "a09ba910",
+   "?GetFieldFloat64@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@AANI@Z": "a09baa10",
+   "?GetFieldSint16@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@AAFI@Z": "a09ba9d0",
+   "?GetFieldSint32@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@AAJI@Z": "a09ba810",
+   "?GetFieldUint16@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@AAGI@Z": "a09ba890",
+   "?GetFieldUint32@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@AAII@Z": "a09ba850",
+   "?GetKey@cSLTokenRecord@@UAE_NAAUcGZPersistResourceKey@@@Z": "a09baa50",
+   "?InitRead@cSLTokenRecord@@UAE_NPAVcIGZPersistDBSerialRecord@@I@Z": "a09bad70",
+   "?QueryInterface@cSLTokenRecord@@UAE_NIPAPAX@Z": "a09baef0",
+   "?Release@cSLTokenRecord@@UAEIXZ": "a09bbac0",
+   "?SetFieldFloat32@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@ABJI@Z": "a09bbe80",
+   "?SetFieldFloat64@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@AB_KI@Z": "a09bbfc0",
+   "?SetFieldSint16@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@ABCI@Z": "a09bbf70",
+   "?SetFieldSint32@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@ABFI@Z": "a09bbd40",
+   "?SetFieldUint16@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@ABEI@Z": "a09bbde0",
+   "?SetFieldUint32@cSLTokenRecord@@UAE_NABUcGZPersistTokenDef@@ABGI@Z": "a09bbd90"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cSLTokenSerialRecordIO.cpp": {
   "category": "game",
   "functions": {
