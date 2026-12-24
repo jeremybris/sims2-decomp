@@ -2,6 +2,9 @@
 
 #include "IGZUnknown.h"
 
+// A named variable in the game, not a literal zero.
+extern const float kUnsetHeightOffset;  // guess
+
 class cTSBadgeBase : public IGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -301,7 +304,7 @@ void cTSLotInfo::SetNHoodToLotHeightOffset(float offset) {
 }
 
 float cTSLotInfo::NHoodToLotHeightOffset() {
-    if (mHeightOffset == 0.0f) {
+    if (mHeightOffset == kUnsetHeightOffset) {
         ITSTerrain* terrain = GetNeighborhoodSystem()->GetTerrain();
         if (terrain) {
             cRZRect rect;
