@@ -138,6 +138,42 @@
   "locals": {},
   "profile": "cpp_size_noeh_fp"
  },
+ "src/GZ/cGZBuffer.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cGZBuffer@@UAEIXZ": "a08c5870",
+   "?ConvertNativeValueToRGB@cGZBuffer@@UAE_NIAAE00@Z": "a08c66d0",
+   "?ConvertNativeValueToRGBA@cGZBuffer@@UAE_NIAAE000@Z": "a08c68f0",
+   "?ConvertRGBAValueToNative@cGZBuffer@@UAEIEEEE@Z": "a08c67f0",
+   "?ConvertRGBValueToNative@cGZBuffer@@UAEIEEE@Z": "a08c65f0",
+   "?CreateSurfaces@cGZBuffer@@UAE_NXZ": "a08c6ee0",
+   "?Fill@cGZBuffer@@UAE_NIJJJJPBUcRZRect@@@Z": "a08c5bc0",
+   "?Fill@cGZBuffer@@UAE_NIPBUcRZRect@@@Z": "a08c5c00",
+   "?FreeColorSurface@cGZBuffer@@UAE_NXZ": "a08c6f40",
+   "?GetBytesPerPixel@cGZBuffer@@UAEIXZ": "a08c7c90",
+   "?GetColorMask@@YAIW4eColorType@cGZBufferColorType@@@Z": "a08c7ca0",
+   "?GetMemoryUsage@cGZBuffer@@UAEIXZ": "a08c59d0",
+   "?GetPixel@cGZBuffer@@UAEIII@Z": "a08c5c20",
+   "?GetShadeColor@cGZBuffer@@UAE_NAAE000@Z": "a08c6ad0",
+   "?GetTransparentColor@cGZBuffer@@UAE_NAAI@Z": "a08c5d90",
+   "?IsLocked@cGZBuffer@@UAE_NXZ": "a08c7d00",
+   "?IsTransparent@cGZBuffer@@UAE_NXZ": "a08c7cf0",
+   "?QueryInterface@cGZBuffer@@UAE_NIPAPAX@Z": "a08c5850",
+   "?QueryInterfaceAggregate@cGZBuffer@@UAE_NIPAPAX@Z": "a08c57f0",
+   "?Release@cGZBuffer@@UAEIXZ": "a08c5890",
+   "?RemoveTransparency@cGZBuffer@@UAEXXZ": "a08c5d20",
+   "?SetParent@cGZBuffer@@UAEXPAVcIGZUnknown@@@Z": "a08c57d0",
+   "?SetPixel@cGZBuffer@@UAEXIII@Z": "a08c5c90",
+   "?SetShadeColor@cGZBuffer@@UAE_NEEEE@Z": "a08c6aa0",
+   "?SetSurface@cGZBuffer@@UAE_NPAVcIGZBufferSurface@@@Z": "a08c7d60",
+   "?SetTransparency@cGZBuffer@@UAEXI@Z": "a08c5d00",
+   "?Shutdown@cGZBuffer@@UAE_NXZ": "a08c5930",
+   "?Uninitialize@cGZBuffer@@UAE_NXZ": "a08c5950",
+   "?Unlock@cGZBuffer@@UAE_NI@Z": "a08c59a0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZClipboardManager.cpp": {
   "category": "game",
   "functions": {
