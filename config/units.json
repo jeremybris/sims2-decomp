@@ -1278,6 +1278,39 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSUserToolElevator.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSUserToolElevator@@UAEPAXI@Z": "a06a008e",
+   "?Activate@cTSUserToolObject@@UAE_NXZ": "a067c132",
+   "?CallHost19@cTSUserToolElevator@@UAEXXZ": "a06a00b0",
+   "?Cancel@cTSUserToolElevator@@UAEXXZ": "a06a044f",
+   "?Deselect@cTSUserToolObject@@UAEXH@Z": "a067d1b0",
+   "?DoMessage@cTSUserToolElevator@@UAE_NPAVcIGZMessage2@@@Z": "a06a0488",
+   "?GetID@cTSUserToolElevator@@UAEIXZ": "a06a0724",
+   "?Grabbable@cTSUserToolElevator@@UAE_NPAVcIObject@@@Z": "a06a07fe",
+   "?Init@cTSUserToolObject@@UAE_NPAVcIGZVariant@@@Z": "a067bf1d",
+   "?IsBuildMode@cTSUserToolObject@@UAE_NXZ": "a067efba",
+   "?IsSpecial@cTSUserToolObject@@UAE_NPAVcITSObject@@@Z": "a067ef97",
+   "?IsValidType@cTSUserToolObject@@UAE_NXZ": "a067ad3a",
+   "?NeedsOtherTool@cTSUserToolObject@@UAE_NXZ": "a067b57e",
+   "?Pick25@cTSUserToolObject@@UAE_NHHHH@Z": "a067bd18",
+   "?Pick26@cTSUserToolObject@@UAE_NHHHH@Z": "a067bd9a",
+   "?RefreshCursor@cTSUserToolObject@@UAEXXZ": "a067e946",
+   "?Restart@cTSUserToolObject@@UAEXXZ": "a0679d98",
+   "?Rotate@cTSUserToolObject@@UAE_NH@Z": "a0682893",
+   "?Select@cTSUserToolObject@@UAEXH@Z": "a067d33b",
+   "?SetVisibleState@cTSUserToolObject@@UAEX_N@Z": "a067f31a",
+   "?Shutdown@cTSUserToolElevator@@UAE_NXZ": "a06a08b5",
+   "?TryDirection@cTSUserToolObject@@UAE_NABH@Z": "a0681513"
+  },
+  "locals": {
+   "__ehhandler$?DoMessage@cTSUserToolElevator@@UAE_NPAVcIGZMessage2@@@Z": "a0d2005d",
+   "__ehhandler$?NeedsOtherTool@cTSUserToolObject@@UAE_NXZ": "a0d1e5fd",
+   "__ehhandler$?Restart@cTSUserToolObject@@UAEXXZ": "a0d1b5b4"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolWallpaper.cpp": {
   "category": "game",
   "functions": {
