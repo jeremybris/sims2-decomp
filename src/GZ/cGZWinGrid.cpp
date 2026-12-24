@@ -1,0 +1,730 @@
+#include "IGZUnknown.h"
+#include <list>
+
+struct cGZMessage;
+
+template <class T>
+class cRZGridRefPtr {  // guess
+public:
+    cRZGridRefPtr() : mPtr(0) {}
+    ~cRZGridRefPtr() {
+        if (mPtr) mPtr->Release();
+    }
+    __forceinline void operator=(T* other) {
+        if (other != mPtr) {
+            if (other) other->AddRef();
+            if (mPtr) mPtr->Release();
+            mPtr = other;
+        }
+    }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+
+    T* mPtr;
+};
+
+class cRZColor {
+public:
+    cRZColor() {}
+    cRZColor(uint32 color) : mColor(color) {}
+    cRZColor(const cRZColor& other) : mColor(other.mColor) {}
+    uint32 mColor;
+};
+
+struct cRZRect {  // guess
+    void Set(long left, long top, long right, long bottom) {
+        mLeft = left;
+        mTop = top;
+        mRight = right;
+        mBottom = bottom;
+    }
+    long mLeft;
+    long mTop;
+    long mRight;
+    long mBottom;
+};
+
+class cIGZFont : public cIGZUnknown {
+public:
+    virtual void Font3();
+    virtual void Font4();
+    virtual void Font5();
+    virtual void Font6();
+    virtual void Font7();
+    virtual void Font8();
+    virtual void Font9();
+    virtual void Font10();
+    virtual void Font11();
+    virtual uint32 GetTextColor();        // guess
+    virtual uint32 GetBackgroundColor();  // guess
+};
+
+class cIGZFontSys : public cIGZUnknown {  // guess
+public:
+    virtual void Sys3();
+    virtual void Sys4();
+    virtual cIGZFont* GetFont(uint32 style);  // guess
+};
+
+cIGZFontSys* GZFontSys();  // guess
+
+class cIGZWin : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cGZMessage& message);  // guess
+    virtual bool Init();                          // guess
+    virtual bool Shutdown();                      // guess
+    virtual void Win6();
+    virtual void Win7();
+    virtual void Win8();
+    virtual void Win9();
+    virtual void Win10();
+    virtual void Win11();
+    virtual void Win12();
+    virtual void Win13();
+    virtual void Win14();
+    virtual void Win15();
+    virtual void Win16();
+    virtual void Win17();
+    virtual void Win18();
+    virtual void Win19();
+    virtual void Win20();
+    virtual void Win21();
+    virtual void Win22();
+    virtual void Win23();
+    virtual void Win24();
+    virtual void Win25();
+    virtual void Win26();
+    virtual void Win27();
+    virtual void Win28();
+    virtual void Win29();
+    virtual void Win30();
+    virtual void Win31();
+    virtual void Win32();
+    virtual void Win33();
+    virtual void Win34();
+    virtual void Win35();
+    virtual void Win36();
+    virtual void Win37();
+    virtual void Win38();
+    virtual void Win39();
+    virtual void Win40();
+    virtual void Win41();
+    virtual void Win42();
+    virtual void Win43();
+    virtual void Win44();
+    virtual void Win45();
+    virtual void Win46();
+    virtual void Win47();
+    virtual void Win48();
+    virtual long GetW();  // guess
+    virtual long GetH();  // guess
+    virtual long GetL();  // guess
+    virtual long GetT();  // guess
+    virtual void Win53();
+    virtual void Win54();
+    virtual void Win55();
+    virtual void Win56();
+    virtual void Win57();
+    virtual void Win58();
+    virtual void Win59();
+    virtual void Win60();
+    virtual void Win61();
+    virtual void SetSize(long width, long height);  // guess
+    virtual void Win63();
+    virtual void Win64();
+    virtual void Win65();
+    virtual void Win66();
+    virtual void Win67();
+    virtual void Win68();
+    virtual void Win69();
+    virtual void Win70();
+    virtual void Win71();
+    virtual void Win72();
+    virtual void Win73();
+    virtual void Win74();
+    virtual void Win75();
+    virtual void Win76();
+    virtual void Win77();
+    virtual void Win78();
+    virtual void Win79();
+    virtual void Win80();
+    virtual void Win81();
+    virtual bool GetFlag(uint32 flag);  // guess
+    virtual void SetFlag(uint32 flag, bool value);  // guess
+    virtual void Win84();
+    virtual void Win85();
+    virtual void Win86();
+    virtual void Win87();
+    virtual void Win88();
+    virtual void Win89();
+    virtual void Win90();
+    virtual void Win91();
+    virtual void Win92();
+    virtual void Win93();
+    virtual void Win94();
+    virtual void Win95();
+    virtual void Win96();
+    virtual void Win97();
+    virtual void Win98();
+    virtual void Win99();
+    virtual void Win100();
+    virtual void Win101();
+    virtual void Win102();
+    virtual void Win103();
+    virtual void Win104();
+    virtual void Invalidate();  // guess
+    virtual void Win106();
+    virtual void Win107();
+    virtual void Win108();
+    virtual void Win109();
+    virtual void Win110();
+    virtual void Win111();
+    virtual void Win112();
+    virtual void Win113();
+    virtual void Win114();
+    virtual void Win115();
+    virtual void Win116();
+    virtual void Win117();
+    virtual void Win118();
+    virtual void Win119();
+    virtual void Win120();
+    virtual void Win121();
+    virtual void Win122();
+    virtual void Win123();
+    virtual void Win124();
+    virtual void Win125();
+    virtual void Win126();
+    virtual void Win127();
+    virtual void Win128();
+    virtual void Win129();
+    virtual void Win130();
+    virtual void Win131();
+    virtual void Win132();
+    virtual void Win133();
+    virtual void Win134();
+    virtual void Win135();
+    virtual void Win136();
+    virtual void Win137();
+    virtual void Win138();
+    virtual void Win139();
+    virtual void Win140();
+    virtual void Win141();
+    virtual void Win142();
+    virtual uint32 ConvertColor(uint32 color);  // guess
+    virtual uint32 ConvertNativeColor(uint32 color);  // guess
+};
+
+class cGZWin : public cIGZWin {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual bool Init();
+    virtual bool Shutdown();
+    bool IsVisible();
+    void SetArea(long left, long top, long right, long bottom);  // guess
+    bool IsOnTop();      // guess
+    void BringToTop();   // guess
+    void SendToBottom(); // guess
+
+    char mUnknown04[8];
+    uint32 mRefCount;  // guess
+    char mUnknown10[0xe8];
+};
+
+class cIGZWinScrollBar : public cIGZUnknown {  // guess
+public:
+    virtual cIGZWin* AsIGZWin();
+};
+
+class cIGZUnitProvider : public cIGZUnknown {  // guess
+public:
+    virtual void Provider3();
+    virtual void Provider4();
+    virtual void Provider5();
+    virtual void Provider6();
+    virtual long GetUnit();
+};
+
+cIGZUnitProvider* GZUnitProvider();  // guess
+
+struct cGZWinGridRange {  // guess
+    long mLeft = 0;
+    long mTop = 0;
+    long mRight = 0;
+    long mBottom = 0;
+};
+
+class cIGZWinGrid : public cIGZUnknown {
+public:
+    struct CellCoordinates {
+        long mColumn;
+        long mRow;
+    };
+
+    virtual bool Init() = 0;
+    virtual bool Shutdown() = 0;
+    virtual void Grid5() = 0;
+    virtual bool Refresh() = 0;
+    virtual void SetArea(long left, long top, long right, long bottom) = 0;
+    virtual bool GetGridArea(cRZRect& rect) = 0;
+    virtual bool GetCellArea(cRZRect& rect) = 0;
+    virtual void SetFlag(long flag) = 0;
+    virtual void SetFlags(long flags) = 0;
+    virtual void ClearFlag(long flag) = 0;
+    virtual bool IsFlagSet(long flag) = 0;
+    virtual void Grid14() = 0;
+    virtual void SetDefaultFont(cIGZFont* font) = 0;
+    virtual cIGZFont* GetDefaultFont() = 0;
+    virtual bool SetDefaultFontStyle(uint32 style) = 0;
+    virtual bool GetDefaultFontStyle(uint32& style) = 0;
+    virtual bool SetDefaultFontColor(uint32 color, long index) = 0;
+    virtual bool SetDefaultFontColor(long index, cRZColor color) = 0;
+    virtual bool GetDefaultFontColor(uint32& color, long index) = 0;
+    virtual bool GetDefaultFontColor(long index, cRZColor& color) = 0;
+    virtual bool SetDefaultFontColorByColumns(uint32 color, long index, long first, long count) = 0;
+    virtual bool SetDefaultFontColorByRows(uint32 color, long index, long first, long count) = 0;
+    virtual bool SetDefaultTextWrapping(bool value) = 0;
+    virtual bool GetDefaultTextWrapping() = 0;
+    virtual bool GetGutters(long& left, long& top, long& right, long& bottom) = 0;
+    virtual bool SetGutters(long left, long top, long right, long bottom) = 0;
+    virtual bool GetCellGutters(long& left, long& top, long& right, long& bottom) = 0;
+    virtual bool SetCellGutters(long left, long top, long right, long bottom) = 0;
+    virtual void SetOutlineUse(bool use, uint32 color) = 0;
+    virtual bool GetOutlineColor(cRZColor& color) = 0;
+    virtual void Grid33() = 0;
+    virtual bool SetOutlineColor(cRZColor color) = 0;
+    virtual void PauseRecalculations(bool pause) = 0;
+    virtual bool ActLikeAListbox(long columns, long selectionRule, bool multiple) = 0;
+    virtual bool ScrollCellsVertically(long count) = 0;
+    virtual bool ScrollCellsHorizontally(long count) = 0;
+    virtual bool ScrollPagesVertically(long count) = 0;
+    virtual bool ScrollPagesHorizontally(long count) = 0;
+    virtual bool ScrollToColumn(long column) = 0;
+    virtual bool ScrollToRow(long row) = 0;
+    virtual bool ScrollToCell(long column, long row) = 0;
+    virtual bool GetSelectionRules(long& first, long& second) = 0;
+    virtual bool SetSelectionRules(long first, long second) = 0;
+    virtual long GetSelectionCount() = 0;
+    virtual bool GetSelection(long& column, long& row) = 0;
+    virtual bool GetSelection(CellCoordinates* cells, long& count) = 0;
+    virtual void Grid49() = 0;
+    virtual void Grid50() = 0;
+    virtual void Grid51() = 0;
+    virtual void ClearSelection() = 0;
+    virtual void Grid53() = 0;
+    virtual void Grid54() = 0;
+    virtual void Grid55() = 0;
+    virtual void GetCellVisibleRange(cGZWinGridRange& range) = 0;
+};
+
+class cGZWinGrid : public cIGZWinGrid, public cGZWin {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual bool Refresh();
+    virtual void SetArea(long left, long top, long right, long bottom);
+    virtual bool GetGridArea(cRZRect& rect);
+    virtual bool GetCellArea(cRZRect& rect);
+    virtual void SetFlag(long flag);
+    virtual void SetFlags(long flags);
+    virtual void ClearFlag(long flag);
+    virtual bool IsFlagSet(long flag);
+    virtual void SetDefaultFont(cIGZFont* font);
+    virtual cIGZFont* GetDefaultFont();
+    virtual bool SetDefaultFontStyle(uint32 style);
+    virtual bool GetDefaultFontStyle(uint32& style);
+    virtual bool SetDefaultFontColor(uint32 color, long index);
+    virtual bool SetDefaultFontColor(long index, cRZColor color);
+    virtual bool GetDefaultFontColor(uint32& color, long index);
+    virtual bool GetDefaultFontColor(long index, cRZColor& color);
+    virtual bool SetDefaultFontColorByColumns(uint32 color, long index, long first, long count);
+    virtual bool SetDefaultFontColorByRows(uint32 color, long index, long first, long count);
+    virtual bool SetDefaultTextWrapping(bool value);
+    virtual bool GetDefaultTextWrapping();
+    virtual bool GetGutters(long& left, long& top, long& right, long& bottom);
+    virtual bool SetGutters(long left, long top, long right, long bottom);
+    virtual bool GetCellGutters(long& left, long& top, long& right, long& bottom);
+    virtual bool SetCellGutters(long left, long top, long right, long bottom);
+    virtual void SetOutlineUse(bool use, uint32 color);
+    virtual bool GetOutlineColor(cRZColor& color);
+    virtual bool SetOutlineColor(cRZColor color);
+    virtual void PauseRecalculations(bool pause);
+    virtual bool ActLikeAListbox(long columns, long selectionRule, bool multiple);
+    virtual bool ScrollCellsVertically(long count);
+    virtual bool ScrollCellsHorizontally(long count);
+    virtual bool ScrollPagesVertically(long count);
+    virtual bool ScrollPagesHorizontally(long count);
+    virtual bool ScrollToColumn(long column);
+    virtual bool ScrollToRow(long row);
+    virtual bool ScrollToCell(long column, long row);
+    virtual bool GetSelectionRules(long& first, long& second);
+    virtual bool SetSelectionRules(long first, long second);
+    virtual long GetSelectionCount();
+    virtual bool GetSelection(long& column, long& row);
+    virtual bool GetSelection(CellCoordinates* cells, long& count);
+
+    void FinalRelease();
+    void DisposeOfAllCellData();         // guess
+    void SetDefaultFormatting();         // guess
+    void RecalculateAll();               // guess
+    void SetScrollBarValues();           // guess
+    void UpdateScrollBars(bool vertical, bool horizontal);  // guess
+
+    uint32 mFlags;           // guess
+    long mUnit;              // guess
+    bool mInvalid;           // guess
+    long mRecalcState;       // guess
+    long mUnknown10C;
+    long mGutterLeft;        // guess
+    long mGutterTop;         // guess
+    long mGutterRight;       // guess
+    long mGutterBottom;      // guess
+    long mCellGutterLeft;    // guess
+    long mCellGutterTop;     // guess
+    long mCellGutterRight;   // guess
+    long mCellGutterBottom;  // guess
+    long mColumnHeaderHeight;  // guess
+    long mRowHeaderWidth;      // guess
+    long mGridWidth;         // guess
+    long mGridHeight;        // guess
+    long mCellWidth;         // guess
+    long mCellHeight;        // guess
+    long mFirstColumn;       // guess
+    long mFirstRow;          // guess
+    long mUnknown150[2];
+    long mColumnCount;       // guess
+    long mRowCount;          // guess
+    long mUnknown160[2];
+    uint32 mOutlineColor;    // guess
+    long mUnknown16C[6];
+    cRZGridRefPtr<cIGZUnknown> mBuffer;      // guess
+    cRZGridRefPtr<cIGZUnknown> mBackground;  // guess
+    long mUnknown18C[8];
+    long mSelectionRuleFirst;   // guess
+    long mSelectionRuleSecond;  // guess
+    std::list<CellCoordinates> mSelection;  // guess
+    long mUnknown1BC;
+    char mColumnFormats[0x20];  // guess
+    char mRowFormats[0x20];  // guess
+    long mUnknown200[8];
+    cRZGridRefPtr<cIGZFont> mFont;  // guess
+    uint32 mFontColors[6];            // guess
+    long mUnknown23C[10];
+    uint32 mFontStyle;  // guess
+    long mUnknown268[5];
+    cRZGridRefPtr<cIGZWinScrollBar> mVerticalScrollBar;    // guess
+    cRZGridRefPtr<cIGZWinScrollBar> mHorizontalScrollBar;  // guess
+    cRZGridRefPtr<cIGZUnknown> mUnknown284;
+    cRZGridRefPtr<cIGZUnknown> mUnknown288;
+    long mUnknown28C[15];
+    cRZGridRefPtr<cIGZUnknown> mUnknown2C8;
+};
+
+bool cGZWinGrid::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+    case 0xdaa6b9be:
+        *out = static_cast<cIGZWinGrid*>(this);
+        AddRef();
+        return true;
+    default:
+        return cGZWin::QueryInterface(id, out);
+    }
+}
+
+uint32 cGZWinGrid::Release() {
+    if (mRefCount > 1) return --mRefCount;
+    FinalRelease();
+    return 0;
+}
+
+bool cGZWinGrid::Init() {
+    if (!IsVisible()) {
+        cGZWin::Init();
+        cIGZUnitProvider* provider = GZUnitProvider();
+        mUnit = provider ? provider->GetUnit() : 1;
+        SetDefaultFormatting();
+        cIGZFontSys* fontSys = GZFontSys();
+        if (fontSys && !mFont) {
+            SetDefaultFont(fontSys->GetFont(mFontStyle ? mFontStyle : 0x68963c4c));
+        }
+        RecalculateAll();
+    }
+    return true;
+}
+
+bool cGZWinGrid::Shutdown() {
+    DisposeOfAllCellData();
+    mBuffer = 0;
+    mBackground = 0;
+    mFont = 0;
+    mUnknown2C8 = 0;
+    mVerticalScrollBar = 0;
+    mHorizontalScrollBar = 0;
+    mUnknown284 = 0;
+    mUnknown288 = 0;
+    return cGZWin::Shutdown();
+}
+
+bool cGZWinGrid::Refresh() {
+    RecalculateAll();
+    mInvalid = true;
+    return true;
+}
+
+void cGZWinGrid::SetArea(long left, long top, long right, long bottom) {
+    cGZWin::SetArea(left, top, right, bottom);
+    if (IsVisible()) {
+        cRZRect grid;
+        cRZRect cells;
+        GetGridArea(grid);
+        GetCellArea(cells);
+        mGridWidth = grid.mRight - grid.mLeft;
+        mGridHeight = grid.mBottom - grid.mTop;
+        mCellWidth = cells.mRight - cells.mLeft;
+        mCellHeight = cells.mBottom - cells.mTop;
+        mInvalid = true;
+        SetScrollBarValues();
+    }
+}
+
+bool cGZWinGrid::GetGridArea(cRZRect& rect) {
+    rect.Set(0, 0, GetW(), GetH());
+    rect.mLeft = mGutterLeft;
+    rect.mTop = mGutterTop;
+    rect.mRight -= mGutterRight;
+    rect.mBottom -= mGutterBottom;
+    return true;
+}
+
+bool cGZWinGrid::GetCellArea(cRZRect& rect) {
+    rect.Set(0, 0, GetW(), GetH());
+    rect.mLeft = mGutterLeft;
+    rect.mTop = mGutterTop;
+    rect.mRight -= mGutterRight;
+    rect.mBottom -= mGutterBottom;
+    if (mFlags & 8) rect.mTop += mColumnHeaderHeight;
+    if (mFlags & 0x10) rect.mLeft += mRowHeaderWidth;
+    if (mVerticalScrollBar) rect.mRight -= mVerticalScrollBar->AsIGZWin()->GetW();
+    if (mHorizontalScrollBar) rect.mBottom -= mHorizontalScrollBar->AsIGZWin()->GetH();
+    return true;
+}
+
+void cGZWinGrid::SetFlag(long flag) {
+    if (!(mFlags & flag)) SetFlags(mFlags | flag);
+}
+
+void cGZWinGrid::SetFlags(long flags) {
+    if (flags != mFlags) {
+        uint32 changed = mFlags ^ flags;
+        mFlags = flags;
+        if (changed & 6) {
+            UpdateScrollBars(!(flags & 4), !(flags & 2));
+            mInvalid = true;
+            SetScrollBarValues();
+        }
+        if (changed & 0x40000) {
+            if (mFlags & 0x40000) {
+                if (!IsOnTop()) BringToTop();
+            } else {
+                if (IsOnTop()) SendToBottom();
+            }
+        }
+    }
+}
+
+void cGZWinGrid::ClearFlag(long flag) {
+    if (flag & mFlags) SetFlags(mFlags & ~flag);
+}
+
+bool cGZWinGrid::IsFlagSet(long flag) {
+    return (mFlags & flag) != 0;
+}
+
+cIGZFont* cGZWinGrid::GetDefaultFont() {
+    return mFont;
+}
+
+bool cGZWinGrid::SetDefaultFontStyle(uint32 style) {
+    mFontStyle = style;
+    if (IsVisible() || mFont) {
+        SetDefaultFont(GZFontSys()->GetFont(mFontStyle ? mFontStyle : 0x68963c4c));
+    }
+    return true;
+}
+
+bool cGZWinGrid::GetDefaultFontStyle(uint32& style) {
+    style = mFontStyle;
+    return true;
+}
+
+bool cGZWinGrid::SetDefaultFontColor(long index, cRZColor color) {
+    if ((uint32)index < 6) {
+        mFontColors[index] = ConvertColor(color.mColor);
+        return true;
+    }
+    return false;
+}
+
+bool cGZWinGrid::SetDefaultFontColor(uint32 color, long index) {
+    if ((uint32)index < 6) {
+        mFontColors[index] = color;
+        return true;
+    }
+    return false;
+}
+
+bool cGZWinGrid::GetDefaultFontColor(long index, cRZColor& color) {
+    if ((uint32)index < 6) {
+        color.mColor = ConvertNativeColor(mFontColors[index]);
+        return true;
+    }
+    return false;
+}
+
+bool cGZWinGrid::GetDefaultFontColor(uint32& color, long index) {
+    if ((uint32)index < 6) {
+        color = mFontColors[index];
+        return true;
+    }
+    return false;
+}
+
+bool cGZWinGrid::SetDefaultTextWrapping(bool value) {
+    if (value != IsFlagSet(0x800)) {
+        if (value)
+            SetFlag(0x800);
+        else
+            ClearFlag(0x800);
+        mInvalid = true;
+        SetScrollBarValues();
+    }
+    return true;
+}
+
+bool cGZWinGrid::GetDefaultTextWrapping() {
+    return IsFlagSet(0x800);
+}
+
+bool cGZWinGrid::GetGutters(long& left, long& top, long& right, long& bottom) {
+    left = mGutterLeft;
+    top = mGutterTop;
+    right = mGutterRight;
+    bottom = mGutterBottom;
+    return true;
+}
+
+bool cGZWinGrid::SetGutters(long left, long top, long right, long bottom) {
+    mGutterLeft = left;
+    mGutterTop = top;
+    mGutterRight = right;
+    mGutterBottom = bottom;
+    mInvalid = true;
+    SetScrollBarValues();
+    return true;
+}
+
+bool cGZWinGrid::GetCellGutters(long& left, long& top, long& right, long& bottom) {
+    left = mCellGutterLeft;
+    top = mCellGutterTop;
+    right = mCellGutterRight;
+    bottom = mCellGutterBottom;
+    return true;
+}
+
+bool cGZWinGrid::SetCellGutters(long left, long top, long right, long bottom) {
+    mCellGutterLeft = left;
+    mCellGutterTop = top;
+    mCellGutterRight = right;
+    mCellGutterBottom = bottom;
+    return true;
+}
+
+void cGZWinGrid::SetOutlineUse(bool use, uint32 color) {
+    if (use)
+        mFlags |= 0x200;
+    else
+        mFlags &= ~0x200;
+    mOutlineColor = color;
+}
+
+bool cGZWinGrid::GetOutlineColor(cRZColor& color) {
+    color.mColor = mOutlineColor;
+    return true;
+}
+
+bool cGZWinGrid::SetOutlineColor(cRZColor color) {
+    mOutlineColor = color.mColor;
+    return true;
+}
+
+bool cGZWinGrid::ActLikeAListbox(long columns, long selectionRule, bool multiple) {
+    mRowCount = -1;
+    mFlags = (mFlags & 0xfffc2ba6) | 0x2ba6;
+    mColumnCount = columns;
+    mSelectionRuleFirst = 1;
+    mSelectionRuleSecond = selectionRule;
+    if (multiple) {
+        mFlags |= 0x1000;
+    } else if (selectionRule > 0) {
+        CellCoordinates cell;
+        if (!GetSelection(cell.mColumn, cell.mRow)) {
+            cell.mColumn = 0;
+            cell.mRow = 0;
+            mSelection.push_back(cell);
+        }
+    } else {
+        ClearSelection();
+    }
+    return true;
+}
+
+bool cGZWinGrid::ScrollPagesVertically(long count) {
+    return ScrollCellsVertically(count * 4);
+}
+
+bool cGZWinGrid::ScrollPagesHorizontally(long count) {
+    return ScrollCellsHorizontally(count * 4);
+}
+
+bool cGZWinGrid::ScrollToCell(long column, long row) {
+    ScrollToColumn(column);
+    ScrollToRow(row);
+    return true;
+}
+
+bool cGZWinGrid::GetSelectionRules(long& first, long& second) {
+    first = mSelectionRuleFirst;
+    second = mSelectionRuleSecond;
+    return true;
+}
+
+bool cGZWinGrid::SetSelectionRules(long first, long second) {
+    mSelectionRuleFirst = first;
+    mSelectionRuleSecond = second;
+    ClearSelection();
+    return true;
+}
+
+long cGZWinGrid::GetSelectionCount() {
+    return mSelection.size();
+}
+
+bool cGZWinGrid::GetSelection(CellCoordinates* cells, long& count) {
+    if (count > (long)mSelection.size()) count = mSelection.size();
+    if (cells) {
+        std::list<CellCoordinates>::iterator it = mSelection.begin();
+        for (uint32 i = 0; i < count; i++, ++it) cells[i] = *it;
+    }
+    return true;
+}
+
+bool cGZWinGrid::GetSelection(long& column, long& row) {
+    if (mSelection.size() != 0) {
+        column = mSelection.front().mColumn;
+        row = mSelection.front().mRow;
+        return true;
+    }
+    return false;
+}
