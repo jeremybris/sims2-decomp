@@ -2787,6 +2787,14 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZCriticalSection.cpp": {
+  "category": "game",
+  "functions": {
+   "?Unlock@cRZCriticalSection@@UAEXXZ": "a01af6ce"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZCursorManager.cpp": {
   "category": "game",
   "functions": {

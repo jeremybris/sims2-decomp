@@ -2793,6 +2793,7 @@
  "__imp__DestroyCursor@4": "a0d9a5ac",
  "__imp__DestroyWindow@4": "a0d9a534",
  "__imp__DispatchMessageA@4": "a0d9a57c",
+ "__imp__EnterCriticalSection@4": "a0d9a158",
  "__imp__FlushFileBuffers@4": "a0d9a1fc",
  "__imp__GetClassInfoA@12": "a0d9a4bc",
  "__imp__GetCursorInfo@4": "a0d9a4d4",
