@@ -17,10 +17,10 @@ For documentation fixes, skip the claim and game setup.
 <!-- progress -->
 | | Matched | Total | Progress |
 |---|---:|---:|---:|
-| Code (bytes) | 391,289 | 12,185,863 | **3.21%** |
-| Functions | 4,247 | 63,910 | 6.65% |
+| Code (bytes) | 398,220 | 12,185,863 | **3.27%** |
+| Functions | 4,396 | 63,914 | 6.88% |
 
-Sims 2 code written by contributors: 3,847 functions. Public library source: 400 functions.
+Sims 2 code written by contributors: 3,996 functions. Public library source: 400 functions.
 <!-- /progress -->
 
 The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after every change to `main`. The table above is refreshed with each round of matches. There is no fixed schedule: rounds usually land several times a day, with pauses in between.
