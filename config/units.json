@@ -4448,6 +4448,40 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cSLTokenSerialRecordIO.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcSLTokenSerialRecordIO@@UAEPAXI@Z": "a09b9fa0",
+   "?ReadDouble@cSLTokenSerialRecordIO@@UAE_NAAN@Z": "a09bb000",
+   "?ReadFloat@cSLTokenSerialRecordIO@@UAE_NAAM@Z": "a09bafe0",
+   "?ReadInt16@cSLTokenSerialRecordIO@@UAE_NAAF@Z": "a09baf60",
+   "?ReadInt32@cSLTokenSerialRecordIO@@UAE_NAAJ@Z": "a09bafa0",
+   "?ReadInt64@cSLTokenSerialRecordIO@@UAE_NAA_J@Z": "a09bb090",
+   "?ReadInt8@cSLTokenSerialRecordIO@@UAE_NAAD@Z": "a09baf20",
+   "?ReadKey@cSLTokenSerialRecordIO@@UAE_NAAUSLKey@@@Z": "a09bb8e0",
+   "?ReadString@cSLTokenSerialRecordIO@@UAE_NAAVcIGZString@@@Z": "a09bb040",
+   "?ReadUint16@cSLTokenSerialRecordIO@@UAE_NAAG@Z": "a09baf80",
+   "?ReadUint32@cSLTokenSerialRecordIO@@UAE_NAAI@Z": "a09bafc0",
+   "?ReadUint64@cSLTokenSerialRecordIO@@UAE_NAA_K@Z": "a09bb0b0",
+   "?ReadUint8@cSLTokenSerialRecordIO@@UAE_NAAE@Z": "a09baf40",
+   "?ReadVector@cSLTokenSerialRecordIO@@UAE_NAAUSLVector@@@Z": "a09bb020",
+   "?WriteDouble@cSLTokenSerialRecordIO@@UAE_NABN@Z": "a09bc2e0",
+   "?WriteFloat@cSLTokenSerialRecordIO@@UAE_NABM@Z": "a09bc2c0",
+   "?WriteInt16@cSLTokenSerialRecordIO@@UAE_NABF@Z": "a09bc240",
+   "?WriteInt32@cSLTokenSerialRecordIO@@UAE_NABJ@Z": "a09bc280",
+   "?WriteInt64@cSLTokenSerialRecordIO@@UAE_NAB_J@Z": "a09bc320",
+   "?WriteInt8@cSLTokenSerialRecordIO@@UAE_NABD@Z": "a09bc200",
+   "?WriteKey@cSLTokenSerialRecordIO@@UAE_NPBDABUSLKey@@@Z": "a09bcfb0",
+   "?WriteString@cSLTokenSerialRecordIO@@UAE_NABVcIGZString@@@Z": "a09bc310",
+   "?WriteUint16@cSLTokenSerialRecordIO@@UAE_NABG@Z": "a09bc260",
+   "?WriteUint32@cSLTokenSerialRecordIO@@UAE_NABI@Z": "a09bc2a0",
+   "?WriteUint64@cSLTokenSerialRecordIO@@UAE_NAB_K@Z": "a09bc340",
+   "?WriteUint8@cSLTokenSerialRecordIO@@UAE_NABE@Z": "a09bc220",
+   "?WriteVector@cSLTokenSerialRecordIO@@UAE_NABUSLVector@@@Z": "a09bc300"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSAnimTable.cpp": {
   "category": "game",
   "functions": {
