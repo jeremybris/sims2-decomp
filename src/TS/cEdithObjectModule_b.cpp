@@ -11,7 +11,7 @@
 template <class T>
 class cRefHolder {  // guess
 public:
-    cRefHolder(T* p) : mPtr(p) {
+    cRefHolder(T* p = 0) : mPtr(p) {
         if (mPtr) mPtr->AddRef();
     }
     cRefHolder(const cRefHolder& other) : mPtr(other.mPtr) {
@@ -20,7 +20,6 @@ public:
     ~cRefHolder() {
         if (mPtr) mPtr->Release();
     }
-    cRefHolder() : mPtr(0) {}
     cRefHolder& operator=(const cRefHolder& other) {
         if (&other != this) {
             T* p = other.mPtr;
@@ -55,6 +54,18 @@ public:
     virtual void IStreamUnknown04();
     virtual void IStreamUnknown05();
     virtual bool ReadShort(short& value);  // guess
+    virtual void IStreamUnknown07();
+    virtual bool ReadLong(long& value);  // guess
+    virtual bool ReadUlong(uint32& value);  // guess
+    virtual void IStreamUnknown10();
+    virtual void IStreamUnknown11();
+    virtual void IStreamUnknown12();
+    virtual void IStreamUnknown13();
+    virtual void IStreamUnknown14();
+    virtual void IStreamUnknown15();
+    virtual void IStreamUnknown16();
+    virtual void IStreamUnknown17();
+    virtual bool GetError();  // guess
 };
 
 class cIGZOStream : public cIGZUnknown {  // guess
@@ -63,6 +74,18 @@ public:
     virtual void OStreamUnknown04();
     virtual void OStreamUnknown05();
     virtual bool WriteShort(short value);  // guess
+    virtual void OStreamUnknown07();
+    virtual bool WriteLong(long value);  // guess
+    virtual bool WriteUlong(uint32 value);  // guess
+    virtual void OStreamUnknown10();
+    virtual void OStreamUnknown11();
+    virtual void OStreamUnknown12();
+    virtual void OStreamUnknown13();
+    virtual void OStreamUnknown14();
+    virtual void OStreamUnknown15();
+    virtual void OStreamUnknown16();
+    virtual void OStreamUnknown17();
+    virtual bool GetError();  // guess
 };
 
 class XPrimParam;
@@ -151,6 +174,8 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool Write(cIGZOStream& stream);  // guess
+    virtual bool Read(cIGZIStream& stream);  // guess
 
     uint32 mData[4];
 };
@@ -1225,6 +1250,9 @@ public:
     virtual bool ReadPostObject(cITSObjectFileRef* object);
 
     bool ReadRecord(int a, int b, int c);  // guess
+    bool ReadObjectGroups(cIGZIStream& stream);
+    bool WriteObjectGroups(cIGZOStream& stream);
+    void ClearObjectGroups();
 
     tObjectSet mObjectAds[13][16];
     bool mbInitialized;
@@ -1310,23 +1338,6 @@ void cEdithObjectModule::DisableBuyAndBuild(cITSObject* object) {
     GetMessageServer()->Post(message, 0);
 }
 
-// Not matching yet: the game calls a container helper here that is inlined until more of its users are written.
-void cEdithObjectModule::EnableBuyAndBuild(cITSObject* object) {
-    std::vector<cRefHolder<cITSObject> >::iterator it, end;
-    end = mDisablers.end();
-    for (it = mDisablers.begin(); it != end; ++it) {
-        if (*it == object) {
-            mDisablers.erase(it);
-            break;
-        }
-    }
-    bool disabled = IsBuyAndBuildDisabled();
-    cRefHolder<cTSWantMessage> message(new cTSWantMessage);
-    message->SetType(0xde);
-    message->SetData(disabled == 0);
-    GetMessageServer()->Post(message, 0);
-}
-
 void cEdithObjectModule::SetIdleStatus(long id, long status) {
     long index = id - 1;
     if (index >= 0 && index < mFreeIDs.size()) {
@@ -1405,7 +1416,6 @@ cITSObjectGroup* cEdithObjectModule::ObjectGroup(long id) {
     return 0;
 }
 
-// Not matching yet: the game calls a container helper here that is inlined until more of its users are written.
 long cEdithObjectModule::CreateObjectGroup() {
     cRefHolder<cITSObjectGroup> group(new cITSObjectGroup);
     long id = 0;
@@ -1418,6 +1428,45 @@ long cEdithObjectModule::CreateObjectGroup() {
 
 void cEdithObjectModule::DeleteObjectGroup(long id) {
     if (mGroups.find(id) != mGroups.end()) mGroups.erase(id);
+}
+
+bool cEdithObjectModule::ReadObjectGroups(cIGZIStream& stream) {
+    uint32 version;
+    long count;
+    stream.ReadUlong(version);
+    stream.ReadLong(count);
+    for (int i = 0; i < count; ++i) {
+        long id;
+        stream.ReadLong(id);
+        cRefHolder<cITSObjectGroup> group(new cITSObjectGroup);
+        group->Read(stream);
+        mGroups[id] = group;
+    }
+    if (version == 1) {
+        long extra;
+        stream.ReadLong(extra);
+        for (int i = 0; i < extra; ++i) {
+            long unused;
+            stream.ReadLong(unused);
+        }
+        mGroups.clear();
+    }
+    return !stream.GetError();
+}
+
+bool cEdithObjectModule::WriteObjectGroups(cIGZOStream& stream) {
+    stream.WriteUlong(2);
+    stream.WriteLong(mGroups.size());
+    for (std::map<long, cRefHolder<cITSObjectGroup> >::iterator it = mGroups.begin(); it != mGroups.end(); ++it) {
+        if (stream.GetError()) break;
+        stream.WriteLong(it->first);
+        it->second->Write(stream);
+    }
+    return !stream.GetError();
+}
+
+void cEdithObjectModule::ClearObjectGroups() {
+    mGroups.clear();
 }
 
 bool cEdithObjectModule::CanObjectBeArchived(short id, const char* name, short* count, bool flag) {
@@ -1455,11 +1504,6 @@ void cEdithObjectModule::FillInObjectStats(cITSLotStats* stats) {
             stats->SetCount(count);
         }
     }
-}
-
-// Not matching yet: the game calls a container helper here that is inlined until more of its users are written.
-void cEdithObjectModule::AggregateClear() {
-    mAggregates.clear();
 }
 
 bool cEdithObjectModule::ConstructObject(uint32 clsid, void** out, cITSSelector* selector, cIGZUnknown* unknown) {

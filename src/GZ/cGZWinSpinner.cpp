@@ -412,14 +412,12 @@ bool cGZWinSpinner::SetSpinnerFlag(long flag, bool value) {
     return set_spinner_flag(flag, value);
 }
 
-// Not matching yet: the game clamps to the maximum with cmovle.
 bool cGZWinSpinner::SetValue(long value) {
-    long maximum = mMax;
     if (value < mMin) value = mMin;
-    if (value <= maximum) maximum = value;
+    value = value > mMax ? mMax : value;
     long previous = mValue;
-    mValue = maximum;
-    if (previous != maximum) {
+    mValue = value;
+    if (previous != value) {
         set_caption_from_value();
         SendNotify(mID, 0x682876c9, GetNotifyTarget(), mValue, 0);
     }

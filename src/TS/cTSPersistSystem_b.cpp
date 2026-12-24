@@ -1,5 +1,6 @@
 #include <ctype.h>
 #include <string.h>
+#include <algorithm>
 #include <list>
 #include <map>
 #include <set>
@@ -148,6 +149,14 @@ public:
     virtual bool TestForKey(const cGZPersistResourceKey& key);  // guess
 };
 
+class cITSDataSegment : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual int GetType();  // guess
+};
+
 class cITSPackagedSegment : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
@@ -274,7 +283,7 @@ public:
     virtual bool FindDBSegment(const cGZPersistResourceKey& key, cIGZPersistDBSegment** out) = 0;
     virtual void RM35();
     virtual void RM36();
-    virtual void RM37();
+    virtual void EnumDBSegments(bool (*callback)(cIGZPersistDBSegment* segment, void* data), void* data);  // guess
     virtual void RM38();
     virtual bool OpenDBRecord(const cGZPersistResourceKey& key, cIGZPersistDBRecord** out, bool write) = 0;
     virtual void RM40();
@@ -364,6 +373,56 @@ public:
     virtual uint32 GetLegacyGroupId(cIGZPersistDBSegment* segment) = 0;
     virtual uint32 GetLegacyGroupId(const char* name) = 0;
     virtual uint16 GetProductID(uint32 group) = 0;
+    virtual void PS15();
+    virtual void PS16();
+    virtual void PS17();
+    virtual void PS18();
+    virtual void PS19();
+    virtual void PS20();
+    virtual void PS21();
+    virtual void PS22();
+    virtual bool DeleteGroupSegments(uint32 group, bool onlyOwn) = 0;
+    virtual bool DeleteGroupSegments(const cIGZString& name, bool onlyOwn);
+    virtual void PS25();
+    virtual void PS26();
+    virtual void PS27();
+    virtual void PS28();
+    virtual void PS29();
+    virtual bool DoesDataSegmentContainGroup(cIGZPersistDBSegment& segment, uint32 group);
+    virtual void PS31();
+    virtual void PS32();
+    virtual void PS33();
+    virtual void PS34();
+    virtual void PS35();
+    virtual void PS36();
+    virtual void PS37();
+    virtual void PS38();
+    virtual void PS39();
+    virtual void PS40();
+    virtual void PS41();
+    virtual void ClearSegmentList() = 0;
+    virtual void PS43();
+    virtual void PS44();
+    virtual void PS45();
+    virtual void PS46();
+    virtual void PS47();
+    virtual void PS48();
+    virtual void PS49();
+    virtual void PS50();
+    virtual void PS51();
+    virtual void PS52();
+    virtual void PS53();
+    virtual void PS54();
+    virtual void PS55();
+    virtual void PS56();
+    virtual void PS57();
+    virtual void PS58();
+    virtual void PS59();
+    virtual void PS60();
+    virtual void PS61();
+    virtual void PS62();
+    virtual void SetPersistContext(uint32 id, cIGZUnknown* context) = 0;
+    virtual cIGZUnknown* GetPersistContext(uint32 id) = 0;
 };
 
 class cIGZFrameWorkHooks : public cIGZUnknown {
@@ -443,8 +502,10 @@ struct cTSGroupHash {  // guess
     size_t operator()(uint32 value) const { return value; }
 };
 
+uint32 HashPath(const char* path);  // guess
+
 struct cTSPathHash {  // guess
-    size_t operator()(const cRZString& path) const;
+    size_t operator()(const cRZString& path) const { return HashPath(path.c_str()); }
 };
 
 struct cTSPathEqual {  // guess
@@ -480,9 +541,28 @@ struct cTSNameEqual {  // guess
 typedef std::vector<tProductPtr<cIGZPersistDBSegment>, cRZAllocator<tProductPtr<cIGZPersistDBSegment> > > tSegmentList;
 typedef std::unordered_map<uint32, tSegmentList, cTSGroupHash> tGroupMap;
 typedef std::unordered_multimap<cRZString, cIGZPersistDBSegment*, cTSPathHash, cTSPathEqual> tPathMap;
+struct cTSStoredSegment {  // guess
+    tProductPtr<cIGZPersistDBSegment> mSegment;
+    uint32 mUnknown04[4];
+};
+
+typedef std::unordered_map<cRZString, cTSStoredSegment, cTSPathHash, cTSPathEqual> tStoredSegmentMap;
+typedef std::unordered_map<cRZString, tProductPtr<cIGZPersistDBSegment>, cTSPathHash, cTSPathEqual> tSecondarySegmentMap;
 typedef std::unordered_map<cRZString, uint32, cTSNameHash, cTSNameEqual> tGroupIdMap;
 
 void ShutdownObjectFiles();  // guess
+bool FileExists(const cIGZString& path, int flags);  // guess
+bool DeleteFolder(const cIGZString& path, bool recurse);
+void DeleteTreeFile(cIGZString& path);
+
+// Packaged segments come after all others in a group.
+struct cTSSegmentOrder {  // guess
+    static uint32 IsPackaged(cIGZPersistDBSegment* segment) {
+        cRZAutoRefCount<cIGZUnknown> packaged;
+        return segment->QueryInterface(0x286d4a6a, reinterpret_cast<void**>(packaged.AsPPObj())) ? 1 : 0;
+    }
+    bool operator()(cIGZPersistDBSegment* a, cIGZPersistDBSegment* b) const { return IsPackaged(a) < IsPackaged(b); }
+};
 
 class cTSPersistSystem : public cGZPersistResourceManager,
                          public cITSPersistSystem,
@@ -535,11 +615,17 @@ public:
     virtual uint32 GetLegacyGroupId(cIGZPersistDBSegment* segment);
     virtual uint32 GetLegacyGroupId(const char* name);
     virtual uint16 GetProductID(uint32 group);
+    virtual bool DeleteGroupSegments(uint32 group, bool onlyOwn);
+    virtual void ClearSegmentList();
+    virtual void SetPersistContext(uint32 id, cIGZUnknown* context);
+    virtual cIGZUnknown* GetPersistContext(uint32 id);
 
-    void AddGroupSegment(uint32 group, cIGZPersistDBSegment* segment);  // guess
+    static bool RescanGroupEnum(cIGZPersistDBSegment* segment, void* data);
     void DispatchProfilingEvent(int event, const cGZPersistResourceKey& key);
     tSegmentList* BuildGroupMap(uint32 group);
-    void DiscardSegments();  // guess
+    void ResetSegmentStorage();
+    void StoreSegmentSecondary(cRZString& path, cIGZPersistDBSegment* segment);
+    void GetComponentName(const cRZString& path, cRZString& name);  // guess
     void RebuildGroupMapForSegment(cIGZPersistDBSegment& segment);          // guess
     void LoadSegmentKeyToNameMap(cIGZPersistDBSegment& segment);            // guess
     void FlushAttributeCaches();                                            // guess
@@ -554,7 +640,11 @@ public:
     uint32 mUnknownE0[5];
     tPathMap mSegmentsByPath;  // guess, offset 244
     tGroupMap mGroupSegments;  // offset 276
-    uint32 mUnknown134[35];
+    std::unordered_map<uint32, uint32> mSegmentGroups;  // guess, offset 308
+    tStoredSegmentMap mStoredSegments;                  // guess, offset 340
+    uint32 mUnknown174;
+    tSecondarySegmentMap mSecondarySegments;  // guess, offset 376
+    uint32 mUnknown198[10];
     tProductPtr<cITSPreloadQueue> mPreloadQueue;  // offset 448
     uint32 mUnknown1C4;
     cRZStopwatch mFlushTimer;       // guess, offset 456
@@ -631,16 +721,100 @@ bool cTSPersistSystem::GetPrivateResource(const cGZPersistResourceKey& key, uint
     return cGZPersistResourceManager::GetPrivateResource(key, id, out, flags, owner);
 }
 
-// guess: stands in for a function not yet written
-void cTSPersistSystem::AddGroupSegment(uint32 group, cIGZPersistDBSegment* segment) {
-    mGroupSegments[group].push_back(segment);
+struct cTSRescanGroup {  // guess
+    cTSPersistSystem* mSystem;
+    uint32 mGroup;
+    tSegmentList* mSegments;
+};
+
+bool cTSPersistSystem::RescanGroupEnum(cIGZPersistDBSegment* segment, void* data) {
+    cTSRescanGroup* rescan = static_cast<cTSRescanGroup*>(data);
+    if (rescan->mSystem->DoesDataSegmentContainGroup(*segment, rescan->mGroup)) rescan->mSegments->push_back(segment);
+    return true;
 }
 
-// guess: stands in for a function not yet written
-void cTSPersistSystem::DiscardSegments() {
-    tSegmentList segments(mSegments);
-    for (tSegmentList::iterator it = segments.begin(), end = segments.end(); it != end; ++it) (*it)->Flush();
-    mAttributeCaches.clear();
+tSegmentList* cTSPersistSystem::BuildGroupMap(uint32 group) {
+    cTSRescanGroup rescan;
+    rescan.mSystem = this;
+    rescan.mSegments = &mGroupSegments[group];
+    rescan.mGroup = group;
+    EnumDBSegments(RescanGroupEnum, &rescan);
+    std::stable_sort(rescan.mSegments->begin(), rescan.mSegments->end(), cTSSegmentOrder());
+    return rescan.mSegments;
+}
+
+void cTSPersistSystem::ClearSegmentList() {
+    cRZAutoLock lock(mSegmentMutex);
+    cIGZPersistResourceManager* manager = this;
+    mGroupSegments.clear();
+    mSegmentGroups.clear();
+    tSegmentList::iterator it = mSegments.begin();
+    tSegmentList::iterator end = mSegments.end();
+    while (it != end) {
+        tProductPtr<cIGZPersistDBSegment> segment(*it);
+        manager->UnregisterDBSegment(*segment);
+        segment->Flush();
+        it = mSegments.begin();
+    }
+    mSegments.clear();
+    mSegmentsByPath.clear();
+}
+
+void cTSPersistSystem::StoreSegmentSecondary(cRZString& path, cIGZPersistDBSegment* segment) {
+    cRZString name;
+    GetComponentName(path, name);
+    mSecondarySegments[name] = segment;
+}
+
+void cTSPersistSystem::ResetSegmentStorage() {
+    for (tSegmentList::iterator it = mSegments.begin(), end = mSegments.end(); it != end; ++it) {
+        cRZString path;
+        (*it)->GetPath(path);
+        StoreSegmentSecondary(path, *it);
+    }
+    mSegments.clear();
+    mSegmentsByPath.clear();
+    mGroupSegments.clear();
+    mSegmentGroups.clear();
+}
+
+void cTSPersistSystem::SetPersistContext(uint32 id, cIGZUnknown* context) {
+    mAttributeCaches[id] = context;
+}
+
+cIGZUnknown* cTSPersistSystem::GetPersistContext(uint32 id) {
+    std::unordered_map<uint32, tProductPtr<cIGZUnknown> >::iterator found = mAttributeCaches.find(id);
+    if (found != mAttributeCaches.end()) return found->second;
+    return 0;
+}
+
+// Not matching yet: the game calls the search of mStoredSegments.
+bool cTSPersistSystem::DeleteGroupSegments(uint32 group, bool onlyOwn) {
+    cRZAutoLock lock(mSegmentMutex);
+    tGroupMap::iterator found = mGroupSegments.find(group);
+    tSegmentList* list = found != mGroupSegments.end() ? &found->second : BuildGroupMap(group);
+    if (!list || list->empty()) return false;
+    tSegmentList segments(*list);
+    for (tSegmentList::iterator it = segments.begin(), end = segments.end(); it != end; ++it) {
+        cIGZPersistDBSegment* segment = *it;
+        cRZString path;
+        segment->GetPath(path);
+        bool remove = true;
+        if (onlyOwn) {
+            cRZAutoRefCount<cITSDataSegment> data;
+            if (segment->QueryInterface(0x3b2271bb, reinterpret_cast<void**>(data.AsPPObj()))) remove = data->GetType() == 1;
+        }
+        if (remove) {
+            UnregisterDBSegment(*segment);
+            cRZString name;
+            GetComponentName(path, name);
+            tStoredSegmentMap::iterator stored = mStoredSegments.find(name);
+            if (stored != mStoredSegments.end()) mStoredSegments.erase(stored);
+            if (FileExists(path, 8)) DeleteFolder(path, true);
+            else DeleteTreeFile(path);
+        }
+    }
+    return true;
 }
 
 bool cTSPersistSystem::TestForKey(const cGZPersistResourceKey& key) {
