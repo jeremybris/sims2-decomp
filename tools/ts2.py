@@ -75,6 +75,8 @@ def find_unit(source):
 def cmd_try(args):
     game = Game()
     _, unit = find_unit(args.source)
+    if args.profile:
+        unit["profile"] = args.profile
     base = int(args.address, 16)
     for f in functions(project.compile_unit(args.source, unit)):
         if args.name in f.name:
@@ -205,7 +207,7 @@ def main():
     c.add_argument("--min", type=int, default=16); c.add_argument("--max", type=int, default=256)
     c.add_argument("--count", type=int, default=20)
     c = s.add_parser("try"); c.set_defaults(run=cmd_try)
-    c.add_argument("source"); c.add_argument("name"); c.add_argument("address")
+    c.add_argument("source"); c.add_argument("name"); c.add_argument("address"); c.add_argument("--profile")
     c = s.add_parser("add"); c.set_defaults(run=cmd_add)
     c.add_argument("source"); c.add_argument("names", nargs="*"); c.add_argument("--profile")
     c.add_argument("--include", action="append"); c.add_argument("--category", choices=["game", "library"])

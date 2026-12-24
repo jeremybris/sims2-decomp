@@ -1,4 +1,5 @@
 {
  "c": ["/nologo", "/c", "/w", "/MT", "/O2", "/GS-", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS"],
- "cpp": ["/nologo", "/c", "/w", "/MT", "/O2", "/GS-", "/EHsc", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS"]
+ "cpp": ["/nologo", "/c", "/w", "/MT", "/O2", "/GS-", "/EHsc", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS"],
+ "cpp_size": ["/nologo", "/c", "/w", "/MT", "/O1", "/GS-", "/EHsc", "/DNDEBUG", "/D_CRT_SECURE_NO_WARNINGS"]
 }

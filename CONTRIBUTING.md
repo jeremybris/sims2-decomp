@@ -17,6 +17,8 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
 3. Read it: `python tools/ts2.py show a0123450`
 4. Write it in `src/`, then compare: `python tools/ts2.py try src/file.cpp FunctionName a0123450`
 5. Record it, using the compiler's decorated name that `try` prints: `python tools/ts2.py add src/file.cpp "?Name@@YAXXZ=a0123450"`
+
+   Choose the settings with `--profile`. A function that starts on an address ending in 0 usually needs `cpp`. Any other address, or `pop ecx` used to clean up after a call, means `cpp_size`.
 6. Run `python tools/check.py`, then open a pull request.
 
 ## Rules

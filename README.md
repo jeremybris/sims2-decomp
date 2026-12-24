@@ -17,7 +17,14 @@ These numbers update after every change to `main`. The full page is [docs/index.
 
 ## Status
 
-Early. The compiler is confirmed: public Lua 5.0 source, built with Microsoft C++ 14.40 at `/O2 /GS-`, reproduces hundreds of functions in the game exactly. No Sims 2 function has been written yet, and the right settings for the game's own C++ code still have to be confirmed.
+Early, but the compiler and its main settings are confirmed on real game code. The game mixes two styles, chosen per source file:
+
+| Profile | Main option | Where |
+|---|---|---|
+| `cpp` | `/O2` (speed) | Much of the core game and graphics code |
+| `cpp_size` | `/O1` (size) | Most interface code, plus parts of audio and gameplay |
+
+Both use Microsoft C++ 14.40 with `/GS- /EHsc`, SSE2 and C++14 sized deletes. Lua 5.0 is built from public source with the `c` profile.
 
 ## Target
 
