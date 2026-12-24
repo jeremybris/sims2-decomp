@@ -7715,6 +7715,34 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcNeighborGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "??4?$vector@FV?$allocator@F@std@@@std@@QAEAAV01@ABV01@@Z": "a06f1301",
+   "??_GcTSWinProcNeighborGrid@@UAEPAXI@Z": "a06f14a1",
+   "?CreateThumbnail@cTSWinProcNeighborGrid@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@PAVcTSWinProcSimThumbnail@@@Z": "a06f200a",
+   "?DestroyThumbnail@cTSWinProcGrid@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0746d50",
+   "?GetContentWidth@cTSWinProcGrid@@UAEHXZ": "a0746f3d",
+   "?GetItemCount@cTSWinProcNeighborGrid@@UAEIXZ": "a05d7794",
+   "?GetSliderContainerImageID@cTSWinProcGrid@@UAEIXZ": "a0747044",
+   "?GetSliderThumbImageID@cTSWinProcGrid@@UAEIXZ": "a074703e",
+   "?Init@cTSWinProcNeighborGrid@@UAE_NPAVcIGZWinGen@@JI@Z": "a06f2b7c",
+   "?IsValidIndex@cTSWinProcGrid@@UAE_NI@Z": "a0746c39",
+   "?NextPage@cTSWinProcGrid@@UAEXXZ": "a07470e3",
+   "?OnThumbnailClick@cTSWinProcNeighborGrid@@UAEXAAUcGZMessage@@@Z": "a06f2d1f",
+   "?PreviousPage@cTSWinProcGrid@@UAEXXZ": "a07470d4",
+   "?Reset@cTSWinProcGrid@@UAEX_N@Z": "a0746819",
+   "?SetCustomFlag@cTSWinProcGrid@@UAEX_N@Z": "a07467e0",
+   "?SetThumbnailID@cTSWinProcGrid@@UAEXAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0747fb5",
+   "?SetThumbnailItem@cTSWinProcNeighborGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a06f3496",
+   "?SetViewMode@cTSWinProcGrid@@UAEXI_N@Z": "a0747ecc",
+   "?Shutdown@cTSWinProcNeighborGrid@@UAE_NPAX0@Z": "a06f4eb0",
+   "?Update@cTSWinProcNeighborGrid@@UAEXABV?$vector@FV?$allocator@F@std@@@std@@@Z": "a06f3df1",
+   "?onCommand@cTSWinProcNeighborGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06f4c7d"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcPopup.cpp": {
   "category": "game",
   "functions": {
