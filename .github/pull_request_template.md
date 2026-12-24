@@ -6,5 +6,6 @@
 
 - [ ] `python tools/check.py` passes
 - [ ] No invented helper functions or compiler tricks
+- [ ] This is my own work, not copied from leaked source or another project
 - [ ] I dedicate my own contribution under CC0 1.0 (see CONTRIBUTING.md)
 - [ ] No game files, machine code, disassembly or leaked material
