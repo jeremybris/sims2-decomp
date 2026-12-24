@@ -95,7 +95,7 @@ By opening a pull request you dedicate your own contribution to the public domai
 
 - Never commit or post game files, machine code or disassembly.
 - No leaked source or confidential material, and no code copied from projects whose licence doesn't allow it. Names, types and method order from public sources are fine; say where they came from.
-- No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `goto`, pragmas or `noinline` added just to make bytes match.
+- No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `throw()`, `goto`, pragmas or `noinline`. GitHub's check refuses them; test with `python tools/check_rules.py`.
 - No invented functions. If a function only matches when the file has a helper that the game doesn't, it isn't matched yet. An empty constructor marked `// guess` is fine when it only makes the compiler emit a class's tables.
 - Real functions that don't match yet may stay in the source with a `// Not matching yet` comment. Don't record them.
 - Use the shared types in `include/` where they exist, and never copy the string class into a source file. Many existing files still declare their own interfaces; moving those into shared headers is welcome.

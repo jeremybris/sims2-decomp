@@ -42,7 +42,7 @@ Known limits:
 
 - Many names, member layouts and types are guesses, marked `// guess`. Placeholder names such as `Method107` mean the real name isn't known.
 - Most files still declare the interfaces they need themselves instead of sharing headers.
-- A small number of recorded matches (9 on 24 December 2026) only compile to the right bytes because the file also has a helper function that isn't in the game, marked "stands in for". These are due to be replaced, and new ones aren't accepted.
+- A small number of recorded matches still rely on a helper function that isn't in the game (marked "stands in for") or on a source trick this project doesn't accept. `config/rule_exceptions.json` lists where. They are being replaced, and GitHub's check refuses new ones.
 
 ## How this was written
 
