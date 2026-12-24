@@ -6564,6 +6564,7 @@
    "_luaB_coresume": "a0c808f0",
    "_luaB_costatus": "a0c80a60",
    "_luaB_cowrap": "a0c809d0",
+   "_luaB_dofile": "a0c80370",
    "_luaB_error": "a0c7fdb0",
    "_luaB_gcinfo": "a0c800d0",
    "_luaB_getfenv": "a0c7ff10",
