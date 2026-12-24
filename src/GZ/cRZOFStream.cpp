@@ -36,11 +36,21 @@ public:
     bool mbAutoFlush;  // guess
 };
 
+extern const char* kSignedFormat;    // guess
+extern const char* kUnsignedFormat;  // guess
+
 class cRZOFStream : public cRZTextOStream {
 public:
     cRZOFStream();
     virtual ~cRZOFStream();
     virtual void Flush();
+    virtual bool SetSint8(char value);
+    virtual bool SetUint8(unsigned char value);
+    virtual bool SetSint16(short value);
+    virtual bool SetUint16(uint16 value);
+    virtual bool SetSint32(long value);
+    virtual bool SetUint32(unsigned long value);
+    virtual bool SetGZStr(const cIGZString& text);
     virtual bool SetSint64(long long value);
     virtual bool SetUint64(unsigned long long value);
     virtual bool SetFloat32(float value);
@@ -49,6 +59,21 @@ public:
     virtual bool SetVoid(const void* data, unsigned long size);
     virtual bool GetError();
 
+    bool SetBinarySint8(char value);                      // guess
+    bool SetTextSint8(char value);                        // guess
+    bool SetBinaryUint8(unsigned char value);             // guess
+    bool SetTextUint8(unsigned char value);               // guess
+    bool SetBinarySint16(short value);                    // guess
+    bool SetTextSint16(short value);                      // guess
+    bool SetBinaryUint16(uint16 value);                   // guess
+    bool SetTextUint16(uint16 value);                     // guess
+    bool SetBinarySint32(long value);                     // guess
+    bool SetTextSint32(long value);                       // guess
+    bool SetBinaryUint32(unsigned long value);            // guess
+    bool SetTextUint32(unsigned long value);              // guess
+    bool SetBinaryGZStr(const cIGZString& text);          // guess
+    bool SetTextGZStr(const cIGZString& text);            // guess
+    void WriteStringLength(uint32 length);                // guess
     bool SetBinarySint64(long long value);                // guess
     bool SetTextSint64(long long value);                  // guess
     bool SetBinaryUint64(unsigned long long value);       // guess
@@ -63,6 +88,103 @@ cRZOFStream::cRZOFStream() {}  // guess
 
 void cRZOFStream::Flush() {
     mStream->flush();
+}
+
+bool cRZOFStream::SetSint8(char value) {
+    if (mbBinary)
+        return SetBinarySint8(value);
+    else
+        return SetTextSint8(value);
+}
+
+bool cRZOFStream::SetTextSint8(char value) {
+    cRZString text;
+    text.Sprintf(kSignedFormat, value);
+    return SetRZCharStr(text.ToChar());
+}
+
+bool cRZOFStream::SetUint8(unsigned char value) {
+    if (mbBinary)
+        return SetBinaryUint8(value);
+    else
+        return SetTextUint8(value);
+}
+
+bool cRZOFStream::SetTextUint8(unsigned char value) {
+    cRZString text;
+    text.Sprintf(kUnsignedFormat, value);
+    return SetRZCharStr(text.ToChar());
+}
+
+bool cRZOFStream::SetSint16(short value) {
+    if (mbBinary)
+        return SetBinarySint16(value);
+    else
+        return SetTextSint16(value);
+}
+
+bool cRZOFStream::SetTextSint16(short value) {
+    cRZString text;
+    text.Sprintf(kSignedFormat, value);
+    return SetRZCharStr(text.ToChar());
+}
+
+bool cRZOFStream::SetUint16(uint16 value) {
+    if (mbBinary)
+        return SetBinaryUint16(value);
+    else
+        return SetTextUint16(value);
+}
+
+bool cRZOFStream::SetTextUint16(uint16 value) {
+    cRZString text;
+    text.Sprintf(kUnsignedFormat, value);
+    return SetRZCharStr(text.ToChar());
+}
+
+bool cRZOFStream::SetSint32(long value) {
+    if (mbBinary)
+        return SetBinarySint32(value);
+    else
+        return SetTextSint32(value);
+}
+
+bool cRZOFStream::SetTextSint32(long value) {
+    cRZString text;
+    text.Sprintf(kSignedFormat, value);
+    return SetRZCharStr(text.ToChar());
+}
+
+bool cRZOFStream::SetUint32(unsigned long value) {
+    if (mbBinary)
+        return SetBinaryUint32(value);
+    else
+        return SetTextUint32(value);
+}
+
+bool cRZOFStream::SetTextUint32(unsigned long value) {
+    cRZString text;
+    text.Sprintf(kUnsignedFormat, value);
+    return SetRZCharStr(text.ToChar());
+}
+
+bool cRZOFStream::SetGZStr(const cIGZString& text) {
+    if (mbBinary)
+        return SetBinaryGZStr(text);
+    else
+        return SetTextGZStr(text);
+}
+
+bool cRZOFStream::SetBinaryGZStr(const cIGZString& text) {
+    uint32 length = text.Strlen();
+    WriteStringLength(length);
+    if (length != 0)
+        return SetVoid(text.ToChar(), length);
+    return true;
+}
+
+bool cRZOFStream::SetTextGZStr(const cIGZString& text) {
+    return SetRZCharStr(text.ToChar());
 }
 
 bool cRZOFStream::SetSint64(long long value) {
