@@ -51,6 +51,8 @@ def functions(path):
             if kind not in (ABS32, REL32, SECREL):
                 problem = f"relocation type {kind:#x} is not supported"
                 continue
+            if name == "__tls_array":  # defined by the linker as this constant
+                sec, value = -1, 0x2C
             if sec == -1:  # absolute symbol such as __except_list: a plain constant
                 struct.pack_into("<I", code, off, (value + addend) & 0xFFFFFFFF)
                 continue
