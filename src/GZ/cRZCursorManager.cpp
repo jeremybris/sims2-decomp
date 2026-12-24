@@ -6,21 +6,66 @@
 #include "IGZUnknown.h"
 #include "cRZString.h"
 
+class cIGZServiceManager;  // guess
+cIGZServiceManager* GetServiceManager();
+
+class cIGZGraphicSystem : public cIGZUnknown {  // guess
+public:
+    virtual void Graphic03(); virtual void Graphic04(); virtual void Graphic05(); virtual void Graphic06();
+    virtual void Graphic07(); virtual void Graphic08(); virtual void Graphic09(); virtual void Graphic10();
+    virtual void Graphic11(); virtual void Graphic12(); virtual void Graphic13(); virtual void Graphic14();
+    virtual void Graphic15(); virtual void Graphic16(); virtual void Graphic17(); virtual void Graphic18();
+    virtual void Graphic19(); virtual void Graphic20(); virtual void Graphic21(); virtual void Graphic22();
+    virtual void Graphic23(); virtual void Graphic24(); virtual void Graphic25(); virtual void Graphic26();
+    virtual void Graphic27(); virtual void Graphic28(); virtual void Graphic29(); virtual void Graphic30();
+    virtual void SetCursor(cIGZUnknown* object, int x, int y);  // guess
+    virtual bool IsCursorVisible();  // guess
+};
+
+cIGZGraphicSystem* GetGraphicSystem();  // guess
+
 class cIGZCursor : public cIGZUnknown {
 public:
-    virtual void Cursor03();
-    virtual void Cursor04();
-    virtual bool SetActive(bool active);  // guess
+    virtual bool Cursor03();
+    virtual bool Cursor04();
+    virtual void SetActive(bool active);  // guess
 };
 
 class cRZCursor : public cIGZCursor {
 public:
+    cRZCursor();
     cRZCursor(uint32 resourceID);
     cRZCursor(const cIGZString& path);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    char mUnknown04[0x38];
+    virtual bool Cursor03();
+    virtual bool Cursor04();
+    virtual void SetActive(bool active);
+    virtual BOOL ShowCursor(bool show);  // guess
+    virtual void GetHotSpot(long* x, long* y);  // guess
+    virtual void SetHotSpot(short x, short y);  // guess
+    virtual bool Load(const cIGZString& path);  // guess: not matching yet
+    virtual void SetHandle(HCURSOR handle);  // guess
+    virtual void SetObject(cIGZUnknown* object);  // guess
+    virtual bool IsFlag8();  // guess
+    virtual cIGZUnknown* GetTarget();  // guess
+    virtual ~cRZCursor();
+
+    uint32 mUnknown04;  // guess
+    bool mbUnknown08;  // guess
+    cIGZGraphicSystem* mGraphicSystem;  // guess
+    cRZString mString;  // guess
+    cIGZUnknown* mObject30;  // guess
+    short mHotX;  // guess
+    short mHotY;  // guess
+    HCURSOR mHandle;  // guess
+};
+
+class cRZSystemCursorW95 : public cRZCursor {
+public:
+    cRZSystemCursorW95(uint32 resourceID);
+    virtual ~cRZSystemCursorW95() { mHandle = 0; }
 };
 
 class cIGZCursorManager : public cIGZUnknown {
@@ -73,7 +118,187 @@ public:
     cIGZCursor* mpCurrentCursor;             // guess
 };
 
-cRZCursorManager::cRZCursorManager() {}  // guess: stands in for a function not yet written
+cRZCursor::cRZCursor()
+    : mUnknown04(0),
+      mbUnknown08(false),
+      mGraphicSystem(0),
+      mObject30(0),
+      mHotX(0),
+      mHotY(0),
+      mHandle(0) {
+    if (GetServiceManager()) {
+        mGraphicSystem = GetGraphicSystem();
+        if (mGraphicSystem)
+            mbUnknown08 = mGraphicSystem->IsCursorVisible();
+    }
+}
+
+cRZCursor::cRZCursor(const cIGZString& path)
+    : mUnknown04(0),
+      mbUnknown08(false),
+      mGraphicSystem(0),
+      mObject30(0),
+      mHotX(0),
+      mHotY(0),
+      mHandle(0) {
+    if (GetServiceManager()) {
+        mGraphicSystem = GetGraphicSystem();
+        if (mGraphicSystem)
+            mbUnknown08 = mGraphicSystem->IsCursorVisible();
+    }
+    Load(path);
+}
+
+cRZCursor::~cRZCursor() {
+    if (mHandle)
+        SetHandle(0);
+    if (mObject30) {
+        mObject30->Release();
+        mObject30 = 0;
+    }
+}
+
+bool cRZCursor::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+    case 0x834c471e:
+        *out = this;
+        AddRef();
+        return true;
+    case 1:
+        *out = static_cast<cIGZUnknown*>(this);
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+BOOL cRZCursor::ShowCursor(bool show) {  // guess
+    if (show)
+        return ::ShowCursor(TRUE);
+    return ::ShowCursor(FALSE);
+}
+
+void cRZCursor::GetHotSpot(long* x, long* y) {  // guess
+    *x = mHotX;
+    *y = mHotY;
+}
+
+void cRZCursor::SetHotSpot(short x, short y) {  // guess
+    mHotX = x;
+    mHotY = y;
+}
+
+void cRZCursor::SetHandle(HCURSOR handle) {  // guess
+    if (mHandle != handle) {
+        if (mHandle)
+            ::DestroyCursor(mHandle);
+        mHandle = handle;
+    }
+}
+
+void cRZCursor::SetObject(cIGZUnknown* object) {  // guess
+    if (mObject30 != object) {
+        if (object)
+            object->AddRef();
+        if (mObject30)
+            mObject30->Release();
+        mObject30 = object;
+    }
+}
+
+uint32 cRZCursor::AddRef() {
+    return ++mUnknown04;
+}
+
+uint32 cRZCursor::Release() {
+    if (mUnknown04 > 1)
+        return --mUnknown04;
+    delete this;
+    return 0;
+}
+
+bool cRZCursor::Cursor03() {
+    return true;
+}
+
+bool cRZCursor::Cursor04() {
+    return true;
+}
+
+bool cRZCursor::IsFlag8() {  // guess
+    return mbUnknown08;
+}
+
+cIGZUnknown* cRZCursor::GetTarget() {  // guess
+    return mObject30;
+}
+
+void cRZCursor::SetActive(bool active) {
+    if (active) {
+        if (mHandle) {
+            if (!mbUnknown08 && mGraphicSystem && !mGraphicSystem->IsCursorVisible()) {
+                mGraphicSystem->SetCursor(mObject30, 0, 0);
+            } else {
+                ::SetCursor(mHandle);
+            }
+        } else if (mGraphicSystem) {
+            mGraphicSystem->SetCursor(mObject30, mHotX, mHotY);
+        }
+    }
+}
+
+cRZSystemCursorW95::cRZSystemCursorW95(uint32 resourceID) {
+    LPCTSTR name = 0;
+    switch (resourceID) {
+    case 1:
+        name = MAKEINTRESOURCE(0x7f00);
+        break;
+    case 2:
+        name = MAKEINTRESOURCE(0x7f03);
+        break;
+    case 3:
+        name = MAKEINTRESOURCE(0x7f01);
+        break;
+    case 5:
+        name = MAKEINTRESOURCE(0x7f88);
+        break;
+    case 6:
+        name = MAKEINTRESOURCE(0x7f86);
+        break;
+    case 7:
+        name = MAKEINTRESOURCE(0x7f83);
+        break;
+    case 8:
+        name = MAKEINTRESOURCE(0x7f85);
+        break;
+    case 9:
+        name = MAKEINTRESOURCE(0x7f82);
+        break;
+    case 10:
+        name = MAKEINTRESOURCE(0x7f84);
+        break;
+    case 11:
+        name = MAKEINTRESOURCE(0x7f04);
+        break;
+    case 15:
+        name = MAKEINTRESOURCE(0x7f02);
+        break;
+    case 16:
+        name = MAKEINTRESOURCE(0x7f89);
+        break;
+    case 17:
+        name = MAKEINTRESOURCE(0x7f8b);
+        break;
+    }
+    if (name)
+        mHandle = ::LoadCursor(NULL, name);
+}
+
+cRZCursorManager::cRZCursorManager()
+    : mbInitialized(false), mRefCount(0), mpCurrentCursor(0) {
+}
+
+cRZCursorManager::~cRZCursorManager() {}
 
 bool cRZCursorManager::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -89,11 +314,19 @@ bool cRZCursorManager::QueryInterface(uint32 id, void** out) {
     return false;
 }
 
+uint32 cRZCursorManager::AddRef() {
+    return ++mRefCount;
+}
+
 uint32 cRZCursorManager::Release() {
     if (mRefCount > 1)
         return --mRefCount;
     delete this;
     return 0;
+}
+
+cIGZCursor* cRZCursorManager::GetCursor() {
+    return mpCurrentCursor;
 }
 
 bool cRZCursorManager::Init() {
@@ -219,4 +452,23 @@ bool cRZCursorManager::IsCursorVisible() {
     info.cbSize = sizeof(info);
     ::GetCursorInfo(&info);
     return info.flags == CURSOR_SHOWING;
+}
+
+void cRZCursorManager::release_all_cursors() {
+    std::map<uint32, cIGZCursor*>::iterator it = mCursors.begin();
+    while (it != mCursors.end()) {
+        it->second->Release();
+        ++it;
+    }
+    mCursors.clear();
+}
+
+void cRZCursorManager::set_current_cursor(cIGZCursor* cursor) {
+    if (cursor != mpCurrentCursor) {
+        if (cursor)
+            cursor->AddRef();
+        if (mpCurrentCursor)
+            mpCurrentCursor->Release();
+        mpCurrentCursor = cursor;
+    }
 }
