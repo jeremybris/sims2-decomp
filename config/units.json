@@ -3360,6 +3360,7 @@
   "category": "game",
   "functions": {
    "??$_Copy_memmove@PBKPAK@std@@YAPAKPBK0PAK@Z": "a01ab36d",
+   "??$_Emplace_one_at_back@ABUcHTMLTag@@@?$vector@UcHTMLTag@@V?$allocator@UcHTMLTag@@@std@@@std@@AAEAAUcHTMLTag@@ABU2@@Z": "a097d9a3",
    "??$fill@PAKK@std@@YAXQAK0ABK@Z": "a0978b35",
    "??_GcHTMLDocument@@UAEPAXI@Z": "a097e63b",
    "?DoMessage@cHTMLDocument@@UAE_NPAVcIGZMessage2@@@Z": "a097ef91",
@@ -3370,6 +3371,7 @@
    "?GetDefaultFixedWidthFontInfo@cHTMLDocument@@UAEXAAVcRZString@@AAK@Z": "a097f0f8",
    "?GetDefaultVariableWidthFontInfo@cHTMLDocument@@UAEXAAVcRZString@@AAK@Z": "a097f11d",
    "?GetFontSizeTable@cHTMLDocument@@UAEHPAKH@Z": "a097f287",
+   "?InitTagList@cHTMLDocument@@QAEXXZ": "a0986b60",
    "?InvalidateLayout@cHTMLDocument@@UAEXXZ": "a09834ae",
    "?InvalidateVisual@cHTMLDocument@@UAEXXZ": "a0983455",
    "?ParseHTMLDocument@cHTMLDocument@@UAE_NXZ": "a0984c98",

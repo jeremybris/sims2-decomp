@@ -77,6 +77,13 @@ public:
     virtual void Invalidate();  // guess
 };
 
+struct cHTMLTag {  // guess
+    cRZString mName;  // guess
+    uint32 mUnknown20[4];  // guess
+    bool mbUnknown30;  // guess
+    bool mbUnknown31;  // guess
+};
+
 struct cHTMLAnchor {  // guess
     char mUnknown00[0x30];
     cIGZString* mName;  // guess
@@ -189,9 +196,11 @@ public:
     long mDocumentType;                      // guess
     char mUnknown138[0x24];                  // guess
     std::string mText;                       // guess
-    char mUnknown174[0x5c];                  // guess
-    bool mbUnknown1d0;                       // guess
-    char mUnknown1d4[0x28];                  // guess
+    char mUnknown174[0x2c];                  // guess
+    cHTMLTag mCurrentTag;                    // guess
+    uint32 mUnknown1d4;                      // guess
+    std::vector<cHTMLTag> mTagList;          // guess
+    char mUnknown1e4[0x18];                  // guess
     cRZString mBaseURL;                      // guess
     unsigned long mPosition;                 // guess
     char mUnknown220[0xc];                   // guess
@@ -281,11 +290,15 @@ bool cHTMLDocument::ParseTextDocument() {
     delete mRoot;
     mRoot = new cHTMLLayoutRoot(sColor21, sColor22, sColor23);
     InitTagList();
-    mbUnknown1d0 = true;
+    mCurrentTag.mbUnknown30 = true;
     BuildLayout(mBaseURL, mRoot);
     mPosition = mBaseURL.size();
     FinishLayout();
     return true;
+}
+
+void cHTMLDocument::InitTagList() {
+    mTagList.push_back(mCurrentTag);
 }
 
 cHTMLAnchor* cHTMLDocument::FindAnchor(const cIGZString& name) {
