@@ -106,6 +106,11 @@ uint32 cRZWinKeyAccelerator::Release() {
     return 0;
 }
 
+void cRZWinKeyAccelerator::FinalRelease() {
+    Shutdown();
+    delete this;
+}
+
 bool cRZWinKeyAccelerator::Init() {
     if (!mbInitialized) {
         cMessageServerRef server;
