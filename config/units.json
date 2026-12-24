@@ -1042,6 +1042,25 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZIFStream.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZIFStream@@UAEPAXI@Z": "a01b576f",
+   "?GetFloat32@cRZIFStream@@UAE_NAAM@Z": "a01b5952",
+   "?GetFloat64@cRZIFStream@@UAE_NAAN@Z": "a01b5990",
+   "?GetRZCharStr@cRZIFStream@@UAE_NPADK@Z": "a01b5b46",
+   "?GetSint16@cRZIFStream@@UAE_NAAF@Z": "a01b5c2b",
+   "?GetSint32@cRZIFStream@@UAE_NAAJ@Z": "a01b5c9a",
+   "?GetSint64@cRZIFStream@@UAE_NAA_J@Z": "a01b5d04",
+   "?GetUint16@cRZIFStream@@UAE_NAAG@Z": "a01b5e1d",
+   "?GetUint32@cRZIFStream@@UAE_NAAK@Z": "a01b5e4d",
+   "?GetUint64@cRZIFStream@@UAE_NAA_K@Z": "a01b5e7d",
+   "?GetVoid@cRZIFStream@@UAE_NPAXK@Z": "a01b5f0a",
+   "?Skip@cRZIFStream@@UAE_NK@Z": "a01b6704"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZLanguageManager.cpp": {
   "category": "game",
   "functions": {
