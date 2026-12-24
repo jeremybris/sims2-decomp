@@ -255,6 +255,10 @@ def cmd_test(args):
             if not f:
                 print(f"MISSING {name}; compiled: {[n for n in built if name[:12] in n] or list(built)[:12]}")
                 continue
+            if a not in index:
+                print(f"DIFFERS {name} at {at}: the function list has no entry here (part of another entry; bytes "
+                      + ("differ" if ts2.compare(game, f, a) else "MATCH, report it as a helper to add") + ")")
+                continue
             if not ts2.compare(game, f, a) and (len(f.code) == index[a][0] or complete(f, a, index[a][0])):
                 if len(f.code) != index[a][0]:
                     print(f"NOTE {name}: the list entry joins it with the next function; integrate will split it")
