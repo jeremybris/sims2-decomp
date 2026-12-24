@@ -1,4 +1,22 @@
 {
+ "src/GZ/cFreshCellPlayer.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsPlaying@cFreshCellPlayer@@UAE_NXZ": "a061e327",
+   "?Kill@cFreshCellPlayer@@UAE_NXZ": "a0b0e625",
+   "?QueryInterface@cFreshCellPlayer@@UAE_NIPAPAX@Z": "a0b0f013",
+   "?Release@cFreshCellPlayer@@UAEIXZ": "a0b0f086",
+   "?SetCell@cFreshCellPlayer@@UAE_NPAVcFreshCell@@@Z": "a0b0f0c9",
+   "?SetExternalSoundSystemInterface@cFreshCellPlayer@@UAEXPAVcIExternalSoundSystem@@J@Z": "a0b0f0e7",
+   "?SetUnknown2D@cFreshCellPlayer@@UAE_N_N@Z": "a0b0f144",
+   "?SetUnknown3C@cFreshCellPlayer@@UAE_NJJ@Z": "a0b0f162",
+   "?SetVol@cFreshCellPlayer@@UAE_NJ@Z": "a0b0f22b",
+   "?Stop@cFreshCellPlayer@@UAE_NXZ": "a0b0f947",
+   "?Update@cFreshCellPlayer@@UAEXXZ": "a0b0fa4d"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh_fp"
+ },
  "src/GZ/cFreshPlayer.cpp": {
   "category": "game",
   "functions": {
