@@ -5619,6 +5619,35 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSNeighborhood_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@PAX@1@@Z": "a01fc790",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBJV?$cRefHolder@VcITSLotInfo@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJV?$cRefHolder@VcITSLotInfo@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBJV?$cRefHolder@VcITSLotInfo@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBJV?$cRefHolder@VcITSLotInfo@@@@@std@@PAX@1@@Z": "a01fc790",
+   "??E?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJV?$cRefHolder@VcITSLotInfo@@@@@std@@@std@@@std@@@std@@QAEAAV01@XZ": "a015dc50",
+   "?ClearAllFamilyInventory@cTSNeighborhood@@UAEXXZ": "a0473740",
+   "?ClearAllLotInventory@cTSNeighborhood@@UAEXXZ": "a0473710",
+   "?FirstLotInfo@cTSNeighborhood@@UAEPAVcITSLotInfo@@XZ": "a0473b60",
+   "?GetFamilyInventoryBegin@cTSNeighborhood@@UAE?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@@std@@@std@@@std@@XZ": "a04750e0",
+   "?GetFamilyInventoryEnd@cTSNeighborhood@@UAE?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@@std@@@std@@@std@@XZ": "a04750f0",
+   "?GetLotInventoryBegin@cTSNeighborhood@@UAE?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@@std@@@std@@@std@@XZ": "a0474260",
+   "?GetLotInventoryEnd@cTSNeighborhood@@UAE?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@@std@@@std@@@std@@XZ": "a0474290",
+   "?GetNeighborInventoryBegin@cTSNeighborhood@@UAE?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@@std@@@std@@@std@@XZ": "a04752b0",
+   "?GetNeighborInventoryEnd@cTSNeighborhood@@UAE?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@@std@@@std@@@std@@XZ": "a04752e0",
+   "?NextLotInfo@cTSNeighborhood@@UAEPAVcITSLotInfo@@XZ": "a0476f50",
+   "?SaveLotInfo@cTSNeighborhood@@UAE_NPAVcITSLotInfo@@@Z": "a0479610",
+   "?SavePersistentData@cTSNeighborhood@@UAEXPAVcITSPerson@@@Z": "a0479850",
+   "?SetSize@cTSNeighborhood@@UAEXII@Z": "a0479c30",
+   "?Shutdown@cTSNeighborhood@@UAE_NXZ": "a047a3d0",
+   "?TileWidth@cTSNeighborhood@@UAEMXZ": "a047a4a0",
+   "?UpdateInstanceVisitorTypes@cTSNeighborhood@@UAEXXZ": "a047aef0"
+  },
+  "locals": {
+   "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBFV?$cRefHolder@VcITSInventory@@@@@std@@PAX@1@@Z": "a0d18e90",
+   "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBJV?$cRefHolder@VcITSLotInfo@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJV?$cRefHolder@VcITSLotInfo@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBJV?$cRefHolder@VcITSLotInfo@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBJV?$cRefHolder@VcITSLotInfo@@@@@std@@PAX@1@@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSObject.cpp": {
   "category": "game",
   "functions": {
