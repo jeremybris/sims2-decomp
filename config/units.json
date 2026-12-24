@@ -7,6 +7,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/GetSystemCodePage.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSystemCodePage@@YAJXZ": "a01b0690"
+  },
+  "locals": {
+   "?gSystemCodePage@@3JA": "a0ff23a4"
+  },
+  "profile": "cpp"
+ },
  "src/GZ/RZGetFramework.cpp": {
   "category": "game",
   "functions": {
@@ -822,6 +832,7 @@
    "?CharHeight@cGZFont@@UAEJPBXK@Z": "a090b66c",
    "?CharWidth@cGZFont@@UAEJPBXK@Z": "a090b672",
    "?Clear@cGZCharCache@@QAEXXZ": "a090b6ba",
+   "?FinalRelease@cGZFont@@QAEXXZ": "a090c7a4",
    "?GetAdvanceScaling@cGZFont@@UBEXAAM0@Z": "a090cbb9",
    "?GetAdvanceWidth@cGZFont@@UAEJPBXK@Z": "a090cbd2",
    "?GetCharData@cGZFont@@UAEPAUCachedBitmapData@@I@Z": "a090cc39",
@@ -3775,6 +3786,7 @@
  "src/GZ/cRZCriticalSection.cpp": {
   "category": "game",
   "functions": {
+   "?Lock@cRZCriticalSection@@UAEKXZ": "a01af715",
    "?Unlock@cRZCriticalSection@@UAEXXZ": "a01af6ce"
   },
   "locals": {},
