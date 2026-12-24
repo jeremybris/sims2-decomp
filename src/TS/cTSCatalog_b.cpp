@@ -496,6 +496,22 @@ public:
     virtual void FenceUnknown09();
     virtual void FenceUnknown10();
     virtual void FenceUnknown11();
+    virtual void FenceUnknown12();  // guess
+    virtual void FenceUnknown13();  // guess
+    virtual void FenceUnknown14();  // guess
+    virtual void FenceUnknown15();  // guess
+    virtual void FenceUnknown16();  // guess
+    virtual void FenceUnknown17();  // guess
+    virtual void FenceUnknown18();  // guess
+    virtual void FenceUnknown19();  // guess
+    virtual int FenceUnknown20();   // guess
+};
+
+class cHitRandom {  // guess
+public:
+    cHitRandom(int seed);
+    int Next(int range);
+    int mUnknown[6];
 };
 
 class cITSProductFenceArch : public virtual cITSProductPartition {
@@ -628,7 +644,7 @@ public:
     virtual cITSProductAwning* AwningProduct(uint32 id);  // guess
     virtual cITSProductAwning* AwningProductOfStyle(uint32 style);  // guess
     virtual int NumPatternProducts(tProductPatternType type);
-    virtual void Unknown41();
+    virtual cITSProductPattern* PatternProductAtIndex(tProductPatternType type, long index);  // guess
     virtual cITSProductPattern* PatternProduct(tProductPatternType type, const char* name, bool useDefault);
     virtual cITSProductPattern* DefaultPatternProduct(tProductPatternType type);
     virtual bool DeletePatternProduct(cITSProductPattern* pattern);
@@ -639,35 +655,35 @@ public:
     virtual cITSProductTerrainPaint* TerrainPaintProductAtIndex(long index);
     virtual cITSProductTerrainPaint* TerrainPaintProduct(const char* name);
     virtual bool DeleteTerrainPaintProduct(cITSProductTerrainPaint* product);
-    virtual void Unknown52();
+    virtual int Unknown52();  // guess
     virtual void Unknown53();
     virtual void Unknown54();
-    virtual void Unknown55();
+    virtual int Unknown55();  // guess
     virtual void Unknown56();
     virtual void Unknown57();
     virtual void Unknown58();
     virtual void Unknown59();
     virtual void Unknown60();
     virtual void Unknown61();
-    virtual void Unknown62();
+    virtual int Unknown62();  // guess
     virtual void Unknown63();
     virtual void Unknown64();
-    virtual void Unknown65();
+    virtual int Unknown65();  // guess
     virtual void Unknown66();
     virtual void Unknown67();
     virtual void Unknown68();
-    virtual void Unknown69();
-    virtual void Unknown70();
+    virtual bool Unknown69(cITSProductFence* product);  // guess
+    virtual int Unknown70();  // guess
     virtual void Unknown71();
     virtual void Unknown72();
-    virtual void Unknown73();
-    virtual void Unknown74();
-    virtual void Unknown75();
+    virtual cITSProductFence* Unknown73();  // guess
+    virtual bool Unknown74(cITSProductFence* product);  // guess
+    virtual int Unknown75();  // guess
     virtual void Unknown76();
     virtual void Unknown77();
     virtual void Unknown78();
     virtual void Unknown79();
-    virtual void Unknown80();
+    virtual bool Unknown80();  // guess
 };
 
 class cTSCatalog : public cITSCatalog {
@@ -705,6 +721,7 @@ public:
     virtual cITSProductAwning* AwningProduct(uint32 id);  // guess
     virtual cITSProductAwning* AwningProductOfStyle(uint32 style);  // guess
     virtual int NumPatternProducts(tProductPatternType type);
+    virtual cITSProductPattern* PatternProductAtIndex(tProductPatternType type, long index);  // guess
     virtual cITSProductPattern* PatternProduct(tProductPatternType type, const char* name, bool useDefault);
     virtual cITSProductPattern* DefaultPatternProduct(tProductPatternType type);
     virtual bool DeletePatternProduct(cITSProductPattern* pattern);
@@ -714,6 +731,16 @@ public:
     virtual cITSProductTerrainPaint* TerrainPaintProductAtIndex(long index);
     virtual cITSProductTerrainPaint* TerrainPaintProduct(const char* name);
     virtual bool DeleteTerrainPaintProduct(cITSProductTerrainPaint* product);
+    virtual int Unknown52();  // guess
+    virtual int Unknown55();  // guess
+    virtual int Unknown62();  // guess
+    virtual int Unknown65();  // guess
+    virtual bool Unknown69(cITSProductFence* product);  // guess
+    virtual int Unknown70();  // guess
+    virtual cITSProductFence* Unknown73();  // guess
+    virtual bool Unknown74(cITSProductFence* product);  // guess
+    virtual int Unknown75();  // guess
+    virtual bool Unknown80();  // guess
     virtual ~cTSCatalog();
 
     typedef std::vector<tProductPtr<cITSProductObject> > tObjects;
@@ -1130,4 +1157,105 @@ void cTSCatalog::AddPatternProduct(tProductPatternType type, cITSProductPattern*
         mPatterns[type].insert(it, pattern);
         mPatternMaps[type][pattern->GetName()] = pattern;
     }
+}
+
+cITSProductPattern* cTSCatalog::PatternProductAtIndex(tProductPatternType type, long index) {
+    return mPatterns[type][index];
+}
+
+// Not matching yet
+bool cTSCatalog::DeletePatternProduct(cITSProductPattern* pattern) {
+    tProductPatternType type = pattern->GetType();
+    tPatternMap::iterator it = mPatternMaps[type == 1 ? 1 : 0].find(pattern->GetName());
+    if (it != mPatternMaps[type == 1 ? 1 : 0].end()) {
+        for (tPatterns::iterator entry = mPatterns[type == 1 ? 1 : 0].begin();
+             entry != mPatterns[type == 1 ? 1 : 0].end(); ++entry) {
+            if (*entry == pattern) {
+                mPatternMaps[type == 1 ? 1 : 0].erase(it);
+                mPatterns[type == 1 ? 1 : 0].erase(entry);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+int cTSCatalog::Unknown52() {
+    return mUnknown94.size();
+}
+
+int cTSCatalog::Unknown55() {
+    return mUnknownA0.size();
+}
+
+int cTSCatalog::Unknown62() {
+    return mUnknownB8.size();
+}
+
+int cTSCatalog::Unknown65() {
+    return mUnknownC4.size();
+}
+
+// Not matching yet
+bool cTSCatalog::Unknown69(cITSProductFence* product) {
+    tFenceMap::iterator it = mUnknown16C.find(product->GetID());
+    if (it != mUnknown16C.end()) {
+        tFences& fences = mUnknownC4;
+        for (tFences::iterator entry = fences.begin(), end = fences.end(); entry != end; ++entry) {
+            if (*entry == product) {
+                mUnknown16C.erase(it);
+                fences.erase(entry);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+int cTSCatalog::Unknown70() {
+    return mUnknownD0.size();
+}
+
+cITSProductFence* cTSCatalog::Unknown73() {
+    cHitRandom random(-1);
+    int count = mUnknownDC.size();
+    if (count == 0) return 0;
+    return mUnknownDC[random.Next(count)];
+}
+
+// Not matching yet
+bool cTSCatalog::Unknown74(cITSProductFence* product) {
+    tFenceMap::iterator it = mUnknown174.find(product->GetID());
+    if (it != mUnknown174.end()) {
+        tFenceMap& map = mUnknown174;
+        tFences::iterator entry, end;
+        for (entry = mUnknownD0.begin(), end = mUnknownD0.end(); entry != end; ++entry) {
+            if (*entry == product) {
+                map.erase(it);
+                mUnknownD0.erase(entry);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+int cTSCatalog::Unknown75() {
+    return mUnknownE8.size();
+}
+
+static bool FenceStyleLess(cITSProductFence* a, cITSProductFence* b) {  // guess
+    return a->FenceUnknown20() < b->FenceUnknown20();
+}
+
+bool cTSCatalog::Unknown80() {
+    if (mFences.size() > 2) {
+        std::sort(mFences.begin(), mFences.end(), FenceStyleLess);
+        return true;
+    }
+    return false;
+}
+
+// Not matching yet
+cTSCatalog::~cTSCatalog() {
 }
