@@ -1184,6 +1184,22 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZOFStream.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcRZOFStream@@UAEPAXI@Z": "a01b57eb",
+   "?Flush@cRZOFStream@@UAEXXZ": "a01b5939",
+   "?GetError@cRZOFStream@@UAE_NXZ": "a01b5941",
+   "?SetFloat32@cRZOFStream@@UAE_NM@Z": "a01b5fdb",
+   "?SetFloat64@cRZOFStream@@UAE_NN@Z": "a01b6069",
+   "?SetRZCharStr@cRZOFStream@@UAE_NPBD@Z": "a01b616d",
+   "?SetSint64@cRZOFStream@@UAE_N_J@Z": "a01b632f",
+   "?SetUint64@cRZOFStream@@UAE_N_K@Z": "a01b6542",
+   "?SetVoid@cRZOFStream@@UAE_NPBXK@Z": "a01b661f"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZString.cpp": {
   "category": "game",
   "functions": {
@@ -2787,6 +2803,7 @@
    "??1?$vector@V?$cAutoPtr@VcITSExpenseHistory@@@@V?$allocator@V?$cAutoPtr@VcITSExpenseHistory@@@@@std@@@std@@QAE@XZ": "a014c060",
    "??_GcTSSimulator@@UAEPAXI@Z": "a0480510",
    "?AddRef@cTSSimulator@@UAEIXZ": "a0192140",
+   "?AdjustFunds@cTSSimulator@@UAEXH@Z": "a04805f0",
    "?AdjustTicks@cTSSimulator@@UAEXHH@Z": "a0483100",
    "?ClearHistory@cTSSimulator@@UAEXXZ": "a0480620",
    "?ComputeTimeOfDay@cTSSimulator@@UAEHXZ": "a0480650",
@@ -2821,7 +2838,6 @@
    "?SetSpeedGlobal@cTSSimulator@@UAEXH@Z": "a0482620",
    "?SetTicks@cTSSimulator@@UAEXH@Z": "a04822d0",
    "?Shutdown@cTSSimulator@@UAEXXZ": "a04826e0",
-   "?AdjustFunds@cTSSimulator@@UAEXH@Z": "a04805f0",
    "?WriteExpensesReport@cTSSimulator@@UAEXHPAVITSExpenseReport@@@Z": "a0480cb0",
    "?WriteHistory@cTSSimulator@@UAEXPAVITSExpenseReport@@@Z": "a0480d00"
   },
