@@ -44,6 +44,18 @@ List them in a manifest, for example `work/cTSFoo.json` (`work/` is ignored by g
 
 The `classes` and `packet` commands of `work.py` need tables extracted from the game that aren't in this repository, and there is no tool here to make them yet. You don't need them to contribute.
 
+## How pull requests are merged
+
+A pull request is merged automatically when all of these are true:
+
+- GitHub's check passes.
+- It only adds or changes files in `src/`, `include/`, `config/units.json` and `config/symbols.json`.
+- It adds matches, loses none and doesn't change names that are already recorded.
+- Every box in the pull request text is ticked.
+- A review finds no sign of copied source, invented helpers or unrelated changes. An AI agent (Claude) does this for the maintainer.
+
+Anything else waits for the maintainer, and that's fine: fixes to tools, docs or existing names are welcome too. Keep a pull request under 3,000 added lines, in plain ASCII. The review isn't constant, so it can take a day or more. If you are new here, GitHub also holds your first check until it's approved.
+
 ## Licence
 
 By opening a pull request you dedicate your own contribution to the public domain under [CC0 1.0](LICENSE), and confirm that you are allowed to. CC0 gives no rights in the game itself; see the Legal section of the [README](README.md).
