@@ -1,6 +1,6 @@
 #include "IGZUnknown.h"
 
-class cITSProduct : public virtual IGZUnknown {
+class cITSProduct : public virtual cIGZUnknown {
 public:
     virtual void Unknown00();
     virtual void Unknown01();

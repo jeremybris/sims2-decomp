@@ -156,7 +156,7 @@ public:
 int GetPersonData(int guid, int field);  // guess
 int CountPersonExtra(int guid);          // guess
 
-class cITSFamily : public IGZUnknown {
+class cITSFamily : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();

@@ -4,12 +4,12 @@
 #include <vector>
 #include "IGZUnknown.h"
 
-class cTSBadgeBase : public IGZUnknown {
+class cRZUnknown : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cTSBadgeBase();
+    virtual ~cRZUnknown();
 
     uint32 RefCount();  // guess
 
@@ -52,10 +52,10 @@ struct cTSContextKey {  // guess
     uint32 instanceHigh;
 };
 
-class ITSDataContainer : public IGZUnknown {};
-class IGZPersistDBSegment : public IGZUnknown {};
+class ITSDataContainer : public cIGZUnknown {};
+class IGZPersistDBSegment : public cIGZUnknown {};
 
-class cIGZPersistResource : public IGZUnknown {
+class cIGZPersistResource : public cIGZUnknown {
 public:
     virtual void GetKey(cTSContextKey& out);
     virtual bool SetKey(const cTSContextKey& key);
@@ -91,10 +91,10 @@ public:
 };
 
 class cTSContextPartC : public cIGZPersistResource {};  // guess
-class cTSContextPartD : public IGZUnknown {};           // guess
-class cTSContextPartE : public IGZUnknown {};           // guess
+class cTSContextPartD : public cIGZUnknown {};           // guess
+class cTSContextPartE : public cIGZUnknown {};           // guess
 
-class cTSNeighborhoodDataImportExportContext : public cTSBadgeBase,
+class cTSNeighborhoodDataImportExportContext : public cRZUnknown,
                                                public cITSNeighborhoodDataImportExportContext,
                                                public cTSContextPartC,
                                                public cTSContextPartD,
@@ -171,9 +171,9 @@ bool cTSNeighborhoodDataImportExportContext::QueryInterface(uint32 id, void** ou
         *out = static_cast<cTSContextPartC*>(this);
         break;
     default:
-        return cTSBadgeBase::QueryInterface(id, out);
+        return cRZUnknown::QueryInterface(id, out);
     }
-    static_cast<cTSBadgeBase*>(this)->AddRef();
+    static_cast<cRZUnknown*>(this)->AddRef();
     return true;
 }
 

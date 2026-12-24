@@ -30,7 +30,7 @@ public:
     virtual ~cTSAnimTable() {}
 
     int mUnknown08[2];
-    cRZAutoRefCount<IGZUnknown> mResource;
+    cRZAutoRefCount<cIGZUnknown> mResource;
 };
 
 cTSAnimTable::cTSAnimTable() {}

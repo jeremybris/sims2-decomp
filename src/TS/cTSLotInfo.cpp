@@ -5,12 +5,12 @@
 // A named variable in the game, not a literal zero.
 extern const float kUnsetHeightOffset;  // guess
 
-class cTSBadgeBase : public IGZUnknown {
+class cRZUnknown : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cTSBadgeBase();
+    virtual ~cRZUnknown();
 
     int mUnknown04;
 };
@@ -22,7 +22,7 @@ struct cRZRect {
     int bottom;
 };
 
-class cIGZString : public IGZUnknown {
+class cIGZString : public cIGZUnknown {
 public:
     virtual void FromChar(const char* text, uint32 length);  // guess
     virtual void Unknown04();
@@ -51,7 +51,7 @@ public:
 };
 
 // Lot object held at offset 0x80.
-class ITSLot : public IGZUnknown {  // guess
+class ITSLot : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -110,7 +110,7 @@ public:
 
 ITSNeighborhoodSystem* GetNeighborhoodSystem();  // guess
 
-class cITSLotInfo : public IGZUnknown {
+class cITSLotInfo : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -169,11 +169,11 @@ public:
     virtual cITSLotInfo* GetBaseLotInfo();  // guess
 };
 
-class ITSLotInfoPartB : public IGZUnknown {};
-class ITSLotInfoPartC : public IGZUnknown {};
-class ITSLotInfoPartD : public IGZUnknown {};
+class ITSLotInfoPartB : public cIGZUnknown {};
+class ITSLotInfoPartC : public cIGZUnknown {};
+class ITSLotInfoPartD : public cIGZUnknown {};
 
-class cTSLotInfo : public cTSBadgeBase,
+class cTSLotInfo : public cRZUnknown,
                    public cITSLotInfo,
                    public ITSLotInfoPartB,
                    public ITSLotInfoPartC,
@@ -218,7 +218,7 @@ bool cTSLotInfo::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 0x51f85085:
         *out = static_cast<ITSLotInfoPartD*>(this);
-        cTSBadgeBase::AddRef();
+        cRZUnknown::AddRef();
         return true;
     case 0x6bf97e03:
         *out = static_cast<cITSLotInfo*>(this);
@@ -230,7 +230,7 @@ bool cTSLotInfo::QueryInterface(uint32 id, void** out) {
         *out = static_cast<ITSLotInfoPartB*>(this);
         break;
     default:
-        return cTSBadgeBase::QueryInterface(id, out);
+        return cRZUnknown::QueryInterface(id, out);
     }
     AddRef();
     return true;

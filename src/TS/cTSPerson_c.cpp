@@ -31,7 +31,7 @@ struct cTSShortRef {  // guess
     short* mValue;
 };
 
-class cTSMemoryItem : public IGZUnknown {
+class cTSMemoryItem : public cIGZUnknown {
 public:
     virtual void Item003();
     virtual void Item004();
@@ -62,7 +62,7 @@ struct cTSMemoryIterator {  // guess
     cTSMemoryItem** mItem;
 };
 
-class cTSNeighborRecord : public IGZUnknown {
+class cTSNeighborRecord : public cIGZUnknown {
 public:
     virtual void Neighbor003();
     virtual void Neighbor004();
@@ -93,7 +93,7 @@ public:
     virtual cTSMemoryIterator End();    // guess
 };
 
-class cTSJobData : public IGZUnknown {
+class cTSJobData : public cIGZUnknown {
 public:
     virtual void Job003();
     virtual void Job004();
@@ -106,7 +106,7 @@ public:
     virtual short GetValue(int level);  // guess
 };
 
-class cTSJobProvider : public IGZUnknown {
+class cTSJobProvider : public cIGZUnknown {
 public:
     virtual void Provider003();
     virtual void Provider004();
@@ -137,7 +137,7 @@ public:
     virtual bool Find(int key, uint32 iid, cTSJobData** out);  // guess
 };
 
-class cTSPersonObject : public IGZUnknown {
+class cTSPersonObject : public cIGZUnknown {
 public:
     virtual void Object003();
     virtual void Object004();
@@ -228,7 +228,7 @@ public:
     virtual cTSJobProvider* GetProvider();  // guess
 };
 
-class cTSNeighborTable : public IGZUnknown {
+class cTSNeighborTable : public cIGZUnknown {
 public:
     virtual void Table003();
     virtual void Table004();
@@ -269,7 +269,7 @@ public:
     virtual cTSNeighborRecord* Find(int id);  // guess
 };
 
-class cTSObjectCatalog : public IGZUnknown {
+class cTSObjectCatalog : public cIGZUnknown {
 public:
     virtual void Catalog003();
     virtual void Catalog004();
@@ -313,7 +313,7 @@ public:
     virtual cTSPersonObject* Find(int guid);  // guess
 };
 
-class cTSPersonContext : public IGZUnknown {
+class cTSPersonContext : public cIGZUnknown {
 public:
     virtual void Context003();
     virtual void Context004();
@@ -341,12 +341,12 @@ public:
     virtual cTSObjectCatalog* GetCatalog();    // guess
 };
 
-class cTSBitSet : public IGZUnknown {
+class cTSBitSet : public cIGZUnknown {
 public:
     virtual uint32 Test(int bit);  // guess
 };
 
-class cTSInventoryList : public IGZUnknown {
+class cTSInventoryList : public cIGZUnknown {
 public:
     virtual void List003();
     virtual void List004();
@@ -357,7 +357,7 @@ public:
     virtual uint32 GetValue(int id, int index);  // guess
 };
 
-class cTSSubjectPerson : public IGZUnknown {
+class cTSSubjectPerson : public cIGZUnknown {
 public:
     virtual void Holder003();
     virtual void Holder004();
@@ -468,7 +468,7 @@ public:
     virtual cTSInventoryList* GetList();  // guess
 };
 
-class cTSSubject : public IGZUnknown {
+class cTSSubject : public cIGZUnknown {
 public:
     virtual void Subject003();
     virtual void Subject004();
@@ -566,7 +566,7 @@ public:
 };
 
 // Primary base of cTSPerson (size 0x2f0).
-class cTSPersonPrimary : public IGZUnknown {
+class cTSPersonPrimary : public cIGZUnknown {
 public:
     virtual void Primary003();
     virtual void Primary004();
@@ -761,7 +761,7 @@ public:
 };
 
 // Interface of cTSPerson at offset 752.
-class cITSPersonC : public IGZUnknown {
+class cITSPersonC : public cIGZUnknown {
 public:
     virtual void Person003();
     virtual void Person004();

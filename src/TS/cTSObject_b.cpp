@@ -85,7 +85,7 @@ public:
 };
 
 // Interface at offset 4.
-class cTSObjectPart4 : public IGZUnknown {
+class cTSObjectPart4 : public cIGZUnknown {
 public:
     bool QueryInterface(uint32 id, void** out);
     uint32 AddRef();
@@ -106,7 +106,7 @@ public:
     void Method11();  // guess
 };
 
-class cTSObject : public IGZUnknown, public cTSObjectPart4, public cTSObjectPart74 {
+class cTSObject : public cIGZUnknown, public cTSObjectPart4, public cTSObjectPart74 {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();

@@ -12,7 +12,7 @@ class cIPathObstacleInfo;
 struct cPathNodeData;
 struct cGoalLocation;
 
-class cITSObject : public IGZUnknown {
+class cITSObject : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -237,7 +237,7 @@ public:
     virtual void UpdateFootprint();  // guess
 };
 
-class cITSObjectManager : public IGZUnknown {  // guess
+class cITSObjectManager : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -268,7 +268,7 @@ public:
     virtual cITSObject* GetObject(int id);  // guess
 };
 
-class cITSNeighborhoodSystem : public IGZUnknown {
+class cITSNeighborhoodSystem : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -318,7 +318,7 @@ struct cStartLocation {
     int unknown10[3];
 };
 
-class cIPathPlanner : public IGZUnknown {
+class cIPathPlanner : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Shutdown();  // guess
@@ -344,7 +344,7 @@ public:
                           const int* rooms, uint32 flags, cIPathObstacleInfo** info);
 };
 
-class cIGZSystemService : public IGZUnknown {  // guess
+class cIGZSystemService : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -368,7 +368,7 @@ public:
     virtual void Unknown0();
 };
 
-class cITSSimSystem : public IGZUnknown {  // guess
+class cITSSimSystem : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -422,7 +422,7 @@ public:
     virtual cITSClock* GetClock();  // guess
 };
 
-class cITSWorldSystem : public IGZUnknown {  // guess
+class cITSWorldSystem : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -513,7 +513,7 @@ public:
     virtual int GetHighestLevel();  // guess
 };
 
-class cIGZServiceManager : public IGZUnknown {  // guess
+class cIGZServiceManager : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -616,7 +616,7 @@ static inline void FlipDirection(float& direction) {  // guess
     }
 }
 
-class cTSRouteManager : public IGZUnknown {
+class cTSRouteManager : public cIGZUnknown {
 public:
     cTSRouteManager();
 
@@ -732,7 +732,7 @@ cTSRouteManager::cTSRouteManager() {}
 bool cTSRouteManager::QueryInterface(uint32 id, void** out) {
     switch (id) {
         case 1:
-            *out = static_cast<IGZUnknown*>(this);
+            *out = static_cast<cIGZUnknown*>(this);
             AddRef();
             return true;
         case 0x452294aa:

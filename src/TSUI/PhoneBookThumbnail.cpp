@@ -12,11 +12,11 @@ public:
     virtual bool Shutdown(int a, int b);  // guess
 
     int mUnknown04[3];
-    cRZAutoRefCount<IGZUnknown> mWindow10;
-    cRZAutoRefCount<IGZUnknown> mWindow14;
-    cRZAutoRefCount<IGZUnknown> mWindow18;
-    cRZAutoRefCount<IGZUnknown> mWindow1c;
-    cRZAutoRefCount<IGZUnknown> mWindow20;
+    cRZAutoRefCount<cIGZUnknown> mWindow10;
+    cRZAutoRefCount<cIGZUnknown> mWindow14;
+    cRZAutoRefCount<cIGZUnknown> mWindow18;
+    cRZAutoRefCount<cIGZUnknown> mWindow1c;
+    cRZAutoRefCount<cIGZUnknown> mWindow20;
 };
 
 bool cTSWinProcNeighborsPhoneBookGridThumbnail::Shutdown(int a, int b) {

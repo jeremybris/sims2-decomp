@@ -18,8 +18,8 @@ public:
     T* mPtr;
 };
 
-class ITSNeighborhoodInfo : public IGZUnknown {};
-class ITSNeighborhoodGroupData : public IGZUnknown {};
+class ITSNeighborhoodInfo : public cIGZUnknown {};
+class ITSNeighborhoodGroupData : public cIGZUnknown {};
 
 class ITSStateRegistry {
 public:
@@ -43,7 +43,7 @@ public:
 };
 ITSStateRegistry* GetStateRegistry();
 
-class ITSNeighborhood : public IGZUnknown {
+class ITSNeighborhood : public cIGZUnknown {
 public:
     virtual void Unknown03() = 0;
     virtual void Unknown04() = 0;
@@ -189,7 +189,7 @@ public:
 bool cTSNeighborhood::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 1:
-        *out = static_cast<IGZUnknown*>(this);
+        *out = static_cast<cIGZUnknown*>(this);
         AddRef();
         return true;
     case 0x7aa51c46:

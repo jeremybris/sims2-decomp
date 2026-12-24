@@ -184,7 +184,7 @@ public:
 
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
-class cITSStateItem : public IGZUnknown {  // guess
+class cITSStateItem : public cIGZUnknown {  // guess
 public:
     virtual void U03();
     virtual bool Draw(uint32 a, uint32 b);  // guess
@@ -221,14 +221,14 @@ public:
     cITSStateItem* mPtr;
 };
 
-class cIGZBuffer : public IGZUnknown {};
+class cIGZBuffer : public cIGZUnknown {};
 
 bool DrawThumbnail(cIGZBuffer* buffer, uint32 a, uint32 b, uint32 c, uint32 d);  // guess
 bool DrawThumbnailImage(cIGZBuffer* buffer, uint32 a, uint32 b, uint32 c, uint32 d, int e);  // guess
 
 void operator delete(void* p, unsigned int size);
 
-class cRZSystemService : public IGZUnknown {  // guess
+class cRZSystemService : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -241,7 +241,7 @@ public:
     int mRefCount;
 };
 
-class ITSUIThumbnailService : public IGZUnknown {
+class ITSUIThumbnailService : public cIGZUnknown {
 public:
     virtual bool RemoveFactory(int factory) = 0;  // guess
     virtual void Unknown04();
@@ -307,7 +307,7 @@ public:
     int mUnknown04;
 };
 
-class IThumbnailTarget : public IGZUnknown {  // guess
+class IThumbnailTarget : public cIGZUnknown {  // guess
 };
 
 class cTSUIThumbnailService : public cRZSystemService,

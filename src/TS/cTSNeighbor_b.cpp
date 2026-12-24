@@ -42,7 +42,7 @@ public:
     virtual int GetValue(int index);  // guess
 };
 
-class cITSObjectSelector : public IGZUnknown {
+class cITSObjectSelector : public cIGZUnknown {
 public:
     virtual void Selector03();
     virtual cITSPersonInfo* GetPersonInfo();  // guess
@@ -109,7 +109,7 @@ public:
     virtual bool IsUnlinkedSelector();  // guess
 };
 
-class cITSRelations : public IGZUnknown {
+class cITSRelations : public cIGZUnknown {
 public:
     virtual bool Write(cIGZOStream& stream, int id);  // guess
     virtual void Relations04();
@@ -128,7 +128,7 @@ public:
     virtual void SetDirtyFlag(bool dirty);
 };
 
-class cITSDataTables : public IGZUnknown {
+class cITSDataTables : public cIGZUnknown {
 public:
     virtual void Table03();
     virtual void Table04();
@@ -435,7 +435,7 @@ public:
     T* mPtr;
 };
 
-class cTSNeighborResource : public IGZUnknown {  // guess
+class cTSNeighborResource : public cIGZUnknown {  // guess
 public:
     virtual cGUID GetGUID() const;  // guess
 };
@@ -445,7 +445,7 @@ struct cTSPersonData {  // guess
     short& operator[](int i) { return v[i]; }
 };
 
-class cTSNeighbor : public IGZUnknown, public cTSNeighborResource {
+class cTSNeighbor : public cIGZUnknown, public cTSNeighborResource {
 public:
     bool QueryInterface(uint32 id, void** out);
     uint32 AddRef();
@@ -523,7 +523,7 @@ public:
 bool cTSNeighbor::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 1:
-        *out = static_cast<IGZUnknown*>(static_cast<cTSNeighbor*>(this));
+        *out = static_cast<cIGZUnknown*>(static_cast<cTSNeighbor*>(this));
         AddRef();
         return true;
     case 0x456b8f1d:

@@ -1,7 +1,7 @@
 #include "cRZAutoRefCount.h"
 #include <intrin.h>
 
-class cIGZString : public IGZUnknown {
+class cIGZString : public cIGZUnknown {
 public:
     virtual void Unknown03(); virtual void Unknown04(); virtual void Unknown05(); virtual void Unknown06();
     virtual void Unknown07(); virtual void Unknown08(); virtual void Unknown09(); virtual void Unknown10();
@@ -65,7 +65,7 @@ public:
 };
 
 // Primary interface: keyed values.
-class ITSAudioEventValues : public IGZUnknown {  // guess
+class ITSAudioEventValues : public cIGZUnknown {  // guess
 public:
     virtual void UnknownV03();
     virtual void UnknownV04();
@@ -95,7 +95,7 @@ public:
 };
 
 // Second interface, at offset 4.
-class ITSAudioEvent : public IGZUnknown {
+class ITSAudioEvent : public cIGZUnknown {
 public:
     virtual void UnknownE03();
     virtual uint32 GetEventId();
@@ -130,11 +130,11 @@ public:
     virtual void UnknownE33();
     virtual bool GetHasExtra();  // guess
     virtual bool GetExtra(uint32 iid, void** out);
-    virtual void SetExtra(IGZUnknown* extra);
+    virtual void SetExtra(cIGZUnknown* extra);
 };
 
 // Base at offset 8: the value store.
-class cTSAudioEventStore : public IGZUnknown {  // guess
+class cTSAudioEventStore : public cIGZUnknown {  // guess
 public:
     virtual bool SetValue(const uint32& key, const ITSProperty& value);
     virtual void UnknownS04();
@@ -186,7 +186,7 @@ public:
     virtual void SetString(cIGZString* value);
     virtual bool GetHasExtra();
     virtual bool GetExtra(uint32 iid, void** out);
-    virtual void SetExtra(IGZUnknown* extra);
+    virtual void SetExtra(cIGZUnknown* extra);
 
     cTSAudioEvent();
 
@@ -313,11 +313,11 @@ bool cTSAudioEvent::GetHasExtra() {
 bool cTSAudioEvent::GetExtra(uint32 iid, void** out) {
     cPropertyUint32 property;
     GetValue(0x8bcb738c, property);
-    return ((IGZUnknown*)property.mValue)->QueryInterface(iid, out);
+    return ((cIGZUnknown*)property.mValue)->QueryInterface(iid, out);
 }
 
-void cTSAudioEvent::SetExtra(IGZUnknown* extra) {
-    cRZAutoRefCount<IGZUnknown> object;
+void cTSAudioEvent::SetExtra(cIGZUnknown* extra) {
+    cRZAutoRefCount<cIGZUnknown> object;
     if (extra->QueryInterface(1, (void**)object.AsPPObj()))
         SetValue(0x8bcb738c, cPropertyUint32((uint32)object.mPtr));
 }

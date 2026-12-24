@@ -1,6 +1,6 @@
 #include "cRZAutoRefCount.h"
 
-class ITSUserTool : public IGZUnknown {
+class ITSUserTool : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Shutdown();  // guess

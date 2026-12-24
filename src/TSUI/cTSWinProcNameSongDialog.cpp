@@ -1,13 +1,13 @@
 #include "IGZUnknown.h"
 
-class cTSWinProcDialog : public IGZUnknown {  // guess
+class cTSWinProcDialog : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
 
     int mUnknown04[7];
 };
 
-class ITSNameSongDialog : public IGZUnknown {};
+class ITSNameSongDialog : public cIGZUnknown {};
 
 class cTSWinProcNameSongDialog : public cTSWinProcDialog, public ITSNameSongDialog {
 public:

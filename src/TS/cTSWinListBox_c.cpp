@@ -6,7 +6,7 @@
 class cIGZString;
 class cIGZFont;
 
-class cIGZBuffer : public IGZUnknown {};
+class cIGZBuffer : public cIGZUnknown {};
 
 struct cRZColor {
     cRZColor(const cRZColor& other) : mValue(other.mValue) {}
@@ -60,7 +60,7 @@ public:
     T* mPtr;
 };
 
-class cGZWin : public IGZUnknown {  // guess
+class cGZWin : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -173,7 +173,7 @@ public:
     char mUnknown04[0xf4];
 };
 
-class cIGZScrollbar : public IGZUnknown {  // guess
+class cIGZScrollbar : public cIGZUnknown {  // guess
 public:
     virtual cGZWin* AsIGZWin();                           // guess
     virtual void Unknown04();
@@ -244,7 +244,7 @@ struct cTSWinListBoxSort {  // guess
     SortFunction mCompare;
 };
 
-class ITSWinListBox : public IGZUnknown {
+class ITSWinListBox : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();

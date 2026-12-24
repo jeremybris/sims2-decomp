@@ -103,7 +103,7 @@ public:
 cTSPersonGlobals* GetPersonGlobals();  // guess
 
 // Primary base of cTSPerson.
-class cTSPersonBase0 : public IGZUnknown {
+class cTSPersonBase0 : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -170,7 +170,7 @@ public:
     virtual void Method65(int a, int b);
 };
 
-class cTSPersonBase4 : public IGZUnknown {
+class cTSPersonBase4 : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -208,12 +208,12 @@ public:
     virtual void Method4_36(int a, int b, int c);
 };
 
-class cTSPersonBase8 : public IGZUnknown {
+class cTSPersonBase8 : public cIGZUnknown {
 public:
     char mUnknown004[0x68];
 };
 
-class cTSPersonBase74 : public IGZUnknown {
+class cTSPersonBase74 : public cIGZUnknown {
 public:
     char mUnknown078[0x21b];
     bool mFlag293;  // guess
@@ -221,7 +221,7 @@ public:
 };
 
 // Interface of cTSPerson at offset 752.
-class cITSPerson : public IGZUnknown {
+class cITSPerson : public cIGZUnknown {
 public:
     virtual void Shared03();
     virtual void Shared04();

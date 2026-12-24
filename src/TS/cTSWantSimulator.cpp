@@ -236,7 +236,7 @@ public:
     virtual int Forward07();  // guess
 };
 
-class cTSWantMessage : public IGZUnknown {
+class cTSWantMessage : public cIGZUnknown {
 public:
     static void* operator new(size_t size);  // guess: pooled allocation
     static void operator delete(void* p);
@@ -309,8 +309,8 @@ struct cTSMetaPerson {
     cTSMetaPerson(short id);
 
     int mID;
-    cRZAutoRefCount<IGZUnknown> mPerson;    // guess
-    cRZAutoRefCount<IGZUnknown> mNeighbor;  // guess
+    cRZAutoRefCount<cIGZUnknown> mPerson;    // guess
+    cRZAutoRefCount<cIGZUnknown> mNeighbor;  // guess
     int mUnknown0c;
 };
 
@@ -338,7 +338,7 @@ struct cTSWantImages {
     uint32 mSecond;  // guess
 };
 
-class cITSWantSimulator : public IGZUnknown {
+class cITSWantSimulator : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -401,10 +401,10 @@ public:
     virtual void Unknown61();
 };
 
-class cTSWantInterfaceB : public IGZUnknown {
+class cTSWantInterfaceB : public cIGZUnknown {
 };
 
-class cTSWantInterfaceC : public IGZUnknown {
+class cTSWantInterfaceC : public cIGZUnknown {
 };
 
 class cTSWantSimulator : public cITSWantSimulator, public cTSWantInterfaceB, public cTSWantInterfaceC {
@@ -512,7 +512,7 @@ bool cTSWantSimulator::QueryInterface(uint32 id, void** out) {
         AddRef();
         return true;
     case 1:
-        *out = static_cast<IGZUnknown*>(static_cast<cITSWantSimulator*>(this));
+        *out = static_cast<cIGZUnknown*>(static_cast<cITSWantSimulator*>(this));
         AddRef();
         return true;
     case 0xd7ee268:

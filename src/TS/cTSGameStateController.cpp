@@ -27,7 +27,7 @@ public:
 
 ITSStateRegistry* GetStateRegistry();  // guess
 
-class cTSGameState : public IGZUnknown {
+class cTSGameState : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();

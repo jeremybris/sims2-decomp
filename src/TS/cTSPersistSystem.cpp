@@ -2,7 +2,7 @@
 
 class cPersistKey;
 
-class IGZPersistDBSegment : public IGZUnknown {
+class IGZPersistDBSegment : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();

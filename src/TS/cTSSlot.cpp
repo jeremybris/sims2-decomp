@@ -1,6 +1,6 @@
 #include "IGZUnknown.h"
 
-class cTSSlot : public IGZUnknown {
+class cTSSlot : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
 };

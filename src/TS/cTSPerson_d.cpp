@@ -11,7 +11,7 @@ class cTSInteraction;
 
 class cRZString;
 
-class cIGZString : public IGZUnknown {
+class cIGZString : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -102,7 +102,7 @@ public:
     const char* mText;
 };
 
-class cITSOutStream : public IGZUnknown {
+class cITSOutStream : public cIGZUnknown {
 public:
     virtual void Stream003();
     virtual void Stream004();
@@ -122,7 +122,7 @@ public:
     virtual bool HasError();  // guess
 };
 
-class cTSHeadingSource : public IGZUnknown {
+class cTSHeadingSource : public cIGZUnknown {
 public:
     virtual void Heading003();
     virtual void Heading004();
@@ -137,7 +137,7 @@ public:
     virtual uint16 GetDirection(int index);  // guess
 };
 
-class cTSJobData : public IGZUnknown {
+class cTSJobData : public cIGZUnknown {
 public:
     virtual void Job003();
     virtual void Job004();
@@ -150,7 +150,7 @@ public:
     virtual short GetValue(long level);  // guess
 };
 
-class cTSJobProvider : public IGZUnknown {
+class cTSJobProvider : public cIGZUnknown {
 public:
     virtual void Provider003();
     virtual void Provider004();
@@ -181,7 +181,7 @@ public:
     virtual bool Find(uint16 key, uint32 iid, cTSJobData** out);  // guess
 };
 
-class cTSPersonObject : public IGZUnknown {
+class cTSPersonObject : public cIGZUnknown {
 public:
     virtual void Object003();
     virtual void Object004();
@@ -272,7 +272,7 @@ public:
     virtual cTSJobProvider* GetProvider();  // guess
 };
 
-class cTSInteraction : public IGZUnknown {
+class cTSInteraction : public cIGZUnknown {
 public:
     virtual void Write(cITSOutStream* stream);  // guess
     virtual void Interaction004();
@@ -305,7 +305,7 @@ inline float FixedToFloat(int value) { return value * (1.0f / 65536.0f); }
 float DirectionToRadians(uint16 direction);  // guess
 
 // Primary base of cTSPerson.
-class cTSPersonPrimary : public IGZUnknown {
+class cTSPersonPrimary : public cIGZUnknown {
 public:
     virtual bool Write(cITSOutStream* stream);  // guess
     virtual void Primary004();
@@ -368,7 +368,7 @@ public:
     virtual cTSPersonObject* GetObject();  // guess
 };
 
-class cTSObjectCatalog : public IGZUnknown {
+class cTSObjectCatalog : public cIGZUnknown {
 public:
     virtual void Catalog003();
     virtual void Catalog004();
@@ -412,7 +412,7 @@ public:
     virtual cTSPersonObject* Find(int guid);  // guess
 };
 
-class cTSScriptTable : public IGZUnknown {
+class cTSScriptTable : public cIGZUnknown {
 public:
     virtual void Script003();
     virtual void Script004();
@@ -449,7 +449,7 @@ public:
     virtual bool GetFlag(int scope, const char* key);  // guess
 };
 
-class cTSInfluencer : public IGZUnknown {
+class cTSInfluencer : public cIGZUnknown {
 public:
     virtual void Influencer003();
     virtual void Influencer004();
@@ -492,7 +492,7 @@ public:
     virtual short GetCount();  // guess
 };
 
-class cTSInfluenceTable : public IGZUnknown {
+class cTSInfluenceTable : public cIGZUnknown {
 public:
     virtual void Influence003();
     virtual void Influence004();
@@ -522,7 +522,7 @@ public:
     virtual void Refresh(cTSInfluencer* person);  // guess
 };
 
-class cTSPersonContext : public IGZUnknown {
+class cTSPersonContext : public cIGZUnknown {
 public:
     virtual void Context003();
     virtual void Context004();
@@ -550,12 +550,12 @@ public:
     virtual cTSObjectCatalog* GetCatalog();  // guess
 };
 
-class cTSTreeEntry : public IGZUnknown {
+class cTSTreeEntry : public cIGZUnknown {
 public:
     virtual short GetOpcode();  // guess
 };
 
-class cTSTree : public IGZUnknown {
+class cTSTree : public cIGZUnknown {
 public:
     virtual void Tree003();
     virtual void Tree004();
@@ -579,7 +579,7 @@ public:
     virtual cTSTreeEntry* GetEntry(uint16 index);  // guess
 };
 
-class cTSTreeOwner : public IGZUnknown {
+class cTSTreeOwner : public cIGZUnknown {
 public:
     virtual void Owner003();
     virtual void Owner004();
@@ -619,7 +619,7 @@ public:
     virtual int GetObjectID();  // guess
 };
 
-class cTSStackElem : public IGZUnknown {
+class cTSStackElem : public cIGZUnknown {
 public:
     virtual void Elem003();
     virtual void Elem004();
@@ -641,7 +641,7 @@ public:
     virtual cTSTreeOwner* GetOwner();  // guess
 };
 
-class cTSStack : public IGZUnknown {
+class cTSStack : public cIGZUnknown {
 public:
     virtual void Stack003();
     virtual void Stack004();
@@ -653,7 +653,7 @@ public:
     virtual int GetCount();  // guess
 };
 
-class cTSPersonTreeSim : public IGZUnknown {  // guess
+class cTSPersonTreeSim : public cIGZUnknown {  // guess
 public:
     virtual cTSStack* GetStack();  // guess
 
@@ -663,7 +663,7 @@ public:
 };
 
 // Interface of cTSPerson at offset 752.
-class cITSPersonD : public IGZUnknown {
+class cITSPersonD : public cIGZUnknown {
 public:
     virtual void Person003();
     virtual void Person004();

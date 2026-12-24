@@ -21,7 +21,7 @@ struct cTransform {  // guess
     cPosition mPosition;
 };
 
-class cIGZEffect : public IGZUnknown {  // guess
+class cIGZEffect : public cIGZUnknown {  // guess
 public:
     virtual void Start(int a);  // guess
     virtual void Stop(int a);  // guess
@@ -240,7 +240,7 @@ public:
     virtual bool GetClassObject(uint32 id, void** out);  // guess
 };
 
-class ITSUserTool : public IGZUnknown {
+class ITSUserTool : public cIGZUnknown {
 public:
     virtual void Tool03();
     virtual void Shutdown();  // guess

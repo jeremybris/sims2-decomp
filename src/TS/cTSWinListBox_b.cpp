@@ -3,9 +3,9 @@
 class cIGZString;
 class cRZColor;
 
-class cIGZBuffer : public IGZUnknown {};
+class cIGZBuffer : public cIGZUnknown {};
 
-class cIGZFont : public IGZUnknown {
+class cIGZFont : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -42,7 +42,7 @@ public:
     virtual uint32 GetHeight();  // guess
 };
 
-class ITSWinListBox : public IGZUnknown {
+class ITSWinListBox : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual bool SetVisibleRows(uint32 count);        // guess
@@ -73,7 +73,7 @@ public:
     virtual bool SetRowColors(uint32 row, cRZColor* colors);  // guess
 };
 
-class cGZWin : public IGZUnknown {  // guess
+class cGZWin : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual void Unknown03();

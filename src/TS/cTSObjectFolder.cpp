@@ -528,7 +528,7 @@ public:
 ITSStateRegistry* GetStateRegistry();
 cTSPersonGlobals* GetPersonGlobals();
 
-class cGZMessage : public IGZUnknown {
+class cGZMessage : public cIGZUnknown {
 public:
     static void* operator new(size_t size);
     static void operator delete(void* ptr);
@@ -542,7 +542,7 @@ public:
     virtual void SetType(uint32 type);
 };
 
-class cIGZMessageServer : public IGZUnknown {
+class cIGZMessageServer : public cIGZUnknown {
 public:
     virtual void Send(cGZMessage* message);
 };
@@ -619,13 +619,13 @@ struct cTSResourceKey {
     int mPad;
 };
 
-class cITSBehaviorFinder : public IGZUnknown {
+class cITSBehaviorFinder : public cIGZUnknown {
 public:
     virtual int WriteBehavior(cITSSaveStream* stream, cITSThreadRef* thread);
     virtual void ReadBehavior(cITSLoadStream* stream, cITSBehavior** out);
 };
 
-class cITSObjectFolder : public IGZUnknown {
+class cITSObjectFolder : public cIGZUnknown {
 public:
     virtual void Folder03();
     virtual void Folder04();
@@ -724,7 +724,7 @@ public:
     bool mFlag11;
     bool mFlag12;
     bool mFlag13;
-    tPtr<IGZUnknown> mService;
+    tPtr<cIGZUnknown> mService;
     std::vector<cITSObjectFile*> mFiles;
     char mPad24[8];
     tSelectorMap mSelectorMap;
@@ -822,7 +822,7 @@ void cTSObjectFolder::ResetObject(cITSObject* object) {
 
 void cTSObjectFolder::LoadObjectRecord(cITSObject* object) {
     ITSStateRegistry* registry = GetStateRegistry();
-    tPtr<IGZUnknown> record;
+    tPtr<cIGZUnknown> record;
     int type = object->GetType();
     int guid = object->GetGUID();
     cTSResourceKey key = { 0x4f424a44, guid, type, 0 };

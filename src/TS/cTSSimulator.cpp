@@ -4,7 +4,7 @@
 
 extern "C" __declspec(dllimport) void ImportedFree(void* block);  // guess
 
-class cGZMessage : public IGZUnknown {  // guess
+class cGZMessage : public cIGZUnknown {  // guess
 public:
     static void* operator new(size_t size);
     static void operator delete(void* ptr);
@@ -25,7 +25,7 @@ public:
     int mUnknown04[10];
 };
 
-class cIGZMessageServer : public IGZUnknown {  // guess
+class cIGZMessageServer : public cIGZUnknown {  // guess
 public:
     virtual void Send(cGZMessage* message);  // guess
 };
@@ -37,7 +37,7 @@ struct cTickMessage {  // guess
     int mData2;
     int mData3;
 };
-class cIGZMessageTarget : public IGZUnknown {  // guess
+class cIGZMessageTarget : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Post(cTickMessage* message, int flags);  // guess
@@ -71,7 +71,7 @@ public:
 
 class ITSExpenseReport;
 
-class cITSExpenseHistory : public IGZUnknown {  // guess
+class cITSExpenseHistory : public cIGZUnknown {  // guess
 public:
     virtual void SetRange(int a, int b);  // guess
     virtual int Get(int index);  // guess
@@ -80,7 +80,7 @@ public:
     virtual void Write(ITSExpenseReport* stream);  // guess
 };
 
-class ITSExpenseReport : public IGZUnknown {  // guess
+class ITSExpenseReport : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -89,7 +89,7 @@ public:
     virtual void Add(cITSExpenseHistory* history);  // guess
 };
 
-class cITSExpenseReport : public IGZUnknown {  // guess
+class cITSExpenseReport : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -97,7 +97,7 @@ public:
 };
 
 class cITSSimLoopProbe;
-class ITSBusinessInfo : public IGZUnknown {};  // guess
+class ITSBusinessInfo : public cIGZUnknown {};  // guess
 
 class cTSSimulator;
 
@@ -198,13 +198,13 @@ cITSNeighborhoodSystem* GetNeighborhoodSystem();  // guess
 void* GetResourceKey();  // guess
 void* MakeResource(void* key);  // guess
 void* GetResource();  // guess
-class cITSResourceUser : public IGZUnknown {  // guess
+class cITSResourceUser : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Use(void* resource);  // guess
 };
 
-class cIGZServiceManager : public IGZUnknown {  // guess
+class cIGZServiceManager : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -255,12 +255,12 @@ public:
     virtual void SetProperty(const cSimString& name, const ITSProperty& property);
 };
 
-class cTSPrimary : public IGZUnknown {  // guess
+class cTSPrimary : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03() {}
 };
 
-class cITSSimulator : public IGZUnknown {  // guess
+class cITSSimulator : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out) = 0;
     virtual uint32 AddRef() = 0;
@@ -413,7 +413,7 @@ public:
     cAutoPtr<cITSExpenseHistory> mTotals;
     int mUnknown120;
     int mUnknown124;
-    cAutoPtr<IGZUnknown> mUnknown128;
+    cAutoPtr<cIGZUnknown> mUnknown128;
     int mUnknown12C;
 };
 

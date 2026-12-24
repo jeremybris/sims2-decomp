@@ -77,7 +77,7 @@ struct cPersistKey {
     uint32 mParts[4];
 };
 
-class cPersistKeyFilter : public IGZUnknown {  // guess
+class cPersistKeyFilter : public cIGZUnknown {  // guess
 public:
     cPersistKeyFilter() : mRefCount(0) {}
     virtual bool QueryInterface(uint32 id, void** out);
@@ -91,7 +91,7 @@ enum tProductPatternType {};
 
 typedef std::vector<cPersistKey, cRZAllocator<cPersistKey> > tKeyList;
 
-class cIGZPersistDBSegment : public IGZUnknown {
+class cIGZPersistDBSegment : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -113,7 +113,7 @@ public:
 };
 
 // Extra interface of a segment, id 0x3b2271bb.
-class cITSPackagedSegment : public IGZUnknown {  // guess
+class cITSPackagedSegment : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -121,7 +121,7 @@ public:
     virtual int GetKind();  // guess
 };
 
-class cITSSegmentManager : public IGZUnknown {  // guess
+class cITSSegmentManager : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -146,12 +146,12 @@ public:
     cResourceManagerPtr();
     ~cResourceManagerPtr();
 
-    IGZUnknown* mPtr;
+    cIGZUnknown* mPtr;
 };
 
 typedef std::vector<tProductPtr<cIGZPersistDBSegment>, cRZAllocator<tProductPtr<cIGZPersistDBSegment> > > tSegmentList;
 
-class cTSCatalogCheat : public IGZUnknown {  // guess
+class cTSCatalogCheat : public cIGZUnknown {  // guess
 public:
     cTSCatalogCheat();
     virtual bool QueryInterface(uint32 id, void** out);
@@ -183,7 +183,7 @@ public:
     virtual void Unknown17();
     virtual void Unknown18();
     virtual void Unknown19();
-    virtual void Register(uint32 owner, uint32 id, IGZUnknown* handler);  // guess
+    virtual void Register(uint32 owner, uint32 id, cIGZUnknown* handler);  // guess
 };
 
 class ITSStateRegistry {
@@ -322,7 +322,7 @@ public:
     virtual uint32 GetPrice();  // guess
 };
 
-class cITSProduct : public virtual IGZUnknown {
+class cITSProduct : public virtual cIGZUnknown {
 public:
     virtual void Unknown00();
     virtual void Unknown01();
@@ -407,7 +407,7 @@ public:
     virtual uint32 GetStyle();  // guess
 };
 
-class cITSProductObject : public virtual IGZUnknown, public virtual cITSProduct {
+class cITSProductObject : public virtual cIGZUnknown, public virtual cITSProduct {
 public:
     virtual void SetSelector(cITSObjectSelector* selector);  // guess
     virtual cITSObjectSelector* GetSelector();               // guess
@@ -424,7 +424,7 @@ public:
     char mUnknown08[0x100];
 };
 
-class cITSProductWall : public IGZUnknown {
+class cITSProductWall : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -449,7 +449,7 @@ public:
     virtual uint32 GetStyle();  // guess
 };
 
-class cITSProductAwning : public IGZUnknown {  // guess
+class cITSProductAwning : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -464,7 +464,7 @@ public:
     virtual uint32 GetStyle();  // guess
 };
 
-class cITSProductFence : public virtual IGZUnknown,
+class cITSProductFence : public virtual cIGZUnknown,
                          public virtual cITSProduct,
                          public virtual cITSNumberedProduct,
                          public virtual cITSStyledProduct {
@@ -473,7 +473,7 @@ public:
 };
 
 // Wall-like product: partitions and fence arches.
-class cITSProductPartition : public virtual IGZUnknown,
+class cITSProductPartition : public virtual cIGZUnknown,
                          public virtual cITSProduct,
                          public virtual cITSNumberedProduct,
                          public virtual cITSStyledProduct {  // guess
@@ -481,7 +481,7 @@ public:
     virtual void ReservedPartition00();
 };
 
-class cITSProductPattern : public virtual IGZUnknown,
+class cITSProductPattern : public virtual cIGZUnknown,
                            public virtual cITSProduct,
                            public virtual cITSNamedProduct {
 public:
@@ -499,14 +499,14 @@ public:
     virtual const char* GetSortName();  // guess
 };
 
-class cITSProductTerrainPaint : public virtual IGZUnknown,
+class cITSProductTerrainPaint : public virtual cIGZUnknown,
                                 public virtual cITSProduct,
                                 public virtual cITSNamedProduct {
 public:
     virtual void Reserved00();
 };
 
-class cGZMessage : public IGZUnknown {  // guess
+class cGZMessage : public cIGZUnknown {  // guess
 public:
     static void* operator new(size_t size);
     static void operator delete(void* ptr);
@@ -544,19 +544,19 @@ public:
     virtual void Unknown30();
     virtual void Unknown31();
     virtual void Unknown32();
-    virtual void SetObject(IGZUnknown* object);  // guess
+    virtual void SetObject(cIGZUnknown* object);  // guess
 
     int mUnknown04[10];
 };
 
-class cIGZMessageServer : public IGZUnknown {  // guess
+class cIGZMessageServer : public cIGZUnknown {  // guess
 public:
     virtual void Send(cGZMessage* message);  // guess
 };
 
 cIGZMessageServer* GetMessageServer();  // guess
 
-class cTSCatalog : public IGZUnknown {
+class cTSCatalog : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -709,7 +709,7 @@ bool cTSCatalog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
     switch (id) {
     case 1:
-        *out = static_cast<IGZUnknown*>(this);
+        *out = static_cast<cIGZUnknown*>(this);
         AddRef();
         return true;
     case 0xdadba5f9:

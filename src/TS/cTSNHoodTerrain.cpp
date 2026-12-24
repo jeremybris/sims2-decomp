@@ -221,17 +221,17 @@ public:
     cTerrainEntry* mCapacity;
 };
 
-class cTSBadgeBase {
+class cRZUnknown {
 public:
-    cTSBadgeBase();
+    cRZUnknown();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cTSBadgeBase();
+    virtual ~cRZUnknown();
     uint32 mRefCount;
 };
 
-class cITSNHoodTerrain : public IGZUnknown {
+class cITSNHoodTerrain : public cIGZUnknown {
 public:
     virtual bool Write(IGZOStream& stream) = 0;
     virtual void Unknown04() = 0;
@@ -276,7 +276,7 @@ public:
     virtual bool IsInBounds(float x, float z) = 0;  // guess
 };
 
-class cTerrainPersistResource : public IGZUnknown {
+class cTerrainPersistResource : public cIGZUnknown {
 public:
     virtual cResourceKey GetKey() = 0;
     virtual bool SetKey(const cResourceKey& key) = 0;
@@ -286,7 +286,7 @@ public:
     virtual bool SetResourceType(uint32 type) = 0;  // guess
 };
 
-class cTerrainMessageTarget : public IGZUnknown {};
+class cTerrainMessageTarget : public cIGZUnknown {};
 
 class cTerrainMessageRegistration {
 public:
@@ -296,7 +296,7 @@ public:
     uint32 mData[2];
 };
 
-class cTSNHoodTerrain : public cTSBadgeBase,
+class cTSNHoodTerrain : public cRZUnknown,
                         public cITSNHoodTerrain,
                         public cTerrainPersistResource,
                         public cTerrainMessageTarget {
@@ -397,7 +397,7 @@ bool cTSNHoodTerrain::QueryInterface(uint32 id, void** out) {
         *out = static_cast<cITSNHoodTerrain*>(this);
         break;
     default:
-        return cTSBadgeBase::QueryInterface(id, out);
+        return cRZUnknown::QueryInterface(id, out);
     }
     AddRef();
     return true;

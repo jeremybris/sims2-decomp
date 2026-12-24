@@ -16,7 +16,7 @@ struct tStringData {  // guess
     uint32 mAllocator;
 };
 
-class cIGZString : public IGZUnknown {
+class cIGZString : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -44,7 +44,7 @@ public:
     tStringData mString;
 };
 
-class cITSObjectDefinition : public IGZUnknown {
+class cITSObjectDefinition : public cIGZUnknown {
 public:
     virtual int Get(int field);  // guess
     virtual void Unknown04();
@@ -61,7 +61,7 @@ public:
     virtual void SetName(cIGZString& name);  // guess
 };
 
-class cITSObjectFile : public IGZUnknown {
+class cITSObjectFile : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -77,7 +77,7 @@ public:
     virtual void GetCatalogName(cIGZString& out);  // guess
 };
 
-class cITSBehaviorTable : public IGZUnknown {
+class cITSBehaviorTable : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -88,7 +88,7 @@ public:
     virtual int GetCount();  // guess
 };
 
-class cITSResourceList : public IGZUnknown {
+class cITSResourceList : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -98,7 +98,7 @@ public:
     virtual uint16 GetId(int index);  // guess
 };
 
-class cITSResourceFile : public IGZUnknown {
+class cITSResourceFile : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -130,7 +130,7 @@ public:
     virtual int Load(uint16 id);  // guess
 };
 
-class cITSStateObject : public IGZUnknown {
+class cITSStateObject : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -153,7 +153,7 @@ struct cTSStateKey {  // guess
     uint32 mUnknown0C;
 };
 
-class ITSStateRegistry : public IGZUnknown {
+class ITSStateRegistry : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -168,7 +168,7 @@ public:
     virtual void Unknown13();
     virtual void Unknown14();
     virtual void Unknown15();
-    virtual void Remove(IGZUnknown* state, int flag);  // guess
+    virtual void Remove(cIGZUnknown* state, int flag);  // guess
     virtual void Unknown17();
     virtual void Unknown18();
     virtual void Unknown19();
@@ -229,7 +229,7 @@ public:
     virtual void Create(const cTSStateKey& key, uint32 id, cITSStateObject** out);  // guess
 };
 
-class cITSEntry : public IGZUnknown {
+class cITSEntry : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual int GetFirst();  // guess
@@ -238,7 +238,7 @@ public:
     virtual int GetSecond();  // guess
 };
 
-class cITSEntryTable : public IGZUnknown {
+class cITSEntryTable : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -247,7 +247,7 @@ public:
     virtual cITSEntry* Find(int id);  // guess
 };
 
-class cITSSelectorSystem : public IGZUnknown {
+class cITSSelectorSystem : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -271,7 +271,7 @@ public:
     virtual cITSObjectSelector* GetMaster(cITSObjectSelector* selector);  // guess
 };
 
-class ITSNeighborhoodSystem : public IGZUnknown {
+class ITSNeighborhoodSystem : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -298,7 +298,7 @@ public:
     virtual cITSEntryTable* GetEntryTable();  // guess
 };
 
-class cITSObjectExtension : public IGZUnknown {
+class cITSObjectExtension : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -330,7 +330,7 @@ public:
     T* mPtr;
 };
 
-class cITSObjectSelector : public IGZUnknown {
+class cITSObjectSelector : public cIGZUnknown {
 public:
     virtual void UnloadData();  // guess
     virtual cITSObjectDefinition* GetDefinition();  // guess
@@ -352,7 +352,7 @@ public:
     virtual void Unknown20();
     virtual void Unknown21();
     virtual cITSResourceList* GetResourceList();  // guess
-    virtual void SetBehavior(IGZUnknown* behavior);  // guess
+    virtual void SetBehavior(cIGZUnknown* behavior);  // guess
     virtual void GetCatalogName(cIGZString& out);  // guess
     virtual void SetCatalogName(const cIGZString& name);  // guess
     virtual void UpdateMasterSelector();  // guess
@@ -360,7 +360,7 @@ public:
     virtual int GetUnknownCA();  // guess
     virtual cITSBehaviorTable* GetTreeTable(bool flag);  // guess
     virtual bool HasCatalogResource();  // guess
-    virtual void SetCatalogResource(IGZUnknown* resource);  // guess
+    virtual void SetCatalogResource(cIGZUnknown* resource);  // guess
     virtual int GetSemiGlobal();  // guess
     virtual void Unknown33();
     virtual int GetUnknownCC();  // guess
@@ -425,14 +425,14 @@ public:
     virtual bool Writable();  // guess
     virtual int GetGUID();  // guess
     virtual void GetStateObject(cITSStateObject** out, uint32 instance);  // guess
-    virtual void SetBehavior(IGZUnknown* behavior);  // guess
+    virtual void SetBehavior(cIGZUnknown* behavior);  // guess
     virtual void GetCatalogName(cIGZString& out);  // guess
     virtual void SetCatalogName(const cIGZString& name);  // guess
     virtual void UpdateMasterSelector();  // guess
     virtual cITSObjectSelector* GetMasterSelector();  // guess
     virtual int GetUnknownCA();  // guess
     virtual bool HasCatalogResource();  // guess
-    virtual void SetCatalogResource(IGZUnknown* resource);  // guess
+    virtual void SetCatalogResource(cIGZUnknown* resource);  // guess
     virtual int GetSemiGlobal();  // guess
     virtual int GetUnknownCC();  // guess
     virtual int GetUnknown07();  // guess
@@ -463,9 +463,9 @@ public:
     cRZString mName;           // guess
     cRZString mCatalogName;    // guess
     tSelectorPtr<cITSObjectDefinition> mDefinition;
-    tSelectorPtr<IGZUnknown> mCatalogResource;  // guess
+    tSelectorPtr<cIGZUnknown> mCatalogResource;  // guess
     cITSObjectSelector* mMasterSelector;        // guess
-    tSelectorPtr<IGZUnknown> mBehavior;         // guess
+    tSelectorPtr<cIGZUnknown> mBehavior;         // guess
     uint32 mUnknown70;
     uint16 mUnknown74;
     short mUnknown76;
@@ -480,7 +480,7 @@ public:
 bool cTSObjectSelector::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 1:
-        *out = static_cast<IGZUnknown*>(this);
+        *out = static_cast<cIGZUnknown*>(this);
         break;
     case 0x5b12bf88:
         *out = this;
@@ -502,7 +502,7 @@ uint32 cTSObjectSelector::Release() {
 
 void cTSObjectSelector::UnloadData() {
     if (mDefinition) {
-        cRZAutoRefCount<IGZUnknown> state;
+        cRZAutoRefCount<cIGZUnknown> state;
         if (mDefinition->QueryInterface(0x456b8f1d, (void**)state.AsPPObj()))
             GetStateRegistry()->Remove(state, 0);
     }
@@ -548,7 +548,7 @@ void cTSObjectSelector::GetStateObject(cITSStateObject** out, uint32 instance) {
     if (*out) (*out)->Activate();
 }
 
-void cTSObjectSelector::SetBehavior(IGZUnknown* behavior) { mBehavior = behavior; }
+void cTSObjectSelector::SetBehavior(cIGZUnknown* behavior) { mBehavior = behavior; }
 
 void cTSObjectSelector::GetCatalogName(cIGZString& out) {
     if (mCatalogName.mString.empty())
@@ -575,7 +575,7 @@ int cTSObjectSelector::GetUnknownCA() {
 
 bool cTSObjectSelector::HasCatalogResource() { return mCatalogResource != 0; }
 
-void cTSObjectSelector::SetCatalogResource(IGZUnknown* resource) { mCatalogResource = resource; }
+void cTSObjectSelector::SetCatalogResource(cIGZUnknown* resource) { mCatalogResource = resource; }
 
 int cTSObjectSelector::GetSemiGlobal() {
     if (!mDefinition) return 0;

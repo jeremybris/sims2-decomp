@@ -1,15 +1,15 @@
 #include "IGZUnknown.h"
 
-class cTSBadgeBase : public IGZUnknown {
+class cRZUnknown : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
 
     int mUnknown04;
 };
 
-class ITSBadge : public IGZUnknown {};
+class ITSBadge : public cIGZUnknown {};
 
-class cTSBadge : public cTSBadgeBase, public ITSBadge {
+class cTSBadge : public cRZUnknown, public ITSBadge {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -24,5 +24,5 @@ bool cTSBadge::QueryInterface(uint32 id, void** out) {
         AddRef();
         return true;
     }
-    return cTSBadgeBase::QueryInterface(id, out);
+    return cRZUnknown::QueryInterface(id, out);
 }

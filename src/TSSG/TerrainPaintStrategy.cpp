@@ -19,7 +19,7 @@ class cTerrainPaintAlphaTextureUpdateStrategy : public cTextureUpdateStrategy {
 public:
     cTerrainPaintAlphaTextureUpdateStrategy();
 
-    cRZAutoRefCount<IGZUnknown> mTexture;
+    cRZAutoRefCount<cIGZUnknown> mTexture;
     int mUnknown10[5];
 };
 

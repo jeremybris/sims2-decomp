@@ -78,7 +78,7 @@ public:
     cRZMutex& mMutex;
 };
 
-class cIGZString : public IGZUnknown {
+class cIGZString : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -124,7 +124,7 @@ struct cGZPersistResourceKey {
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;
 
-class cIGZPersistResourceKeyFilter : public IGZUnknown {
+class cIGZPersistResourceKeyFilter : public cIGZUnknown {
 public:
     virtual bool IsKeyIncluded(const cGZPersistResourceKey& key) = 0;  // guess
 };
@@ -153,7 +153,7 @@ public:
     bool mUseGroup;  // guess
 };
 
-class cIGZPersistDBSegment : public IGZUnknown {
+class cIGZPersistDBSegment : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Flush();  // guess
@@ -175,7 +175,7 @@ public:
     virtual bool TestForKey(const cGZPersistResourceKey& key);  // guess
 };
 
-class cITSPackagedSegment : public IGZUnknown {  // guess
+class cITSPackagedSegment : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -202,7 +202,7 @@ public:
     virtual uint32 GetProductFlags();  // guess
 };
 
-class cIGZPersistDBRecord : public IGZUnknown {
+class cIGZPersistDBRecord : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -211,15 +211,15 @@ public:
     virtual void Abort();  // guess
 };
 
-class cIGZPersistResource : public IGZUnknown {
+class cIGZPersistResource : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void SetKey(const cGZPersistResourceKey& key);  // guess
 };
 
-class cIGZPersistResourceFactory : public IGZUnknown {
+class cIGZPersistResourceFactory : public cIGZUnknown {
 public:
-    virtual bool CreateInstance(cIGZPersistDBRecord* record, uint32 id, cIGZPersistResource** out, uint32 flags, IGZUnknown* owner);  // guess
+    virtual bool CreateInstance(cIGZPersistDBRecord* record, uint32 id, cIGZPersistResource** out, uint32 flags, cIGZUnknown* owner);  // guess
 };
 
 class cITSObjectFileRef {
@@ -238,14 +238,14 @@ public:
     virtual uint32 GetGroupID();  // guess
 };
 
-class cIGZServiceManager : public IGZUnknown {
+class cIGZServiceManager : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
-    virtual bool RemoveService(IGZUnknown* service);  // guess
+    virtual bool RemoveService(cIGZUnknown* service);  // guess
     virtual void Unknown09();
     virtual void Unknown10();
     virtual void Unknown11();
@@ -268,11 +268,11 @@ inline cIGZServiceManager* CachedServiceManager() {  // guess
     return gCachedServiceManager;
 }
 
-class cIGZPersistResourceManager : public IGZUnknown {
+class cIGZPersistResourceManager : public cIGZUnknown {
 public:
-    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner) = 0;
-    virtual bool GetResourceWithSegmentHint(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner, cIGZPersistDBSegment* segment) = 0;
-    virtual bool GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner) = 0;
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner) = 0;
+    virtual bool GetResourceWithSegmentHint(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner, cIGZPersistDBSegment* segment) = 0;
+    virtual bool GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner) = 0;
     virtual void RM06();
     virtual void RM07();
     virtual void RM08();
@@ -321,7 +321,7 @@ public:
     virtual void RM51();
 };
 
-class cIGZSystemService : public IGZUnknown {
+class cIGZSystemService : public cIGZUnknown {
 public:
     virtual void SS03();
     virtual void SS04();
@@ -335,7 +335,7 @@ public:
     virtual void SS12();
 };
 
-class cIGZMessageTarget : public IGZUnknown {
+class cIGZMessageTarget : public cIGZUnknown {
 public:
     virtual void MT03();
     virtual void MT04();
@@ -357,9 +357,9 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner);
-    virtual bool GetResourceWithSegmentHint(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner, cIGZPersistDBSegment* segment);
-    virtual bool GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner);
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner);
+    virtual bool GetResourceWithSegmentHint(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner, cIGZPersistDBSegment* segment);
+    virtual bool GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner);
     virtual bool TestForKey(const cGZPersistResourceKey& key);
     virtual uint32 GetAvailableResourceListForType(tKeyList& keys, uint32 type);
     virtual bool RegisterDBSegment(cIGZPersistDBSegment& segment);
@@ -368,7 +368,7 @@ public:
     virtual bool OpenDBRecord(const cGZPersistResourceKey& key, cIGZPersistDBRecord** out, bool write);
     virtual bool SaveResource(const cGZPersistResourceKey& key, uint32 a, uint32 b);
     virtual bool CopyRecord(const cGZPersistResourceKey& key, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e);  // guess
-    virtual bool ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, IGZUnknown* owner);
+    virtual bool ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, cIGZUnknown* owner);
     virtual bool PostAppShutdown();
     virtual bool OnTick(uint32 ticks);
 
@@ -379,10 +379,10 @@ public:
     uint32 mUnknown88[8];
 };
 
-class cITSPersistSystem : public IGZUnknown {
+class cITSPersistSystem : public cIGZUnknown {
 public:
     virtual cIGZPersistResourceManager* AsIGZPersistResourceManager() = 0;
-    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner) = 0;
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner) = 0;
     virtual int GetResource(uint32 type, cITSObjectFileRef* file, short instance, uint32 id, void** out) = 0;
     virtual bool RequestPreload(const cGZPersistResourceKey& key, uint32 id, uint32 priority, bool a, bool b) = 0;
     virtual bool GetPrivateResourcePreloaded(const cGZPersistResourceKey& key, uint32 id, void** out, bool* preloaded) = 0;
@@ -407,7 +407,7 @@ public:
     virtual void P301();
 };
 
-class cITSPreloadQueue : public IGZUnknown {  // guess
+class cITSPreloadQueue : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Shutdown();  // guess
@@ -415,22 +415,22 @@ public:
     virtual void Unknown06();
     virtual bool IsPreloaded(const cGZPersistResourceKey& key);   // guess
     virtual bool IsPreloading(const cGZPersistResourceKey& key);  // guess
-    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner, bool* preloaded);  // guess
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner, bool* preloaded);  // guess
     virtual void Update();  // guess
     virtual void Flush();   // guess
 };
 
-class cITSResourceCache : public IGZUnknown {  // guess
+class cITSResourceCache : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
     virtual void Unknown06();
-    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner);         // guess
-    virtual bool GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner);  // guess
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner);         // guess
+    virtual bool GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner);  // guess
 };
 
-class cITSPersistSystemProfiler : public IGZUnknown {
+class cITSPersistSystemProfiler : public cIGZUnknown {
 public:
     virtual void OnEvent(int event, const cGZPersistResourceKey& key);  // guess
 };
@@ -525,16 +525,16 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner);
-    virtual bool GetResourceWithSegmentHint(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner, cIGZPersistDBSegment* segment);
-    virtual bool GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner);
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner);
+    virtual bool GetResourceWithSegmentHint(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner, cIGZPersistDBSegment* segment);
+    virtual bool GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner);
     virtual bool TestForKey(const cGZPersistResourceKey& key);
     virtual uint32 GetAvailableResourceListForType(tKeyList& keys, uint32 type);
     virtual bool RegisterDBSegment(cIGZPersistDBSegment& segment);
     virtual bool FindDBSegment(const cGZPersistResourceKey& key, cIGZPersistDBSegment** out);
     virtual bool SaveResource(const cGZPersistResourceKey& key, uint32 a, uint32 b);
     virtual bool CopyRecord(const cGZPersistResourceKey& key, uint32 a, uint32 b, uint32 c, uint32 d, uint32 e);
-    virtual bool ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, IGZUnknown* owner);
+    virtual bool ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, cIGZUnknown* owner);
     virtual void FlushPreloadQueue();
     virtual void TS55();
     virtual bool AbortiveQuit();
@@ -589,7 +589,7 @@ public:
     std::vector<tProductPtr<cITSPersistSystemProfiler> > mProfilers;
     std::map<uint32, std::list<cRZString> > mStopDirectories;  // guess, offset 572
     uint32 mUnknown244;
-    std::unordered_map<uint32, tProductPtr<IGZUnknown> > mAttributeCaches;  // guess, offset 584
+    std::unordered_map<uint32, tProductPtr<cIGZUnknown> > mAttributeCaches;  // guess, offset 584
 };
 
 // guess: the real constructor does more
@@ -622,7 +622,7 @@ uint32 cTSPersistSystem::Release() {
     return cGZPersistResourceManager::Release();
 }
 
-bool cTSPersistSystem::GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner) {
+bool cTSPersistSystem::GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner) {
     switch (key.mType) {
         case 0x2026960b:
             return mTextureCache->GetResource(key, id, out, flags, owner);
@@ -632,7 +632,7 @@ bool cTSPersistSystem::GetResource(const cGZPersistResourceKey& key, uint32 id, 
     return cGZPersistResourceManager::GetResource(key, id, out, flags, owner);
 }
 
-bool cTSPersistSystem::GetResourceWithSegmentHint(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner, cIGZPersistDBSegment* segment) {
+bool cTSPersistSystem::GetResourceWithSegmentHint(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner, cIGZPersistDBSegment* segment) {
     switch (key.mType) {
         case 0x2026960b:
             return mTextureCache->GetResource(key, id, out, flags, owner);
@@ -642,7 +642,7 @@ bool cTSPersistSystem::GetResourceWithSegmentHint(const cGZPersistResourceKey& k
     return cGZPersistResourceManager::GetResourceWithSegmentHint(key, id, out, flags, owner, segment);
 }
 
-bool cTSPersistSystem::GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, IGZUnknown* owner) {
+bool cTSPersistSystem::GetPrivateResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner) {
     switch (key.mType) {
         case 0x2026960b:
             return mTextureCache->GetPrivateResource(key, id, out, flags, owner);
@@ -726,7 +726,7 @@ bool cTSPersistSystem::CopyRecord(const cGZPersistResourceKey& key, uint32 a, ui
     return ok;
 }
 
-bool cTSPersistSystem::ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, IGZUnknown* owner) {
+bool cTSPersistSystem::ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, cIGZUnknown* owner) {
     bool ok = false;
     if (mUseSegments && mSegmentCount) {
         cRZAutoRefCount<cIGZPersistDBRecord> record;
@@ -796,7 +796,7 @@ bool cTSPersistSystem::PostAppShutdown() {
         delete mMonitor;
         mMonitor = 0;
     }
-    CachedServiceManager()->RemoveService(reinterpret_cast<IGZUnknown*>(static_cast<cITSPersistSystemPart2*>(this)));
+    CachedServiceManager()->RemoveService(reinterpret_cast<cIGZUnknown*>(static_cast<cITSPersistSystemPart2*>(this)));
     return cGZPersistResourceManager::PostAppShutdown();
 }
 

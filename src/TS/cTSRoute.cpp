@@ -44,7 +44,7 @@ struct cPathNode {
     };
 };
 
-class cIPath : public IGZUnknown {
+class cIPath : public cIGZUnknown {
 public:
     virtual uint32 GetCount();                        // guess
     virtual cPathNode* GetNode(uint32 index);         // guess
@@ -204,7 +204,7 @@ public:
 
 bool GoalLess(const cTSRouteGoal& a, const cTSRouteGoal& b);
 
-class cTSRoute : public IGZUnknown {
+class cTSRoute : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();

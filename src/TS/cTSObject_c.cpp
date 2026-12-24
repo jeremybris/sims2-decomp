@@ -77,7 +77,7 @@ public:
 
 class cRZString;
 
-class cIGZString : public IGZUnknown {
+class cIGZString : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void FromChar(const char* text);  // guess
@@ -117,7 +117,7 @@ public:
     int mUnknown20[5];
 };
 
-class cGZMessage : public IGZUnknown {  // guess
+class cGZMessage : public cIGZUnknown {  // guess
 public:
     static void* operator new(size_t size);
     static void operator delete(void* ptr);
@@ -148,7 +148,7 @@ public:
     char mPad04[0x28];
 };
 
-class cIGZMessageServer : public IGZUnknown {  // guess
+class cIGZMessageServer : public cIGZUnknown {  // guess
 public:
     virtual void Send(cGZMessage* message);  // guess
 };
@@ -165,7 +165,7 @@ public:
     int mUnknown00[2];
 };
 
-class cITSScript : public IGZUnknown {  // guess
+class cITSScript : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -193,7 +193,7 @@ public:
     virtual bool Call(int count, cScriptValue* args, cScriptValue* result);  // guess
 };
 
-class cITSSlot : public IGZUnknown {
+class cITSSlot : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -205,7 +205,7 @@ public:
 };
 
 // Interface 0xfba4da4f of a slot.
-class cITSSlotFacing : public IGZUnknown {  // guess
+class cITSSlotFacing : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -222,13 +222,13 @@ public:
     virtual int GetFacing();  // guess
 };
 
-class cITSObjectSlot : public IGZUnknown {
+class cITSObjectSlot : public cIGZUnknown {
 public:
     virtual cITSSlot* GetSlot();        // guess
     virtual short GetContainedID();     // guess
 };
 
-class cITSRoutingSlot : public IGZUnknown {
+class cITSRoutingSlot : public cIGZUnknown {
 public:
     virtual cITSSlot* GetSlot();  // guess
     virtual void Unknown04();
@@ -255,15 +255,15 @@ public:
     virtual bool IgnoresDistance();  // guess
 };
 
-class cITSTargetSlot : public IGZUnknown {
+class cITSTargetSlot : public cIGZUnknown {
 public:
     virtual cITSSlot* GetSlot();  // guess
 };
 
-class cITSResource : public IGZUnknown {  // guess
+class cITSResource : public cIGZUnknown {  // guess
 };
 
-class cITSObjectSelector : public IGZUnknown {
+class cITSObjectSelector : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -294,7 +294,7 @@ public:
     virtual int GetTreeTab(int index);  // guess
 };
 
-class cITSObjectDefinition : public IGZUnknown {
+class cITSObjectDefinition : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
@@ -307,7 +307,7 @@ public:
     virtual int GetValue(int index, uint32 id);  // guess
 };
 
-class cITSObjectModule : public IGZUnknown {
+class cITSObjectModule : public cIGZUnknown {
 public:
     virtual int GetValue(int index);  // guess
 };
@@ -323,7 +323,7 @@ public:
 };
 
 // Interface at offset 4.
-class cTSObjectPart4 : public IGZUnknown {
+class cTSObjectPart4 : public cIGZUnknown {
 public:
     bool QueryInterface(uint32 id, void** out);
     uint32 AddRef();
@@ -344,7 +344,7 @@ public:
     void Method11();  // guess
 };
 
-class cTSObject : public IGZUnknown, public cTSObjectPart4, public cTSObjectPart74 {
+class cTSObject : public cIGZUnknown, public cTSObjectPart4, public cTSObjectPart74 {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();

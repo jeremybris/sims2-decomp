@@ -8,7 +8,7 @@ struct cQuaternion;  // guess
 class cIGZVariant;
 class cIGZSystemService;  // guess
 
-class ITSUserTool : public IGZUnknown {
+class ITSUserTool : public cIGZUnknown {
 public:
     virtual void Tool03();
     virtual void Shutdown();  // guess
@@ -502,7 +502,7 @@ public:
     virtual void Arg77();
     virtual cITSObject** GetObjectValue();  // guess
 };
-class cIGZMessage2 : public IGZUnknown {  // guess
+class cIGZMessage2 : public cIGZUnknown {  // guess
 public:
     virtual void Message03();
     virtual uint32 GetType();  // guess
