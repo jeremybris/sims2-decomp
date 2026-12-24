@@ -1,4 +1,5 @@
 #include <string.h>
+#include <ctype.h>
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
@@ -83,10 +84,13 @@ public:
     virtual void Unknown38();
     virtual void Unknown39();
     virtual void Unknown40();
-    virtual void Unknown41();
-    virtual void Unknown42();
+    virtual void* Unknown41();  // guess
+    virtual void* Unknown42();  // guess
     virtual void Unknown43();
     virtual void* GetClient();  // guess
+    virtual void* Unknown44();  // guess
+    virtual void* Unknown45();  // guess
+    virtual void* Unknown46();  // guess
 };
 
 class cTSIdleTarget {  // guess
@@ -98,6 +102,11 @@ public:
     virtual void Unknown04();
     virtual void Unknown05();
     virtual void Idle(uint32 elapsed);  // guess
+};
+
+class cSimCheckTreeLoggingFullCheat {  // guess
+public:
+    virtual const char* GetName();  // guess
 };
 
 class cITSNeighborhoodSettings {  // guess
@@ -148,7 +157,58 @@ public:
     T* mPtr;
 };
 
+template <class T>
+class tPtr {  // guess
+public:
+    tPtr(T* p) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~tPtr() {
+        if (mPtr) mPtr->Release();
+    }
+    tPtr() : mPtr(0) {}
+    tPtr& operator=(T* p) {
+        if (mPtr != p) {
+            T* old = mPtr;
+            if (p) p->AddRef();
+            mPtr = p;
+            if (old) old->Release();
+        }
+        return *this;
+    }
+    void Reset() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+    }
+    T** AsPPObj() {
+        Reset();
+        return &mPtr;
+    }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+
+    T* mPtr;
+};
+
+struct cTSResourceKey {  // guess
+    uint32 mType;
+    int mGroup;
+    int mInstance;
+    int mPad;
+};
+
+class cIGZPersistResourceManager : public cIGZUnknown {  // guess
+public:
+    virtual bool GetResource(const cTSResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* unknown);
+};
+cIGZPersistResourceManager* GetResourceManager();  // guess
+
 int ConvertPersonAgeToEnum(long age);  // guess
+
+extern char gUnknown1014A18;  // guess
 
 class cITSSimSystem : public cIGZUnknown {
 public:
@@ -165,18 +225,18 @@ public:
     virtual void SetUnknownOption(bool value);   // guess
     virtual bool GetUnknownFlag8F();             // guess
     virtual void SetUnknownFlag8F(bool value);   // guess
-    virtual void Sim16();
-    virtual void Sim17();
+    virtual bool GetUnknownAC();                 // guess
+    virtual void SetUnknownAC(bool value);       // guess
     virtual bool GetFullObjectErrors();
     virtual void SetFullObjectErrors(bool value);
     virtual void LockoutFullObjectErrors();
     virtual void UnlockFullObjectErrors();
     virtual void Sim22();
     virtual void Sim23();
-    virtual void Sim24();
+    virtual cRZString* GetLastUserTypedNamePtr();       // guess
     virtual bool GetLastUserTypedName(cIGZString& name);
     virtual void SetLastUserTypedName(const cIGZString& name);
-    virtual void Sim27();
+    virtual cRZString* GetLastCustomErrorStringPtr();   // guess
     virtual void SetLastCustomErrorString(const cIGZString& text);
     virtual void SetLastCustomErrorString(const char* text);
     virtual uint32 GetUnknownTable1(long index);  // guess
@@ -188,24 +248,46 @@ public:
     virtual bool SlotTypeString(long type, cRZAutoRefCount<cIGZString>* out);
     virtual bool PlacementSurfaceTypeSingleChoiceString(long type, cRZAutoRefCount<cIGZString>* out);
     virtual bool SlotTypeSingleChoiceString(long type, cRZAutoRefCount<cIGZString>* out);
-    virtual void Sim39();
+    virtual bool GetUnknown43();            // guess
     virtual void SetUnknown43(bool value);  // guess
-    virtual void Sim41();
+    virtual bool GetUnknown41();            // guess
     virtual void SetUnknown41(bool value);  // guess
-    virtual void Sim43();
+    virtual bool GetUnknown42();            // guess
     virtual void SetUnknown42(bool value);  // guess
     virtual long GetUnknownF8();            // guess
     virtual void SetUnknownF8(long value);  // guess
     virtual float GetUnknownFC();           // guess
-    virtual void Sim48();
-    virtual void Sim49();
-    virtual void SetUnknown100(long value);  // guess
+    virtual void SetUnknownFC(float value); // guess
+    virtual long GetUnknown100();           // guess
+    virtual void SetUnknown100(long value); // guess
     virtual void Sim51();
-    virtual void Sim52();
-    virtual void Sim53();
+    virtual void SetUnknown104(long value); // guess
+    virtual bool GetUnknown45();            // guess
     virtual void SetUnknown45(bool value);  // guess
     virtual void* GetUnknown108();          // guess
     virtual void* GetUnknownClient();       // guess
+    virtual void* GetScriptParserSlot45();  // guess
+    virtual void* GetScriptParserSlot41();  // guess
+    virtual void* GetScriptParserSlot42();  // guess
+    virtual void* GetScriptParserSlot46();  // guess
+    virtual void* GetScriptParserSlot47();  // guess
+    virtual void Sim62();
+    virtual long GetUnknown108Item6();      // guess
+    virtual void Sim64();
+    virtual void Sim65();
+    virtual long GetUnknown108Item7();      // guess
+    virtual cTSIdleTarget* GetIdleTarget(); // guess
+    virtual bool GetUnknown164();           // guess
+    virtual void SetUnknown164(bool value); // guess
+    virtual void Sim70();
+    virtual void Sim71();
+    virtual void Sim72();
+    virtual void Sim73();
+    virtual int GetUnknownCategory(long value);  // guess
+    virtual void* GetUnknownGlobal();            // guess
+    virtual bool GetUnknownF4();                 // guess
+    virtual void SetUnknownF4(bool value);       // guess
+    virtual void Sim78();
 };
 
 class cIGZMessageTarget2 : public cIGZUnknown {
@@ -231,12 +313,16 @@ public:
     virtual void SetUnknownOption(bool value);
     virtual bool GetUnknownFlag8F();
     virtual void SetUnknownFlag8F(bool value);
+    virtual bool GetUnknownAC();                 // guess
+    virtual void SetUnknownAC(bool value);       // guess
     virtual bool GetFullObjectErrors();
     virtual void SetFullObjectErrors(bool value);
     virtual void LockoutFullObjectErrors();
     virtual void UnlockFullObjectErrors();
+    virtual cRZString* GetLastUserTypedNamePtr();       // guess
     virtual bool GetLastUserTypedName(cIGZString& name);
     virtual void SetLastUserTypedName(const cIGZString& name);
+    virtual cRZString* GetLastCustomErrorStringPtr();   // guess
     virtual void SetLastCustomErrorString(const cIGZString& text);
     virtual void SetLastCustomErrorString(const char* text);
     virtual uint32 GetUnknownTable1(long index);
@@ -248,16 +334,37 @@ public:
     virtual bool SlotTypeString(long type, cRZAutoRefCount<cIGZString>* out);
     virtual bool PlacementSurfaceTypeSingleChoiceString(long type, cRZAutoRefCount<cIGZString>* out);
     virtual bool SlotTypeSingleChoiceString(long type, cRZAutoRefCount<cIGZString>* out);
+    virtual bool GetUnknown43();                 // guess
     virtual void SetUnknown43(bool value);
+    virtual bool GetUnknown41();                 // guess
     virtual void SetUnknown41(bool value);
+    virtual bool GetUnknown42();                 // guess
     virtual void SetUnknown42(bool value);
     virtual long GetUnknownF8();
     virtual void SetUnknownF8(long value);
     virtual float GetUnknownFC();
+    virtual void SetUnknownFC(float value);      // guess
+    virtual long GetUnknown100();                // guess
     virtual void SetUnknown100(long value);
+    virtual void SetUnknown104(long value);      // guess
+    virtual bool GetUnknown45();                 // guess
     virtual void SetUnknown45(bool value);
     virtual void* GetUnknown108();
     virtual void* GetUnknownClient();
+    virtual void* GetScriptParserSlot45();       // guess
+    virtual void* GetScriptParserSlot41();       // guess
+    virtual void* GetScriptParserSlot42();       // guess
+    virtual void* GetScriptParserSlot46();       // guess
+    virtual void* GetScriptParserSlot47();       // guess
+    virtual long GetUnknown108Item6();           // guess
+    virtual long GetUnknown108Item7();           // guess
+    virtual cTSIdleTarget* GetIdleTarget();      // guess
+    virtual bool GetUnknown164();                // guess
+    virtual void SetUnknown164(bool value);      // guess
+    virtual int GetUnknownCategory(long value);  // guess
+    virtual void* GetUnknownGlobal();            // guess
+    virtual bool GetUnknownF4();                 // guess
+    virtual void SetUnknownF4(bool value);       // guess
 
 
     bool UITextStringAtIndex(long table, long index, cRZAutoRefCount<cIGZString>* out);
@@ -288,12 +395,13 @@ public:
     long mFullObjectErrorLocks;
     cRZString mLastUserTypedName;
     cRZString mLastCustomError;
-    int mUnknownF4;
+    bool mUnknownF4;   // guess
     long mUnknownF8;
     float mUnknownFC;
     long mUnknown100;
     int mUnknown104;
-    int mUnknown108[24];
+    int mUnknown108[23];
+    bool mUnknown164;  // guess
     cTSIdleTarget* mIdleTarget;
 };
 
@@ -608,4 +716,179 @@ void* cTSSimSystem::GetUnknown108() {
 
 void* cTSSimSystem::GetUnknownClient() {
     return mScriptParser->GetClient();
+}
+
+bool cTSSimSystem::GetUnknownAC() {
+    return mUnknownAC;
+}
+
+void cTSSimSystem::SetUnknownAC(bool value) {
+    mUnknownAC = value;
+}
+
+cRZString* cTSSimSystem::GetLastUserTypedNamePtr() {
+    return &mLastUserTypedName;
+}
+
+cRZString* cTSSimSystem::GetLastCustomErrorStringPtr() {
+    return &mLastCustomError;
+}
+
+bool cTSSimSystem::GetUnknown43() {
+    return mUnknown43;
+}
+
+bool cTSSimSystem::GetUnknown41() {
+    return mUnknown41;
+}
+
+bool cTSSimSystem::GetUnknown42() {
+    return mUnknown42;
+}
+
+void cTSSimSystem::SetUnknownFC(float value) {
+    mUnknownFC = value;
+}
+
+long cTSSimSystem::GetUnknown100() {
+    return mUnknown100;
+}
+
+void cTSSimSystem::SetUnknown104(long value) {
+    mUnknown104 = value;
+}
+
+bool cTSSimSystem::GetUnknown45() {
+    return mUnknown45;
+}
+
+void* cTSSimSystem::GetScriptParserSlot45() {
+    return mScriptParser->Unknown44();
+}
+
+void* cTSSimSystem::GetScriptParserSlot41() {
+    return mScriptParser->Unknown41();
+}
+
+void* cTSSimSystem::GetScriptParserSlot42() {
+    return mScriptParser->Unknown42();
+}
+
+void* cTSSimSystem::GetScriptParserSlot46() {
+    return mScriptParser->Unknown45();
+}
+
+void* cTSSimSystem::GetScriptParserSlot47() {
+    return mScriptParser->Unknown46();
+}
+
+long cTSSimSystem::GetUnknown108Item6() {
+    return mUnknown108[6];
+}
+
+long cTSSimSystem::GetUnknown108Item7() {
+    return mUnknown108[7];
+}
+
+cTSIdleTarget* cTSSimSystem::GetIdleTarget() {
+    return mIdleTarget;
+}
+
+bool cTSSimSystem::GetUnknown164() {
+    return mUnknown164;
+}
+
+void cTSSimSystem::SetUnknown164(bool value) {
+    mUnknown164 = value;
+}
+
+int cTSSimSystem::GetUnknownCategory(long value) {
+    if (value <= 1) return 0xd;
+    if (value <= 2) return 2;
+    if (value <= 0xf) return 1;
+    if (value <= 0x12) return 3;
+    if (value <= 0x32) return 0;
+    return 4;
+}
+
+void* cTSSimSystem::GetUnknownGlobal() {
+    return &gUnknown1014A18;
+}
+
+bool cTSSimSystem::GetUnknownF4() {
+    return mUnknownF4;
+}
+
+void cTSSimSystem::SetUnknownF4(bool value) {
+    mUnknownF4 = value;
+    cITSNeighborhoodSettings* settings = GetNeighborhoodSystem()->GetSettings();
+    if (settings) settings->SetOption(0x39, value);
+}
+
+// Not matching yet.
+bool cTSSimSystem::PlacementSurfaceTypeSingleChoiceString(long type, cRZAutoRefCount<cIGZString>* out) {
+    long index = type;
+    switch (index) {
+    case 4:
+        index = 0xc;
+        break;
+    case 2:
+        index = 8;
+        break;
+    case 1:
+        index = 9;
+        break;
+    case 0x800:
+        index = 0xd;
+        break;
+    case 0x4000:
+        index = 0xb;
+        break;
+    case 0x2000:
+        index = 0xe;
+        break;
+    }
+    return UITextStringAtIndex(0xad, index, out);
+}
+
+bool IsIntegerString(const char* text) {  // guess
+    if (!text || !text[0]) return false;
+    size_t len = strlen(text);
+    size_t i = 0;
+    if (text[0] == '+' || text[0] == '-') {
+        if (len == 1) return false;
+        i = 1;
+    }
+    for (; i < len; i++) {
+        if (!isdigit(text[i])) return false;
+    }
+    return true;
+}
+
+short GetIntegerStringSign(const char* text) {  // guess
+    if (!IsIntegerString(text)) return 0;
+    size_t len = strlen(text);
+    if (text[0] == '+') return len >= 9 ? 1 : 0;
+    if (text[0] == '-') return len >= 9 ? -1 : 0;
+    return len >= 8 ? 1 : 0;
+}
+
+const char* cSimCheckTreeLoggingFullCheat::GetName() {
+    return "simCheckTreeFullLogging";
+}
+
+bool cTSSimSystem::UITextStringAtIndex(long table, long index, cRZAutoRefCount<cIGZString>* out) {
+    cTSResourceKey key = { 0x2026960b, 0x7fa7dc7c, (table << 16) | index, 0 };
+    tPtr<cIGZString> resource(new cRZString);
+    if (GetResourceManager()->GetResource(key, 0x89b7dc8, (void**)resource.AsPPObj(), 0, 0)) {
+        cIGZString* result = new cRZString(resource->Data(), resource->Strlen());
+        cIGZString* old = out->mPtr;
+        if (result != old) {
+            if (result) result->AddRef();
+            out->mPtr = result;
+            if (old) old->Release();
+        }
+        return true;
+    }
+    return false;
 }
