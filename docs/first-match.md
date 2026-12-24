@@ -90,7 +90,9 @@ approaches you tried without posting disassembly.
 Fetch upstream main and check whether someone has already submitted this address.
 Recheck `python tools/claim.py status NUMBER` and review the diff, including new files.
 Stage only your intended source, headers and config changes. Commit on your branch,
-push to your fork and open a pull request against upstream main. Include `Closes #NUMBER`
-and complete the [PR checklist](../.github/pull_request_template.md) yourself.
+push to your fork and open a ready-for-review pull request against upstream main, with edits by
+maintainers allowed. Include `Closes #NUMBER` and complete the [PR checklist](../.github/pull_request_template.md).
+It is then [reviewed and merged automatically](../CONTRIBUTING.md#how-pull-requests-are-merged).
+After your first merge you can put up to 20 claimed functions in one pull request.
 Read the [contribution terms](../CONTRIBUTING.md#licence) before submitting.
 If you stop working or close the PR without merging, close the claim too.

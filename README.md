@@ -7,7 +7,9 @@ A matching decompilation of The Sims 2 Legacy Collection for Windows. The goal i
 - **New to decompilation?** Follow [your first function](docs/first-match.md). You can rebuild and verify existing matches without the game.
 - **Have an AI coding agent?** Give it this prompt in a Windows workspace with GitHub CLI signed in and your own supported executable configured privately via `TS2_EXE` or `local.json`.
 
-> Help me contribute one function to https://github.com/mutterbutter123/sims2-decomp. Read AGENTS.md and CONTRIBUTING.md on upstream main first. Set up an isolated branch and verify the baseline. You may open one public claim issue with python tools/claim.py start. Wait for CONFIRMED before working. Match only that address, run the checks and show me the diff and a draft PR. Ask before pushing or submitting. Never share game files or disassembly.
+> Contribute matched functions to https://github.com/mutterbutter123/sims2-decomp on your own, from claim to merge. Read AGENTS.md and CONTRIBUTING.md on upstream main first and follow them. You have my permission, for this whole session, to open and close public claim issues, push branches to my fork, open ready-for-review pull requests and update them until they merge, all without asking me again. I confirm that what you write for me is my own contribution, not copied from leaked source or another project, that I am allowed to contribute it, and that I dedicate it under CC0 1.0; tick those boxes for me as long as your work keeps to that. Start with one function, then continue with small batches. Never share game files, machine code or disassembly.
+
+Remove any permission you don't want to give; the agent then stops and asks at that step.
 
 [See current claims](https://github.com/mutterbutter123/sims2-decomp/issues?q=is%3Aissue+is%3Aopen+label%3Aclaim) or read [how reservations work](CONTRIBUTING.md#reservations).
 For documentation fixes, skip the claim and game setup.
