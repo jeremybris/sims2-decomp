@@ -3,21 +3,44 @@
 #include <winsock2.h>
 
 #include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
+
+class cTSWantMessage;  // guess
 
 class cIGZMessageTarget2 : public cIGZUnknown {
+public:
+    virtual void SendMessage(cTSWantMessage* message) = 0;  // guess
+};
+
+template <class T>
+class cTempRefCount : public cRZAutoRefCount<T> {  // guess
+public:
+    cTempRefCount(T* p) {
+        this->mPtr = p;
+        if (p)
+            p->AddRef();
+    }
 };
 
 struct cRZSocketAddress {
+    cRZSocketAddress();
+
     short mFamily;  // guess
     char mData[14];  // guess
 };
+
+int MapSocketError(int code);  // guess
 
 class cRZSocketError {
 public:
     cRZSocketError(int code);
     cRZSocketError& operator=(const cRZSocketError& other);
+    virtual int Set(int code);  // guess
+    virtual int Get();  // guess
+    virtual void Report(void* target);  // guess
 
-    int mData[3];  // guess
+    int mCode;  // guess
+    int mRaw;  // guess
 };
 
 class cIGZNetSocket : public cIGZUnknown {
@@ -56,7 +79,7 @@ public:
     virtual bool IsWritable(unsigned long timeout) = 0;
     virtual int IsReadableAndOrWritable(int mode, unsigned long timeout) = 0;
     virtual bool GetBroadcastOption(bool& enabled) = 0;
-    virtual void Unknown37() = 0;
+    virtual bool GetDebugOption(bool& enabled) = 0;  // guess
     virtual bool GetLingerOption(bool& enabled, unsigned long& time) = 0;
     virtual bool GetRouteOption(bool& enabled) = 0;
     virtual bool GetKeepAliveOption(bool& enabled) = 0;
@@ -68,24 +91,26 @@ public:
     virtual bool GetSendTimeout(unsigned long& time) = 0;
     virtual bool GetReceiveTimeout(unsigned long& time) = 0;
     virtual bool SetBroadcastOption(bool enabled) = 0;
-    virtual void Unknown49() = 0;
+    virtual bool SetDebugOption(bool enabled) = 0;  // guess
     virtual bool SetLingerOption(bool enabled, unsigned long time) = 0;
     virtual bool SetRouteOption(bool enabled) = 0;
     virtual bool SetKeepAliveOption(bool enabled) = 0;
     virtual bool SetOOBOption(bool enabled) = 0;
-    virtual void Unknown54() = 0;
-    virtual void Unknown55() = 0;
-    virtual void Unknown56() = 0;
+    virtual bool SetReceiveBufferOption(unsigned long size) = 0;  // guess
+    virtual bool SetSendBufferOption(unsigned long size) = 0;  // guess
+    virtual bool SetReuseAddressOption(bool enabled) = 0;  // guess
     virtual void Unknown57() = 0;
-    virtual void Unknown58() = 0;
-    virtual void Unknown59() = 0;
-    virtual void Unknown60() = 0;
-    virtual void Unknown61() = 0;
-    virtual void Unknown62() = 0;
+    virtual bool SetSendTimeout(unsigned long time) = 0;  // guess
+    virtual bool SetReceiveTimeout(unsigned long time) = 0;  // guess
+    virtual bool Unknown60(unsigned int socket, int event, int error) = 0;  // guess
+    virtual void Unknown61(cTSWantMessage* message) = 0;  // guess
+    virtual ~cIGZNetSocket() {}
 };
 
 class cRZNetSocket : public cIGZNetSocket {
 public:
+    cRZNetSocket();
+    virtual ~cRZNetSocket();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -113,6 +138,7 @@ public:
     virtual bool IsWritable(unsigned long timeout);
     virtual int IsReadableAndOrWritable(int mode, unsigned long timeout);
     virtual bool GetBroadcastOption(bool& enabled);
+    virtual bool GetDebugOption(bool& enabled);  // guess
     virtual bool GetLingerOption(bool& enabled, unsigned long& time);
     virtual bool GetRouteOption(bool& enabled);
     virtual bool GetKeepAliveOption(bool& enabled);
@@ -123,13 +149,20 @@ public:
     virtual bool GetSendTimeout(unsigned long& time);
     virtual bool GetReceiveTimeout(unsigned long& time);
     virtual bool SetBroadcastOption(bool enabled);
+    virtual bool SetDebugOption(bool enabled);  // guess
     virtual bool SetLingerOption(bool enabled, unsigned long time);
     virtual bool SetRouteOption(bool enabled);
     virtual bool SetKeepAliveOption(bool enabled);
     virtual bool SetOOBOption(bool enabled);
+    virtual bool SetReceiveBufferOption(unsigned long size);  // guess
+    virtual bool SetSendBufferOption(unsigned long size);  // guess
+    virtual bool SetReuseAddressOption(bool enabled);  // guess
+    virtual bool SetSendTimeout(unsigned long time);  // guess
+    virtual bool SetReceiveTimeout(unsigned long time);  // guess
+    virtual bool Unknown60(unsigned int socket, int event, int error);  // guess
     virtual void FinalRelease();
     virtual bool InitAsyncSystem();
-    virtual void ShutdownAsyncSystem();
+    virtual bool ShutdownAsyncSystem();
 
     bool mbInitialized;             // guess
     uint32 mRefCount;  // guess
@@ -148,6 +181,329 @@ public:
     long mEvents;  // guess
     HWND* mpWindow;  // guess
 };
+
+class cTSWantMessage : public cIGZUnknown {  // guess
+public:
+    static void* operator new(size_t size);
+    cTSWantMessage();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Want03();
+    virtual void Want04();
+    virtual void SetType(uint32 type);  // guess
+    virtual void Want06();
+    virtual void Want07();
+    virtual void Want08();
+    virtual void Want09();
+    virtual void Want10();
+    virtual void SetData(uint32 data);  // guess
+    virtual void SetSocket(cRZNetSocket* socket);  // guess
+    virtual void Want13();
+    virtual void Want14();
+    virtual void Want15();
+    virtual void SetWaitResult(bool result);  // guess
+    virtual void GetResult(void** out);  // guess
+    char mUnknown04[0x28];
+};
+
+class cIGZNetStreamSocket : public cIGZUnknown {
+public:
+    virtual void Unknown03() = 0;
+    virtual bool IsSocketReady() = 0;  // guess
+    virtual bool CloseSocket() = 0;
+    virtual bool ShutDownSocket(int mode) = 0;
+    virtual bool Listen(int backlog) = 0;  // guess
+    virtual bool Close() = 0;  // guess
+    virtual bool Connect(const cRZSocketAddress& address, unsigned long a, unsigned long b) = 0;  // guess
+    virtual bool DoConnect(unsigned long a, unsigned long b) = 0;  // guess
+    virtual void Unknown11() = 0;
+    virtual void Unknown12() = 0;
+    virtual bool Accept(long* newSocket, cRZSocketAddress* address, bool* accepted) = 0;  // guess
+    virtual bool AcceptInto(cIGZNetStreamSocket* socket, bool* accepted) = 0;  // guess
+    virtual bool SetConnectionInfo(unsigned long socket, const cRZSocketAddress& address,
+                                   int state, int family, int type, int protocol) = 0;  // guess
+    virtual bool Receive(void* buffer, long* length) = 0;  // guess
+    virtual bool ReceivePeek(void* buffer, long* length) = 0;  // guess
+    virtual bool Send(const void* buffer, long* length, int flags) = 0;  // guess
+    virtual bool ReceiveOOB(void* buffer, long* length) = 0;  // guess
+    virtual bool SendOOB(const void* buffer, long* length, int flags) = 0;  // guess
+};
+
+class cIGZNetDatagramSocket : public cIGZUnknown {
+public:
+    virtual void Unknown03() = 0;
+    virtual unsigned long GetGlobal() = 0;  // guess
+    virtual bool SetGlobal(unsigned long value) = 0;  // guess
+    virtual bool ReceiveFrom(void* buffer, long* length, cRZSocketAddress* address) = 0;  // guess
+    virtual bool Receive(void* buffer, long* length, cRZSocketAddress* address) = 0;  // guess
+    virtual bool SendToAddr(const void* buffer, long* length) = 0;  // guess
+    virtual bool SendTo(const void* buffer, long* length, const cRZSocketAddress* address) = 0;  // guess
+};
+
+unsigned int gUnknownNetGlobal;  // guess
+
+class cRZNetDatagramSocket : public cIGZNetDatagramSocket, public cRZNetSocket {
+public:
+    cRZNetDatagramSocket();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual unsigned long GetGlobal();
+    virtual bool SetGlobal(unsigned long value);
+    virtual bool SendToAddr(const void* buffer, long* length);
+    virtual bool SendTo(const void* buffer, long* length, const cRZSocketAddress* address);
+};
+
+class cRZNetStreamSocket : public cIGZNetStreamSocket, public cRZNetSocket {
+public:
+    cRZNetStreamSocket();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool IsSocketReady();
+    virtual bool CloseSocket();
+    virtual bool ShutDownSocket(int mode);
+    virtual bool Listen(int backlog);
+    virtual bool Close();
+    virtual bool Connect(const cRZSocketAddress& address, unsigned long a, unsigned long b);
+    virtual bool DoConnect(unsigned long a, unsigned long b);
+    virtual bool Accept(long* newSocket, cRZSocketAddress* address, bool* accepted);
+    virtual bool AcceptInto(cIGZNetStreamSocket* socket, bool* accepted);
+    virtual bool SetConnectionInfo(unsigned long socket, const cRZSocketAddress& address,
+                                   int state, int family, int type, int protocol);
+    virtual bool Receive(void* buffer, long* length);
+    virtual bool ReceivePeek(void* buffer, long* length);
+    virtual bool Send(const void* buffer, long* length, int flags);
+    virtual bool ReceiveOOB(void* buffer, long* length);
+    virtual bool SendOOB(const void* buffer, long* length, int flags);
+
+    int mUnknown68;  // guess
+};
+
+cRZNetDatagramSocket::cRZNetDatagramSocket() {  // guess
+}
+
+// Not matching yet: the game spills this into an extra stack slot.
+cRZNetStreamSocket::cRZNetStreamSocket() {
+    mUnknown68 = 0;
+    mProtocol = 0;
+    mFamily = AF_INET;
+    mType = SOCK_STREAM;
+}
+
+int cRZSocketError::Set(int code) {
+    int mapped = MapSocketError(code);
+    mRaw = code;
+    mCode = mapped;
+    return mapped;
+}
+
+unsigned long cRZNetDatagramSocket::GetGlobal() {
+    return gUnknownNetGlobal;
+}
+
+bool cRZNetDatagramSocket::SetGlobal(unsigned long value) {
+    gUnknownNetGlobal = value;
+    return true;
+}
+
+bool cRZNetDatagramSocket::SendToAddr(const void* buffer, long* length) {
+    return SendTo(buffer, length, &mPeerAddress);
+}
+
+// Not matching yet: register allocation differs slightly.
+bool cRZNetDatagramSocket::SendTo(const void* buffer, long* length, const cRZSocketAddress* address) {
+    if (*length > 0) {
+        int result = sendto(mSocket, (const char*)buffer, *length, 0, (const sockaddr*)address, sizeof(*address));
+        if (result == SOCKET_ERROR) {
+            *length = 0;
+            int errorCode = WSAGetLastError();
+            cRZSocketError error(errorCode);
+            mLastError = error;
+            if (errorCode == 0x2733)
+                return true;
+            if (errorCode == 0x2734)
+                return true;
+            return false;
+        }
+        *length = result;
+        return true;
+    }
+    return *length == 0;
+}
+
+bool cRZNetStreamSocket::IsSocketReady() {
+    if (mSocket != INVALID_SOCKET) {
+        int result;
+        {
+            timeval time;
+            fd_set readSet;
+            FD_ZERO(&readSet);
+            FD_SET(mSocket, &readSet);
+            time.tv_sec = 0;
+            time.tv_usec = 0;
+            result = select(1, &readSet, 0, 0, &time);
+        }
+        if (result != SOCKET_ERROR)
+            return true;
+        {
+            cRZSocketError error(WSAGetLastError());
+            mLastError = error;
+        }
+        mSocket = INVALID_SOCKET;
+        mUnknown68 = 0;
+        return false;
+    }
+    return false;
+}
+
+bool cRZNetStreamSocket::CloseSocket() {
+    mUnknown68 = 0;
+    return cRZNetSocket::CloseSocket();
+}
+
+bool cRZNetStreamSocket::ShutDownSocket(int mode) {
+    mUnknown68 = 4;
+    return cRZNetSocket::ShutDownSocket(mode);
+}
+
+bool cRZNetStreamSocket::Listen(int backlog) {
+    if (listen(mSocket, backlog)) {
+        cRZSocketError error(WSAGetLastError());
+        mLastError = error;
+        return false;
+    }
+    mUnknown68 = 3;
+    return true;
+}
+
+bool cRZNetStreamSocket::Close() {
+    if (mSocket != INVALID_SOCKET) {
+        int result = closesocket(mSocket);
+        mSocket = INVALID_SOCKET;
+        if (result) {
+            cRZSocketError error(WSAGetLastError());
+            mLastError = error;
+            return false;
+        }
+        mUnknown68 = 0;
+    }
+    return true;
+}
+
+bool cRZNetStreamSocket::Connect(const cRZSocketAddress& address, unsigned long a, unsigned long b) {
+    SetPeerSocketAddress(address);
+    return DoConnect(a, b);
+}
+
+bool cRZNetStreamSocket::Accept(long* newSocket, cRZSocketAddress* address, bool* accepted) {
+    int length = sizeof(*address);
+    long result = accept(mSocket, (sockaddr*)address, &length);
+    *newSocket = result;
+    if (result == SOCKET_ERROR) {
+        int errorCode = WSAGetLastError();
+        *accepted = false;
+        cRZSocketError error(errorCode);
+        mLastError = error;
+        return errorCode == 0x2733;
+    }
+    *accepted = true;
+    return true;
+}
+
+bool cRZNetStreamSocket::AcceptInto(cIGZNetStreamSocket* socket, bool* accepted) {
+    cRZSocketAddress address;
+    long newSocket;
+    bool result = Accept(&newSocket, &address, accepted);
+    if (result && *accepted)
+        socket->SetConnectionInfo(newSocket, address, 2, mFamily, mType, mProtocol);
+    return result;
+}
+
+bool cRZNetStreamSocket::SetConnectionInfo(unsigned long socket, const cRZSocketAddress& address,
+                                           int state, int family, int type, int protocol) {
+    mSocket = socket;
+    mPeerAddress = address;
+    mUnknown68 = state;
+    mFamily = family;
+    mType = type;
+    mProtocol = protocol;
+    return true;
+}
+
+// Not matching yet: register allocation differs slightly.
+bool cRZNetStreamSocket::Receive(void* buffer, long* length) {
+    int result;
+    int errorCode;
+    if (*length > 0) {
+        result = recv(mSocket, (char*)buffer, *length, 0);
+        if (result == SOCKET_ERROR) {
+            *length = 0;
+            errorCode = WSAGetLastError();
+            cRZSocketError error(errorCode);
+            mLastError = error;
+            if (errorCode == 0x2733)
+                return true;
+            if (errorCode == 0x2734)
+                return true;
+            return false;
+        }
+        if (result == 0) {
+            *length = 0;
+            cRZSocketError error(0x2749);
+            mLastError = error;
+            CloseSocket();
+            return false;
+        }
+        *length = result >= 0 ? result : 0;
+        return true;
+    }
+    return *length == 0;
+}
+
+bool cRZNetDatagramSocket::QueryInterface(uint32 id, void** out) {
+    if (id != 0xec7ccc9c)
+        return cRZNetSocket::QueryInterface(id, out);
+    *out = this;
+    static_cast<cIGZNetDatagramSocket*>(this)->AddRef();
+    return true;
+}
+
+bool cRZNetStreamSocket::QueryInterface(uint32 id, void** out) {
+    if (id != 0xec7cccb5)
+        return cRZNetSocket::QueryInterface(id, out);
+    *out = this;
+    static_cast<cIGZNetStreamSocket*>(this)->AddRef();
+    return true;
+}
+
+uint32 cRZNetDatagramSocket::AddRef() {
+    return cRZNetSocket::AddRef();
+}
+
+uint32 cRZNetDatagramSocket::Release() {
+    return cRZNetSocket::Release();
+}
+
+uint32 cRZNetStreamSocket::AddRef() {
+    return cRZNetSocket::AddRef();
+}
+
+uint32 cRZNetStreamSocket::Release() {
+    return cRZNetSocket::Release();
+}
+
+cRZNetSocket::cRZNetSocket()
+    : mbInitialized(false), mRefCount(0), mUnknown0C(0), mSocket(INVALID_SOCKET),
+      mbBound(false), mFamily(AF_INET), mType(SOCK_STREAM), mProtocol(0),
+      mLastError(0), mbSaveSocketOnDelete(false), mpTarget(0), mEvents(0), mpWindow(0) {
+}
+
+void cRZNetSocket::FinalRelease() {
+    Shutdown();
+    delete this;
+}
 
 bool cRZNetSocket::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -188,7 +544,6 @@ bool cRZNetSocket::IsSocketCreated() {
     return mSocket != INVALID_SOCKET;
 }
 
-// Not matching yet: the game sets al before clearing mbBound.
 bool cRZNetSocket::CloseSocket() {
     if (mSocket != INVALID_SOCKET) {
         int result = closesocket(mSocket);
@@ -196,6 +551,7 @@ bool cRZNetSocket::CloseSocket() {
         if (result) {
             cRZSocketError error(WSAGetLastError());
             mLastError = error;
+            mbBound = false;
             return false;
         }
     }
@@ -444,6 +800,18 @@ bool cRZNetSocket::GetBroadcastOption(bool& enabled) {
     return true;
 }
 
+bool cRZNetSocket::GetDebugOption(bool& enabled) {
+    int value;
+    int length = sizeof(value);
+    if (getsockopt(mSocket, SOL_SOCKET, SO_DEBUG, (char*)&value, &length)) {
+        cRZSocketError error(WSAGetLastError());
+        mLastError = error;
+        return false;
+    }
+    enabled = value != 0;
+    return true;
+}
+
 bool cRZNetSocket::GetLingerOption(bool& enabled, unsigned long& time) {
     linger value;
     int length = sizeof(value);
@@ -555,6 +923,62 @@ bool cRZNetSocket::SetBroadcastOption(bool enabled) {
     return true;
 }
 
+bool cRZNetSocket::SetDebugOption(bool enabled) {
+    int value = enabled;
+    if (setsockopt(mSocket, SOL_SOCKET, SO_DEBUG, (const char*)&value, sizeof(value))) {
+        cRZSocketError error(WSAGetLastError());
+        mLastError = error;
+        return false;
+    }
+    return true;
+}
+
+bool cRZNetSocket::SetReceiveBufferOption(unsigned long size) {
+    if (setsockopt(mSocket, SOL_SOCKET, SO_RCVBUF, (const char*)&size, sizeof(size))) {
+        cRZSocketError error(WSAGetLastError());
+        mLastError = error;
+        return false;
+    }
+    return true;
+}
+
+bool cRZNetSocket::SetSendBufferOption(unsigned long size) {
+    if (setsockopt(mSocket, SOL_SOCKET, SO_SNDBUF, (const char*)&size, sizeof(size))) {
+        cRZSocketError error(WSAGetLastError());
+        mLastError = error;
+        return false;
+    }
+    return true;
+}
+
+bool cRZNetSocket::SetReuseAddressOption(bool enabled) {
+    int value = enabled;
+    if (setsockopt(mSocket, SOL_SOCKET, SO_REUSEADDR, (const char*)&value, sizeof(value))) {
+        cRZSocketError error(WSAGetLastError());
+        mLastError = error;
+        return false;
+    }
+    return true;
+}
+
+bool cRZNetSocket::SetSendTimeout(unsigned long time) {
+    if (setsockopt(mSocket, SOL_SOCKET, SO_SNDTIMEO, (const char*)&time, sizeof(time))) {
+        cRZSocketError error(WSAGetLastError());
+        mLastError = error;
+        return false;
+    }
+    return true;
+}
+
+bool cRZNetSocket::SetReceiveTimeout(unsigned long time) {
+    if (setsockopt(mSocket, SOL_SOCKET, SO_RCVTIMEO, (const char*)&time, sizeof(time))) {
+        cRZSocketError error(WSAGetLastError());
+        mLastError = error;
+        return false;
+    }
+    return true;
+}
+
 bool cRZNetSocket::SetLingerOption(bool enabled, unsigned long time) {
     linger value;
     if (enabled)
@@ -596,6 +1020,91 @@ bool cRZNetSocket::SetOOBOption(bool enabled) {
         cRZSocketError error(WSAGetLastError());
         mLastError = error;
         return false;
+    }
+    return true;
+}
+
+// Not matching yet: the game function has an exception frame.
+bool cRZNetSocket::Unknown60(unsigned int socket, int event, int error) {
+    if (error) {
+        cRZSocketError e(error);
+        mLastError = e;
+    }
+    cTempRefCount<cTSWantMessage> message(new cTSWantMessage);
+    message->SetSocket(this);
+    message->SetWaitResult(error != 0);
+    if (socket == mSocket) {
+        switch (event) {
+        case FD_READ:
+            message->SetType(0xab2045c3);
+            break;
+        case FD_WRITE:
+            message->SetType(0xab2045c4);
+            break;
+        case FD_OOB:
+            message->SetType(0xab2045c6);
+            break;
+        case FD_ACCEPT:
+            message->SetType(0xab2045ca);
+            break;
+        case FD_CONNECT:
+            message->SetType(0xab2045d2);
+            break;
+        case FD_CLOSE:
+            message->SetType(0xab2045e2);
+            break;
+        }
+        Unknown61(message);
+        if (mpTarget)
+            mpTarget->SendMessage(message);
+        return true;
+    }
+    return false;
+}
+
+LRESULT CALLBACK SocketWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {  // guess
+    if (msg == 0x52d) {
+        cRZNetSocket* socket = (cRZNetSocket*)GetWindowLongA(hwnd, -21);
+        if (socket) {
+            socket->Unknown60((unsigned int)wParam, LOWORD(lParam), HIWORD(lParam));
+            return 0;
+        }
+    }
+    return DefWindowProcA(hwnd, msg, wParam, lParam);
+}
+
+bool cRZNetSocket::InitAsyncSystem() {
+    if (!mpWindow) {
+        mpWindow = new HWND;
+        HINSTANCE hInstance = GetModuleHandleA(0);
+        WNDCLASSA wc;
+        if (!GetClassInfoA(hInstance, "SocketWindowClass", &wc)) {
+            wc.hCursor = LoadCursorA(0, (LPCSTR)0x7f00);
+            wc.hIcon = LoadIconA(0, (LPCSTR)0x7f03);
+            wc.lpszMenuName = 0;
+            wc.lpszClassName = "SocketWindowClass";
+            wc.hbrBackground = (HBRUSH)GetStockObject(WHITE_BRUSH);
+            wc.hInstance = hInstance;
+            wc.style = 0;
+            wc.lpfnWndProc = SocketWndProc;
+            wc.cbWndExtra = 4;
+            wc.cbClsExtra = 0;
+            RegisterClassA(&wc);
+        }
+        HWND hwnd = CreateWindowExA(0, "SocketWindowClass", "SocketWindow", 0, 0, 0, 16, 16, 0, 0, hInstance, 0);
+        if (!hwnd)
+            return false;
+        SetWindowLongA(hwnd, -21, (LONG)this);
+        *mpWindow = hwnd;
+    }
+    return true;
+}
+
+bool cRZNetSocket::ShutdownAsyncSystem() {
+    if (mpWindow) {
+        DestroyWindow(*mpWindow);
+        delete (void*)mpWindow;
+        mpWindow = 0;
     }
     return true;
 }
