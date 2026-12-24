@@ -23,6 +23,18 @@ public:
     tProductPtr(const tProductPtr& other) : mPtr(other.mPtr) {
         if (mPtr) mPtr->AddRef();
     }
+    tProductPtr& operator=(const tProductPtr& other) {
+        if (&other != this) {
+            T* otherPtr = other.mPtr;
+            T* old = mPtr;
+            if (otherPtr != old) {
+                if (otherPtr) otherPtr->AddRef();
+                mPtr = otherPtr;
+                if (old) old->Release();
+            }
+        }
+        return *this;
+    }
     ~tProductPtr() {
         if (mPtr) mPtr->Release();
     }
@@ -88,13 +100,30 @@ struct cGZPersistResourceKey {
     cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mInstanceHigh(0) {}
     cGZPersistResourceKey(uint32 type, uint32 group, uint32 instance)
         : mType(type), mGroup(group), mInstance(instance), mInstanceHigh(0) {}
-    bool operator<(const cGZPersistResourceKey& other) const;
+    bool operator<(const cGZPersistResourceKey& other) const {
+        if (mType != other.mType) return mType < other.mType;
+        if (mGroup != other.mGroup) return mGroup < other.mGroup;
+        if (mInstanceHigh != other.mInstanceHigh) return mInstanceHigh < other.mInstanceHigh;
+        return mInstance < other.mInstance;
+    }
 
     uint32 mType;
     uint32 mGroup;
     uint32 mInstance;
     uint32 mInstanceHigh;
 };
+
+// Inline definition of the declared assignment operator (guess).
+template <class T>
+cRZAutoRefCount<T>& cRZAutoRefCount<T>::operator=(T* other) {
+    T* old = mPtr;
+    if (other != old) {
+        if (other) other->AddRef();
+        mPtr = other;
+        if (old) old->Release();
+    }
+    return *this;
+}
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;
 
@@ -127,6 +156,14 @@ public:
     bool mUseGroup;  // guess
 };
 
+class cIGZPersistDBSegment;
+
+class cIGZPersistResourceManager;
+
+class cGZPersistResourceManager;
+
+class cIGZPersistDBRecord;
+
 class cIGZPersistDBSegment : public cIGZUnknown {
 public:
     virtual void Unknown03();
@@ -145,8 +182,14 @@ public:
     virtual void SetSegmentID(const uint32& id);  // guess
     virtual void Unknown17();
     virtual void Unknown18();
-    virtual void Unknown19();
+    virtual void Unknown19(tKeyList& keys, cIGZPersistResourceKeyFilter* filter);  // guess
     virtual bool TestForKey(const cGZPersistResourceKey& key);  // guess
+    virtual void Unknown21();  // guess
+    virtual bool Unknown22(cIGZPersistResourceManager* manager, cIGZPersistDBRecord** record, bool write);  // guess
+    virtual void Unknown23();  // guess
+    virtual void Unknown24(cIGZPersistDBRecord* record);  // guess
+    virtual void Unknown25(cIGZPersistDBRecord* record);  // guess
+    virtual void Unknown26(const cGZPersistResourceKey& key);  // guess
 };
 
 class cITSDataSegment : public cIGZUnknown {  // guess
@@ -256,7 +299,7 @@ public:
     virtual void RM07();
     virtual void RM08();
     virtual void RM09();
-    virtual void RM10();
+    virtual void RM10(const cGZPersistResourceKey& key);  // guess
     virtual void RM11();
     virtual void RM12();
     virtual void RM13();
@@ -281,14 +324,14 @@ public:
     virtual void FlushCache();  // guess
     virtual void RM33();
     virtual bool FindDBSegment(const cGZPersistResourceKey& key, cIGZPersistDBSegment** out) = 0;
-    virtual void RM35();
-    virtual void RM36();
+    virtual uint32 RM35();  // guess
+    virtual cIGZPersistDBSegment* RM36(uint32 index);  // guess
     virtual void EnumDBSegments(bool (*callback)(cIGZPersistDBSegment* segment, void* data), void* data);  // guess
     virtual void RM38();
     virtual bool OpenDBRecord(const cGZPersistResourceKey& key, cIGZPersistDBRecord** out, bool write) = 0;
     virtual void RM40();
     virtual void RM41();
-    virtual void RM42();
+    virtual void RM42(cIGZPersistDBSegment* segment);  // guess
     virtual void RM43();
     virtual void RM44();
     virtual void RM45();
@@ -356,7 +399,77 @@ public:
     cRZMutex mSegmentMutex;  // guess, offset 104
     uint32 mUnknown6C[6];
     uint32 mSegmentCount;  // guess, offset 132
-    uint32 mUnknown88[8];
+    uint32 mUnknown88[4];  // guess
+    cRZMutex mUnknown98;   // guess, offset 152
+    uint32 mUnknown9C[3];  // guess
+};
+
+class cIGZDBSegmentPackedFile : public cIGZUnknown {  // guess
+public:
+    virtual void PackedUnknown03();
+    virtual void PackedUnknown04();
+    virtual void PackedUnknown05();
+    virtual void PackedUnknown06();
+    virtual void PackedUnknown07();
+    virtual void GetPath(cIGZString& path);
+};
+
+class cIGZPersistDBSegmentDirectoryFiles : public cIGZUnknown {  // guess
+public:
+    virtual void FilesUnknown03();
+    virtual void FilesUnknown04();
+    virtual void FilesUnknown05();
+    virtual void FilesUnknown06();
+    virtual void FilesUnknown07();
+    virtual void GetDirectory(cIGZString& path);
+};
+
+class cITSPersistSystemProfiler;  // guess
+
+class cITSPersistKeyTranslation : public cIGZUnknown {  // guess
+public:
+    virtual bool Translate(const cGZPersistResourceKey& key, cGZPersistResourceKey* out);  // guess
+};
+
+class cTSKeyXlate : public cITSPersistKeyTranslation {  // guess
+public:
+    virtual bool Translate(const cGZPersistResourceKey& key, cGZPersistResourceKey* out);
+
+    uint32 mUnknown04;  // guess
+    uint32 mUnknown08;  // guess
+    uint32 mUnknown0C;  // guess
+    uint32 mUnknown10;  // guess
+};
+
+class cTSPersistDBSegmentInfo {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual uint16 GetField54();  // guess, slot 7
+    virtual void Unknown08();
+    virtual bool TestMask58(uint32 mask);  // guess, slot 9
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void SetField54(uint16 value);  // guess, slot 20
+    virtual void Unknown21();
+
+    uint32 mUnknown04[20];  // guess, offsets 4..0x53
+    uint16 mField54;        // guess
+    uint16 mPad56;          // guess
+    uint32 mMask58;         // guess
 };
 
 class cITSPersistSystem : public cIGZUnknown {
@@ -375,12 +488,12 @@ public:
     virtual uint16 GetProductID(uint32 group) = 0;
     virtual void PS15();
     virtual void PS16();
-    virtual void PS17();
+    virtual bool PS17(const cGZPersistResourceKey& key);  // guess
     virtual void PS18();
     virtual void PS19();
     virtual void PS20();
-    virtual void PS21();
-    virtual void PS22();
+    virtual bool PS21(uint32 a1, uint32 a2, uint32 a3, const char* a4, const char* a5, uint32 a6, uint32 a7);  // guess
+    virtual bool PS22(uint32 a1, uint32 a2, uint32 a3, const cIGZString* a4, const cIGZString* a5, uint32 a6, uint32 a7);  // guess
     virtual bool DeleteGroupSegments(uint32 group, bool onlyOwn) = 0;
     virtual bool DeleteGroupSegments(const cIGZString& name, bool onlyOwn);
     virtual void PS25();
@@ -389,11 +502,11 @@ public:
     virtual void PS28();
     virtual void PS29();
     virtual bool DoesDataSegmentContainGroup(cIGZPersistDBSegment& segment, uint32 group);
-    virtual void PS31();
-    virtual void PS32();
-    virtual void PS33();
+    virtual bool PS31(cIGZPersistDBSegment* segment, cIGZString& path);  // guess
+    virtual uint32 PS32(cIGZPersistDBSegment* segment, const cGZPersistResourceKey& key);  // guess
+    virtual bool PS33(const cGZPersistResourceKey& key, uint32 id, void** out);  // guess
     virtual void PS34();
-    virtual void PS35();
+    virtual uint32 PS35(tKeyList& keys, uint32 group);  // guess
     virtual void PS36();
     virtual void PS37();
     virtual void PS38();
@@ -403,10 +516,10 @@ public:
     virtual void ClearSegmentList() = 0;
     virtual void PS43();
     virtual void PS44();
-    virtual void PS45();
+    virtual void PS45(cIGZPersistDBSegment& segment);  // guess
     virtual void PS46();
     virtual void PS47();
-    virtual void PS48();
+    virtual void PS48(uint32 group, std::vector<tProductPtr<cIGZPersistDBSegment>, cRZAllocator<tProductPtr<cIGZPersistDBSegment> > >& out);  // guess
     virtual void PS49();
     virtual void PS50();
     virtual void PS51();
@@ -414,15 +527,25 @@ public:
     virtual void PS53();
     virtual void PS54();
     virtual void PS55();
-    virtual void PS56();
-    virtual void PS57();
+    virtual void PS56(const cGZPersistResourceKey& key);  // guess
+    virtual void PS57(cIGZPersistDBSegment& segment, const cGZPersistResourceKey& key, bool flag);  // guess
     virtual void PS58();
     virtual void PS59();
     virtual void PS60();
     virtual void PS61();
-    virtual void PS62();
+    virtual void PS62(cITSPersistSystemProfiler* profiler);  // guess
     virtual void SetPersistContext(uint32 id, cIGZUnknown* context) = 0;
     virtual cIGZUnknown* GetPersistContext(uint32 id) = 0;
+    virtual void PS65();  // guess
+    virtual uint32 PS66();  // guess
+    virtual void PS67();  // guess
+    virtual void PS68();  // guess
+    virtual void PS69();  // guess
+    virtual void PS70();  // guess
+    virtual void PS71();  // guess
+    virtual void PS72();  // guess
+    virtual void PS73();  // guess
+    virtual void PS74();  // guess
 };
 
 class cIGZFrameWorkHooks : public cIGZUnknown {
@@ -551,6 +674,7 @@ typedef std::unordered_map<cRZString, tProductPtr<cIGZPersistDBSegment>, cTSPath
 typedef std::unordered_map<cRZString, uint32, cTSNameHash, cTSNameEqual> tGroupIdMap;
 
 void ShutdownObjectFiles();  // guess
+void FlushObjectFileManager();  // guess
 bool FileExists(const cIGZString& path, int flags);  // guess
 bool DeleteFolder(const cIGZString& path, bool recurse);
 void DeleteTreeFile(cIGZString& path);
@@ -619,6 +743,24 @@ public:
     virtual void ClearSegmentList();
     virtual void SetPersistContext(uint32 id, cIGZUnknown* context);
     virtual cIGZUnknown* GetPersistContext(uint32 id);
+    virtual bool PS17(const cGZPersistResourceKey& key);
+    virtual bool PS22(uint32 a1, uint32 a2, uint32 a3, const cIGZString* a4, const cIGZString* a5, uint32 a6, uint32 a7);
+    virtual bool PS31(cIGZPersistDBSegment* segment, cIGZString& path);
+    virtual uint32 PS32(cIGZPersistDBSegment* segment, const cGZPersistResourceKey& key);
+    virtual bool PS33(const cGZPersistResourceKey& key, uint32 id, void** out);
+    virtual uint32 PS35(tKeyList& keys, uint32 group);
+    virtual void PS41();
+    virtual void PS48(uint32 group, std::vector<tProductPtr<cIGZPersistDBSegment>, cRZAllocator<tProductPtr<cIGZPersistDBSegment> > >& out);
+    virtual void PS57(cIGZPersistDBSegment& segment, const cGZPersistResourceKey& key, bool flag);
+    virtual void PS39();
+    virtual void PS56(const cGZPersistResourceKey& key);
+    virtual void PS62(cITSPersistSystemProfiler* profiler);
+    virtual uint32 PS66();
+    virtual bool PreAppShutdown();
+
+    cITSPersistSystem& AsITSPersistSystem() { return *this; }  // guess
+    void ProcessSegmentMap(const cGZPersistResourceKey& key);  // guess
+    void NormalizePath(cRZString& path);  // guess
 
     static bool RescanGroupEnum(cIGZPersistDBSegment* segment, void* data);
     void DispatchProfilingEvent(int event, const cGZPersistResourceKey& key);
@@ -637,7 +779,11 @@ public:
     tProductPtr<cITSResourceCache> mTextureCache;   // guess
     tProductPtr<cITSResourceCache> mMaterialCache;  // guess
     tSegmentList mSegments;                         // offset 212
-    uint32 mUnknownE0[5];
+    tProductPtr<cIGZPersistDBSegment> mUnknownE0;  // guess
+    tProductPtr<cIGZPersistDBSegment> mUnknownE4;  // guess
+    tProductPtr<cIGZPersistDBSegment> mUnknownE8;  // guess
+    tProductPtr<cIGZPersistDBSegment> mUnknownEC;  // guess
+    uint32 mUnknownF0;  // guess
     tPathMap mSegmentsByPath;  // guess, offset 244
     tGroupMap mGroupSegments;  // offset 276
     std::unordered_map<uint32, uint32> mSegmentGroups;  // guess, offset 308
@@ -1035,4 +1181,210 @@ uint32 cTSPersistSystem::GetLegacyGroupId(cIGZPersistDBSegment* segment) {
         return GetLegacyGroupId(name.c_str());
     }
     return 0;
+}
+
+bool cTSPersistSystem::PS17(const cGZPersistResourceKey& key) {
+    cRZAutoRefCount<cIGZPersistDBSegment> segment;
+    cIGZPersistResourceManager* manager = static_cast<cIGZPersistResourceManager*>(this);
+    if (manager->FindDBSegment(key, segment.AsPPObj())) segment->Unknown26(key);
+    manager->RM10(key);
+    return true;
+}
+
+void cTSPersistSystem::PS41() {
+    mUseSegments = false;
+}
+
+void cTSPersistSystem::PS57(cIGZPersistDBSegment& segment, const cGZPersistResourceKey& key, bool flag) {
+    if (flag) {
+        bool result = DoesDataSegmentContainGroup(segment, key.mGroup);
+        if (flag == result) return;
+    }
+    PS45(segment);
+}
+
+uint32 cTSPersistSystem::PS66() {
+    return mFlushInterval;
+}
+
+bool cTSPersistSystem::PreAppShutdown() {
+    AsITSPersistSystem().PS68();
+    static_cast<cIGZPersistResourceManager*>(this)->FlushCache();
+    if (mPreloadQueue) {
+        mPreloadQueue->Shutdown();
+        mPreloadQueue = 0;
+    }
+    static_cast<cIGZPersistResourceManager*>(this)->RM45();
+    ResetGroupsAndSegments();
+    return true;
+}
+
+void cTSPersistSystem::ResetGroupsAndSegments() {
+    if (mUnknownE0) {
+        static_cast<cIGZPersistResourceManager*>(this)->RM42(mUnknownE0);
+        mUnknownE0->Flush();
+        mUnknownE0 = 0;
+    }
+    if (mUnknownE4) {
+        static_cast<cIGZPersistResourceManager*>(this)->RM42(mUnknownE4);
+        mUnknownE4->Flush();
+        mUnknownE4 = 0;
+    }
+    if (mUnknownE8) {
+        static_cast<cIGZPersistResourceManager*>(this)->RM42(mUnknownE8);
+        mUnknownE8->Flush();
+        mUnknownE8 = 0;
+    }
+    if (mUnknownEC) {
+        static_cast<cIGZPersistResourceManager*>(this)->RM42(mUnknownEC);
+        mUnknownEC->Flush();
+        mUnknownEC = 0;
+    }
+}
+
+void cTSPersistSystem::PS39() {
+    DispatchProfilingEvent(kBeginTick, cGZPersistResourceKey());
+    if (mUnknownE4) mUnknownE4->Unknown17();
+    if (mUnknownE0) mUnknownE0->Unknown17();
+    if (mUnknownE8) mUnknownE8->Unknown17();
+    FlushObjectFileManager();
+    DispatchProfilingEvent(kEndTick, cGZPersistResourceKey());
+}
+
+bool cTSPersistSystem::PS31(cIGZPersistDBSegment* segment, cIGZString& path) {
+    cRZAutoRefCount<cIGZDBSegmentPackedFile> packed;
+    cRZAutoRefCount<cIGZPersistDBSegmentDirectoryFiles> files;
+    if (segment->QueryInterface(0x286d4a6a, reinterpret_cast<void**>(packed.AsPPObj()))) {
+        packed->GetPath(path);
+        return true;
+    }
+    files = 0;
+    if (segment->QueryInterface(0x856c8cf7, reinterpret_cast<void**>(files.AsPPObj()))) {
+        files->GetDirectory(path);
+        return true;
+    }
+    return false;
+}
+
+uint32 cTSPersistSystem::PS35(tKeyList& keys, uint32 group) {
+    cRZAutoLock lock(mSegmentMutex);
+    tGroupMap::iterator found = mGroupSegments.find(group);
+    tSegmentList* list = found != mGroupSegments.end() ? &found->second : BuildGroupMap(group);
+    if (!list || list->empty()) return 0;
+    tProductPtr<cTSPersistKeyFilter> filter(new cTSPersistKeyFilter);
+    filter->mGroup = group;
+    filter->mUseGroup = true;
+    for (tSegmentList::iterator it = list->begin(), end = list->end(); it != end; ++it) {
+        (*it)->Unknown19(keys, filter);
+    }
+    return keys.size();
+}
+
+bool cTSPersistSystem::PS33(const cGZPersistResourceKey& key, uint32 id, void** out) {
+    cRZAutoLock lock(mSegmentMutex);
+    cIGZPersistResourceManager* manager = static_cast<cIGZPersistResourceManager*>(this);
+    uint32 count = manager->RM35();
+    uint32 best = 0;
+    cIGZPersistDBSegment* bestSegment = 0;
+    cRZAutoRefCount<cIGZUnknown> packaged;
+    bool bestPackaged = false;
+    for (uint32 i = 0; i < count; ++i) {
+        cIGZPersistDBSegment* segment = manager->RM36(i);
+        uint32 score = PS32(segment, key);
+        packaged = 0;
+        bool isPackaged = segment->QueryInterface(0x286d4a6a, reinterpret_cast<void**>(packaged.AsPPObj()));
+        if (score > best) {
+            best = score;
+            bestSegment = segment;
+            bestPackaged = isPackaged;
+        } else if (!bestPackaged && score == best && isPackaged) {
+            best = score;
+            bestSegment = segment;
+            bestPackaged = isPackaged;
+        }
+    }
+    if (bestSegment) return bestSegment->QueryInterface(id, out);
+    return false;
+}
+
+void cTSPersistSystem::PS48(uint32 group, std::vector<tProductPtr<cIGZPersistDBSegment>, cRZAllocator<tProductPtr<cIGZPersistDBSegment> > >& out) {
+    cRZAutoLock lock(mSegmentMutex);
+    tGroupMap::iterator found = mGroupSegments.find(group);
+    if (found != mGroupSegments.end()) {
+        out.insert(out.end(), found->second.begin(), found->second.end());
+    } else {
+        tSegmentList* list = BuildGroupMap(group);
+        out.insert(out.end(), list->begin(), list->end());
+    }
+}
+
+// Not matching yet: register allocation differs.
+void cTSPersistSystem::PS62(cITSPersistSystemProfiler* profiler) {
+    cRZAutoLock lock(mUnknown98);
+    for (std::vector<tProductPtr<cITSPersistSystemProfiler> >::iterator it = mProfilers.begin(); it != mProfilers.end(); ++it) {
+        if (*it == profiler) {
+            std::vector<tProductPtr<cITSPersistSystemProfiler> >::iterator end = mProfilers.end();
+            for (; it + 1 != end; ++it) *it = *(it + 1);
+            mProfilers.pop_back();
+            break;
+        }
+    }
+    profiler->OnEvent(kShutdown, cGZPersistResourceKey());
+}
+
+bool cTSPersistSystem::PS22(uint32 a1, uint32 a2, uint32 a3, const cIGZString* a4, const cIGZString* a5, uint32 a6, uint32 a7) {
+    return AsITSPersistSystem().PS21(a1, a2, a3, a4->ToChar(), a5->ToChar(), a6, a7);
+}
+
+void cTSPersistSystem::PS56(const cGZPersistResourceKey& key) {
+    ProcessSegmentMap(key);
+}
+
+void cTSPersistSystem::NormalizePath(cRZString& path) {
+    uint32 length = path.size();
+    for (uint32 i = 0; i < length; ++i) {
+        char& ch = path[i];
+        ch = (char)tolower(ch);
+        if (ch == '\\') ch = '/';
+    }
+    if (!path.empty() && path[path.size() - 1] == '/') path.erase(path.size() - 1);
+}
+
+bool cTSKeyXlate::Translate(const cGZPersistResourceKey& key, cGZPersistResourceKey* out) {
+    *out = key;
+    if (key.mGroup == mUnknown0C) {
+        out->mGroup = mUnknown10;
+        return true;
+    }
+    return false;
+}
+
+uint16 cTSPersistDBSegmentInfo::GetField54() {
+    return mField54;
+}
+
+bool cTSPersistDBSegmentInfo::TestMask58(uint32 mask) {
+    return (mMask58 & mask) == mask;
+}
+
+void cTSPersistDBSegmentInfo::SetField54(uint16 value) {
+    mField54 = value;
+}
+
+// Not matching yet: two instruction-order differences from the game.
+bool cTSPersistKeyFilter::IsKeyIncluded(const cGZPersistResourceKey& key) {
+    bool included = false;
+    if (mKeys.find(key) == mKeys.end()) {
+        if (mUseType && mUseGroup) {
+            if (key.mType != mType) return false;
+            if (key.mGroup != mGroup) return false;
+            included = true;
+        } else if (mUseType) {
+            included = key.mType == mType;
+        } else if (mUseGroup) {
+            included = key.mGroup == mGroup;
+        }
+        if (included) mKeys.insert(key);
+    }
+    return included;
 }
