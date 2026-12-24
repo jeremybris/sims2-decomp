@@ -5,6 +5,7 @@ import random
 import re
 import subprocess
 import time
+from collections import Counter
 from datetime import datetime, timezone, timedelta
 import struct
 
@@ -13,6 +14,7 @@ import project
 REPO = "mutterbutter123/sims2-decomp"
 PREFIX = f"repos/{REPO}/issues"
 TERM = timedelta(days=7)
+LIMIT = 20  # open reservations per account
 
 
 def api(path, data=None, pages=False):
@@ -61,9 +63,15 @@ def requests():
             if "pull_request" not in i and i["title"].lower().startswith("claim:")]
 
 
+def held(issues, login, now):
+    # Pending requests count too, so that start stops before opening one too many.
+    return sum(i["user"]["login"] == login and not expired(i, now)
+               and not labels(i) & {"duplicate", "invalid"} for i in issues)
+
+
 def decisions(issues, available, now, edited):
     # Preserve existing grants even if a lower-numbered request appears late.
-    taken = set()
+    taken, count = set(), Counter()
     for issue in sorted(issues, key=lambda i: ("claim" not in labels(i), i["number"])):
         a, n = address(issue), issue["number"]
         if labels(issue) & {"duplicate", "invalid"}:
@@ -72,8 +80,11 @@ def decisions(issues, available, now, edited):
             yield n, "invalid"
         elif a in taken:
             yield n, "duplicate"
+        elif "claim" not in labels(issue) and count[issue["user"]["login"]] >= LIMIT:
+            yield n, "limit"
         else:
             taken.add(a)
+            count[issue["user"]["login"]] += 1
             if "claim" not in labels(issue):
                 yield n, "claim"
 
@@ -82,7 +93,8 @@ def reconcile():
     # Only the serialized upstream workflow calls this. Always drain the whole
     # queue because Actions can replace a pending run with a newer one.
     for n, label in decisions(requests(), remaining(), datetime.now(timezone.utc), changed):
-        api(f"{PREFIX}/{n}/labels", {"labels": [label]})
+        # Everything else treats a request over the limit like any other invalid one.
+        api(f"{PREFIX}/{n}/labels", {"labels": ["limit", "invalid"] if label == "limit" else [label]})
         print(f"#{n} -> {label}")
 
 
@@ -104,6 +116,9 @@ def confirm(number, login, wait=0):
     while True:
         issue = api(f"{PREFIX}/{number}")
         a = address(issue)
+        if "limit" in labels(issue):
+            raise SystemExit(f"STOP: #{number} is over the limit of {LIMIT} open reservations per person. "
+                             "Close it, finish or release another one, then start again.")
         if ("pull_request" in issue or not a or issue["user"]["login"] != login
                 or issue["state"] != "open" or expired(issue, datetime.now(timezone.utc))
                 or labels(issue) & {"invalid", "duplicate"}):
@@ -136,13 +151,18 @@ def main():
             Game()  # Check the local executable before making any public request.
         except (OSError, struct.error, IndexError, ValueError):
             raise SystemExit("Cannot read this game file. Check TS2_EXE and the supported build in README.md.")
-    free = choices(remaining(), requests())
+    issues = requests()
+    free = choices(remaining(), issues)
     pool = starters(free)
     if args.command == "list":
         for size, a, name in pool[:15]:
             print(f"{a} {size:3} bytes  {name}")
         print(f"{len(pool)} named candidates. Listing does not reserve work.")
         return
+    login = api("user")["login"]
+    if held(issues, login, datetime.now(timezone.utc)) >= LIMIT:
+        raise SystemExit(f"You already have {LIMIT} open reservations, the limit per person. "
+                         "Finish or release one first.")
     if args.address:
         a = args.address.lower()
         if a not in free:
@@ -151,7 +171,6 @@ def main():
         a = random.choice(pool[:30])[1]
     else:
         raise SystemExit("No short named candidates available.")
-    login = api("user")["login"]
     issue = api(PREFIX, {"title": f"Claim: {a}", "body": "One function. Close this issue to release it."})
     print(issue["html_url"], flush=True)
     confirm(issue["number"], login, wait=90)

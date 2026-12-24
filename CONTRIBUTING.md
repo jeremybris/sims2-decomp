@@ -7,7 +7,8 @@ For agent-assisted work, use the [starter prompt](README.md#start-here) and [age
 
 ## Reservations
 
-One open issue reserves one function for up to seven days from creation. Use a fresh checkout of upstream main.
+One open issue reserves one function for up to seven days from creation.
+Each person can hold up to 20 at a time. Use a fresh checkout of upstream main.
 With a recent GitHub CLI signed in to github.com, run:
 
 ```powershell
@@ -22,7 +23,8 @@ Only work once CONFIRMED. Use `python tools/claim.py status NUMBER` to resume th
 Without the CLI, [open a claim](https://github.com/mutterbutter123/sims2-decomp/issues/new?template=claim.yml)
 with the exact title `Claim: ADDRESS` using eight hex digits. Wait for the workflow to apply **claim**.
 The workflow processes pending issues in issue-number order and preserves existing reservations.
-**duplicate** or **invalid** overrides claim. Close rejected issues. Do not rename, reopen or relabel claims.
+**duplicate** or **invalid** overrides claim. A request beyond your 20 gets **limit** and **invalid**:
+finish or release another one, then open a new request. Close rejected issues. Do not rename, reopen or relabel claims.
 If no label arrives, wait or ask a maintainer to rerun Function claims. Never start on a pending request.
 
 Close the issue to release early. Link a PR with `Closes #NUMBER`. If seven days pass, stop and check

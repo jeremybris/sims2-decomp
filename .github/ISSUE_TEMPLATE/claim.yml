@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Put one address in the title, for example **Claim: a0123450**.
-        Wait for the **claim** label before starting. Duplicate or invalid means stop.
+        Wait for the **claim** label before starting. Duplicate, limit or invalid means stop. Each person can hold up to 20.
         Close to release. Never rename or reopen a claim.
   - type: textarea
     id: notes
