@@ -6482,6 +6482,33 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSRoutingObjectAggregate.cpp": {
+  "category": "game",
+  "functions": {
+   "?ClearRouteStack@cTSRoutingObjectAggregate@@UAEXXZ": "a045dbd0",
+   "?GetBaseRoute@cTSRoutingObjectAggregate@@UAEPAVcITSRoute@@XZ": "a04604e0",
+   "?GetCurrentRoute@cTSRoutingObjectAggregate@@UAEPAVcITSRoute@@XZ": "a0460510",
+   "?HasRoute@cTSRoutingObjectAggregate@@UAE_NXZ": "a0461120",
+   "?HasRouteForObject@cTSRoutingObjectAggregate@@UAE_NF@Z": "a04610c0",
+   "?InvalidateRoutes@cTSRoutingObjectAggregate@@UAEXXZ": "a0460ea0",
+   "?IsPathRouting@cTSRoutingObjectAggregate@@UAE_NXZ": "a0460fb0",
+   "?IsRoutingActive@cTSRoutingObjectAggregate@@UAE_NXZ": "a0461130",
+   "?PushRoute@cTSRoutingObjectAggregate@@UAEXPAVcITSRoute@@@Z": "a04651d0",
+   "?PushTurn@cTSRoutingObjectAggregate@@UAEXF@Z": "a045d560",
+   "?ResetRouting@cTSRoutingObjectAggregate@@UAEXXZ": "a0461de0",
+   "?SecondsSinceLastRoute@cTSRoutingObjectAggregate@@UAEMXZ": "a0465620",
+   "?SetRoutingSlot@cTSRoutingObjectAggregate@@UAE_NABUcRoutingSlot@@@Z": "a04655e0",
+   "?StartPathRouting@cTSRoutingObjectAggregate@@UAEXXZ": "a04653d0",
+   "?_Growmap@?$deque@V?$cRoutingRef@VcITSRoute@@@@V?$allocator@V?$cRoutingRef@VcITSRoute@@@@@std@@@std@@AAEXI@Z": "a01d4740",
+   "?_Xlen@?$deque@V?$cRoutingRef@VcITSRoute@@@@V?$allocator@V?$cRoutingRef@VcITSRoute@@@@@std@@@std@@CAXXZ": "a01ac030"
+  },
+  "locals": {
+   "__ehhandler$?IsPathRouting@cTSRoutingObjectAggregate@@UAE_NXZ": "a0d1fdfd",
+   "__ehhandler$?PushRoute@cTSRoutingObjectAggregate@@UAEXPAVcITSRoute@@@Z": "a0d366f5",
+   "__ehhandler$?StartPathRouting@cTSRoutingObjectAggregate@@UAEXXZ": "a0d1fdfd"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSSimSystem.cpp": {
   "category": "game",
   "functions": {
