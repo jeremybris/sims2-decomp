@@ -626,6 +626,15 @@ bool cRZVariant::GetValFloat64(double& val) const {
     return result;
 }
 
+void cRZVariant::set_val_Float64(double val) {
+    if (mType != 11) {
+        if (mType != 0)
+            Destroy();
+        mType = 11;
+    }
+    *(double*)&mValue = val;
+}
+
 void cRZVariant::SetValFloat64(double val) {
     set_val_Float64(val);
 }
