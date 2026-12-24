@@ -3428,6 +3428,7 @@
    "?SetValVoid@cRZVariant@@UAEXPBXK@Z": "a09cb47b",
    "?set_val_Float32@cRZVariant@@QAEXM@Z": "a09cb8b3",
    "?set_val_Float64@cRZVariant@@QAEXN@Z": "a09cb8e1",
+   "?set_val_Sint64@cRZVariant@@QAEX_J@Z": "a09cb9bb",
    "?set_val_Uint64@cRZVariant@@QAEX_K@Z": "a09cba95"
   },
   "locals": {},

@@ -565,6 +565,16 @@ bool cRZVariant::GetValSint64(int64& val) const {
     return result;
 }
 
+void cRZVariant::set_val_Sint64(int64 val) {
+    if (mType != 9) {
+        if (mType != 0) {
+            Destroy();
+        }
+        mType = 9;
+    }
+    memcpy(&mValue, &val, sizeof(val));
+}
+
 void cRZVariant::SetValSint64(int64 val) {
     set_val_Sint64(val);
 }
