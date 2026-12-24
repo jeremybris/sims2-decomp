@@ -1,4 +1,5 @@
 #include <string.h>
+#include <algorithm>
 #include <unordered_map>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -56,7 +57,7 @@ class cITSObjectSelector : public cIGZUnknown {
 public:
     virtual void Sel03();
     virtual cITSObjectDefinition* GetDefinition();
-    virtual void Sel05();
+    virtual void SetRecord(void* record);
     virtual int GetKind();
     virtual short GetID();
     virtual const char* GetName();
@@ -79,7 +80,7 @@ public:
     virtual void Sel25();
     virtual void Sel26();
     virtual void Sel27();
-    virtual void Sel28();
+    virtual int GetGUID();
     virtual void Sel29();
     virtual void Sel30();
     virtual void Sel31();
@@ -115,6 +116,29 @@ public:
     virtual void Sel61();
     virtual void SetLoaded(int loaded);
     virtual bool IsLoaded();
+    virtual void Sel64();
+    virtual void Sel65();
+    virtual void Sel66();
+    virtual void Sel67();
+    virtual void Sel68();
+    virtual void Sel69();
+    virtual void Sel70();
+    virtual void Sel71();
+    virtual void Sel72();
+    virtual void Sel73();
+    virtual void Sel74();
+    virtual class cITSResourceSource* GetSource();
+};
+
+struct cTSResourceID {  // guess
+    uint32 mType;
+    uint32 mGroup;
+    uint32 mInstance;
+};
+
+class cITSResourceSource : public cIGZUnknown {
+public:
+    virtual cTSResourceID GetResourceID();
 };
 
 class cITSObjectFile {
@@ -456,14 +480,93 @@ public:
 
 cITSResourceFactory* GetResourceFactory();
 
+class cITSResourceSegment : public cIGZUnknown {
+public:
+    virtual void Seg03();
+    virtual void Seg04();
+    virtual void Seg05();
+    virtual void Seg06();
+    virtual void Seg07();
+    virtual void Seg08();
+    virtual void Seg09();
+    virtual void DeleteResource(const cTSResourceID& id);
+};
+
 class ITSStateRegistry {
 public:
     virtual void Reg00();
     virtual void Reg01();
     virtual void Reg02();
-    virtual void Reg03();
+    virtual cITSResourceSegment* GetSegment();
     virtual void Reg04();
     virtual void GetRecord(const void* key, unsigned int type, void** out, int a, int b);
+    virtual void Reg06();
+    virtual void Reg07();
+    virtual void Reg08();
+    virtual void Reg09();
+    virtual void Reg10();
+    virtual void Reg11();
+    virtual void Reg12();
+    virtual void Reg13();
+    virtual void Reg14();
+    virtual void Reg15();
+    virtual void Reg16();
+    virtual void Reg17();
+    virtual void Reg18();
+    virtual void Reg19();
+    virtual void Reg20();
+    virtual void Reg21();
+    virtual void Reg22();
+    virtual void Reg23();
+    virtual void Reg24();
+    virtual void Reg25();
+    virtual void Reg26();
+    virtual void Reg27();
+    virtual void Reg28();
+    virtual void Reg29();
+    virtual void Reg30();
+    virtual void Reg31();
+    virtual void Reg32();
+    virtual void Reg33();
+    virtual void Reg34();
+    virtual void Reg35();
+    virtual void Reg36();
+    virtual void Reg37();
+    virtual void Reg38();
+    virtual void Reg39();
+    virtual void Reg40();
+    virtual void Reg41();
+    virtual void Reg42();
+    virtual void Reg43();
+    virtual void Reg44();
+    virtual void Reg45();
+    virtual void Reg46();
+    virtual void Reg47();
+    virtual void Reg48();
+    virtual void Reg49();
+    virtual void Reg50();
+    virtual void Reg51();
+    virtual void Reg52();
+    virtual void Reg53();
+    virtual void Reg54();
+    virtual void Reg55();
+    virtual void Reg56();
+    virtual void Reg57();
+    virtual void Reg58();
+    virtual void Reg59();
+    virtual void Reg60();
+    virtual void Reg61();
+    virtual void Reg62();
+    virtual void Reg63();
+    virtual void Reg64();
+    virtual void Reg65();
+    virtual void Reg66();
+    virtual void Reg67();
+    virtual void Reg68();
+    virtual void Reg69();
+    virtual void Reg70();
+    virtual void Reg71();
+    virtual void EnumResources(cIGZUnknown* callback, void* source, int flags);
 };
 
 class cTSPersonGlobals {
@@ -545,6 +648,12 @@ public:
     virtual void Msg03();
     virtual void Msg04();
     virtual void SetType(uint32 type);
+    virtual void Msg06();
+    virtual void Msg07();
+    virtual void Msg08();
+    virtual void Msg09();
+    virtual void Msg10();
+    virtual void SetData1(long data);
 };
 
 class cIGZMessageServer : public cIGZUnknown {
@@ -564,6 +673,13 @@ public:
         if (mPtr) mPtr->Release();
     }
     tPtr() : mPtr(0) {}
+    tPtr(const tPtr& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    tPtr& operator=(const tPtr& other) {
+        if (this != &other) *this = other.mPtr;
+        return *this;
+    }
     tPtr& operator=(T* p) {
         if (mPtr != p) {
             T* old = mPtr;
@@ -617,8 +733,8 @@ struct cTSGuidHash {
     }
 };
 
-typedef std::unordered_map<int, cITSObjectSelector*, cTSGuidHash> tSelectorMap;
-typedef std::vector<cITSObjectSelector*> tSelectorList;
+typedef std::unordered_map<int, tPtr<cITSObjectSelector>, cTSGuidHash> tSelectorMap;
+typedef std::vector<tPtr<cITSObjectSelector> > tSelectorList;
 
 struct cTSResourceKey {
     uint32 mType;
@@ -663,13 +779,13 @@ public:
     virtual void Folder24();
     virtual void Folder25();
     virtual void Folder26();
-    virtual void Folder27();
+    virtual bool RemoveSelector(cITSObjectSelector* selector);
     virtual void Folder28();
     virtual void Folder29();
     virtual void Folder30();
     virtual void Folder31();
     virtual void Folder32();
-    virtual void Folder33();
+    virtual void ResumeObjectFiles(void* source);
     virtual void SuspendObjectFiles();
     virtual bool HasUnloadedFiles();
     virtual cITSObjectFile* GetFileByID(int id);
@@ -725,6 +841,8 @@ public:
     virtual cITSObjectSelector* GetLeadSelector(cITSObjectSelector* selector);
     virtual cITSObjectSelector* GetMasterSelector(cITSObjectSelector* selector);
     virtual cITSObjectSelector* GetNthSubSelector(cITSObjectSelector* selector, int n);
+    virtual bool RemoveSelector(cITSObjectSelector* selector);
+    virtual void ResumeObjectFiles(void* source);
     virtual void SuspendObjectFiles();
     virtual bool HasUnloadedFiles();
     virtual cITSObjectFile* GetFileByID(int id);
@@ -749,6 +867,7 @@ public:
 
     void ShutdownMessages();
     void DestroyAllSelectors();
+    void ResetSelector(cITSObjectSelector* selector);
 
     int mRefCount;
     bool mInitialized;
@@ -771,12 +890,34 @@ public:
     cTerrainMessageRegistration mTerrain;
 };
 
-cTSObjectFolder::cTSObjectFolder() {}
+// guess: list of resource ids that were already visited.
+class cTSResourceIDList : public cIGZUnknown {
+public:
+    cTSResourceIDList() : mRefCount(0) {}
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
 
-// guess: stands in for a function not yet written
-void AddSelectorEntry(tSelectorMap& map, int guid, cITSObjectSelector* selector) {
-    map[guid] = selector;
-}
+    std::vector<cTSResourceID> mIDs;
+    int mRefCount;
+};
+
+// guess: opens an object file for every resource found.
+class cTSObjectFileLoader : public cIGZUnknown {
+public:
+    cTSObjectFileLoader(cTSObjectFolder* folder, std::vector<tPtr<cITSObjectFile> >* files, cTSResourceIDList* ids)
+        : mFolder(folder), mFiles(files), mIDs(ids), mRefCount(1) {}
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+
+    cTSObjectFolder* mFolder;
+    std::vector<tPtr<cITSObjectFile> >* mFiles;
+    tPtr<cTSResourceIDList> mIDs;
+    int mRefCount;
+};
+
+cTSObjectFolder::cTSObjectFolder() {}
 
 bool cTSObjectFolder::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -911,6 +1052,7 @@ cITSObjectSelector* cTSObjectFolder::GetNthSelector(int index) {
     return 0;
 }
 
+// Not matching yet: the function that fills the map (a04d76a0) is missing, so find is not inlined here.
 cITSObjectSelector* cTSObjectFolder::GetSelectorByGUID(int guid) {
     if (mInitialized || mFlag12 || mFlag13) {
         tSelectorMap::iterator it = mSelectorMap.find(guid);
@@ -1051,6 +1193,74 @@ cITSObjectSelector* cTSObjectFolder::GetNthSubSelector(cITSObjectSelector* selec
     return 0;
 }
 
+// Not matching yet.
+bool cTSObjectFolder::RemoveSelector(cITSObjectSelector* selector) {
+    if (!mInitialized && !mFlag12 && !mFlag13) return false;
+    tPtr<cITSObjectSelector> removed;
+    ITSStateRegistry* registry = GetStateRegistry();
+    int guid;
+    tSelectorList::iterator it = std::find(mSelectors.begin(), mSelectors.end(), selector);
+    if (it != mSelectors.end()) {
+        guid = selector->GetGUID();
+        removed = *it;
+        mSelectors.erase(it);
+    } else {
+        it = std::find(mExtraSelectors->begin(), mExtraSelectors->end(), selector);
+        if (it == mExtraSelectors->end()) return false;
+        guid = selector->GetGUID();
+        removed = *it;
+        mExtraSelectors->erase(it);
+    }
+    tSelectorMap::iterator entry = mSelectorMap.find(guid);
+    if (entry != mSelectorMap.end()) mSelectorMap.erase(entry);
+    if (mExtraMap) {
+        entry = mExtraMap->find(guid);
+        if (entry != mExtraMap->end()) mExtraMap->erase(entry);
+    }
+    if (!mFlag12 && !mFlag13) {
+        cIGZMessageServer* server = GetMessageServer();
+        tPtr<cGZMessage> message(new cGZMessage);
+        message->SetType(0xa8);
+        message->SetData1(guid);
+        server->Send(message);
+        message->SetType(0x8e);
+        message->SetData1(0);
+        server->Send(message);
+    }
+    cITSResourceSource* source = selector->GetSource();
+    registry->GetSegment()->DeleteResource(source->GetResourceID());
+    ResetSelector(removed);
+    return true;
+}
+
+// Not matching yet.
+void cTSObjectFolder::ResumeObjectFiles(void* source) {
+    if (mInitialized) {
+        ShutdownMessages();
+        int index = 1;
+        mSaveTypes.push_back(0);
+        for (tSelectorList::iterator it = mSelectors.begin(); it != mSelectors.end(); ++it) {
+            if ((*it)->IsLoaded()) {
+                (*it)->SetActive(index++);
+                mSaveTypes.push_back((*it)->GetGUID());
+            } else {
+                (*it)->SetActive(0);
+            }
+        }
+        for (tSelectorList::iterator extra = mExtraSelectors->begin(); extra != mExtraSelectors->end(); ++extra) {
+            if ((*extra)->IsLoaded()) {
+                (*extra)->SetActive(index++);
+                mSaveTypes.push_back((*extra)->GetGUID());
+            } else {
+                (*extra)->SetActive(0);
+            }
+        }
+        tPtr<cTSResourceIDList> ids(new cTSResourceIDList);
+        cTSObjectFileLoader loader(this, &mFiles, ids);
+        GetStateRegistry()->EnumResources(&loader, source, 0);
+    }
+}
+
 void cTSObjectFolder::SuspendObjectFiles() {
     mSaveTypes.clear();
     for (tSelectorList::iterator it = mSelectors.begin(); it != mSelectors.end(); ++it) (*it)->SetActive(0);
@@ -1140,7 +1350,7 @@ bool cTSObjectFolder::Extra51(cITSObjectSelector* selector) {
     return selector == Extra48();
 }
 
-__declspec(noinline) void cTSObjectFolder::ShutdownMessages() {
+void cTSObjectFolder::ShutdownMessages() {
     if (mInitialized) mFiles.clear();
 }
 

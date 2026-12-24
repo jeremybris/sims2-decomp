@@ -84,8 +84,6 @@ public:
     cRZVariant mNullParameter;  // guess
 };
 
-cGZCommandParameterSet::cGZCommandParameterSet() : mRefCount(0) {}  // guess: stands in for a function not yet written
-
 bool cGZCommandParameterSet::QueryInterface(uint32 id, void** out) {
     if (id == 0x4b8c39e4) {
         *out = this;

@@ -2191,12 +2191,15 @@ bool cTSObject::Unknown263(cITSObject* object, int version) {
         case 12: {
             cTSOldPortalReader reader(this);
             registry->Registry73(&reader, object, m1CC, version);
-            goto done;
+            break;
         }
+        default:
+            registry->Registry73(this, object, m1CC, version);
+            break;
         }
+    } else {
+        registry->Registry73(this, object, m1CC, version);
     }
-    registry->Registry73(this, object, m1CC, version);
-done:
     cTSStateKey key(0x3053cf74, object->Method011(), m1CC, 0x99c7f5a);
     if (m2C4.mPtr) {
         cIGZUnknown* old = m2C4.mPtr;

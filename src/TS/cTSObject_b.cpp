@@ -1,3 +1,4 @@
+#include <string>
 #include "IGZUnknown.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
@@ -64,25 +65,81 @@ struct cTSRange {  // guess
     void Init(short* ptr, short limit, short value);
 };
 
-class cSimString;  // guess
-void FreeString(cSimString* string, char* data, unsigned int capacity) throw();  // guess
-
-class cSimString {  // guess
+class cIGZAllocator : public cIGZUnknown {  // guess
 public:
-    cSimString(const char* text);
-    ~cSimString() {
-        if (mCapacity > 15) FreeString(this, mData, mCapacity);
-    }
-
-    char* mData;
-    char mBuffer[12];
-    uint32 mSize;
-    uint32 mCapacity;
+    virtual void* Allocate(size_t size);  // guess
+    virtual void Free(void* ptr);  // guess
 };
+
+cIGZAllocator* GetAllocator();  // guess
+
+__forceinline cIGZAllocator* Allocator() {  // guess
+    static cIGZAllocator* sAllocator = GetAllocator();
+    return sAllocator;
+}
+
+// The engine's allocator for standard containers.
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+    cRZAllocator() {}
+    template <class U>
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
+    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
+    bool operator==(const cRZAllocator&) const { return true; }
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
+
+typedef std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > cSimString;  // guess
 
 class cITSProperty {  // guess
 public:
     virtual ~cITSProperty() {}
+};
+
+class cVariantInt : public cITSProperty {  // guess
+public:
+    cVariantInt(int value) : mValue(value) {}
+    virtual ~cVariantInt() {}
+    int mValue;
+};
+
+class cITSStateStream;  // guess
+class cITSStateHeader : public cIGZUnknown {  // guess
+public:
+    virtual short GetVersion();
+    virtual void Header04();
+    virtual void Header05();
+    virtual void Header06();
+    virtual void Header07();
+    virtual void Header08();
+    virtual void Header09();
+    virtual void Header10();
+    virtual void Header11();
+    virtual void Header12();
+    virtual void Header13();
+    virtual void Header14();
+    virtual void Header15();
+    virtual int GetID();
+};
+
+class cITSObjectModule : public cIGZUnknown {  // guess
+public:
+    virtual int GetValue(int index);
+    virtual void Module04();
+    virtual void Module05();
+    virtual void Module06();
+    virtual void Module07();
+    virtual void Module08();
+    virtual void Module09();
+    virtual void Module10();
+    virtual void Module11();
+    virtual void Module12();
+    virtual void Module13();
+    virtual void Module14();
+    virtual short GetGlobal(int index);
 };
 
 class cVariantBool : public cITSProperty {  // guess
@@ -100,14 +157,92 @@ public:
 };
 cIGZServiceManager* GetServiceManager();  // guess
 
+class cITSPropertyValue {  // guess
+public:
+    virtual void Value00();
+    virtual void Value01();
+    virtual void Value02();
+    virtual void Value03();
+    virtual uint32 GetType();
+
+    union {
+        cIGZString* mString;
+        int mInt;
+        uint32 mUint;
+        float mFloat;
+    };
+};
+
+class cIGZLanguageUtility : public cIGZUnknown {  // guess
+public:
+    virtual void Utility03();
+    virtual void Utility04();
+    virtual void Utility05();
+    virtual void Utility06();
+    virtual void Utility07();
+    virtual void Utility08();
+    virtual void Utility09();
+    virtual void Utility10();
+    virtual void Utility11();
+    virtual void Utility12();
+    virtual void Utility13();
+    virtual void Utility14();
+    virtual void Utility15();
+    virtual void Utility16();
+    virtual void Utility17();
+    virtual bool MakeNumberString(__int64 number, cIGZString& string);  // guess
+    virtual bool MakeFloatString(double number, cIGZString& string, const cRZString& format);  // guess
+};
+
+class cIGZLanguageManager : public cIGZUnknown {  // guess
+public:
+    virtual void Language03();
+    virtual void Language04();
+    virtual void Language05();
+    virtual void Language06();
+    virtual void Language07();
+    virtual void Language08();
+    virtual void Language09();
+    virtual void Language10();
+    virtual void Language11();
+    virtual void Language12();
+    virtual void Language13();
+    virtual void Language14();
+    virtual void Language15();
+    virtual void Language16();
+    virtual void Language17();
+    virtual void Language18();
+    virtual void Language19();
+    virtual void Language20();
+    virtual void Language21();
+    virtual void Language22();
+    virtual void Language23();
+    virtual void Language24();
+    virtual void Language25();
+    virtual void Language26();
+    virtual void Language27();
+    virtual void Language28();
+    virtual void Language29();
+    virtual void Language30();
+    virtual void Language31();
+    virtual void Language32();
+    virtual void Language33();
+    virtual void Language34();
+    virtual void Language35();
+    virtual void Language36();
+    virtual void Language37();
+    virtual cIGZLanguageUtility* GetLanguageUtility(uint32 language);  // guess
+};
+cIGZLanguageManager* GetLanguageManager();  // guess
+
 class cITSPropertySet : public cIGZUnknown {  // guess
 public:
-    virtual void Unknown03();
+    virtual void SetProperty(const cSimString& name, const cITSProperty& property);
     virtual void Unknown04();
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
-    virtual void Unknown08();
+    virtual cITSPropertyValue* FindProperty(const cSimString& name);
     virtual void GetProperty(const cSimString& name, cITSProperty& property);
 };
 
@@ -117,8 +252,7 @@ public:
         cIGZServiceManager* manager = GetServiceManager();
         if (manager) manager->GetService(service, interfaceId, &mPtr);
     }
-    ~cServiceRef() { Release(); }
-    void Release() throw();
+    ~cServiceRef();
     void* mPtr;
 };
 
@@ -272,11 +406,6 @@ public:
     virtual void Unknown16();
     virtual void Unknown17();
     virtual cITSObjectDefinition* GetDefinition();
-};
-
-class cITSObjectModule : public cIGZUnknown {  // guess
-public:
-    virtual int GetValue(int index);
 };
 
 class cTSObjectType {
@@ -622,7 +751,7 @@ public:
     virtual void V243();
     virtual void V244();
     virtual void V245();
-    virtual void V246();
+    virtual int ReadState(cITSStateStream* stream, cITSStateHeader* header);
     virtual void V247();
     virtual void V248();
     virtual void V249();
@@ -702,6 +831,14 @@ public:
     virtual void V323();
     virtual void V324();
     virtual void Unknown325();
+    virtual void V326();
+    virtual void V327();
+    virtual void V328();
+    virtual void V329();
+    virtual void V330();
+    virtual void V331();
+    virtual bool ReadOldState(cITSStateStream* stream, cITSStateHeader* header, int* result);
+    virtual void OnStateRead();
 };
 
 class cITSTreeSim : public cIGZUnknown {
@@ -741,6 +878,8 @@ public:
     virtual void TreeUnknown35();
     virtual void TreeUnknown36();
     virtual void TreeUnknown37();
+    virtual bool ReadTreeState(cITSStateStream* stream, cITSStateHeader* header, int* result);
+    virtual void FinishTreeState(cITSStateStream* stream, cITSStateHeader* header);
 };
 
 class cRZUnknown : public cIGZUnknown {
@@ -857,6 +996,8 @@ public:
     virtual void Unknown308(cITSState* p);
     virtual bool Unknown310();
     virtual bool Unknown306(void* arg);
+    virtual int ReadState(cITSStateStream* stream, cITSStateHeader* header);
+    int ReadStateByID(cITSStateStream* stream, int id);  // guess
     unsigned char Part214();  // guess
     void SetPart213(int value);  // guess
     void Part5456c0(int value);  // guess
@@ -910,7 +1051,7 @@ public:
     int m298;
     char mPad29C[0x28];
     cRZAutoRefCount<cITSState> m2C4;
-    char mPad2C8[4];
+    cITSObjectModule* mModule;  // guess
     std::vector<cTSObjectPartData> m2CC;
     char mPad2D8[0x10];
     unsigned char m2E8;
@@ -1175,6 +1316,7 @@ bool cTSObject::Method112(cRZString& name) {
     return false;
 }
 
+// Not matching yet: the string destructor is called instead of being inlined.
 bool cTSObject::Unknown310() {
     cServiceRef settings(0xac1887e, 0x4bb0d269);
     cVariantBool enabled;
@@ -1184,6 +1326,49 @@ bool cTSObject::Unknown310() {
     }
     return enabled.mValue && GetModule()->GetValue(0x22) != 1 &&
            V098() != 8 && V098() != 9 && V098() != 0x13;
+}
+
+// Not matching yet.
+bool GetPropertyText(const char* name, cIGZString& text) {  // guess
+    cServiceRef settings(0xac1887e, 0x4bb0d269);
+    cITSPropertyValue* value = ((cITSPropertySet*)settings.mPtr)->FindProperty(cSimString(name));
+    if (!value) return false;
+    switch (value->GetType()) {
+    case 0xb8bea18:
+        if (!value->mString) return false;
+        text.FromChar(value->mString->ToChar());
+        return true;
+    case 0xc264712:
+        return GetLanguageManager()->GetLanguageUtility(0)->MakeNumberString(value->mInt, text);
+    case 0xeb61e4f7:
+        return GetLanguageManager()->GetLanguageUtility(0)->MakeNumberString(value->mUint, text);
+    case 0xabc78708:
+        return GetLanguageManager()->GetLanguageUtility(0)->MakeFloatString(value->mFloat, text, cRZString("%f"));
+    case 0xcba908e1:
+    default:
+        return false;
+    }
+}
+
+// Not matching yet.
+int cTSObject::ReadState(cITSStateStream* stream, cITSStateHeader* header) {
+    int result = -1;
+    int id = header->GetID();
+    short flags = mModule->GetGlobal(0x35);
+    bool ok = ReadTreeState(stream, header, &result);
+    if (!ok) ok = ReadOldState(stream, header, &result);
+    FinishTreeState(stream, header);
+    OnStateRead();
+    if (!ok) {
+        if (header->GetVersion() != 0x1c) throw 5;
+        result = ReadStateByID(stream, id);
+    }
+    if (mModule->GetGlobal(0x35) != flags) {
+        cServiceRef settings(0xac1887e, 0x4bb0d269);
+        cSimString name("edithConfigFlags");
+        ((cITSPropertySet*)settings.mPtr)->SetProperty(name, cVariantInt(mModule->GetGlobal(0x35)));
+    }
+    return result;
 }
 
 bool cTSObject::Unknown306(void* arg) {
