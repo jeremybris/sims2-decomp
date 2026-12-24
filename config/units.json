@@ -1469,6 +1469,43 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinOptGrp.cpp": {
+  "category": "game",
+  "functions": {
+   "?AutoSize@cGZWinOptGrp@@UAE_NXZ": "a095b235",
+   "?ClearFontColor@cGZWinOptGrp@@UAE_NJ@Z": "a095b269",
+   "?GetBtnFontStyle@cGZWinOptGrp@@UAE_NAAK@Z": "a095b453",
+   "?GetColor@cGZWinOptGrp@@UAE_NJAAK@Z": "a095b4b2",
+   "?GetColor@cGZWinOptGrp@@UAE_NJAAVcRZColor@@@Z": "a095b48e",
+   "?GetFontColor@cGZWinOptGrp@@UAE_NJAAVcRZColor@@@Z": "a095b461",
+   "?GetGutters@cGZWinOptGrp@@UAE_NAAK0@Z": "a095b4e5",
+   "?GetLabelFontStyle@cGZWinOptGrp@@UAE_NAAK@Z": "a095b4fe",
+   "?GetOptBtn@cGZWinOptGrp@@UAE_NKPAPAVcIGZWinBtn@@@Z": "a095b526",
+   "?GetOutlineColors@cGZWinOptGrp@@UAE_NAAK000@Z": "a095b54f",
+   "?Init@cGZWinOptGrp@@UAE_NXZ": "a095b59e",
+   "?OptBtnAdd@cGZWinOptGrp@@UAE_NKABVcIGZString@@KPAVcIGZBuffer@@PAUcRZRect@@@Z": "a095b61e",
+   "?OptBtnDelete@cGZWinOptGrp@@UAE_NK@Z": "a095b759",
+   "?OptBtnMoveTo@cGZWinOptGrp@@UAE_NKJJ@Z": "a095b7a7",
+   "?OptBtnSize@cGZWinOptGrp@@UAE_NKJJ@Z": "a095b7e8",
+   "?QueryInterface@cGZWinOptGrp@@UAE_NIPAPAX@Z": "a095b829",
+   "?SetAutoFill@cGZWinOptGrp@@UAE_NJ@Z": "a01eefc0",
+   "?SetBackBMP@cGZWinOptGrp@@UAE_NPAVcIGZBuffer@@@Z": "a095b93a",
+   "?SetBtnFont@cGZWinOptGrp@@UAE_NPAVcIGZFont@@@Z": "a095b963",
+   "?SetBtnFontStyle@cGZWinOptGrp@@UAE_NK@Z": "a095b9a6",
+   "?SetColor@cGZWinOptGrp@@UAE_NJK@Z": "a095ba22",
+   "?SetColor@cGZWinOptGrp@@UAE_NJVcRZColor@@@Z": "a095ba37",
+   "?SetFontColor@cGZWinOptGrp@@UAE_NJK@Z": "a095bad9",
+   "?SetGutters@cGZWinOptGrp@@UAE_NEE@Z": "a095bb00",
+   "?SetLabelFont@cGZWinOptGrp@@UAE_NPAVcIGZFont@@@Z": "a095bb1b",
+   "?SetLabelFontStyle@cGZWinOptGrp@@UAE_NK@Z": "a095bb95",
+   "?SetOptGrpFlag@cGZWinOptGrp@@UAE_NJ_N@Z": "a095bbc8",
+   "?SetOutlineColors@cGZWinOptGrp@@UAE_NKKKK@Z": "a095bbd3",
+   "?SetValue@cGZWinOptGrp@@UAE_NK@Z": "a095bc1c",
+   "?Shutdown@cGZWinOptGrp@@UAE_NXZ": "a095bcc3"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinText.cpp": {
   "category": "game",
   "functions": {
