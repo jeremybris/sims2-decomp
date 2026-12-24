@@ -1,36 +1,6 @@
-#include <string>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void StringUnknown03();
-    virtual void StringUnknown04();
-    virtual void StringUnknown05();
-    virtual void StringUnknown06();
-    virtual void StringUnknown07();
-    virtual void StringUnknown08();
-    virtual void StringUnknown09();
-    virtual void StringUnknown10();
-    virtual void StringUnknown11();
-    virtual void StringUnknown12();
-    virtual void StringUnknown13();
-    virtual void StringUnknown14();
-    virtual void StringUnknown15();
-    virtual void StringUnknown16();
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    cRZString();
-    cRZString(const char* s);
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-
-    int mUnknown1C;
-};
 
 // STLport map<cRZString, uint32>.
 struct sGroupNode {  // guess
@@ -99,7 +69,7 @@ public:
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void Unknown07();
-    virtual const char* GetName();  // guess
+    virtual const cIGZString& GetName();  // guess
 };
 
 class cITSGlobals : public cIGZUnknown {  // guess

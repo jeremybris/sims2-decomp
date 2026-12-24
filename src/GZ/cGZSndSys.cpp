@@ -3,20 +3,13 @@
 #include <list>
 #include <map>
 
-typedef unsigned int uint32;
+#include "cRZString.h"
 
 struct cSndCounter {
     long mValue;
     void operator++() { _InterlockedIncrement(&mValue); }
     void operator--() { _InterlockedDecrement(&mValue); }
     operator long() const { return mValue; }
-};
-
-class cIGZUnknown {
-public:
-    virtual bool QueryInterface(uint32 id, void** out) = 0;
-    virtual uint32 AddRef() = 0;
-    virtual uint32 Release() = 0;
 };
 
 
@@ -36,43 +29,6 @@ public:
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
     T* mPtr;
-};
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void Unknown03(); virtual void Unknown04(); virtual void Unknown05(); virtual void Unknown06();
-    virtual void Unknown07(); virtual void Unknown08(); virtual void Unknown09(); virtual void Unknown10();
-    virtual void Unknown11(); virtual void Unknown12(); virtual void Unknown13(); virtual void Unknown14();
-    virtual void Unknown15(); virtual void Unknown16();
-    virtual void Copy(const cIGZString& other) = 0;
-};
-
-struct cSndStringData {
-    char mBuffer[0x10];
-    uint32 mSize;
-    uint32 mCapacity;
-    ~cSndStringData() { Tidy(); }
-    void Tidy();
-    void Assign(const cSndStringData& o);
-    const char* c_str() const { return mCapacity > 0xf ? *(char* const*)mBuffer : mBuffer; }
-};
-
-class cRZString {
-public:
-    cRZString();
-    cRZString(const char* s);
-    virtual ~cRZString() {}
-    void Assign(const cIGZString& other); // guess
-    void MakeLower();
-    void Trim(); // guess
-    cRZString Right(unsigned int count) const; // guess
-    bool operator<(const cRZString& o) const;
-    cRZString& operator=(const cRZString& o) {
-        mData.Assign(o.mData);
-        return *this;
-    }
-    cSndStringData mData;
-    uint32 mExtra;
 };
 
 class cSndData {
@@ -594,19 +550,19 @@ bool cGZSndSys::Update(uint32 v) {
 }
 
 void cGZSndSys::SetDataDirectory(const cIGZString& path) {
-    ((cIGZString*)&mDataDirectory)->Copy(path);
+    mDataDirectory.Copy(path);
     mPathSet = true;
 }
 
 bool cGZSndSys::SetExtensionDefaultDataSourceClassId(cIGZString* ext, uint32 id) {
     cRZString key;
-    key.Assign(*ext);
+    key.Copy(*ext);
     key.MakeLower();
     key.Trim();
-    if (key.mData.c_str()[0] == '.')
-        key = key.Right(key.mData.mSize - 1);
+    if (key.c_str()[0] == '.')
+        key = key.Right(key.size() - 1);
     bool result;
-    if (key.mData.mSize != 0) {
+    if (key.size() != 0) {
         mExtensions[key] = id;
         result = true;
     } else {
@@ -617,11 +573,11 @@ bool cGZSndSys::SetExtensionDefaultDataSourceClassId(cIGZString* ext, uint32 id)
 
 bool cGZSndSys::GetExtensionDefaultDataSourceClassId(cIGZString* ext, uint32& id) {
     cRZString key;
-    key.Assign(*ext);
+    key.Copy(*ext);
     key.MakeLower();
     key.Trim();
-    if (key.mData.c_str()[0] == '.')
-        key = key.Right(key.mData.mSize - 1);
+    if (key.c_str()[0] == '.')
+        key = key.Right(key.size() - 1);
     bool result;
     std::map<cRZString, uint32>::iterator it = mExtensions.find(key);
     if (it != mExtensions.end()) {

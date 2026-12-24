@@ -1,6 +1,6 @@
-#include <string>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 struct FTilePt {
     int x, y;
@@ -73,39 +73,6 @@ public:
     operator T*() const { return mPtr; }
 
     T* mPtr;
-};
-
-class cRZString;
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void Unknown03();
-    virtual void FromChar(const char* text);  // guess
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Assign(const cRZString& other);  // guess
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    cRZString() : mUnknown1C(0) {}
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    const char* ToChar() const;  // guess
-
-    int mUnknown1C;
 };
 
 // String loaded from a string-set resource.

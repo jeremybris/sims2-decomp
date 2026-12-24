@@ -1,14 +1,6 @@
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 #include <intrin.h>
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void Unknown03(); virtual void Unknown04(); virtual void Unknown05(); virtual void Unknown06();
-    virtual void Unknown07(); virtual void Unknown08(); virtual void Unknown09(); virtual void Unknown10();
-    virtual void Unknown11(); virtual void Unknown12(); virtual void Unknown13(); virtual void Unknown14();
-    virtual void Unknown15(); virtual void Unknown16();
-    virtual void Copy(cIGZString* other);  // guess
-};
 
 struct Vector3 {
     float x, y, z;

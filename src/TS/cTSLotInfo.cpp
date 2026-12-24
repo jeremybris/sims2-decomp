@@ -1,8 +1,7 @@
-#include <string>
 
 #include <string.h>
 
-#include "IGZUnknown.h"
+#include "cRZString.h"
 
 // A named variable in the game, not a literal zero.
 extern const float kUnsetHeightOffset;  // guess
@@ -22,36 +21,6 @@ struct cRZRect {
     int top;
     int right;
     int bottom;
-};
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void FromChar(const char* text, uint32 length);  // guess
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Copy(const cIGZString& other);  // guess
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    cRZString();
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-
-    int mUnknown1C;
 };
 
 class cIGZIStream;

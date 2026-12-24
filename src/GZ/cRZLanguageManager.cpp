@@ -1,33 +1,9 @@
 #include <list>
 #include <set>
-#include <string>
 
-#include "IGZUnknown.h"
+#include "cRZString.h"
 
 extern "C" __declspec(dllimport) uint16 __stdcall GetUserDefaultLangID();
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void Unknown03();
-    virtual void FromChar(const char* text);  // guess
-    virtual void Unknown05();
-    virtual const char* ToChar() const;
-    virtual uint32 Strlen() const;  // guess
-};
-
-class cRZString : public cIGZString {
-public:
-    cRZString();
-    cRZString(const cIGZString& other);
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual const char* ToChar() const;
-    virtual ~cRZString() {}
-
-    std::string mString;
-    uint32 mUnknown1C;
-};
 
 class cRZLanguageUtility : public cIGZUnknown {
 public:
@@ -504,7 +480,7 @@ bool cRZLanguageManager::GetLanguageIDFromEitherEnglishOrLocalName(cIGZString& n
     cRZString text(name);
     bool result = GetLanguageIDFromEitherEnglishOrLocalName(text, languageID);
     if (result)
-        name.FromChar(text.ToChar());
+        name.FromChar(text.Data());
     return result;
 }
 

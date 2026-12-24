@@ -3,27 +3,9 @@
 #include <vector>
 #include <float.h>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 typedef unsigned char uint8;
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual bool IsEqual(const cIGZString& other, bool caseSensitive) const;  // guess
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void CopyName(const void* other);  // guess
-    virtual void Copy(const void* other);      // guess
-};
 
 class cIGZOStream : public cIGZUnknown {
 public:
@@ -510,7 +492,7 @@ bool cTSNHoodTerrain::SetTerrainType(const cIGZString& name) {
 
 bool cTSNHoodTerrain::GetTerrainType(cIGZString& name) {
     if (!mTerrainType) return false;
-    name.Copy(mTerrainType);
+    name.Copy(*mTerrainType->AsString());
     return true;
 }
 
@@ -583,14 +565,14 @@ void* cTSNHoodTerrain::GetPaintData(uint8 paint) {
 bool cTSNHoodTerrain::GetPaintName(uint8 paint, cIGZString& out) {
     cPaintMap::iterator it = sSurfacePaints.find(paint);
     if (it == sSurfacePaints.end()) return false;
-    out.Copy(it->second.mName);
+    out.Copy(reinterpret_cast<const cIGZString&>(it->second.mName));
     return true;
 }
 
 bool cTSNHoodTerrain::GetPaintPath(uint8 paint, cIGZString& out) {
     cPaintMap::iterator it = sSurfacePaints.find(paint);
     if (it == sSurfacePaints.end()) return false;
-    out.CopyName(it->second.mPath);
+    out = reinterpret_cast<const cIGZString&>(it->second.mPath);
     return true;
 }
 

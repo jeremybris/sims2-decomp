@@ -1,37 +1,9 @@
 #include <set>
 #include <map>
 #include <vector>
-#include <string>
 #include <unordered_map>
 #include <unordered_set>
-#include "IGZUnknown.h"
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual const char* SetData(const char* text, uint32 length);  // guess: SetData
-    virtual void StringUnknown04();
-    virtual void StringUnknown05();
-    virtual void StringUnknown06();
-    virtual void StringUnknown07();
-    virtual void StringUnknown08();
-    virtual void StringUnknown09();
-    virtual void StringUnknown10();
-    virtual void StringUnknown11();
-    virtual void StringUnknown12();
-    virtual void StringUnknown13();
-    virtual void StringUnknown14();
-    virtual void StringUnknown15();
-    virtual void Assign(const cIGZString& other);  // guess
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-
-    int mUnknown1C;
-};
+#include "cRZString.h"
 
 struct cGZPersistResourceKey {
     cGZPersistResourceKey() {}
@@ -517,13 +489,13 @@ bool cGZDBSegmentPackedFile::SetFileStartingOffset(uint32 offset) {
 }
 
 void cGZDBSegmentPackedFile::GetPath(cIGZString& path) {
-    path.SetData(mPath.data(), mPath.size());
+    path.FromChar(mPath.data(), mPath.size());
 }
 
 bool cGZDBSegmentPackedFile::SetPath(const cIGZString& path) {
     cRZCriticalSectionHolder lock(mLock);
     if (!(mFlags & 3)) {
-        mPath.Assign(path);
+        mPath = path;
         return true;
     }
     return false;

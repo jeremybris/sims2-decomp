@@ -1,10 +1,10 @@
 #include <string.h>
 #include <algorithm>
 #include <map>
-#include <string>
 #include <vector>
 
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 // Owning pointer that can also be copied and built from a plain pointer.
 template <class T>
@@ -62,35 +62,6 @@ public:
     void deallocate(T* ptr, size_t count);
     bool operator==(const cRZAllocator&) const { return true; }
     bool operator!=(const cRZAllocator&) const { return false; }
-};
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void StringUnknown03();
-    virtual void StringUnknown04();
-    virtual void StringUnknown05();
-    virtual void StringUnknown06();
-    virtual void StringUnknown07();
-    virtual void StringUnknown08();
-    virtual void StringUnknown09();
-    virtual void StringUnknown10();
-    virtual void StringUnknown11();
-    virtual void StringUnknown12();
-    virtual void StringUnknown13();
-    virtual void StringUnknown14();
-    virtual void StringUnknown15();
-    virtual void StringUnknown16();
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    cRZString();
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-
-    int mUnknown1C;
 };
 
 struct cPersistKey {

@@ -1,9 +1,8 @@
 #include <float.h>
 #include <set>
-#include <string>
 #include <vector>
 
-#include "IGZUnknown.h"
+#include "cRZString.h"
 
 class cExternalContext;
 class cLocation;
@@ -552,23 +551,6 @@ public:
 
 typedef cServicePtr<cITSSimSystem, 0x9a353ce8, 0xfa353cdb> tSimSystemPtr;
 typedef cServicePtr<cITSWorldSystem, 0x4a037ee3, 0x49ff7d6f> tWorldSystemPtr;
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void StringUnknown03();
-    virtual void StringUnknown04();
-    virtual const char* ToChar() const;
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-
-    int mUnknown1C;
-};
 
 template <class T>
 class cAutoRef {

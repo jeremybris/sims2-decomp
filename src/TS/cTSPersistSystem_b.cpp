@@ -3,11 +3,11 @@
 #include <list>
 #include <map>
 #include <set>
-#include <string>
 #include <unordered_map>
 #include <vector>
 
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
 
@@ -78,35 +78,6 @@ public:
     virtual ~cRZAutoLock() { mMutex.Unlock(); }
 
     cRZMutex& mMutex;
-};
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual const char* ToChar() const;  // guess
-    virtual const char* Data() const;    // guess
-    virtual uint32 Strlen() const;       // guess
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    cRZString() : mRefCount(0) {}
-    cRZString(const char* text) : std::string(text), mRefCount(0) {}
-    cRZString(const cRZString& other) : std::string(other, 0, npos), cIGZString(), mRefCount(0) {}
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    virtual const char* ToChar() const;
-    virtual const char* Data() const;
-    virtual uint32 Strlen() const;
-    bool BeginsWith(const char* text, uint32 length, bool matchCase) const;  // guess
-    uint32 Find(const char* text, uint32 start, bool matchCase) const;       // guess
-    cRZString& Erase(uint32 start, uint32 count);                            // guess
-    void MakeLower();                                                        // guess
-
-    int mRefCount;  // guess
 };
 
 void SplitPath(const cRZString& path, cRZString* drive, cRZString* directory, cRZString* name, cRZString* extension);  // guess

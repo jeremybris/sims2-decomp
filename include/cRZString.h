@@ -47,6 +47,7 @@ public:
     cRZString() : mRefCount(0) {}
     cRZString(const char* text) : std::string(text), mRefCount(0) {}
     cRZString(const char* text, uint32 length) : std::string(text, length), mRefCount(0) {}
+    cRZString(uint32 count, char c) : std::string(count, c), mRefCount(0) {}
     cRZString(const cIGZString& other) : std::string(other.Data(), other.Strlen()), mRefCount(0) {}
     cRZString(const cRZString& other, uint32 pos = 0, uint32 count = npos)
         : std::string(other, pos, count), cIGZString(), mRefCount(0) {}

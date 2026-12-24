@@ -1,8 +1,7 @@
 #include <algorithm>
-#include <string>
 #include <vector>
 
-#include "IGZUnknown.h"
+#include "cRZString.h"
 
 template <class It>
 inline It FindValue(It first, It last, const int& value) {  // guess
@@ -11,34 +10,6 @@ inline It FindValue(It first, It last, const int& value) {  // guess
     }
     return first;
 }
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void StringUnknown03();
-    virtual void StringUnknown04();
-    virtual void StringUnknown05();
-    virtual void StringUnknown06();
-    virtual void StringUnknown07();
-    virtual void StringUnknown08();
-    virtual void StringUnknown09();
-    virtual void StringUnknown10();
-    virtual void StringUnknown11();
-    virtual void StringUnknown12();
-    virtual void StringUnknown13();
-    virtual void StringUnknown14();
-    virtual void StringUnknown15();
-    virtual void StringUnknown16();
-    virtual void Copy(const cIGZString& other);  // guess
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-
-    uint32 mUnknown1C;
-};
 
 class cTSPersonDescription {  // guess
 public:

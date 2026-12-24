@@ -1,45 +1,11 @@
 #include <map>
 #include <list>
 #include <vector>
-#include <string>
 #include <unordered_map>
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
 extern "C" long __cdecl AtomicAdd(long* value, long amount);  // guess
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void SetData(const char* text, uint32 length);  // guess: SetData
-    virtual void StringUnknown04();
-    virtual void StringUnknown05();
-    virtual void StringUnknown06();
-    virtual void StringUnknown07();
-    virtual bool IsEmpty() const;  // guess
-    virtual void StringUnknown09();
-    virtual void StringUnknown10();
-    virtual void StringUnknown11();
-    virtual void StringUnknown12();
-    virtual void StringUnknown13();
-    virtual void StringUnknown14();
-    virtual void StringUnknown15();
-    virtual void Copy(const cIGZString& other);  // guess
-    virtual void Assign(const cIGZString& other);  // guess
-    virtual void StringUnknown18();
-    virtual void StringUnknown19();
-    virtual void Append(const char* text, uint32 length);  // guess
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    cRZString() : mUnknown1C(0) {}
-    cRZString(const std::string& text);
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-
-    int mUnknown1C;
-};
 
 struct cGZPersistResourceKey {
     cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mInstanceHigh(0) {}
@@ -463,12 +429,12 @@ bool cGZDBSegmentDirectoryFiles::Shutdown() {
 }
 
 void cGZDBSegmentDirectoryFiles::GetDirectory(cIGZString& path) {
-    path.SetData(mPath.data(), mPath.size());
+    path.FromChar(mPath.data(), mPath.size());
 }
 
 bool cGZDBSegmentDirectoryFiles::SetDirectory(const cIGZString& path) {
     if (!(mFlags & 3) && !path.IsEmpty()) {
-        mPath.Copy(path);
+        mPath = path;
         char last = mPath.c_str()[mPath.size() - 1];
         if (last != '\\' && last != '/')
             mPath += '\\';
@@ -493,7 +459,7 @@ void cGZDBSegmentDirectoryFiles::SetAllowTextAsKey(bool allow) {
 bool cGZDBSegmentDirectoryFiles::GetFilePathFromKey(const cGZPersistResourceKey& key, cIGZString& path) {
     cRZString name;
     if (GetFileNameFromKey(key, name)) {
-        path.Assign(mPath);
+        path.Copy(mPath);
         path.Append(name.c_str(), name.size());
         return true;
     }
@@ -536,7 +502,7 @@ uint32 cGZDBSegmentDirectoryFiles::EnumerateRecordFiles(cIGZString** names, uint
         for (tFileMap::value_type& entry : mFiles) {
             if (count >= maxCount || !names[count])
                 break;
-            names[count]->SetData(entry.second.mFileName.data(), entry.second.mFileName.size());
+            names[count]->FromChar(entry.second.mFileName.data(), entry.second.mFileName.size());
             ++count;
         }
         return count;

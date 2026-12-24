@@ -470,3 +470,35 @@ bool cRZLanguageUtility::DoesLanguageUseMultiByteCharacters() {
         return mLanguage == 15 || mLanguage == 17 || mLanguage == 18 || mLanguage == 20 || mLanguage == 19;
     }
 }
+
+bool cRZLanguageUtility::MakeNumberString(__int64 value, cIGZString& outString) {
+    cRZString number;
+    cRZString separator(1, ',');
+    cRZString grouped;
+    cRZString negativeText;
+    cRZString minus(1, '-');
+    cRZString text;
+    bool negative = value < 0;
+    if (negative)
+        value = -value;
+    number.Sprintf("%lld", value);
+    GetThousandSeparator(separator);
+    int length = number.Strlen();
+    int remaining = length;
+    while (remaining > 3) {
+        int count = remaining % 3u;
+        if (count == 0)
+            count = 3;
+        grouped.append(number.Mid(length - remaining, count));
+        grouped.append(separator);
+        remaining -= count;
+    }
+    grouped.append(number.Right(remaining));
+    if (negative) {
+        text.std::string::operator=(static_cast<const std::string&>(minus + grouped));
+    } else {
+        text.std::string::operator=(grouped);
+    }
+    outString.FromChar(text.ToChar());
+    return true;
+}

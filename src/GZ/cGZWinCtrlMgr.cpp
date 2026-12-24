@@ -4,8 +4,8 @@
 
 #include "IGZUnknown.h"
 #include "cRZAutoRefCount.h"
+#include "cRZString.h"
 
-class cIGZString;
 class cIGZBuffer;
 class cIGZFont;
 
@@ -24,20 +24,6 @@ struct cRZRect {
     long top;
     long right;
     long bottom;
-};
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void String03();
-    virtual void String04();
-    virtual void String05();
-    virtual void String06();
-    virtual void String07();
-    virtual void String08();
-    virtual void String09();
-    virtual void String10();
-    virtual void String11();
-    virtual bool IsEqual(const cIGZString* other, bool caseSensitive) const;  // guess
 };
 
 class cIGZBuffer : public cIGZUnknown {

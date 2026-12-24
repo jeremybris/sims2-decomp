@@ -1,50 +1,12 @@
 #include <cmath>
 #include <deque>
 #include <set>
-#include <string>
 #include <vector>
 
-#include "IGZUnknown.h"
+#include "cRZString.h"
 
 class cTSPersonObject;
 class cTSInteraction;
-
-class cRZString;
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Assign(const cRZString& other);  // guess
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    cRZString() : mUnknown1C(0) {}
-    virtual ~cRZString() {}
-    __forceinline cRZString& operator=(const cRZString& other) {
-        const std::string& text = other;
-        if (static_cast<std::string*>(this) != &text) assign(text.c_str(), text.size());
-        return *this;
-    }
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-    const char* ToChar() const;  // guess
-
-    int mUnknown1C;
-};
 
 // String loaded from a string-set resource.
 class cTSResourceString : public cRZString {  // guess
@@ -1193,7 +1155,7 @@ cTSPersonObject* cTSPerson::Method86() {
 bool cTSPerson::Method87(cIGZString& out) {
     cTSPersonObject* object = Method86();
     if (object) {
-        out.Assign(cTSResourceString(0x93, 1, object->GetStringGroup(0x2026960b)));
+        out = cTSResourceString(0x93, 1, object->GetStringGroup(0x2026960b));
         return true;
     }
     return false;
@@ -1202,7 +1164,7 @@ bool cTSPerson::Method87(cIGZString& out) {
 bool cTSPerson::Method88(cIGZString& out) {
     cTSPersonObject* object = Method86();
     if (object) {
-        out.Assign(cTSResourceString(0x93, 2, object->GetStringGroup(0x2026960b)));
+        out = cTSResourceString(0x93, 2, object->GetStringGroup(0x2026960b));
         return true;
     }
     return false;
@@ -1216,7 +1178,7 @@ bool cTSPerson::Method89(cIGZString& out) {
 bool cTSPerson::Method90(cIGZString& out) {
     cTSPersonObject* object = Method98();
     if (object) {
-        out.Assign(cTSResourceString(0x93, (uint16)(GetCollegeSemester() * 2 + 1), object->GetStringGroup(0x2026960b)));
+        out = cTSResourceString(0x93, (uint16)(GetCollegeSemester() * 2 + 1), object->GetStringGroup(0x2026960b));
         return true;
     }
     return false;
@@ -1225,7 +1187,7 @@ bool cTSPerson::Method90(cIGZString& out) {
 bool cTSPerson::Method91(cIGZString& out) {
     cTSPersonObject* object = Method98();
     if (object) {
-        out.Assign(cTSResourceString(0x93, (uint16)((GetCollegeSemester() + 1) * 2), object->GetStringGroup(0x2026960b)));
+        out = cTSResourceString(0x93, (uint16)((GetCollegeSemester() + 1) * 2), object->GetStringGroup(0x2026960b));
         return true;
     }
     return false;
@@ -1466,3 +1428,6 @@ void ReplaceClosePerson(std::set<short>& people, short oldID, short newID) {
     people.erase(oldID);
     people.insert(newID);
 }
+
+// guess: stands in for a function not yet written that also sets a string from text.
+void SetText(cRZString& string, const char* text) { string.assign(text); }

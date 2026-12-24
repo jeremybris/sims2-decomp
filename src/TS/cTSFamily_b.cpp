@@ -1,10 +1,9 @@
 #include <stdlib.h>
 #include <map>
 #include <set>
-#include <string>
 #include <vector>
 
-#include "IGZUnknown.h"
+#include "cRZString.h"
 
 // Owning pointer to a reference-counted interface.
 template <class T>
@@ -86,34 +85,6 @@ struct cGZPersistResourceKey {
     uint32 mGroup;
     uint32 mInstance;
     uint32 mInstanceHigh;
-};
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void StringUnknown03();
-    virtual void StringUnknown04();
-    virtual void StringUnknown05();
-    virtual void StringUnknown06();
-    virtual void StringUnknown07();
-    virtual void StringUnknown08();
-    virtual void StringUnknown09();
-    virtual void StringUnknown10();
-    virtual void StringUnknown11();
-    virtual void StringUnknown12();
-    virtual void StringUnknown13();
-    virtual void StringUnknown14();
-    virtual void StringUnknown15();
-    virtual void Assign(const cIGZString& other);  // guess
-    virtual void Copy(const cIGZString& other);    // guess
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-
-    uint32 mUnknown1C;
 };
 
 class cITSFamily;
@@ -1185,15 +1156,15 @@ bool cTSFamily::LoadFamily(int instance, uint32 unknown) {
         cGZPersistResourceKey key(0x53545223, GetGroup(), mInstance & 0x7fff);
         if (registry->GetResource(key, 0xfb4cb0de, strings.AsPPVoid(), 0, 0)) {
             loaded = true;
-            mName.Assign(strings->GetString(1, -1));
-            mBio.Assign(strings->GetString(2, -1));
+            mName = strings->GetString(1, -1);
+            mBio = strings->GetString(2, -1);
             mDirty = false;
         }
         cGZPersistResourceKey oldKey(0x46414d73, GetGroup(), mInstance & 0x7fff);
         if (!loaded && registry->GetResource(oldKey, 0xfb4cb0de, strings.AsPPVoid(), 0, 0)) {
             loaded = true;
-            mName.Assign(strings->GetString(1, -1));
-            mBio.Assign(strings->GetString(2, -1));
+            mName = strings->GetString(1, -1);
+            mBio = strings->GetString(2, -1);
             mDirty = false;
         }
     } else {

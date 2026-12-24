@@ -1,25 +1,4 @@
-#include <string>
-#include "IGZUnknown.h"
-
-class cIGZString : public cIGZUnknown {
-public:
-    virtual void StringUnknown03();
-    virtual void StringUnknown04();
-    virtual void StringUnknown05();
-    virtual const char* Data() const;  // guess
-    virtual uint32 Strlen() const;  // guess
-};
-
-class cRZString : public std::string, public cIGZString {
-public:
-    cRZString(const char* text) : std::string(text), mUnknown1C(0) {}
-    ~cRZString() {}
-    virtual bool QueryInterface(uint32 id, void** out);
-    virtual uint32 AddRef();
-    virtual uint32 Release();
-
-    int mUnknown1C;
-};
+#include "cRZString.h"
 
 struct cGZPersistResourceKey {
     uint32 type;  // guess
