@@ -1,0 +1,161 @@
+"""Find and reserve one function on upstream GitHub. Requires an authenticated gh CLI."""
+import argparse
+import json
+import random
+import re
+import subprocess
+import time
+from datetime import datetime, timezone, timedelta
+import struct
+
+import project
+
+REPO = "mutterbutter123/sims2-decomp"
+PREFIX = f"repos/{REPO}/issues"
+TERM = timedelta(days=7)
+
+
+def api(path, data=None, pages=False):
+    cmd = ["gh", "api", "--hostname", "github.com", path]
+    if pages:
+        cmd.extend(["--paginate", "--slurp"])
+    if data is not None:
+        cmd.extend(["--method", "POST", "--input", "-"])
+    try:
+        result = subprocess.run(cmd, input=json.dumps(data) if data is not None else "",
+                                capture_output=True, encoding="utf8")
+    except FileNotFoundError:
+        raise SystemExit("Install GitHub CLI, then run gh auth login.")
+    if result.returncode:
+        raise SystemExit("GitHub request failed. Check gh auth status and your connection.\n" + result.stderr)
+    value = json.loads(result.stdout)
+    return [item for page in value for item in page] if pages else value
+
+
+def remaining():
+    done = {a for unit in project.load("units.json").values() for a in unit["functions"].values()}
+    return {f"{a:08x}": row[0] for a, row in project.load_index().items() if f"{a:08x}" not in done}
+
+
+def address(issue):
+    match = re.fullmatch(r"Claim: (a[0-9a-f]{7})", issue["title"], re.I)
+    return match[1].lower() if match else None
+
+
+def labels(issue):
+    return {entry["name"] for entry in issue["labels"]}
+
+
+def expired(issue, now):
+    return datetime.fromisoformat(issue["created_at"].replace("Z", "+00:00")) + TERM <= now
+
+
+def changed(number):
+    # A reservation never transfers to another address or survives reopening.
+    return any(e["event"] in {"renamed", "reopened", "transferred"}
+               for e in api(f"{PREFIX}/{number}/events?per_page=100", pages=True))
+
+
+def requests():
+    return [i for i in api(PREFIX + "?state=open&per_page=100", pages=True)
+            if "pull_request" not in i and i["title"].lower().startswith("claim:")]
+
+
+def decisions(issues, available, now, edited):
+    # Preserve existing grants even if a lower-numbered request appears late.
+    taken = set()
+    for issue in sorted(issues, key=lambda i: ("claim" not in labels(i), i["number"])):
+        a, n = address(issue), issue["number"]
+        if labels(issue) & {"duplicate", "invalid"}:
+            continue
+        if not a or a not in available or expired(issue, now) or edited(n):
+            yield n, "invalid"
+        elif a in taken:
+            yield n, "duplicate"
+        else:
+            taken.add(a)
+            if "claim" not in labels(issue):
+                yield n, "claim"
+
+
+def reconcile():
+    # Only the serialized upstream workflow calls this. Always drain the whole
+    # queue because Actions can replace a pending run with a newer one.
+    for n, label in decisions(requests(), remaining(), datetime.now(timezone.utc), changed):
+        api(f"{PREFIX}/{n}/labels", {"labels": [label]})
+        print(f"#{n} -> {label}")
+
+
+def choices(available, issues):
+    now = datetime.now(timezone.utc)
+    busy = {address(i) for i in issues if not expired(i, now)
+            and not labels(i) & {"invalid", "duplicate"}}
+    return {a: size for a, size in available.items() if a not in busy}
+
+
+def starters(free):
+    names = {a: name for name, a in project.load("symbols.json").items()
+             if name.startswith("?") and not name.startswith("??")}
+    return sorted((size, a, names[a]) for a, size in free.items() if 16 <= size <= 128 and a in names)
+
+
+def confirm(number, login, wait=0):
+    deadline = time.monotonic() + wait
+    while True:
+        issue = api(f"{PREFIX}/{number}")
+        a = address(issue)
+        if ("pull_request" in issue or not a or issue["user"]["login"] != login
+                or issue["state"] != "open" or expired(issue, datetime.now(timezone.utc))
+                or labels(issue) & {"invalid", "duplicate"}):
+            raise SystemExit(f"STOP: #{number} is not a valid reservation for you. Check the issue and labels.")
+        if "claim" in labels(issue):
+            if changed(number):
+                raise SystemExit("STOP: claim was renamed, reopened or transferred.")
+            print(f"CONFIRMED #{number} {a} for {login}. Opened {issue['created_at']}, valid for seven days.")
+            if a in remaining():
+                print(f"Next: python tools/ts2.py show {a}")
+            return
+        if time.monotonic() >= deadline:
+            raise SystemExit(f"Pending. Do not start. Retry: python tools/claim.py status {number}")
+        time.sleep(5)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(required=True, dest="command")
+    commands.add_parser("list", help="show short, named candidates without opening an issue")
+    start = commands.add_parser("start", help="open a PUBLIC claim issue and wait for approval")
+    start.add_argument("address", nargs="?", help="default: choose a short, named candidate")
+    commands.add_parser("status", help="verify a reservation by issue number").add_argument("number", type=int)
+    args = parser.parse_args()
+    if args.command == "status":
+        return confirm(args.number, api("user")["login"])
+    if args.command == "start":
+        from game import Game
+        try:
+            Game()  # Check the local executable before making any public request.
+        except (OSError, struct.error, IndexError, ValueError):
+            raise SystemExit("Cannot read this game file. Check TS2_EXE and the supported build in README.md.")
+    free = choices(remaining(), requests())
+    pool = starters(free)
+    if args.command == "list":
+        for size, a, name in pool[:15]:
+            print(f"{a} {size:3} bytes  {name}")
+        print(f"{len(pool)} named candidates. Listing does not reserve work.")
+        return
+    if args.address:
+        a = args.address.lower()
+        if a not in free:
+            raise SystemExit("Unknown, matched or already requested. Run python tools/claim.py list.")
+    elif pool:
+        a = random.choice(pool[:30])[1]
+    else:
+        raise SystemExit("No short named candidates available.")
+    login = api("user")["login"]
+    issue = api(PREFIX, {"title": f"Claim: {a}", "body": "One function. Close this issue to release it."})
+    print(issue["html_url"], flush=True)
+    confirm(issue["number"], login, wait=90)
+
+
+if __name__ == "__main__":
+    main()

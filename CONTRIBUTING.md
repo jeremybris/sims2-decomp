@@ -2,6 +2,33 @@
 
 A function counts only when it compiles to exactly the same bytes as the game and refers to the same addresses.
 
+**First time here?** Follow the [Windows walkthrough](docs/first-match.md) from fork to pull request.
+For agent-assisted work, use the [starter prompt](README.md#start-here) and [agent instructions](AGENTS.md).
+
+## Reservations
+
+One open issue reserves one function for up to seven days from creation. Use a fresh checkout of upstream main.
+With a recent GitHub CLI signed in to github.com, run:
+
+```powershell
+python tools/claim.py list
+python tools/claim.py start
+```
+
+The first command suggests short named functions. The second checks your local game, chooses one
+and opens a **public upstream issue**. To request a particular address, use `start ADDRESS` instead.
+Only work once CONFIRMED. Use `python tools/claim.py status NUMBER` to resume the same task.
+
+Without the CLI, [open a claim](https://github.com/mutterbutter123/sims2-decomp/issues/new?template=claim.yml)
+with the exact title `Claim: ADDRESS` using eight hex digits. Wait for the workflow to apply **claim**.
+The workflow processes pending issues in issue-number order and preserves existing reservations.
+**duplicate** or **invalid** overrides claim. Close rejected issues. Do not rename, reopen or relabel claims.
+If no label arrives, wait or ask a maintainer to rerun Function claims. Never start on a pending request.
+
+Close the issue to release early. Link a PR with `Closes #NUMBER`. If seven days pass, stop and check
+for new work or an open PR before requesting again. An old label alone does not extend a reservation.
+This coordinates contributors who follow the workflow. It cannot lock files in private clones.
+
 ## Set up
 
 1. `python -m pip install -r requirements.txt`
@@ -12,8 +39,8 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
 
 ## Match a function
 
-1. Find one: `python tools/ts2.py next --max 128`
-2. Open a "Claim a function" issue so two people don't do the same work.
+1. Pick a candidate with `python tools/claim.py list`. The offline `ts2.py next` command ignores reservations.
+2. Reserve it as described above. Replace the example address and symbols below with yours.
 3. Read it: `python tools/ts2.py show a0123450`
 4. Write it in `src/`, then compare: `python tools/ts2.py try src/file.cpp FunctionName a0123450`
 5. Record it, using the compiler's decorated name that `try` prints: `python tools/ts2.py add src/file.cpp "?Name@@YAXXZ=a0123450"`
@@ -54,7 +81,8 @@ A pull request is merged automatically when all of these are true:
 - Every box in the pull request text is ticked.
 - A review finds no sign of copied source, invented helpers or unrelated changes. An AI agent (Claude) does this for the maintainer.
 
-Anything else waits for the maintainer, and that's fine: fixes to tools, docs or existing names are welcome too. Keep a pull request under 3,000 added lines, in plain ASCII. The review isn't constant, so it can take a day or more. If you are new here, GitHub also holds your first check until it's approved.
+Other allowed changes wait for the maintainer. Documentation and naming fixes are welcome.
+For tools or other maintainer-only files, open an issue first. CI rejects external PRs touching those paths. Keep a pull request under 3,000 added lines, in plain ASCII. The review isn't constant, so it can take a day or more. If you are new here, GitHub also holds your first check until it's approved.
 
 ## Licence
 

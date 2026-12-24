@@ -1,3 +1,5 @@
+**Claim issue** (for matches, use Closes #NUMBER)
+
 **What this matches or changes**
 
 **Where names came from** (public symbols, strings in the game, or a guess)

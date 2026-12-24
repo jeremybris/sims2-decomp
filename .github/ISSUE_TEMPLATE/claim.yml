@@ -1,17 +1,15 @@
 name: Claim a function
-description: Say what you are working on so nobody duplicates it
+description: Reserve one unmatched address for seven days
 title: "Claim: "
-labels: [claim]
 body:
-  - type: input
-    id: address
+  - type: markdown
     attributes:
-      label: Function addresses
-      placeholder: a0123450
-    validations:
-      required: true
+      value: |
+        Put one address in the title, for example **Claim: a0123450**.
+        Wait for the **claim** label before starting. Duplicate or invalid means stop.
+        Close to release. Never rename or reopen a claim.
   - type: textarea
     id: notes
     attributes:
       label: Notes
-      description: Names, findings, what you tried. Don't paste disassembly or game files.
+      description: Optional context only. Never paste disassembly or game files.

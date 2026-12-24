@@ -29,6 +29,8 @@ jobs:
           path: toolchain
           key: toolchain-${{ hashFiles('config/toolchain.json') }}
       - run: python tools/get_compiler.py
+      - name: Test function reservations
+        run: python tools/test_claim.py
       - name: Verify matches
         run: python tools/check.py --write
       - uses: actions/upload-pages-artifact@v3

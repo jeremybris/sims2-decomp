@@ -1,7 +1,7 @@
-"""Contributor commands. Every command here needs your own plain copy of the game.
+"""Contributor commands. next works offline and ignores reservations. Use claim.py to reserve work.
 
   show ADDRESS                 disassemble one function
-  next [--min N] [--max N]     list open functions by size
+  next [--min N] [--max N]     list unmatched functions by size (offline)
   try SOURCE NAME ADDRESS      compile and compare one function
   add SOURCE [NAME=ADDRESS..]  record every function in SOURCE that matches
   index FUNCTIONS.json         rebuild config/fingerprints.csv (maintainers)
@@ -56,7 +56,7 @@ def cmd_next(args):
     rows = [(v[0], a) for a, v in project.load_index().items() if a not in done and args.min <= v[0] <= args.max]
     for size, a in sorted(rows)[:args.count]:
         print(f"{a:08x}  {size} bytes")
-    print(len(rows), "open functions in this range")
+    print(len(rows), "unmatched functions in this range (claims not checked)")
 
 
 def compare(game, func, base):

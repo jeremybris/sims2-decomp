@@ -2,6 +2,16 @@
 
 A matching decompilation of The Sims 2 Legacy Collection for Windows. The goal is C++ source that compiles to the same machine code as the game, function by function.
 
+## Start here
+
+- **New to decompilation?** Follow [your first function](docs/first-match.md). You can rebuild and verify existing matches without the game.
+- **Have an AI coding agent?** Give it this prompt in a Windows workspace with GitHub CLI signed in and your own supported executable configured privately via `TS2_EXE` or `local.json`.
+
+> Help me contribute one function to https://github.com/mutterbutter123/sims2-decomp. Read AGENTS.md and CONTRIBUTING.md on upstream main first. Set up an isolated branch and verify the baseline. You may open one public claim issue with python tools/claim.py start. Wait for CONFIRMED before working. Match only that address, run the checks and show me the diff and a draft PR. Ask before pushing or submitting. Never share game files or disassembly.
+
+[See current claims](https://github.com/mutterbutter123/sims2-decomp/issues?q=is%3Aissue+is%3Aopen+label%3Aclaim) or read [how reservations work](CONTRIBUTING.md#reservations).
+For documentation fixes, skip the claim and game setup.
+
 ## Progress
 
 <!-- progress -->

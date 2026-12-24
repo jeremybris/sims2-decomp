@@ -1,0 +1,26 @@
+name: Function claims
+on:
+  issues:
+    types: [opened, reopened, edited]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: upstream-function-claims
+  cancel-in-progress: false
+jobs:
+  grant:
+    if: github.repository == 'mutterbutter123/sims2-decomp' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'Claim:'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Process pending reservations
+        working-directory: tools
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -c "import claim; claim.reconcile()"
