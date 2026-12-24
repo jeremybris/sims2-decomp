@@ -43,11 +43,22 @@ public:
 template <class T>
 class cAutoRef {  // guess
 public:
-    cAutoRef(T* ptr) : mPtr(ptr) {
+    cAutoRef(T* ptr = 0) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    cAutoRef(const cAutoRef& other) : mPtr(other.mPtr) {
         if (mPtr) mPtr->AddRef();
     }
     ~cAutoRef() {
         if (mPtr) mPtr->Release();
+    }
+    T** AsOut() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return &mPtr;
     }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
@@ -234,7 +245,115 @@ public:
     virtual cTSJobProvider* GetProvider();  // guess
 };
 
-class cIGZIStream;
+class cStreamVersion : public cIGZUnknown {  // guess
+public:
+    virtual void Version003();
+    virtual void Version004();
+    virtual void Version005();
+    virtual void Version006();
+    virtual void Version007();
+    virtual void Version008();
+    virtual void Version009();
+    virtual void Version010();
+    virtual void Version011();
+    virtual void Version012();
+    virtual void Version013();
+    virtual void Version014();
+    virtual void Version015();
+    virtual void Version016();
+    virtual void Version017();
+    virtual void Version018();
+    virtual void Version019();
+    virtual void Version020();
+    virtual void Version021();
+    virtual void Version022();
+    virtual void Version023();
+    virtual void Version024();
+    virtual void Version025();
+    virtual void Version026();
+    virtual void Version027();
+    virtual void Version028();
+    virtual void Version029();
+    virtual void Version030();
+    virtual void Version031();
+    virtual void Version032();
+    virtual void Version033();
+    virtual void Version034();
+    virtual void Version035();
+    virtual void Version036();
+    virtual void Version037();
+    virtual void Version038();
+    virtual void Version039();
+    virtual void Version040();
+    virtual void Version041();
+    virtual void Version042();
+    virtual void Version043();
+    virtual void Version044();
+    virtual void Version045();
+    virtual void Version046();
+    virtual void Version047();
+    virtual void Version048();
+    virtual void Version049();
+    virtual void Version050();
+    virtual void Version051();
+    virtual void Version052();
+    virtual void Version053();
+    virtual void Version054();
+    virtual void Version055();
+    virtual void Version056();
+    virtual void Version057();
+    virtual void Version058();
+    virtual void Version059();
+    virtual void Version060();
+    virtual void Version061();
+    virtual void Version062();
+    virtual void Version063();
+    virtual void Version064();
+    virtual void Version065();
+    virtual void Version066();
+    virtual void Version067();
+    virtual void Version068();
+    virtual void Version069();
+    virtual void Version070();
+    virtual void Version071();
+    virtual void Version072();
+    virtual void Version073();
+    virtual void Version074();
+    virtual void Version075();
+    virtual void Version076();
+    virtual void Version077();
+    virtual const uint32& GetVersion();  // guess
+};
+
+class cIGZIStream : public cIGZUnknown {
+public:
+    virtual void Stream003();
+    virtual void Stream004();
+    virtual void Stream005();
+    virtual bool ReadShort(short& value);  // guess
+    virtual bool ReadWord(short& value);   // guess
+    virtual bool ReadInt(int& value);      // guess
+    virtual bool ReadLong(int& value);     // guess
+    virtual void Stream010();
+    virtual void Stream011();
+    virtual bool ReadFloat(float& value);  // guess
+    virtual void Stream013();
+    virtual void Stream014();
+    virtual bool ReadString(cRZString& value);  // guess
+    virtual void Stream016();
+    virtual void Stream017();
+    virtual bool HasError();  // guess
+    virtual void Stream019();
+    virtual cStreamVersion* GetVersionInfo();  // guess
+};
+
+// Creates objects from their class ids.
+class cIGZCOM : public cIGZUnknown {
+public:
+    virtual bool GetClassObject(uint32 clsid, uint32 iid, void** out);
+};
+
+cIGZCOM* GetCOM();  // guess
 
 class cIGZSerializable : public cIGZUnknown {
 public:
@@ -279,7 +398,174 @@ inline float FixedToFloat(int value) { return value * (1.0f / 65536.0f); }
 
 float DirectionToRadians(uint16 direction);  // guess
 
+class cIGZAllocator : public cIGZUnknown {  // guess
+public:
+    virtual void* Allocate(size_t size);  // guess
+    virtual void Free(void* ptr);  // guess
+};
+
+cIGZAllocator* GetAllocator();  // guess
+
+__forceinline cIGZAllocator* Allocator() {  // guess
+    static cIGZAllocator* sAllocator = GetAllocator();
+    return sAllocator;
+}
+
+// The engine's allocator for standard containers.
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+    cRZAllocator() {}
+    template <class U>
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
+    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
+    bool operator==(const cRZAllocator&) const { return true; }
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
+
+extern const float kClosePersonLeaveDistance;   // guess
+extern const float kClosePersonEnterDistance;   // guess
+extern const float kVisiblePersonAngle;         // guess
+extern const float kMinInteractionTime;         // guess
+extern long kInteractionTimeout;                // guess
+
+class cIGZServiceManager : public cIGZUnknown {
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual bool GetService(uint32 service, uint32 interfaceId, void** out);  // guess
+};
+
+cIGZServiceManager* GetServiceManager();  // guess
+
+struct cServiceRef {  // guess
+    void Release();
+
+    void* mPtr;
+};
+
+template <class T, uint32 kService, uint32 kInterface>
+class cServicePtr {  // guess
+public:
+    static T* Get() {
+        if (!sPtr) {
+            cServiceRef ref;
+            ref.mPtr = 0;
+            cIGZServiceManager* manager = GetServiceManager();
+            if (manager) manager->GetService(kService, kInterface, &ref.mPtr);
+            sPtr = (T*)ref.mPtr;
+            ref.Release();
+        }
+        return sPtr;
+    }
+
+    static T* sPtr;
+};
+
+class cITSWorldSystem : public cIGZUnknown {
+public:
+    virtual void World03();
+    virtual void World04();
+    virtual void World05();
+    virtual void World06();
+    virtual void World07();
+    virtual void World08();
+    virtual void World09();
+    virtual void World10();
+    virtual void World11();
+    virtual void World12();
+    virtual void World13();
+    virtual void World14();
+    virtual void World15();
+    virtual void World16();
+    virtual void World17();
+    virtual void World18();
+    virtual void World19();
+    virtual void World20();
+    virtual void World21();
+    virtual void World22();
+    virtual void World23();
+    virtual void World24();
+    virtual void World25();
+    virtual void World26();
+    virtual void World27();
+    virtual void World28();
+    virtual void World29();
+    virtual void World30();
+    virtual void World31();
+    virtual void World32();
+    virtual void World33();
+    virtual void World34();
+    virtual void World35();
+    virtual void World36();
+    virtual void World37();
+    virtual void World38();
+    virtual void World39();
+    virtual void World40();
+    virtual void World41();
+    virtual void World42();
+    virtual void World43();
+    virtual void World44();
+    virtual void World45();
+    virtual void World46();
+    virtual void World47();
+    virtual void World48();
+    virtual void World49();
+    virtual void World50();
+    virtual void World51();
+    virtual void World52();
+    virtual void World53();
+    virtual void World54();
+    virtual void World55();
+    virtual void World56();
+    virtual void World57();
+    virtual void World58();
+    virtual void World59();
+    virtual void World60();
+    virtual void World61();
+    virtual void World62();
+    virtual void World63();
+    virtual void World64();
+    virtual void World65();
+    virtual void World66();
+    virtual void World67();
+    virtual void World68();
+    virtual void World69();
+    virtual void World70();
+    virtual void World71();
+    virtual void World72();
+    virtual void World73();
+    virtual void World74();
+    virtual void World75();
+    virtual void World76();
+    virtual void World77();
+    virtual void World78();
+    virtual void World79();
+    virtual void World80();
+    virtual void World81();
+    virtual void World82();
+    virtual void World83();
+    virtual void World84();
+    virtual void World85();
+    virtual void World86();
+    virtual void World87();
+    virtual void World88();
+    virtual void World89();
+    virtual void World90();
+    virtual void World91();
+    virtual void World92();
+    virtual void World93();
+    virtual void World94();
+    virtual float GetDistanceScale();  // guess
+};
+
+typedef cServicePtr<cITSWorldSystem, 0x4a037ee3, 0x49ff7d6f> tWorldSystemPtr;
+
 // Primary base of cTSPerson.
+class cTSPersonList;
+
 class cITSObject : public cIGZSerializable {
 public:
     virtual void Object006();
@@ -289,8 +575,8 @@ public:
     virtual void Object010();
     virtual void Object011();
     virtual void Object012();
-    virtual void Object013();
-    virtual void Object014();
+    virtual uint16 GetDirection(int index);  // guess
+    virtual void SetObjectData(int index, short value);  // guess
     virtual void Object015();
     virtual void Object016();
     virtual void Object017();
@@ -312,7 +598,7 @@ public:
     virtual const cTSFixedPosition& GetFixedPosition();  // guess
     virtual void Object034();
     virtual void Object035();
-    virtual void Object036();
+    virtual uint16 GetRoom();  // guess
     virtual void Object037();
     virtual void Object038();
     virtual void Object039();
@@ -323,7 +609,7 @@ public:
     virtual void Object044();
     virtual void Object045();
     virtual void Object046();
-    virtual void Object047();
+    virtual short GetID();  // guess
     virtual void Object048();
     virtual void Object049();
     virtual void Object050();
@@ -338,6 +624,307 @@ public:
     virtual void Object059();
     virtual void Object060();
     virtual cTSPersonObject* GetObject();  // guess
+    virtual void Object062();
+    virtual cTSPersonList* GetPersonList();  // guess
+    virtual void Object064();
+    virtual void Object065();
+    virtual void Object066();
+    virtual void Object067();
+    virtual void Object068();
+    virtual void Object069();
+    virtual void Object070();
+    virtual void Object071();
+    virtual void Object072();
+    virtual void Object073();
+    virtual void Object074();
+    virtual void Object075();
+    virtual void Object076();
+    virtual void Object077();
+    virtual void Object078();
+    virtual void Object079();
+    virtual void Object080();
+    virtual void Object081();
+    virtual void Object082();
+    virtual void Object083();
+    virtual void Object084();
+    virtual void Object085();
+    virtual void Object086();
+    virtual void Object087();
+    virtual void Object088();
+    virtual void Object089();
+    virtual void Object090();
+    virtual void Object091();
+    virtual void Object092();
+    virtual void Object093();
+    virtual void Object094();
+    virtual void Object095();
+    virtual void Object096();
+    virtual void Object097();
+    virtual void Object098();
+    virtual void Object099();
+    virtual void Object100();
+    virtual void Object101();
+    virtual void Object102();
+    virtual void Object103();
+    virtual bool IsMultiTile();  // guess
+    virtual void Object105();
+    virtual void Object106();
+    virtual void Object107();
+    virtual void Object108();
+    virtual void Object109();
+    virtual void Object110();
+    virtual void Object111();
+    virtual void Object112();
+    virtual void Object113();
+    virtual void Object114();
+    virtual void Object115();
+    virtual void Object116();
+    virtual void Object117();
+    virtual void Object118();
+    virtual void Object119();
+    virtual void Object120();
+    virtual void Object121();
+    virtual void Object122();
+    virtual void Object123();
+    virtual void Object124();
+    virtual void Object125();
+    virtual void Object126();
+    virtual void Object127();
+    virtual float GetDistance(cITSObject* other, float scale);  // guess
+    virtual void Object129();
+    virtual void Object130();
+    virtual void Object131();
+    virtual void Object132();
+    virtual void Object133();
+    virtual void Object134();
+    virtual void Object135();
+    virtual void Object136();
+    virtual void Object137();
+    virtual void Object138();
+    virtual void Object139();
+    virtual void Object140();
+    virtual void Object141();
+    virtual void Object142();
+    virtual void Object143();
+    virtual void Object144();
+    virtual void Object145();
+    virtual void Object146();
+    virtual void Object147();
+    virtual void Object148();
+    virtual void Object149();
+    virtual void Object150();
+    virtual void Object151();
+    virtual void Object152();
+    virtual void Object153();
+    virtual void Object154();
+    virtual void Object155();
+    virtual void Object156();
+    virtual void Object157();
+    virtual void Object158();
+    virtual void Object159();
+    virtual void Object160();
+    virtual void Object161();
+    virtual void Object162();
+    virtual void Object163();
+    virtual void Object164();
+    virtual void Object165();
+    virtual void Object166();
+    virtual void Object167();
+    virtual void Object168();
+    virtual void Object169();
+    virtual void Object170();
+    virtual void Object171();
+    virtual void Object172();
+    virtual void Object173();
+    virtual void Object174();
+    virtual void Object175();
+    virtual void Object176();
+    virtual void Object177();
+    virtual void Object178();
+    virtual void Object179();
+    virtual void Object180();
+    virtual void Object181();
+    virtual void Object182();
+    virtual void Object183();
+    virtual void Object184();
+    virtual void Object185();
+    virtual void Object186();
+    virtual void Object187();
+    virtual bool CanInteract();  // guess
+    virtual void Object189();
+    virtual void Object190();
+    virtual void Object191();
+    virtual void Object192();
+    virtual void Object193();
+    virtual void Object194();
+    virtual void Object195();
+    virtual void Object196();
+    virtual void Object197();
+    virtual void Object198();
+    virtual void Object199();
+    virtual void Object200();
+    virtual void Object201();
+    virtual void Object202();
+    virtual void Object203();
+    virtual void Object204();
+    virtual void Object205();
+    virtual void Object206();
+    virtual void Object207();
+    virtual void Object208();
+    virtual void Object209();
+    virtual void Object210();
+    virtual void Object211();
+    virtual void Object212();
+    virtual void Object213();
+    virtual void Object214();
+    virtual void Object215();
+    virtual void Object216();
+    virtual void Object217();
+    virtual void Object218();
+    virtual void Object219();
+    virtual void Object220();
+    virtual void Object221();
+    virtual void Object222();
+    virtual void Object223();
+    virtual void Object224();
+    virtual void Object225();
+    virtual void Object226();
+    virtual void Object227();
+    virtual void Object228();
+    virtual void Object229();
+    virtual void Object230();
+    virtual void Object231();
+    virtual void Object232();
+    virtual void Object233();
+    virtual void Object234();
+    virtual void Object235();
+    virtual void Object236();
+    virtual void Object237();
+    virtual void Object238();
+    virtual void Object239();
+    virtual void Object240();
+    virtual void Object241();
+    virtual void Object242();
+    virtual void Object243();
+    virtual void Object244();
+    virtual void Object245();
+    virtual void Object246();
+    virtual void Object247();
+    virtual void Object248();
+    virtual void Object249();
+    virtual void Object250();
+    virtual void Object251();
+    virtual void Object252();
+    virtual void Object253();
+    virtual void Object254();
+    virtual void Object255();
+    virtual void Object256();
+    virtual void Object257();
+    virtual void Object258();
+    virtual void Object259();
+    virtual void Object260();
+    virtual void Object261();
+    virtual void Object262();
+    virtual void Object263();
+    virtual void Object264();
+    virtual void Object265();
+    virtual void Object266();
+    virtual void Object267();
+    virtual void Object268();
+    virtual void Object269();
+    virtual void Object270();
+    virtual void Object271();
+    virtual void Object272();
+    virtual void Object273();
+    virtual void Object274();
+    virtual void Object275();
+    virtual void Object276();
+    virtual void Object277();
+    virtual void Object278();
+    virtual void Object279();
+    virtual cITSObject* GetInterface();  // guess
+    virtual void Object281();
+    virtual void Object282();
+    virtual void Object283();
+    virtual void Object284();
+    virtual void Object285();
+    virtual void Object286();
+    virtual void Object287();
+    virtual void Object288();
+    virtual void Object289();
+    virtual void Object290();
+    virtual void Object291();
+    virtual void Object292();
+    virtual void Object293();
+    virtual void Object294();
+    virtual void Object295();
+    virtual void Object296();
+    virtual void Object297();
+    virtual void Object298();
+    virtual void Object299();
+    virtual void Object300();
+    virtual void Object301();
+    virtual void Object302();
+    virtual void Object303();
+    virtual void Object304();
+    virtual void Object305();
+    virtual void Object306();
+    virtual void Object307();
+    virtual void Object308();
+    virtual void Object309();
+    virtual void Object310();
+    virtual void Object311();
+    virtual void Object312();
+    virtual void Object313();
+    virtual void Object314();
+    virtual void Object315();
+    virtual void Object316();
+    virtual void Object317();
+    virtual void Object318();
+    virtual void Object319();
+    virtual void Object320();
+    virtual void Object321();
+    virtual void Object322();
+    virtual void Object323();
+    virtual void Object324();
+    virtual void Object325();
+    virtual void Object326();
+    virtual void Object327();
+    virtual void Object328();
+    virtual void Object329();
+    virtual void Object330();
+    virtual void Object331();
+    virtual void Object332();
+    virtual void Object333();
+    virtual void Object334();
+    virtual void Object335();
+    virtual void Object336();
+    virtual void Object337();
+    virtual void Object338();
+    virtual void Object339();
+    virtual void Object340();
+    virtual void Object341();
+    virtual void Object342();
+    virtual void Object343();
+    virtual void Object344();
+    virtual void Object345();
+    virtual void Object346();
+    virtual void Object347();
+    virtual void Object348();
+    virtual void Object349();
+    virtual void Object350();
+    virtual void Object351();
+    virtual void Object352();
+    virtual void Object353();
+    virtual void Object354();
+    virtual void Object355();
+    virtual void Object356();
+    virtual void Object357();
+    virtual void Object358();
+    virtual void Object359();
+    virtual void Object360();
+    virtual void Object361();
+    virtual void Object362();
 };
 
 class cTSObjectCatalog : public cIGZUnknown {
@@ -711,14 +1298,76 @@ public:
     virtual void Forward11();  // guess
 };
 
+class cTSObject;
+
+class cTSObjectModule {  // guess
+public:
+    cITSObject* GetObject(int id);
+
+    char mUnknown0000[0x1a24];
+    std::vector<cTSObject*> mObjects;  // guess
+};
+
 class cTSObject : public cITSObject, public cEdithObject {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
 
-    char mUnknown078[0x278];
+    char mUnknown078[0x14c];
+    cTSObjectModule* mObjectModule;  // 1c4, guess
+    char mUnknown1c8[0x128];
+};
+
+class cITSPerson;
+
+class cTSPersonList : public cIGZUnknown {  // guess
+public:
+    virtual void List003();
+    virtual void List004();
+    virtual void List005();
+    virtual void List006();
+    virtual void List007();
+    virtual void List008();
+    virtual void List009();
+    virtual void List010();
+    virtual void List011();
+    virtual void List012();
+    virtual void List013();
+    virtual void List014();
+    virtual void List015();
+    virtual void List016();
+    virtual void List017();
+    virtual void List018();
+    virtual void List019();
+    virtual void List020();
+    virtual void List021();
+    virtual void List022();
+    virtual void List023();
+    virtual void List024();
+    virtual void List025();
+    virtual void List026();
+    virtual void List027();
+    virtual void List028();
+    virtual void List029();
+    virtual void List030();
+    virtual void List031();
+    virtual void List032();
+    virtual void List033();
+    virtual void List034();
+    virtual void List035();
+    virtual void List036();
+    virtual void List037();
+    virtual void List038();
+    virtual void List039();
+    virtual void List040();
+    virtual void List041();
+    virtual void List042();
+    virtual void List043();
+    virtual void List044();
+    virtual const std::vector<cITSPerson*>& GetPeople();  // guess
 };
 
 // Interface of cTSPerson at offset 752.
@@ -726,10 +1375,10 @@ class cITSPerson : public cIGZSerializable {
 public:
     virtual void Person006();
     virtual cTSHeadingSource* Slot007();  // guess
-    virtual void Person008();
+    virtual cITSObject* GetITSObject();  // guess
     virtual void Person009();
     virtual short GetPersonData(int index, bool flag);  // guess
-    virtual void Person011();
+    virtual void SetPersonData(int index, short value, bool flag);
     virtual void Person012();
     virtual void Person013();
     virtual void Person014();
@@ -768,7 +1417,7 @@ public:
     virtual void Person047();
     virtual void Person048();
     virtual void Person049();
-    virtual void Person050();
+    virtual short Method50();  // guess
     virtual void Person051();
     virtual void Person052();
     virtual void Person053();
@@ -858,23 +1507,97 @@ public:
 };
 
 struct cTSObjectReference {  // guess
+    cTSObjectReference() : mObject(0), mFrame(0), mbUnknown0a(false) {}
     virtual void Write(cIGZOStream& stream);
+    virtual void Read(cIGZIStream& stream);
 
     int mObject;
     short mFrame;
+    bool mbUnknown0a;
 };
 
 struct cTSPersonRecord {  // guess
+    cTSPersonRecord() {
+        for (int i = 0; i < 3; i++) mUnknown04[i] = 0;
+    }
     virtual void Write(cIGZOStream& stream);
+    virtual void Read(cIGZIStream& stream);
 
     int mUnknown04[3];
 };
 
-typedef std::deque<cTSInteraction*> tInteractionQueue;
+inline cITSObject* cTSObjectModule::GetObject(int id) {
+    if (id > 0 && id <= mObjects.size()) {
+        cTSObject* object = mObjects[id - 1];
+        if (object) return object->GetInterface();
+    }
+    return 0;
+}
+
+class cTSMultiTileObject : public cIGZUnknown {  // guess
+public:
+    virtual void Tile003();
+    virtual void Tile004();
+    virtual void Tile005();
+    virtual void Tile006();
+    virtual void Tile007();
+    virtual void Tile008();
+    virtual void Tile009();
+    virtual void Tile010();
+    virtual cITSObject* GetMainObject();  // guess
+};
+
+class cIGZCatalogItem : public cIGZUnknown {
+public:
+    virtual void Item03();
+    virtual void Item04();
+    virtual void Item05();
+    virtual cTSMultiTileObject* GetResource();  // guess
+};
+
+class cTSPersonSkill : public cIGZUnknown {  // guess
+public:
+    virtual void Skill003();
+    virtual void Skill004();
+    virtual void Skill005();
+    virtual void Skill006();
+    virtual void Skill007();
+    virtual void Skill008();
+    virtual void Skill009();
+    virtual void Skill010();
+    virtual void Skill011();
+    virtual void Skill012();
+    virtual void SetInteractionObject(short id);  // guess
+};
+
+// Interaction to continue after the lot is loaded.
+struct cTSInteractionData {  // guess
+    short mObjectID;
+    short mAction;
+    float mTime;
+    int mUnknown08;
+    int mUnknown0c;
+    short mUnknown10;
+    short mUnknown12;
+    short mParams[8];
+    char mUnknown24[0xc];
+    cRZString mName;
+};
+
+struct cTSInteractionRecord {  // guess
+    short mObjectID;
+    short mAction;
+    long mTime;
+    cRZString mName;
+};
+
+typedef std::set<short, std::less<short>, cRZAllocator<short> > tPeopleSet;
+typedef std::deque<cAutoRef<cTSInteraction> > tInteractionQueue;
 
 class cTSPerson : public cTSObject, public cITSPerson {
 public:
     virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);
     virtual bool GetNextClosePerson(short* id, float* distance, float* angle);
     virtual short Method64();
     virtual const char* Method69();
@@ -929,15 +1652,28 @@ public:
     virtual int GetObjectReference(int index);
     virtual short GetObjectReferenceFrame(int index);
 
+    virtual void OnClosePeopleListChanged(short id, bool added, bool changedRoom);
+    virtual void OnVisiblePeopleListChanged(short id, bool added, bool changedRoom);  // guess
+
+    void ReadSkills(cIGZIStream& stream);  // guess
+    void UpdateClosePeopleList();
+    void UpdateVisiblePeopleList();
+    int SetInteractionData();
     short Method101a(int id);                         // guess
     short GetCollegeConstant(uint32 id, long index);      // guess
 
-    char mUnknown2f4[0x2a0];
+    char mUnknown2f4[0x10];
+    long mTime;                  // 304, guess
+    int mUnknown308;
+    bool mbUnknown30c;
+    char mUnknown30d[0x273];
+    std::vector<cTSInteractionRecord> mHistory;  // 580, guess
+    char mUnknown58c[8];
     tInteractionQueue mActions;          // 594, guess
     tInteractionQueue mSubActions;       // 5a8, guess
-    cTSInteraction* mUnknown5bc;
-    cTSInteraction* mUnknown5c0;
-    cTSInteraction* mUnknown5c4;
+    cAutoRef<cTSInteraction> mUnknown5bc;
+    cAutoRef<cTSInteraction> mUnknown5c0;
+    cAutoRef<cTSInteraction> mUnknown5c4;
     tInteractionQueue mUnknown5c8;
     int mUnknown5dc;
     std::vector<cTSObjectReference> mReferences;  // 5e0, guess
@@ -945,10 +1681,17 @@ public:
     char mUnknown5f8[0x20];
     short mUnknown618;
     short mUnknown61a;
-    std::set<short> mClosePeople;  // 61c, guess
-    char mUnknown624[0x22];
+    tPeopleSet mClosePeople;  // 61c, guess
+    tPeopleSet mVisiblePeople;  // 624, guess
+    bool mbNotifyClosePeople;      // 62c, guess
+    bool mbNotifyVisiblePeople;    // 62d, guess
+    char mUnknown62e[0x18];
     short mPersonData[0xe7];  // 646, guess
-    char mUnknown814[0x8e];
+    char mUnknown814[4];
+    cTSPersonSkill* mUnknown818;
+    char mUnknown81c[0x4c];
+    cTSInteractionData* mInteractionData;  // 868, guess
+    char mUnknown86c[0x36];
     short mOtherObjectID;     // 8a2, guess
     short mUnknown8a4;
     short mUnknown8a6;
@@ -958,7 +1701,10 @@ public:
     int mUnknown8dc;
     int mUnknown8e0;
     short mUnknown8e4[8];
-    char mUnknown8f4[8];
+    short mUnknown8f4;
+    short mUnknown8f6;
+    short mUnknown8f8;
+    short mUnknown8fa;
     int mUnknown8fc;
     int mUnknown900;
     int mUnknown904;
@@ -1018,12 +1764,200 @@ bool cTSPerson::Write(cIGZOStream& stream) {
     return !stream.HasError();
 }
 
+// Not matching yet
+bool cTSPerson::Read(cIGZIStream& stream) {
+    cTSObject::Read(stream);
+    uint32 version = stream.GetVersionInfo()->GetVersion();
+    if (version <= 10) {
+        float unused;
+        for (int i = 0; i < 28; i++) stream.ReadFloat(unused);
+    }
+    if (version >= 3) ReadSkills(stream);
+    if (version >= 4) {
+        for (int i = 0; i < 16; i++) stream.ReadFloat(GetMotiveRef(i));
+    }
+    if (version >= 8) {
+        for (int i = 0; i < 16; i++) stream.ReadFloat(GetOldMotiveRef(i));
+    } else {
+        for (int i = 0; i < 16; i++) GetOldMotiveRef(i) = 0.0f;
+    }
+    if (version > 10) {
+        uint32 count;
+        if (version >= 0xd8) count = 0xe7;
+        else if (version >= 0xd5) count = 0xe6;
+        else if (version >= 0xd3) count = 0xe5;
+        else if (version >= 0xd2) count = 0xe4;
+        else if (version >= 0xd1) count = 0xe2;
+        else if (version >= 0xd0) count = 0xdb;
+        else if (version >= 0xcf) count = 0xd8;
+        else if (version >= 0xce) count = 0xcc;
+        else if (version >= 0xcc) count = 0xc9;
+        else if (version >= 0xc7) count = 0xc8;
+        else if (version >= 0xc3) count = 0xc7;
+        else if (version >= 0xbd) count = 0xc3;
+        else if (version >= 0xbc) count = 0xc2;
+        else if (version >= 0xba) count = 0xc1;
+        else if (version >= 0xb9) count = 0xc0;
+        else if (version >= 0xb8) count = 0xbd;
+        else if (version >= 0xb7) count = 0xba;
+        else if (version >= 0xb3) count = 0xb4;
+        else if (version >= 0xb0) count = 0xb3;
+        else if (version >= 0xae) count = 0xb2;
+        else if (version >= 0xa8) count = 0xaa;
+        else if (version >= 0xa2) count = 0xa7;
+        else if (version >= 0xa0) count = 0xa6;
+        else if (version >= 0x9f) count = 0xa5;
+        else if (version >= 0x9c) count = 0xa3;
+        else if (version >= 0x9a) count = 0xa2;
+        else if (version >= 0x99) count = 0xa1;
+        else if (version >= 0x97) count = 0x9e;
+        else if (version >= 0x8b) count = 0x9d;
+        else if (version >= 0x8a) count = 0x90;
+        else if (version >= 0x88) count = 0x7c;
+        else if (version >= 0x85) count = 0x7b;
+        else if (version >= 0x83) count = 0x7a;
+        else if (version >= 0x82) count = 0x79;
+        else if (version >= 0x80) count = 0x77;
+        else if (version >= 0x7f) count = 0x76;
+        else if (version >= 0x7d) count = 0x70;
+        else if (version >= 0x7c) count = 0x6f;
+        else if (version >= 0x7b) count = 0x6b;
+        else if (version >= 0x78) count = 0x68;
+        else if (version >= 0x77) count = 0x66;
+        else if (version >= 0x75) count = 0x5c;
+        else if (version >= 0x73) count = 0x5b;
+        else if (version >= 0x6e) count = 0x59;
+        else if (version >= 0x6d) count = 0x58;
+        else if (version >= 0x6c) count = 0x53;
+        else if (version >= 0x6a) count = 0x51;
+        else if (version >= 0x29) count = 0x50;
+        else count = 0x40;
+        uint32 i;
+        for (i = 0; i < count; i++) {
+            short data;
+            stream.ReadShort(data);
+            SetPersonData(i, data, true);
+        }
+        for (; i < 0xe7; i++) SetPersonData(i, 0, true);
+        mUnknown8f6 = mPersonData[0xb0];
+        mUnknown8f8 = mPersonData[0xb2];
+        if (!GetPersonData(0x5d, true) &&
+            !GetPersonData(0x65, true) &&
+            !GetPersonData(0x5e, true) &&
+            !GetPersonData(0x5f, true) &&
+            !GetPersonData(0x62, true) &&
+            !GetPersonData(0x63, true) &&
+            !GetPersonData(0x61, true) &&
+            !GetPersonData(0x60, true) &&
+            !GetPersonData(0x64, true) &&
+            !GetPersonData(0x6a, true)) {
+            SetPersonData(0x5d, -400, true);
+            SetPersonData(0x5f, -200, true);
+            SetPersonData(0x60, -200, true);
+            SetPersonData(0x61, -100, true);
+            SetPersonData(0x65, -100, true);
+            SetPersonData(0x62, -50, true);
+            SetPersonData(0x63, -100, true);
+            SetPersonData(0x5e, -30, true);
+            SetPersonData(0x64, -30, true);
+            SetPersonData(0x6a, -30, true);
+        }
+    }
+    if (version >= 13) {
+        int unused;
+        stream.ReadInt(unused);
+    }
+    if (version >= 0x2b) {
+        if (!mUnknown5bc) GetCOM()->GetClassObject(0xfc5ecc3d, 0x5aca6692, (void**)mUnknown5bc.AsOut());
+        mUnknown5bc->Read(stream);
+        if (!mUnknown5c0) GetCOM()->GetClassObject(0xfc5ecc3d, 0x5aca6692, (void**)mUnknown5c0.AsOut());
+        mUnknown5c0->Read(stream);
+        int count = 0;
+        stream.ReadInt(count);
+        for (int i = 0; i < count; i++) {
+            cAutoRef<cTSInteraction> interaction;
+            GetCOM()->GetClassObject(0xfc5ecc3d, 0x5aca6692, (void**)interaction.AsOut());
+            mActions.push_back(interaction);
+            mActions.back()->Read(stream);
+        }
+        mReferences.clear();
+        if (stream.ReadInt(count)) {
+            mReferences.insert(mReferences.begin(), count, cTSObjectReference());
+            for (int i = 0; i < count; i++) mReferences[i].Read(stream);
+        }
+    }
+    if (version >= 0x2c) {
+        mRecords.clear();
+        int count;
+        if (stream.ReadInt(count)) {
+            mRecords.insert(mRecords.begin(), count, cTSPersonRecord());
+            for (int i = 0; i < count; i++) mRecords[i].Read(stream);
+        }
+    }
+    if (version < 0x2d) {
+        SetPersonData(0x1, 0, true);
+        SetPersonData(0x8, 0, true);
+        SetPersonData(0x15, 0, true);
+        SetPersonData(0x16, 0, true);
+        SetPersonData(0x17, 0, true);
+        SetPersonData(0x18, 0, true);
+        SetPersonData(0x19, 0, true);
+        SetPersonData(0x1a, 0, true);
+    }
+    if (version >= 0x9b) stream.ReadWord(mUnknown618);
+    if (version >= 0x9e) stream.ReadWord(mUnknown61a);
+    if (version >= 0x72) {
+        int hasInteraction;
+        if (stream.ReadInt(hasInteraction)) {
+            if (hasInteraction) {
+                if (!mUnknown5c4) GetCOM()->GetClassObject(0xfc5ecc3d, 0x5aca6692, (void**)mUnknown5c4.AsOut());
+                mUnknown5c4->Read(stream);
+            }
+            int count = 0;
+            stream.ReadInt(count);
+            for (int i = 0; i < count; i++) {
+                cAutoRef<cTSInteraction> interaction;
+                GetCOM()->GetClassObject(0xfc5ecc3d, 0x5aca6692, (void**)interaction.AsOut());
+                mSubActions.push_back(interaction);
+                mSubActions.back()->Read(stream);
+            }
+        }
+    }
+    if (version >= 0x9d) stream.ReadString(mUnknown8b8);
+    else mUnknown8b8.assign("");
+    if (version >= 0xa9) {
+        stream.ReadInt(mUnknown8d8);
+        stream.ReadInt(mUnknown8dc);
+        stream.ReadInt(mUnknown8e0);
+        for (int i = 0; i < 8; i++) stream.ReadShort(mUnknown8e4[i]);
+    } else {
+        mUnknown8d8 = mUnknown8dc = mUnknown8e0 = 0;
+    }
+    if (version >= 0xb4) stream.ReadInt(mUnknown8fc);
+    if (version >= 0xb5) {
+        mUnknown5c8.clear();
+        int count = 0;
+        stream.ReadInt(count);
+        for (int i = 0; i < count; i++) {
+            cAutoRef<cTSInteraction> interaction;
+            GetCOM()->GetClassObject(0xfc5ecc3d, 0x5aca6692, (void**)interaction.AsOut());
+            mUnknown5c8.push_back(interaction);
+            mUnknown5c8.back()->Read(stream);
+        }
+    }
+    if (version >= 0xcd) {
+        stream.ReadLong(mUnknown904);
+        stream.ReadLong(mUnknown908);
+    }
+    return !stream.HasError();
+}
+
 bool cTSPerson::GetNextClosePerson(short* id, float* distance, float* angle) {
     if (!id) return false;
     short current = *id;
     cTSObjectCatalog* catalog = mContext->GetCatalog();
-    std::set<short>::iterator it = mClosePeople.begin();
-    std::set<short>::iterator end = mClosePeople.end();
+    tPeopleSet::iterator it = mClosePeople.begin();
+    tPeopleSet::iterator end = mClosePeople.end();
     while (it != end) {
         if (*it == current) {
             ++it;
@@ -1423,11 +2357,109 @@ short cTSPerson::GetObjectReferenceFrame(int index) {
     return -1;
 }
 
-// guess: stands in for a function not yet written
-void ReplaceClosePerson(std::set<short>& people, short oldID, short newID) {
-    people.erase(oldID);
-    people.insert(newID);
+int cTSPerson::SetInteractionData() {
+    cTSInteractionData* data = mInteractionData;
+    if (data && (!Method50() || data->mTime >= kMinInteractionTime)) {
+        SetObjectData(0x14, data->mAction);
+        mUnknown818->SetInteractionObject(data->mObjectID);
+        SetPersonData(0x35, data->mObjectID, true);
+        if (data->mParams[3] != -1) {
+            for (int i = 0; i < 8; i++) mUnknown8e4[i] = data->mParams[i];
+        } else {
+            for (int i = 0; i < 8; i++) mUnknown8e4[i] = 0;
+        }
+        mbUnknown30c = true;
+        cTSInteractionRecord record;
+        record.mTime = mTime + kInteractionTimeout;
+        short id = data->mObjectID;
+        cITSObject* object = mObjectModule->GetObject(id);
+        if (object->IsMultiTile()) {
+            cTSOutRef<cIGZCatalogItem> item;
+            object->QueryInterface(0x5a6216f6, (void**)&item.mPtr);
+            record.mObjectID = item->GetResource()->GetMainObject()->GetID();
+        } else {
+            record.mObjectID = data->mObjectID;
+        }
+        record.mAction = data->mAction;
+        record.mName = data->mName;
+        mUnknown8b8 = data->mName;
+        mUnknown8d8 = data->mUnknown08;
+        mUnknown8dc = data->mUnknown0c;
+        mUnknown8e0 = data->mUnknown10;
+        mHistory.push_back(record);
+        return 1;
+    }
+    return 0;
 }
 
-// guess: stands in for a function not yet written that also sets a string from text.
-void SetText(cRZString& string, const char* text) { string.assign(text); }
+// Not matching yet
+void cTSPerson::UpdateClosePeopleList() {
+    if (!CanInteract()) return;
+    std::vector<cAutoRef<cITSPerson>, cRZAllocator<cAutoRef<cITSPerson> > > unused;
+    const std::vector<cITSPerson*>& people = GetPersonList()->GetPeople();
+    short room = GetRoom();
+    float scale = tWorldSystemPtr::Get()->GetDistanceScale();
+    for (std::vector<cITSPerson*>::const_iterator it = people.begin(); it != people.end(); ++it) {
+        if ((*it)->GetITSObject() == GetITSObject()) continue;
+        short id = (*it)->GetITSObject()->GetID();
+        tPeopleSet::iterator found = mClosePeople.find(id);
+        if (!(*it)->GetITSObject()->CanInteract()) {
+            if (found != mClosePeople.end()) {
+                mClosePeople.erase(found);
+                if (mbNotifyClosePeople) OnClosePeopleListChanged(id, false, true);
+            }
+            continue;
+        }
+        float distance = GetDistance((*it)->GetITSObject(), scale);
+        short otherRoom = (*it)->GetITSObject()->GetRoom();
+        if (found != mClosePeople.end()) {
+            bool changedRoom = otherRoom != room;
+            if (distance > kClosePersonLeaveDistance || otherRoom != room) {
+                mClosePeople.erase(found);
+                if (mbNotifyClosePeople) OnClosePeopleListChanged(id, false, changedRoom);
+            }
+        } else if (distance < kClosePersonEnterDistance && otherRoom == room) {
+            mClosePeople.insert(id);
+            if (mbNotifyClosePeople) OnClosePeopleListChanged(id, true, false);
+        }
+    }
+}
+
+// Not matching yet
+void cTSPerson::UpdateVisiblePeopleList() {
+    if (!CanInteract()) return;
+    const std::vector<cITSPerson*>& people = GetPersonList()->GetPeople();
+    for (std::vector<cITSPerson*>::const_iterator it = people.begin(); it != people.end(); ++it) {
+        cITSObject* other = (*it)->GetITSObject();
+        if (other == GetITSObject()) continue;
+        short id = other->GetID();
+        tPeopleSet::iterator found = mVisiblePeople.find(id);
+        if (!other->CanInteract()) {
+            if (found != mVisiblePeople.end()) {
+                mVisiblePeople.erase(found);
+                if (mbNotifyVisiblePeople) OnVisiblePeopleListChanged(id, false, true);
+            }
+            continue;
+        }
+        short room = GetRoom();
+        short otherRoom = other->GetRoom();
+        cTSFixedPosition mine = GetFixedPosition();
+        const cTSFixedPosition& theirs = other->GetFixedPosition();
+        float dy = FixedToFloat(theirs.y) - FixedToFloat(mine.y);
+        float dx = FixedToFloat(theirs.x) - FixedToFloat(mine.x);
+        float facing = DirectionToRadians(GetITSObject()->GetDirection(1));
+        float angle = (float)atan2((double)-dx, (double)dy) - facing + 3.14159265f;
+        angle = (float)fmod((double)angle, 6.283185307179586) - 3.14159265f;
+        float distance = (float)sqrt((double)(dy * dy + dx * dx));
+        if (found != mVisiblePeople.end()) {
+            bool changedRoom = otherRoom != room;
+            if (distance > kClosePersonLeaveDistance || otherRoom != room || fabsf(angle) >= kVisiblePersonAngle) {
+                mVisiblePeople.erase(found);
+                if (mbNotifyVisiblePeople) OnVisiblePeopleListChanged(id, false, changedRoom);
+            }
+        } else if (distance < kClosePersonEnterDistance && otherRoom == room && fabsf(angle) < kVisiblePersonAngle) {
+            mVisiblePeople.insert(id);
+            if (mbNotifyVisiblePeople) OnVisiblePeopleListChanged(id, true, false);
+        }
+    }
+}

@@ -23,6 +23,8 @@ int SND_setmaxbuses(uint32 count);                       // guess
 
 struct cVector3 {  // guess
     float x, y, z;
+
+    float& operator[](int index) { return (&x)[index]; }
 };
 
 struct cMatrix3 {  // guess
@@ -428,6 +430,23 @@ void cGZSndEaRenderer::GetOrientation(float* fx, float* fy, float* fz, float* ux
     if (ux) *ux = mUp.x;
     if (uy) *uy = mUp.y;
     if (uz) *uz = mUp.z;
+}
+
+bool cGZSndEaRenderer::SetPosition(float x, float y, float z) {
+    mPosition[0] = x;
+    mPosition[1] = y;
+    mPosition[2] = z;
+    mAttenuation = mPosition;
+    mb3dDirty = true;
+    return true;
+}
+
+bool cGZSndEaRenderer::SetAll(float x, float y, float z, float vx, float vy, float vz,
+                              float fx, float fy, float fz, float ux, float uy, float uz) {
+    cGZSndEaRenderer::SetPosition(x, y, z);
+    cGZSndEaRenderer::SetVelocity(vx, vy, vz);
+    cGZSndEaRenderer::SetOrientation(fx, fy, fz, ux, uy, uz);
+    return true;
 }
 
 bool cGZSndEaRenderer::SetOrientation(float fx, float fy, float fz, float ux, float uy, float uz) {

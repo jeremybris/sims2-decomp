@@ -2,6 +2,7 @@
 #include <unordered_map>
 #include <vector>
 #include <float.h>
+#include <math.h>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
@@ -144,14 +145,54 @@ struct cVertexPaint {
     cPaintWeight mWeights[3];
 };
 
-struct cPaintInfo {
-    uint32 mUnknown00;
-    uint8 mName[0x20];
-    bool mFlag;
-    uint8 mPad[3];
-    uint8 mPath[0x48];
-    void* mData;
+namespace nTSWorld {
+template <class T>
+class c2DArray {
+public:
+    c2DArray() : mRefCount(0), mWidth(0), mHeight(0) {}
+    c2DArray(const c2DArray& other)
+        : mRefCount(0), mWidth(other.mWidth), mHeight(other.mHeight), mCells(other.mCells) {}
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual ~c2DArray() {}
+
+    uint32 mRefCount;  // guess
+    uint32 mWidth;     // guess
+    uint32 mHeight;    // guess
+    std::vector<T> mCells;
 };
+}
+
+struct cCurvePoint {  // guess
+    float x, y;
+};
+
+// Curve read from a line of text.
+class cTerrainCurve {  // guess
+public:
+    cTerrainCurve();
+    cTerrainCurve(const cTerrainCurve& other);
+    ~cTerrainCurve();
+    void Parse(const cRZString& text);                 // guess
+    void GetPoints(std::vector<cCurvePoint>& points);  // guess
+
+    uint32 mUnknown00[4];
+};
+
+struct cPaintInfo {
+    float mUnknown00;
+    cRZString mName;
+    uint8 mNumVariants;
+    cRZString mLotPaint;
+    cTerrainCurve mCurve;    // guess
+    uint32 mUnknown58;
+    float mCurveEnd;         // guess
+    nTSWorld::c2DArray<uint8> mAlphaMap;
+};
+
+uint8 StringToUint8(const char* text);  // guess
+float StringToFloat(const char* text);    // guess
 typedef std::unordered_map<uint8, cPaintInfo> cPaintMap;
 extern cPaintMap sSurfacePaints;
 
@@ -235,11 +276,11 @@ public:
     virtual void GetPaintsInArea(const cTerrainRect& rect, std::vector<uint8>& out) = 0;
     virtual uint8 GetPaintAlpha(uint32 paint, uint32 x, uint32 z) = 0;  // guess
     virtual void Unknown28() = 0;
-    virtual void* GetPaintData(uint8 paint) = 0;  // guess
+    virtual uint8* GetPaintAlphaMap(uint8 paint) = 0;
     virtual void GetIDsOfAllPaints(std::vector<uint8>& out) = 0;
     virtual bool GetPaintName(uint8 paint, cIGZString& out) = 0;
-    virtual bool GetPaintPath(uint8 paint, cIGZString& out) = 0;  // guess
-    virtual bool GetPaintFlag(uint8 paint) = 0;                   // guess
+    virtual bool GetLotPaintCorrespondingToNHoodPaint(uint8 paint, cIGZString& out) = 0;
+    virtual uint8 NumVariants(uint8 paint) = 0;
     virtual bool IsIniFileRead() = 0;                             // guess
     virtual void Unknown35() = 0;
     virtual void Unknown36() = 0;
@@ -311,11 +352,11 @@ public:
     virtual void GetPaintsAtVertex(uint32 x, uint32 z, std::vector<uint8>& out);
     virtual void GetPaintsInArea(const cTerrainRect& rect, std::vector<uint8>& out);
     virtual uint8 GetPaintAlpha(uint32 paint, uint32 x, uint32 z);
-    virtual void* GetPaintData(uint8 paint);
+    virtual uint8* GetPaintAlphaMap(uint8 paint);
     virtual void GetIDsOfAllPaints(std::vector<uint8>& out);
     virtual bool GetPaintName(uint8 paint, cIGZString& out);
-    virtual bool GetPaintPath(uint8 paint, cIGZString& out);
-    virtual bool GetPaintFlag(uint8 paint);
+    virtual bool GetLotPaintCorrespondingToNHoodPaint(uint8 paint, cIGZString& out);
+    virtual uint8 NumVariants(uint8 paint);
     virtual bool IsIniFileRead();
     virtual bool IsWaterVertex(uint32 x, uint32 z);
     virtual bool IsCompletelyWaterTile(uint32 x, uint32 z);
@@ -327,6 +368,7 @@ public:
     virtual bool SetType(uint32 type);
 
     static void ReadIniFile();
+    static void AddPaintInfo(const cRZString& key, const cRZString& value, void* context);
     void SetTileWidth(float width) {
         mTileWidth = width;
         mInverseTileWidth = 1.0f / width;
@@ -339,6 +381,7 @@ public:
     void SendMessageA(uint32 id, int x, int z, int which);  // guess
     void PostMessageA(uint32 id, int x, int z, int which);  // guess
 
+    static uint8 sMaxPaintID;
     static bool sbIniFileRead;
     static bool sbUnknownRead;  // guess
 
@@ -556,30 +599,35 @@ uint8 cTSNHoodTerrain::GetPaintAlpha(uint32 paint, uint32 x, uint32 z) {
     return 0;
 }
 
-void* cTSNHoodTerrain::GetPaintData(uint8 paint) {
+uint8* cTSNHoodTerrain::GetPaintAlphaMap(uint8 paint) {
     cPaintMap::iterator it = sSurfacePaints.find(paint);
     if (it == sSurfacePaints.end()) return 0;
-    return it->second.mData;
+    return &it->second.mAlphaMap.mCells[0];
+}
+
+void cTSNHoodTerrain::GetIDsOfAllPaints(std::vector<uint8>& out) {
+    out.clear();
+    for (cPaintMap::const_iterator it = sSurfacePaints.begin(), end = sSurfacePaints.end(); it != end; ++it) out.push_back(it->first);
 }
 
 bool cTSNHoodTerrain::GetPaintName(uint8 paint, cIGZString& out) {
     cPaintMap::iterator it = sSurfacePaints.find(paint);
     if (it == sSurfacePaints.end()) return false;
-    out.Copy(reinterpret_cast<const cIGZString&>(it->second.mName));
+    out.Copy(it->second.mName);
     return true;
 }
 
-bool cTSNHoodTerrain::GetPaintPath(uint8 paint, cIGZString& out) {
+bool cTSNHoodTerrain::GetLotPaintCorrespondingToNHoodPaint(uint8 paint, cIGZString& out) {
     cPaintMap::iterator it = sSurfacePaints.find(paint);
     if (it == sSurfacePaints.end()) return false;
-    out = reinterpret_cast<const cIGZString&>(it->second.mPath);
+    out = it->second.mLotPaint;
     return true;
 }
 
-bool cTSNHoodTerrain::GetPaintFlag(uint8 paint) {
+uint8 cTSNHoodTerrain::NumVariants(uint8 paint) {
     cPaintMap::iterator it = sSurfacePaints.find(paint);
-    if (it == sSurfacePaints.end()) return false;
-    return it->second.mFlag;
+    if (it == sSurfacePaints.end()) return 0;
+    return it->second.mNumVariants;
 }
 
 bool cTSNHoodTerrain::IsIniFileRead() {
@@ -629,7 +677,28 @@ bool cTSNHoodTerrain::SetType(uint32 type) {
     return true;
 }
 
-// guess: stands in for the code that fills the map, not yet written.
-void AddSurfacePaint(uint8 paint, const cPaintInfo& info) {
-    sSurfacePaints[paint] = info;
+// Not matching yet
+void cTSNHoodTerrain::AddPaintInfo(const cRZString& key, const cRZString& value, void* context) {
+    cRZString text(value);
+    uint8 paint = StringToUint8(key.ToChar());
+    cPaintMap::iterator it = sSurfacePaints.find(paint);
+    if (it == sSurfacePaints.end()) it = sSurfacePaints.insert(cPaintMap::value_type(paint, cPaintInfo())).first;
+    cPaintInfo& info = it->second;
+    if (paint > sMaxPaintID) sMaxPaintID = paint;
+    cRZString first = text.SplitToken(",");
+    info.mUnknown00 = StringToFloat(first.c_str());
+    info.mName = text.SplitToken(",");
+    info.mName.Trim();
+    cRZString variants = text.SplitToken(",");
+    info.mNumVariants = StringToUint8(variants.ToChar());
+    info.mLotPaint = text.SplitToken(",");
+    info.mLotPaint.Trim();
+    info.mCurve.Parse(text);
+    std::vector<cCurvePoint> points;
+    info.mCurve.GetPoints(points);
+    int count = points.size();
+    if (count >= 1) {
+        info.mCurveEnd = points[count - 1].x;
+        info.mUnknown58 = (uint32)ceil(info.mCurveEnd / 10.0f);
+    }
 }

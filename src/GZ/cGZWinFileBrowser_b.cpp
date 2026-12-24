@@ -6,6 +6,10 @@ public:
     cRZColor() : mColor(0xff000000) {}
     cRZColor(uint32 color) : mColor(color) {}
     cRZColor(const cRZColor& other) : mColor(other.mColor) {}
+    cRZColor& operator=(const cRZColor& other) {
+        mColor = other.mColor;
+        return *this;
+    }
     uint32 mColor;
 };
 
@@ -871,7 +875,7 @@ bool cGZWinFileBrowser::GetLineGrid(bool& on, uint32& color) {
 bool cGZWinFileBrowser::SetLineGrid(bool on, uint32 color) {
     mbLineGrid = on;
     cGZWin& window = *this;
-    mLineGridColor = window.ConvertNativeColor(color);
+    mLineGridColor.mColor = window.ConvertNativeColor(color);
     if (mpGrid) {
         uint32 lineColor = mbLineGrid ? 0x40000000 : window.ConvertColor(mLineGridColor.mColor);
         uint32 columnColor = mbColumnGrid ? 0x40000000 : window.ConvertColor(mColumnGridColor.mColor);
@@ -887,6 +891,18 @@ bool cGZWinFileBrowser::GetLineGridColor(cRZColor& color) {
     return true;
 }
 
+bool cGZWinFileBrowser::SetLineGridColor(cRZColor color) {
+    mLineGridColor = color;
+    if (mpGrid) {
+        uint32 lineColor = mbLineGrid ? 0x40000000 : Window().ConvertColor(mLineGridColor.mColor);
+        uint32 columnColor = mbColumnGrid ? 0x40000000 : Window().ConvertColor(mColumnGridColor.mColor);
+        mpGrid->SetGridColors(columnColor, lineColor);
+    }
+    mbDirty = true;
+    Invalidate();
+    return true;
+}
+
 bool cGZWinFileBrowser::GetColumnGrid(bool& on, uint32& color) {
     color = Window().ConvertColor(mColumnGridColor.mColor);
     on = mbColumnGrid;
@@ -896,7 +912,7 @@ bool cGZWinFileBrowser::GetColumnGrid(bool& on, uint32& color) {
 bool cGZWinFileBrowser::SetColumnGrid(bool on, uint32 color) {
     mbColumnGrid = on;
     cGZWin& window = *this;
-    mColumnGridColor = window.ConvertNativeColor(color);
+    mColumnGridColor.mColor = window.ConvertNativeColor(color);
     if (mpGrid) {
         uint32 lineColor = mbLineGrid ? 0x40000000 : window.ConvertColor(mLineGridColor.mColor);
         uint32 columnColor = mbColumnGrid ? 0x40000000 : window.ConvertColor(mColumnGridColor.mColor);
@@ -909,6 +925,18 @@ bool cGZWinFileBrowser::SetColumnGrid(bool on, uint32 color) {
 
 bool cGZWinFileBrowser::GetColumnGridColor(cRZColor& color) {
     color.mColor = mColumnGridColor.mColor;
+    return true;
+}
+
+bool cGZWinFileBrowser::SetColumnGridColor(cRZColor color) {
+    mColumnGridColor = color;
+    if (mpGrid) {
+        uint32 lineColor = mbLineGrid ? 0x40000000 : Window().ConvertColor(mLineGridColor.mColor);
+        uint32 columnColor = mbColumnGrid ? 0x40000000 : Window().ConvertColor(mColumnGridColor.mColor);
+        mpGrid->SetGridColors(columnColor, lineColor);
+    }
+    mbDirty = true;
+    Invalidate();
     return true;
 }
 

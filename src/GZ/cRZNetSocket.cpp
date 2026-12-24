@@ -8,8 +8,8 @@ class cIGZMessageTarget2 : public cIGZUnknown {
 };
 
 struct cRZSocketAddress {
-    short mFamily;
-    char mData[14];
+    short mFamily;  // guess
+    char mData[14];  // guess
 };
 
 class cRZSocketError {
@@ -128,24 +128,24 @@ public:
     virtual bool SetKeepAliveOption(bool enabled);
     virtual bool SetOOBOption(bool enabled);
     virtual void FinalRelease();
-    virtual bool InitAsyncWindow();    // guess
-    virtual void ShutdownAsyncWindow();  // guess
+    virtual bool InitAsyncSystem();
+    virtual void ShutdownAsyncSystem();
 
     bool mbInitialized;             // guess
-    uint32 mRefCount;
+    uint32 mRefCount;  // guess
     uint32 mUnknown0C;
-    uint32 mSocket;
+    uint32 mSocket;  // guess
     uint32 mUnknown14;
     bool mbBound;                   // guess
     cRZSocketAddress mAddress;      // guess
     cRZSocketAddress mPeerAddress;  // guess
-    int mFamily;
-    int mType;
-    int mProtocol;
+    int mFamily;  // guess
+    int mType;  // guess
+    int mProtocol;  // guess
     cRZSocketError mLastError;  // guess
     bool mbSaveSocketOnDelete;  // guess
-    cIGZMessageTarget2* mpTarget;
-    long mEvents;
+    cIGZMessageTarget2* mpTarget;  // guess
+    long mEvents;  // guess
     HWND* mpWindow;  // guess
 };
 
@@ -175,7 +175,7 @@ bool cRZNetSocket::Shutdown() {
         mbInitialized = false;
         if (mSocket != INVALID_SOCKET && !mbSaveSocketOnDelete)
             CloseSocket();
-        ShutdownAsyncWindow();
+        ShutdownAsyncSystem();
         if (mpTarget) {
             mpTarget->Release();
             mpTarget = 0;
@@ -306,7 +306,7 @@ bool cRZNetSocket::StartAsyncAcceptNotification() {
 }
 
 bool cRZNetSocket::StartAsyncCustomNotification(long events) {
-    if (InitAsyncWindow()) {
+    if (InitAsyncSystem()) {
         mEvents = events;
         if (WSAAsyncSelect(mSocket, *mpWindow, 0x52d, events)) {
             cRZSocketError error(WSAGetLastError());
@@ -314,7 +314,7 @@ bool cRZNetSocket::StartAsyncCustomNotification(long events) {
             return false;
         }
         if (!mEvents)
-            ShutdownAsyncWindow();
+            ShutdownAsyncSystem();
         return true;
     }
     return false;

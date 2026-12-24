@@ -60,6 +60,55 @@ public:
 class cGZDBRecordPrimary : public cIGZUnknown {  // guess
 public:
     virtual void PrimaryUnknown03();
+    virtual void PrimaryUnknown04();
+    virtual void PrimaryUnknown05();
+    virtual void PrimaryUnknown06();
+    virtual void PrimaryUnknown07();
+    virtual void PrimaryUnknown08();
+    virtual void PrimaryUnknown09();
+    virtual void PrimaryUnknown10();
+    virtual void PrimaryUnknown11();
+    virtual void PrimaryUnknown12();
+    virtual void PrimaryUnknown13();
+    virtual void PrimaryUnknown14();
+    virtual void PrimaryUnknown15();
+    virtual void PrimaryUnknown16();
+    virtual void PrimaryUnknown17();
+    virtual void PrimaryUnknown18();
+    virtual void PrimaryUnknown19();
+    virtual void PrimaryUnknown20();
+    virtual void PrimaryUnknown21();
+    virtual void PrimaryUnknown22();
+    virtual void PrimaryUnknown23();
+    virtual void PrimaryUnknown24();
+    virtual void PrimaryUnknown25();
+    virtual void PrimaryUnknown26();
+    virtual void PrimaryUnknown27();
+    virtual void PrimaryUnknown28();
+    virtual void PrimaryUnknown29();
+    virtual void PrimaryUnknown30();
+    virtual void PrimaryUnknown31();
+    virtual void PrimaryUnknown32();
+    virtual void PrimaryUnknown33();
+    virtual void PrimaryUnknown34();
+    virtual void PrimaryUnknown35();
+    virtual void PrimaryUnknown36();
+    virtual void PrimaryUnknown37();
+    virtual void PrimaryUnknown38();
+    virtual void PrimaryUnknown39();
+    virtual void PrimaryUnknown40();
+    virtual void PrimaryUnknown41();
+    virtual void PrimaryUnknown42();
+    virtual void PrimaryUnknown43();
+    virtual void PrimaryUnknown44();
+    virtual void PrimaryUnknown45();
+    virtual void PrimaryUnknown46();
+    virtual void PrimaryUnknown47();
+    virtual void PrimaryUnknown48();
+    virtual void PrimaryUnknown49();
+    virtual void PrimaryUnknown50();
+    virtual void PrimaryUnknown51();
+    virtual uint32 GetSize();  // guess
 };
 
 class cIGZRecordAccess : public cIGZUnknown {  // guess
@@ -133,7 +182,7 @@ public:
     virtual void DBFileUnknown05();
     virtual void DBFileUnknown06();
     virtual uint32 Length();  // guess
-    virtual void DBFileUnknown08();
+    virtual bool SetLength(uint32 length);  // guess
     virtual void DBFileUnknown09();
     virtual void DBFileUnknown10();
     virtual void DBFileUnknown11();
@@ -252,13 +301,32 @@ public:
 };
 
 struct HoleRecord {
+    HoleRecord(uint32 offset, uint32 length) : mOffset(offset), mLength(length) {}
     bool operator<(const HoleRecord& other) const { return mOffset < other.mOffset; }
 
     uint32 mOffset;
     uint32 mLength;
 };
 
-typedef std::set<HoleRecord> tHoleSet;
+void* FastAllocate(size_t size);  // guess
+void FastFree(void* ptr);         // guess
+
+template <class T>
+class cRZFastSTLAllocatorThreadSafe {
+public:
+    typedef T value_type;
+    cRZFastSTLAllocatorThreadSafe() {}
+    template <class U>
+    cRZFastSTLAllocatorThreadSafe(const cRZFastSTLAllocatorThreadSafe<U>&) {}
+    T* allocate(size_t count) { return static_cast<T*>(FastAllocate(count * sizeof(T))); }
+    void deallocate(T* ptr, size_t) {
+        if (ptr) FastFree(ptr);
+    }
+    bool operator==(const cRZFastSTLAllocatorThreadSafe&) const { return true; }
+    bool operator!=(const cRZFastSTLAllocatorThreadSafe&) const { return false; }
+};
+
+typedef std::set<HoleRecord, std::less<HoleRecord>, cRZFastSTLAllocatorThreadSafe<HoleRecord> > tHoleSet;
 
 struct cGZDBPendingHole {  // guess
     void Clear() {
@@ -401,13 +469,18 @@ public:
     virtual bool IsRecordMarked(const cGZPersistResourceKey& key);
     virtual bool SeekAbsolute(long offset);
 
+    virtual bool TestForRecord(const cGZPersistResourceKey& key);  // guess
+    virtual uint32 GetRecordSize(const cGZPersistResourceKey& key);  // guess
+
     static void InsertHole(tHoleSet& holes, uint32 offset, uint32 length);
-    void TryAutoOpen();  // guess
+    void TryAutoOpen();
+    bool ReadCachedHeaders();                                    // guess
+    uint32 GetUncompressedSize(const cGZPersistResourceKey& key);  // guess
     bool CloseInternal(bool discard);  // guess
     void InitializeUseCountsFromIndex();
     void MakeIndexModifiable();
     void IncrementTypeAndGroupUse(uint32 type, uint32 group, bool increment);
-    void FreeSpaceInternal(uint32 offset, uint32 length, bool merge);
+    bool FreeSpaceInternal(uint32 offset, uint32 length, bool immediate);
     bool AllocateSpaceInternal(uint32& offset, uint32 size);
     bool CompactDatabaseInternal();
 
@@ -814,14 +887,161 @@ bool cGZDBSegmentPackedFile::SeekAbsolute(long offset) {
     return false;
 }
 
-// guess: stands in for a function not yet written that uses the same container
-void UpdateHoleSet(tHoleSet& holes, const HoleRecord& hole) {
-    holes.erase(hole);
-    holes.insert(hole);
+// Not matching yet
+int cGZDBSegmentPackedFile::ReadRecordRaw(const cGZPersistResourceKey& key, void* buffer, uint32& size) {
+    cRZCriticalSectionHolder lock(mLock);
+    int result = -1;
+    uint32 count = 0;
+    TryAutoOpen();
+    if ((mFlags & 3) && (mFlags & 1)) {
+        if (mFlags & 2) {
+            std::map<cGZPersistResourceKey, cGZDBRecordData*>::iterator it = mOpenRecords.find(key);
+            if (it != mOpenRecords.end() && (it->second->GetAccessFlags() & 2)) {
+                size = count;
+                result = -1;
+                return result;
+            }
+        }
+        cGZPersistResourceKey localKey = key;
+        cGZDBRecordInfo* info = mpIndex->Find(localKey, mbFindFlagA, mbFindFlagB);
+        if (info) {
+            if (buffer) {
+                result = std::min(size, info->mLength);
+                if (mFile.SeekPosition(info->mOffset + mStartOffset) == info->mOffset + mStartOffset) {
+                    if (mFile.Read(buffer, result))
+                        count = result;
+                }
+                size = count;
+                result = count;
+            } else {
+                size = 0;
+                result = info->mSize;
+            }
+        }
+    }
+    return result;
 }
 
-// guess: stands in for functions not yet written that search the open records
-bool HasOpenRecords(std::map<cGZPersistResourceKey, cGZDBRecordData*>& records, const cGZPersistResourceKey& a,
-                    const cGZPersistResourceKey& b) {
-    return records.find(a) != records.end() && records.find(b) != records.end();
+bool cGZDBSegmentPackedFile::TestForRecord(const cGZPersistResourceKey& key) {
+    bool result = false;
+    if (!mpIndex && !ReadCachedHeaders())
+        TryAutoOpen();
+    if (mpIndex) {
+        cGZPersistResourceKey localKey = key;
+        if (mpIndex->Find(localKey, mbFindFlagA, mbFindFlagB))
+            result = true;
+        else if (mOpenRecords.find(key) != mOpenRecords.end())
+            result = true;
+    }
+    return result;
+}
+
+uint32 cGZDBSegmentPackedFile::GetRecordSize(const cGZPersistResourceKey& key) {
+    uint32 result = 0xffffffff;
+    TryAutoOpen();
+    if (mFlags & 3) {
+        if (mFlags & 2) {
+            std::map<cGZPersistResourceKey, cGZDBRecordData*>::iterator it = mOpenRecords.find(key);
+            if (it != mOpenRecords.end())
+                result = it->second->GetSize();
+        }
+        if (result == 0xffffffff) {
+            if (GetRecordCompressed(key)) {
+                result = GetUncompressedSize(key);
+            } else {
+                cGZPersistResourceKey localKey = key;
+                cGZDBRecordInfo* info = mpIndex->Find(localKey, mbFindFlagA, mbFindFlagB);
+                if (info)
+                    result = info->mLength;
+            }
+        }
+    }
+    return result;
+}
+
+void cGZDBSegmentPackedFile::InsertHole(tHoleSet& holes, uint32 offset, uint32 length) {
+    HoleRecord hole(offset, length);
+    tHoleSet::iterator it = holes.lower_bound(hole);
+    if (it != holes.end() && offset + length == it->mOffset) {
+        hole.mLength += it->mLength;
+        holes.erase(it++);
+    }
+    if (it != holes.begin()) {
+        tHoleSet::iterator previous = it;
+        --previous;
+        if (previous->mOffset + previous->mLength == offset) {
+            hole.mOffset = previous->mOffset;
+            hole.mLength += previous->mLength;
+            holes.erase(previous);
+        }
+    }
+    holes.insert(it, hole);
+}
+
+bool cGZDBSegmentPackedFile::FreeSpaceInternal(uint32 offset, uint32 length, bool immediate) {
+    if (offset && length) {
+        if (!(mHoleUseFlags & 0x10))
+            immediate = true;
+        InsertHole(immediate ? mHoles : mPendingHoles, offset, length);
+        mbHolesModified = true;
+    }
+    return true;
+}
+
+// Not matching yet
+bool cGZDBSegmentPackedFile::AllocateSpaceInternal(uint32& offset, uint32 size) {
+    bool result = false;
+    if (mFlags & 3) {
+        if (mFlags & 2) {
+            uint32 fileLength = mFile.Length();
+            if (mHoleUseFlags & 2) {
+                tHoleSet::iterator it = mHoles.begin();
+                tHoleSet::iterator end = mHoles.end();
+                tHoleSet::iterator best = end;
+                uint32 bestLength = 0xffffffff;
+                while (it != end) {
+                    if (it->mOffset < fileLength && it->mOffset + it->mLength <= fileLength) {
+                        if (it->mLength >= size && it->mLength < bestLength) {
+                            best = it;
+                            bestLength = it->mLength;
+                        }
+                        ++it;
+                    } else {
+                        mbHolesModified = true;
+                        mHoles.erase(it++);
+                    }
+                }
+                if (best != end) {
+                    HoleRecord hole = *best;
+                    offset = hole.mOffset;
+                    mbHolesModified = true;
+                    tHoleSet::iterator next = best;
+                    ++next;
+                    mHoles.erase(best);
+                    if (hole.mLength != size) {
+                        hole.mOffset += size;
+                        hole.mLength -= size;
+                        mHoles.insert(next, hole);
+                    }
+                    return true;
+                }
+                if (!mHoles.empty()) {
+                    tHoleSet::iterator last = mHoles.end();
+                    --last;
+                    if (last->mOffset + last->mLength == fileLength) {
+                        offset = last->mOffset;
+                        if (mFile.SetLength(fileLength + (size - last->mLength))) {
+                            mHoles.erase(last);
+                            return true;
+                        }
+                    }
+                }
+            }
+            if (mFile.SetLength(fileLength + size)) {
+                offset = fileLength;
+                return true;
+            }
+        }
+    }
+    return result;
 }
