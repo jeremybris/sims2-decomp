@@ -1,4 +1,36 @@
 {
+ "src/GZ/cGZPersistDBSerialRecord.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cGZPersistDBSerialRecord@@UAEIXZ": "a097b790",
+   "?GetFieldElements@cGZPersistDBSerialRecord@@UAE_NPAXII@Z": "a099cd60",
+   "?GetFieldFloat32@cGZPersistDBSerialRecord@@UAE_NAAM@Z": "a099bbb0",
+   "?GetFieldFloat32@cGZPersistDBSerialRecord@@UAE_NPAMI@Z": "a099bbc0",
+   "?GetFieldFloat64@cGZPersistDBSerialRecord@@UAE_NAAN@Z": "a099bbe0",
+   "?GetFieldFloat64@cGZPersistDBSerialRecord@@UAE_NPANI@Z": "a099bbf0",
+   "?GetFieldResKey@cGZPersistDBSerialRecord@@UAE_NAAUcGZPersistResourceKey@@@Z": "a099bc10",
+   "?GetGZStr@cGZPersistDBSerialRecord@@UAE_NAAVcIGZString@@@Z": "a099cd80",
+   "?GetVoid@cGZPersistDBSerialRecord@@UAE_NPAXI@Z": "a099cee0",
+   "?QueryInterface@cGZPersistDBSerialRecord@@UAE_NIPAPAX@Z": "a099cfa0",
+   "?ReadString@cGZPersistDBSerialRecord@@UAEAAVcRZIStream@@AAVcIGZString@@@Z": "a099b910",
+   "?Release@cGZPersistDBSerialRecord@@UAEIXZ": "a099d0a0",
+   "?SetFieldElements@cGZPersistDBSerialRecord@@UAE_NPBXII@Z": "a099dd40",
+   "?SetFieldFloat32@cGZPersistDBSerialRecord@@UAE_NM@Z": "a099d0c0",
+   "?SetFieldFloat32@cGZPersistDBSerialRecord@@UAE_NPAMI@Z": "a099d0e0",
+   "?SetFieldFloat64@cGZPersistDBSerialRecord@@UAE_NN@Z": "a099d100",
+   "?SetFieldFloat64@cGZPersistDBSerialRecord@@UAE_NPANI@Z": "a099d120",
+   "?SetFieldResKey@cGZPersistDBSerialRecord@@UAE_NABUcGZPersistResourceKey@@@Z": "a099d140",
+   "?SetFieldString@cGZPersistDBSerialRecord@@UAE_NABVcIGZString@@@Z": "a099d570",
+   "?SetGZStr@cGZPersistDBSerialRecord@@UAE_NABVcIGZString@@@Z": "a099dd60",
+   "?SetRZCharStr@cGZPersistDBSerialRecord@@UAE_NPBD@Z": "a099dda0",
+   "?SetVoid@cGZPersistDBSerialRecord@@UAE_NPBXI@Z": "a099de60",
+   "?Skip@cGZPersistDBSerialRecord@@UAE_NI@Z": "a099dea0",
+   "?WriteNothing@cGZPersistDBSerialRecord@@UAEAAVcRZOStream@@I@Z": "a099b950",
+   "?WriteString@cGZPersistDBSerialRecord@@UAEAAVcRZOStream@@ABVcIGZString@@@Z": "a099b930"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/TS/cTSAnimTable.cpp": {
   "category": "game",
   "functions": {
