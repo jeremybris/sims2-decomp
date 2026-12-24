@@ -119,21 +119,68 @@ def bases(game, cls, hierarchies=None):
     return []
 
 
+def argument_bytes(signature):
+    """Stack bytes a method with this signature removes when it returns."""
+    params = signature[signature.index("(") + 1:signature.rindex(")")].strip()
+    total = 0
+    for p in re.split(r",(?![^<]*>)", params) if params not in ("", "void") else []:
+        wide = re.search(r"\b(double|u?int64_t|long long)\b", p) and not re.search(r"[*&]", p)
+        total += 8 if wide else 4
+    return total
+
+
+def returned_bytes(game, index, va):
+    """N of the function's first `ret N`, or None if it has none (a jump to another function)."""
+    if va in index:
+        md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+        for i in md.disasm(game.read(va, va + index[va][0]), va):
+            if i.mnemonic == "ret":
+                return int(i.op_str, 16) if i.op_str else 0
+    return None
+
+
+def align(want, have):
+    """{table slot: method number}: line up two method orders by argument size, allowing for
+    methods that were added or removed between the games."""
+    n, m = len(want), len(have)
+    same = lambda i, j: 0 if have[j] is None else (2 if want[i] == have[j] else -3)
+    best = [[-2 * i if j == 0 else -j if i == 0 else 0 for j in range(m + 1)] for i in range(n + 1)]
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            best[i][j] = max(best[i - 1][j - 1] + same(i - 1, j - 1), best[i - 1][j] - 2, best[i][j - 1] - 1)
+    i, j, out = n, m, {}
+    while i and j:
+        if best[i][j] == best[i - 1][j - 1] + same(i - 1, j - 1):
+            i, j = i - 1, j - 1
+            out[j] = i
+        elif best[i][j] == best[i][j - 1] - 1:
+            j -= 1
+        else:
+            i -= 1
+    return out
+
+
 def known_methods(game, cls):
     """{(table offset, slot): signature} from work/sc4.json, if you have made one: published
     interface headers of an older game on the same engine. Evidence, not proof."""
     path = WORK / "sc4.json"
     if not path.exists():
         return {}
-    known, out = json.loads(path.read_text()), {}
-    lengths = {off: len(fs) for raw, off, fs in json.loads((WORK / "vtables.json").read_text()).values()
-               if raw[4:].rstrip("@") == cls}
+    known, out, index = json.loads(path.read_text()), {}, project.load_index()
+    tables = {off: fs for raw, off, fs in json.loads((WORK / "vtables.json").read_text()).values()
+              if raw[4:].rstrip("@") == cls}
     for line in bases(game, cls):
         m = re.match(r"\s*(\w+) at \+(0x[0-9a-f]+)", line)
-        if m and m[1] in known and lengths.get(int(m[2], 16), 0) >= len(known[m[1]]):
-            sure = "same slot count" if lengths[int(m[2], 16)] == len(known[m[1]]) else "table is longer here, order may shift"
-            for slot, sig in enumerate(known[m[1]]):
-                out.setdefault((int(m[2], 16), slot), f"{m[1]}: {sig}  [{sure}]")
+        if not m or m[1] not in known or int(m[2], 16) not in tables:
+            continue
+        off, sigs = int(m[2], 16), known[m[1]]
+        want, have = [argument_bytes(s) for s in sigs], [returned_bytes(game, index, f) for f in tables[off]]
+        if len(have) < len(want) * 3 // 4:  # longer is fine: classes add methods of their own
+            continue
+        for slot, k in align(want, have).items():
+            fits = "argument size fits" if have[slot] == want[k] else "ARGUMENT SIZE DIFFERS" if have[slot] is not None else "argument size unknown"
+            moved = "" if slot == k else f", moved from slot {k}"
+            out.setdefault((off, slot), f"{m[1]}: {sigs[k]}  [{fits}{moved}]")
     return out
 
 
