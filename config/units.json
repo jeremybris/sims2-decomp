@@ -6737,6 +6737,37 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSRoutingSlot.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSRoutingSlot@@UAEPAXI@Z": "a04dae50",
+   "?AllowAnyFacing@cTSRoutingSlot@@UAEXXZ": "a04db010",
+   "?AllowDirection@cTSRoutingSlot@@UAEXJ@Z": "a04dafc0",
+   "?FaceAwayFromObject@cTSRoutingSlot@@UAEXXZ": "a04db020",
+   "?FaceTowardsObject@cTSRoutingSlot@@UAEXXZ": "a04dafb0",
+   "?GetFlag11@cTSRoutingSlot@@UAE_NXZ": "a04db4e0",
+   "?GetFlag19@cTSRoutingSlot@@UAE_NXZ": "a04db500",
+   "?GetFlag20@cTSRoutingSlot@@UAE_NXZ": "a04db480",
+   "?GetFlag26@cTSRoutingSlot@@UAE_NXZ": "a04db4f0",
+   "?GetFlag28@cTSRoutingSlot@@UAE_NXZ": "a04db630",
+   "?GetFlag29@cTSRoutingSlot@@UAE_NXZ": "a04db4a0",
+   "?Init@cTSRoutingSlot@@UAE_NPAVcITSSlotDescriptor@@@Z": "a04db730",
+   "?IsAnyFacing@cTSRoutingSlot@@UAE_NXZ": "a04db920",
+   "?IsDirectionAllowed@cTSRoutingSlot@@UAE_NJ@Z": "a04db900",
+   "?IsFacingAwayFromObject@cTSRoutingSlot@@UAE_NXZ": "a04db930",
+   "?IsFacingTowardsObject@cTSRoutingSlot@@UAE_NXZ": "a04db8d0",
+   "?QueryInterface@cTSRoutingSlot@@UAE_NIPAPAX@Z": "a04dbe70",
+   "?SetFacingDirection@cTSRoutingSlot@@UAEXJ@Z": "a04dc7f0",
+   "?SetFlag11@cTSRoutingSlot@@UAEX_N@Z": "a04dc8e0",
+   "?SetFlag19@cTSRoutingSlot@@UAEX_N@Z": "a04dc920",
+   "?SetFlag20@cTSRoutingSlot@@UAEX_N@Z": "a04dc650",
+   "?SetFlag26@cTSRoutingSlot@@UAEX_N@Z": "a04dc900",
+   "?SetFlag28@cTSRoutingSlot@@UAEX_N@Z": "a04dc9b0",
+   "?SetFlag29@cTSRoutingSlot@@UAEX_N@Z": "a04dc690"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/cTSSimSystem.cpp": {
   "category": "game",
   "functions": {
