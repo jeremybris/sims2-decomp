@@ -492,9 +492,25 @@ bool cGZPersistResourceManager::RegisterObjectFactory(uint32 classID, uint32 typ
     return result;
 }
 
-// guess: stands in for a function not yet written; a second use of find keeps it out of line.
-bool HasFactory(std::unordered_multimap<uint32, cIGZPersistResourceFactory*>& factories, uint32 classID) {
-    return factories.find(classID) != factories.end();
+// Not matching yet
+bool cGZPersistResourceManager::UnregisterObjectFactory(uint32 classID) {
+    mFactoryLock.Lock();
+    bool result = false;
+    for (std::unordered_multimap<uint32, cIGZPersistResourceFactory*>::iterator it = mFactories.find(classID);
+         it != mFactories.end(); it = mFactories.find(classID)) {
+        it->second->Release();
+        mFactories.erase(it);
+        result = true;
+    }
+    std::unordered_multimap<uint32, uint32>::iterator typeIt = mTypeToFactory.begin();
+    std::unordered_multimap<uint32, uint32>::iterator typeEnd = mTypeToFactory.end();
+    while (typeIt != typeEnd) {
+        std::unordered_multimap<uint32, uint32>::iterator current = typeIt;
+        ++typeIt;
+        if (current->second == classID) mTypeToFactory.erase(current);
+    }
+    mFactoryLock.Unlock();
+    return result;
 }
 
 bool cGZPersistResourceManager::FindObjectFactory(uint32 type, cIGZPersistResourceFactory** out) {

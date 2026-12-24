@@ -5,6 +5,41 @@
 typedef unsigned char uint8;
 typedef unsigned short uint16;
 
+class cIGZAllocator : public cIGZUnknown {  // guess
+public:
+    virtual void* Allocate(size_t size);  // guess
+    virtual void Free(void* ptr);  // guess
+};
+
+cIGZAllocator* GetAllocator();  // guess
+
+__forceinline cIGZAllocator* Allocator() {  // guess
+    static cIGZAllocator* sAllocator = GetAllocator();
+    return sAllocator;
+}
+
+// The engine's allocator for standard containers.
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+    cRZAllocator() {}
+    template <class U>
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
+    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
+    bool operator==(const cRZAllocator&) const { return true; }
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
+
+// The engine's vector. It has no move constructor, so growing one of these copies its elements.
+template <class T>
+class cRZVector : public std::vector<T, cRZAllocator<T> > {  // guess
+public:
+    cRZVector() {}
+    cRZVector(const cRZVector& other) : std::vector<T, cRZAllocator<T> >(other) {}
+};
+
 template <class T>
 class cAutoPtr {
 public:
@@ -18,7 +53,17 @@ public:
     ~cAutoPtr() {
         if (mPtr) mPtr->Release();
     }
-    void** AsPPVoid() { return (void**)&mPtr; }
+    void Reset() {
+        T* old = mPtr;
+        if (old) {
+            mPtr = 0;
+            old->Release();
+        }
+    }
+    void** AsPPVoid() {
+        Reset();
+        return (void**)&mPtr;
+    }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
 
@@ -34,6 +79,8 @@ public:
 };
 
 struct tagRZPoint {
+    tagRZPoint() : x(0), y(0) {}
+    tagRZPoint(const tagRZPoint& other) : x(other.x), y(other.y) {}
     long x;
     long y;
 };
@@ -56,7 +103,17 @@ public:
     virtual void SetUint32(uint32 value);  // guess
 };
 
-class cIGZIStream;
+class cIGZIStream : public cIGZUnknown {
+public:
+    virtual void Stream03();
+    virtual void Stream04();
+    virtual void Stream05();
+    virtual void Stream06();
+    virtual bool GetUint16(uint16& value);  // guess
+    virtual void Stream08();
+    virtual bool GetUint32(uint32& value);  // guess
+};
+
 class cITSProductNeighborhoodObject;
 
 class cITSNHoodOccupant : public cIGZUnknown {
@@ -82,6 +139,7 @@ public:
     virtual void Prop07();
     virtual void Prop08();
     virtual bool Write(cIGZOStream& stream);  // guess
+    virtual bool Read(cIGZIStream& stream, uint16 version);  // guess
 };
 
 class cITSNHoodFloraOccupant : public cIGZUnknown {
@@ -93,11 +151,12 @@ public:
     virtual void Flora07();
     virtual void Flora08();
     virtual bool Write(cIGZOStream& stream);  // guess
+    virtual bool Read(cIGZIStream& stream, uint16 version);  // guess
 };
 
 class cITSNHoodRoadOccupant : public cIGZUnknown {
 public:
-    virtual void Road03();
+    virtual cITSNHoodOccupant* AsOccupant();  // guess
     virtual void Road04();
     virtual void Road05();
     virtual void Road06();
@@ -112,25 +171,26 @@ public:
     virtual void Road15();
     virtual void Road16();
     virtual void Road17();
-    virtual void Road18();
+    virtual bool IsConnected(int direction);  // guess
     virtual bool IsSmooth();  // guess
     virtual void Road20();
     virtual bool Write(cIGZOStream& stream);  // guess
-    virtual void Road22();
+    virtual bool Read(cIGZIStream& stream, uint16 version);  // guess
     virtual void SetVisited(bool visited);  // guess
     virtual void Road24();
-    virtual bool IsVisited();  // guess
+    virtual uint8 GetVisitCount();  // guess
 };
 
 class cITSNHoodRoadOccupantWithModel : public cIGZUnknown {
 public:
-    virtual void Model03();
+    virtual cITSNHoodRoadOccupant* AsRoadOccupant();  // guess
     virtual void Model04();
     virtual void Model05();
     virtual void Model06();
     virtual void Model07();
     virtual void Model08();
     virtual bool Write(cIGZOStream& stream);  // guess
+    virtual bool Read(cIGZIStream& stream, uint16 version);  // guess
 };
 
 class cITSProductNeighborhoodObject : public cIGZUnknown {
@@ -330,20 +390,20 @@ public:
     virtual void OccupantHasBeenModified(cITSNHoodOccupant* occupant) = 0;
     virtual bool GetOccupants(const cRZRect& rect, uint8 typeMask,
                               std::vector<cAutoPtr<cITSNHoodOccupant> >* out) = 0;
-    virtual void GetPropOccupants(std::vector<cAutoPtr<cITSNHoodPropOccupant> >& out) = 0;
+    virtual void GetPropOccupants(cRZVector<cAutoPtr<cITSNHoodPropOccupant> >& out) = 0;
     virtual cITSNHoodPropOccupant* CreatePropOccupant() = 0;
-    virtual void GetRoadOccupants(std::vector<cAutoPtr<cITSNHoodRoadOccupant> >& out) = 0;
+    virtual void GetRoadOccupants(cRZVector<cAutoPtr<cITSNHoodRoadOccupant> >& out) = 0;
     virtual cITSNHoodRoadOccupant* CreateRoadOccupant() = 0;
     virtual void GetRoadOccupantsWithModel(
-        std::vector<cAutoPtr<cITSNHoodRoadOccupantWithModel> >& out) = 0;
+        cRZVector<cAutoPtr<cITSNHoodRoadOccupantWithModel> >& out) = 0;
     virtual cITSNHoodRoadOccupantWithModel* CreateRoadOccupantWithModel() = 0;
-    virtual void GetFloraOccupants(std::vector<cAutoPtr<cITSNHoodFloraOccupant> >& out) = 0;
+    virtual void GetFloraOccupants(cRZVector<cAutoPtr<cITSNHoodFloraOccupant> >& out) = 0;
     virtual cITSNHoodFloraOccupant* CreateFloraOccupant() = 0;
     virtual void SmoothenAllRoads() = 0;
     virtual void Manager20() = 0;
     virtual void ClearApplicationSpecificDataInAllOccupants() = 0;
-    virtual void Manager22() = 0;
-    virtual bool GetAutomataPathInfo(uint32 index, std::vector<tagRZPoint>& out) = 0;
+    virtual uint32 BuildAutomataPaths(uint32 maxPaths) = 0;  // guess
+    virtual bool GetAutomataPathInfo(uint32 index, cRZVector<tagRZPoint>& out) = 0;
     virtual int GetOccupantTypeForProduct(cITSProductNeighborhoodObject* product) = 0;
     virtual uint32 GetSaveID(int which) = 0;  // guess
 };
@@ -396,30 +456,40 @@ public:
     virtual void OccupantHasBeenModified(cITSNHoodOccupant* occupant);
     virtual bool GetOccupants(const cRZRect& rect, uint8 typeMask,
                               std::vector<cAutoPtr<cITSNHoodOccupant> >* out);
-    virtual void GetPropOccupants(std::vector<cAutoPtr<cITSNHoodPropOccupant> >& out);
+    virtual void GetPropOccupants(cRZVector<cAutoPtr<cITSNHoodPropOccupant> >& out);
     virtual cITSNHoodPropOccupant* CreatePropOccupant();
-    virtual void GetRoadOccupants(std::vector<cAutoPtr<cITSNHoodRoadOccupant> >& out);
+    virtual void GetRoadOccupants(cRZVector<cAutoPtr<cITSNHoodRoadOccupant> >& out);
     virtual cITSNHoodRoadOccupant* CreateRoadOccupant();
     virtual void GetRoadOccupantsWithModel(
-        std::vector<cAutoPtr<cITSNHoodRoadOccupantWithModel> >& out);
+        cRZVector<cAutoPtr<cITSNHoodRoadOccupantWithModel> >& out);
     virtual cITSNHoodRoadOccupantWithModel* CreateRoadOccupantWithModel();
-    virtual void GetFloraOccupants(std::vector<cAutoPtr<cITSNHoodFloraOccupant> >& out);
+    virtual void GetFloraOccupants(cRZVector<cAutoPtr<cITSNHoodFloraOccupant> >& out);
     virtual cITSNHoodFloraOccupant* CreateFloraOccupant();
     virtual void SmoothenAllRoads();
     virtual void ClearApplicationSpecificDataInAllOccupants();
-    virtual bool GetAutomataPathInfo(uint32 index, std::vector<tagRZPoint>& out);
+    virtual uint32 BuildAutomataPaths(uint32 maxPaths);  // guess
+    virtual bool GetAutomataPathInfo(uint32 index, cRZVector<tagRZPoint>& out);
     virtual int GetOccupantTypeForProduct(cITSProductNeighborhoodObject* product);
 
     virtual bool Write(cIGZOStream& stream);  // guess
+    virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
     virtual bool DoMessage(cIGZMessage2* message);
 
+    bool ReadPropOccupants(cIGZIStream& stream);  // guess
+    bool ReadRoadOccupants(cIGZIStream& stream);  // guess
+    bool ReadRoadOccupantsWithModel(cIGZIStream& stream);  // guess
+    bool ReadFloraOccupants(cIGZIStream& stream);  // guess
     void InsertOccupantImpl(cITSNHoodOccupant* occupant);  // guess
     void RemoveFromGrid(cITSNHoodOccupant* occupant);  // guess
     void InsertIntoGrid(cITSNHoodOccupant* occupant);  // guess
     void InitGridStructure();  // guess
     void BuildSurroundingVertexRect(const cRZRect& rect, cRZRect& cells);  // guess
     void SmoothenContainingRoadSegment(cITSNHoodRoadOccupant* road);  // guess
+    void GetContainingRoadSegment(cITSNHoodRoadOccupant* road,
+                                  std::vector<cAutoPtr<cITSNHoodRoadOccupant> >& segment,
+                                  cRZRect& bounds);  // guess
+    void BuildAutomataPath(cITSNHoodRoadOccupant* road, cRZVector<tagRZPoint>& path);  // guess
     void HandleTerrainEdit(uint32 x, uint32 z, std::unordered_set<uint32>& edited);  // guess
 
     bool mbInit;                                                          // 0x18  // guess
@@ -434,14 +504,13 @@ public:
     std::unordered_set<uint32> mPending;                                  // 0x6c  // guess
     bool mbBatch;                                                         // 0x8c  // guess
     cTerrainMessageRegistration mMessages;                                // 0x90  // guess
-    std::vector<std::vector<tagRZPoint> > mPaths;                         // 0xa8  // guess
+    std::vector<cRZVector<tagRZPoint> > mPaths;                         // 0xa8  // guess
     uint32 mUnknownb4[7];  // guess
 };
 
 cTSNHoodOccupantManager::cTSNHoodOccupantManager() {}
 
-// Not matching yet.
-// Not matching yet.
+// Not matching yet
 cTSNHoodOccupantManager::~cTSNHoodOccupantManager() {
     Shutdown();
 }
@@ -476,8 +545,7 @@ bool cTSNHoodOccupantManager::Init() {
     return true;
 }
 
-// Not matching yet.
-// Not matching yet.
+// Not matching yet
 bool cTSNHoodOccupantManager::Shutdown() {
     if (mbInit) {
         mbInit = false;
@@ -516,15 +584,14 @@ bool cTSNHoodOccupantManager::InsertOccupant(cITSNHoodOccupant* occupant) {
     return true;
 }
 
-// Not matching yet.
-// Not matching yet.
+// Not matching yet
 void cTSNHoodOccupantManager::RemoveInstancesOfProduct(cITSProductNeighborhoodObject* product) {
     if (!product) return;
     std::vector<cAutoPtr<cITSNHoodOccupant> > found;
     switch (product->GetObjectType()) {
     case 0:
-        for (auto& prop : mProps) {
-            cITSNHoodOccupant* occupant = prop->AsOccupant();
+        for (std::vector<cAutoPtr<cITSNHoodPropOccupant> >::iterator it = mProps.begin(), end = mProps.end(); it != end; ++it) {
+            cITSNHoodOccupant* occupant = (*it)->AsOccupant();
             if (occupant->GetProduct() == product) found.push_back(occupant);
         }
         break;
@@ -532,8 +599,8 @@ void cTSNHoodOccupantManager::RemoveInstancesOfProduct(cITSProductNeighborhoodOb
     case 2:
     case 3:
     case 4:
-        for (auto& flora : mFlora) {
-            cITSNHoodOccupant* occupant = flora->AsOccupant();
+        for (std::vector<cAutoPtr<cITSNHoodFloraOccupant> >::iterator it = mFlora.begin(), end = mFlora.end(); it != end; ++it) {
+            cITSNHoodOccupant* occupant = (*it)->AsOccupant();
             if (occupant->GetProduct() == product) found.push_back(occupant);
         }
         break;
@@ -546,8 +613,7 @@ void cTSNHoodOccupantManager::OccupantHasBeenModified(cITSNHoodOccupant* occupan
     InsertIntoGrid(occupant);
 }
 
-// Not matching yet.
-// Not matching yet.
+// Not matching yet
 bool cTSNHoodOccupantManager::GetOccupants(const cRZRect& rect, uint8 typeMask,
                                            std::vector<cAutoPtr<cITSNHoodOccupant> >* out) {
     if (out) out->clear();
@@ -579,52 +645,107 @@ bool cTSNHoodOccupantManager::GetOccupants(const cRZRect& rect, uint8 typeMask,
     return result;
 }
 
-// Not matching yet.
-// Not matching yet.
-void cTSNHoodOccupantManager::GetPropOccupants(std::vector<cAutoPtr<cITSNHoodPropOccupant> >& out) {
+void cTSNHoodOccupantManager::GetPropOccupants(cRZVector<cAutoPtr<cITSNHoodPropOccupant> >& out) {
     out.clear();
-    for (auto& occupant : mProps) out.push_back(occupant);
+    std::vector<cAutoPtr<cITSNHoodPropOccupant> >::iterator it = mProps.begin(), end = mProps.end();
+    for (; it != end; ++it) out.push_back(*it);
 }
 
 cITSNHoodPropOccupant* cTSNHoodOccupantManager::CreatePropOccupant() {
     return new cTSNHoodPropOccupant;
 }
 
-// Not matching yet.
-// Not matching yet.
-void cTSNHoodOccupantManager::GetRoadOccupants(std::vector<cAutoPtr<cITSNHoodRoadOccupant> >& out) {
+void cTSNHoodOccupantManager::GetRoadOccupants(cRZVector<cAutoPtr<cITSNHoodRoadOccupant> >& out) {
     out.clear();
-    for (auto& occupant : mRoads) out.push_back(occupant);
+    std::vector<cAutoPtr<cITSNHoodRoadOccupant> >::iterator it = mRoads.begin(), end = mRoads.end();
+    for (; it != end; ++it) out.push_back(*it);
 }
 
 cITSNHoodRoadOccupant* cTSNHoodOccupantManager::CreateRoadOccupant() {
     return new cTSNHoodRoadOccupant;
 }
 
-// Not matching yet.
-// Not matching yet.
-void cTSNHoodOccupantManager::GetRoadOccupantsWithModel(std::vector<cAutoPtr<cITSNHoodRoadOccupantWithModel> >& out) {
+void cTSNHoodOccupantManager::GetRoadOccupantsWithModel(cRZVector<cAutoPtr<cITSNHoodRoadOccupantWithModel> >& out) {
     out.clear();
-    for (auto& occupant : mModelRoads) out.push_back(occupant);
+    std::vector<cAutoPtr<cITSNHoodRoadOccupantWithModel> >::iterator it = mModelRoads.begin(), end = mModelRoads.end();
+    for (; it != end; ++it) out.push_back(*it);
 }
 
 cITSNHoodRoadOccupantWithModel* cTSNHoodOccupantManager::CreateRoadOccupantWithModel() {
     return new cTSNHoodRoadOccupantWithModel;
 }
 
-// Not matching yet.
-// Not matching yet.
-void cTSNHoodOccupantManager::GetFloraOccupants(std::vector<cAutoPtr<cITSNHoodFloraOccupant> >& out) {
+void cTSNHoodOccupantManager::GetFloraOccupants(cRZVector<cAutoPtr<cITSNHoodFloraOccupant> >& out) {
     out.clear();
-    for (auto& occupant : mFlora) out.push_back(occupant);
+    std::vector<cAutoPtr<cITSNHoodFloraOccupant> >::iterator it = mFlora.begin(), end = mFlora.end();
+    for (; it != end; ++it) out.push_back(*it);
 }
 
 cITSNHoodFloraOccupant* cTSNHoodOccupantManager::CreateFloraOccupant() {
     return new cTSNHoodFloraOccupant;
 }
 
-// Not matching yet.
-// Not matching yet.
+static const int kDirectionX[4] = {0, 1, 0, -1};  // guess
+static const int kDirectionZ[4] = {-1, 0, 1, 0};  // guess
+
+// Not matching yet
+void cTSNHoodOccupantManager::GetContainingRoadSegment(cITSNHoodRoadOccupant* road,
+                                                       std::vector<cAutoPtr<cITSNHoodRoadOccupant> >& segment,
+                                                       cRZRect& bounds) {
+    std::vector<cAutoPtr<cITSNHoodOccupant> > found;
+    segment.clear();
+    segment.push_back(road);
+    road->AsOccupant()->GetBounds(bounds);
+    int startX = bounds.mLeft;
+    int startZ = bounds.mTop;
+    bool even = false;
+    bool odd = false;
+    for (int i = 0; i < 4; i++) {
+        if (road->IsConnected(i)) {
+            if (i & 1) {
+                odd = true;
+            } else {
+                even = true;
+            }
+        }
+    }
+    if ((even && odd) || (!even && !odd)) return;
+    int direction = even ? 0 : 3;
+    for (int side = 0; side < 2; side++) {
+        cAutoPtr<cITSNHoodRoadOccupant> current(road);
+        int x = startX;
+        int z = startZ;
+        if (side == 1) direction = (direction + 2) % 4;
+        while (current && current->IsConnected(direction)) {
+            x += kDirectionX[direction];
+            z += kDirectionZ[direction];
+            current.Reset();
+            cRZRect cell;
+            cell.mLeft = x;
+            cell.mTop = z;
+            cell.mRight = x + 1;
+            cell.mBottom = z + 1;
+            if (GetOccupants(cell, 2, &found)) {
+                if (found[0]->QueryInterface(0xabd4c3f4, current.AsPPVoid()) && current->IsSmooth()) current.Reset();
+            }
+            if (current) {
+                std::vector<cAutoPtr<cITSNHoodRoadOccupant> >::iterator it, end = segment.end();
+                for (it = segment.begin(); it != end; ++it) {
+                    if (*it == current) break;
+                }
+                if (it == end) {
+                    segment.push_back(current);
+                    bounds.mLeft = bounds.mLeft < cell.mLeft ? bounds.mLeft : cell.mLeft;
+                    bounds.mTop = bounds.mTop < cell.mTop ? bounds.mTop : cell.mTop;
+                    bounds.mRight = bounds.mRight > cell.mRight ? bounds.mRight : cell.mRight;
+                    bounds.mBottom = bounds.mBottom > cell.mBottom ? bounds.mBottom : cell.mBottom;
+                }
+            }
+        }
+    }
+}
+
+// Not matching yet
 void cTSNHoodOccupantManager::SmoothenAllRoads() {
     {
         cTSMessageServer* server = GetMessageServer();
@@ -635,17 +756,20 @@ void cTSNHoodOccupantManager::SmoothenAllRoads() {
         message->SetData3(0);
         server->Post(message, 0);
     }
-    for (auto& road : mRoads) {
+    std::vector<cAutoPtr<cITSNHoodRoadOccupant> >::iterator it, end;
+    for (it = mRoads.begin(), end = mRoads.end(); it != end; ++it) {
+        cITSNHoodRoadOccupant* road = *it;
         if (road->IsSmooth()) {
             road->SetVisited(true);
         } else {
             road->SetVisited(false);
         }
     }
-    for (cITSNHoodRoadOccupant* road : mRoads) {
-        if (!road->IsVisited()) SmoothenContainingRoadSegment(road);
+    for (it = mRoads.begin(), end = mRoads.end(); it != end; ++it) {
+        cITSNHoodRoadOccupant* road = *it;
+        if (!road->GetVisitCount()) SmoothenContainingRoadSegment(road);
     }
-    for (cITSNHoodRoadOccupant* road : mRoads) road->SetVisited(false);
+    for (it = mRoads.begin(), end = mRoads.end(); it != end; ++it) (*it)->SetVisited(false);
     {
         cTSMessageServer* server = GetMessageServer();
         cAutoPtr<cTSWantMessage> message(new cTSWantMessage);
@@ -665,9 +789,35 @@ void cTSNHoodOccupantManager::ClearApplicationSpecificDataInAllOccupants() {
     }
 }
 
-// Not matching yet.
-// Not matching yet.
-bool cTSNHoodOccupantManager::GetAutomataPathInfo(uint32 index, std::vector<tagRZPoint>& out) {
+// Not matching yet
+uint32 cTSNHoodOccupantManager::BuildAutomataPaths(uint32 maxPaths) {
+    mPaths.clear();
+    std::vector<cAutoPtr<cITSNHoodRoadOccupant> >::iterator it, end;
+    for (it = mRoads.begin(), end = mRoads.end(); it != end; ++it) (*it)->SetVisited(false);
+    mPaths.push_back(cRZVector<tagRZPoint>());
+    cRZVector<tagRZPoint>* path = &mPaths.back();
+    uint32 count = 1;
+    for (int pass = 0; pass < 2 && count <= maxPaths; pass++) {
+        for (it = mRoads.begin(), end = mRoads.end(); it != end && count <= maxPaths; ++it) {
+            cITSNHoodRoadOccupant* road = *it;
+            if (road->GetVisitCount() < 4) {
+                BuildAutomataPath(road, *path);
+                if (path->size() >= 20) {
+                    mPaths.push_back(cRZVector<tagRZPoint>());
+                    path = &mPaths.back();
+                    count++;
+                } else {
+                    path->clear();
+                }
+            }
+        }
+    }
+    mPaths.pop_back();
+    for (it = mRoads.begin(), end = mRoads.end(); it != end; ++it) (*it)->SetVisited(false);
+    return mPaths.size();
+}
+
+bool cTSNHoodOccupantManager::GetAutomataPathInfo(uint32 index, cRZVector<tagRZPoint>& out) {
     out.clear();
     if (index >= mPaths.size()) return false;
     out = mPaths[index];
@@ -699,12 +849,93 @@ bool cTSNHoodOccupantManager::Write(cIGZOStream& stream) {
     return true;
 }
 
+// Not matching yet
+bool cTSNHoodOccupantManager::ReadPropOccupants(cIGZIStream& stream) {
+    mProps.clear();
+    uint16 version;
+    stream.GetUint16(version);
+    uint32 count;
+    stream.GetUint32(count);
+    mProps.reserve(count);
+    for (uint32 i = 0; i < count; i++) {
+        cAutoPtr<cITSNHoodPropOccupant> occupant(CreatePropOccupant());
+        if (!occupant->Read(stream, version)) return false;
+        cITSNHoodOccupant* base = occupant->AsOccupant();
+        if (base->GetProduct()) InsertOccupantImpl(base);
+    }
+    return true;
+}
+
+// The game clears and reserves the wrong list from here on.
+// Not matching yet
+bool cTSNHoodOccupantManager::ReadRoadOccupants(cIGZIStream& stream) {
+    mProps.clear();
+    uint16 version;
+    stream.GetUint16(version);
+    uint32 count;
+    stream.GetUint32(count);
+    mProps.reserve(count);
+    for (uint32 i = 0; i < count; i++) {
+        cAutoPtr<cITSNHoodRoadOccupant> occupant(CreateRoadOccupant());
+        if (!occupant->Read(stream, version)) return false;
+        InsertOccupantImpl(occupant->AsOccupant());
+    }
+    return true;
+}
+
+// Not matching yet
+bool cTSNHoodOccupantManager::ReadRoadOccupantsWithModel(cIGZIStream& stream) {
+    uint16 version;
+    stream.GetUint16(version);
+    uint32 count;
+    stream.GetUint32(count);
+    mRoads.reserve(count);
+    for (uint32 i = 0; i < count; i++) {
+        cAutoPtr<cITSNHoodRoadOccupantWithModel> occupant(CreateRoadOccupantWithModel());
+        if (!occupant->Read(stream, version)) return false;
+        InsertOccupantImpl(occupant->AsRoadOccupant()->AsOccupant());
+    }
+    return true;
+}
+
+// Not matching yet
+bool cTSNHoodOccupantManager::ReadFloraOccupants(cIGZIStream& stream) {
+    mModelRoads.clear();
+    uint16 version;
+    stream.GetUint16(version);
+    uint32 count;
+    stream.GetUint32(count);
+    mModelRoads.reserve(count);
+    for (uint32 i = 0; i < count; i++) {
+        cAutoPtr<cITSNHoodFloraOccupant> occupant(CreateFloraOccupant());
+        if (!occupant->Read(stream, version)) return false;
+        cITSNHoodOccupant* base = occupant->AsOccupant();
+        if (base->GetProduct()) InsertOccupantImpl(base);
+    }
+    return true;
+}
+
+// Not matching yet
+bool cTSNHoodOccupantManager::Read(cIGZIStream& stream) {
+    mbInit = true;
+    mbBatch = false;
+    InitGridStructure();
+    mMessages.Attach(this, 0);
+    uint32 version;
+    stream.GetUint32(version);
+    if (version < 109) return true;
+    bool result = ReadPropOccupants(stream);
+    result &= ReadRoadOccupants(stream);
+    result &= ReadRoadOccupantsWithModel(stream);
+    result &= ReadFloraOccupants(stream);
+    return result;
+}
+
 uint32 cTSNHoodOccupantManager::GetGZCLSID() {
     return 0xabd0dc63;
 }
 
-// Not matching yet.
-// Not matching yet.
+// Not matching yet
 bool cTSNHoodOccupantManager::DoMessage(cIGZMessage2* message) {
     if (!message) return false;
     cAutoPtr<cIGZMessage2Standard> standard;

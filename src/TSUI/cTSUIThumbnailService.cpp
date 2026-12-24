@@ -1,47 +1,15 @@
+#include <list>
+#include <map>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
 
-// STLport map<cRZString, uint32>.
-struct sGroupNode {  // guess
-    int mBase[4];
-    int mKey[8];
-    uint32 mValue;
+struct cRZStringLessNoCase {  // guess: compares without case, like the game's copy at a0725865
+    bool operator()(const cRZString& a, const cRZString& b) const { return _stricmp(a.c_str(), b.c_str()) < 0; }
 };
 
-struct sGroupIterator {  // guess
-    sGroupIterator(sGroupNode* node) : mNode(node) {}
-    bool operator!=(const sGroupIterator& other) const { return mNode != other.mNode; }
-    sGroupNode* mNode;
-};
-
-struct sGroupMap {  // guess
-    sGroupNode* Find(const cRZString& key) throw();
-    sGroupIterator find(const cRZString& key) { return sGroupIterator(Find(key)); }
-    sGroupIterator end() { return sGroupIterator(mHeader); }
-
-    sGroupNode* mHeader;
-    int mCount;
-};
-
-// STLport list.
-struct sFactoryNode {  // guess
-    sFactoryNode* mNext;
-    sFactoryNode* mPrev;
-    int mValue;
-};
-
-struct sFactoryIterator {  // guess
-    sFactoryIterator(sFactoryNode* node) : mNode(node) {}
-    sFactoryNode* mNode;
-};
-
-struct sFactoryList {  // guess
-    void clear();
-    sFactoryIterator erase(sFactoryNode* where);
-
-    sFactoryNode* mHead;
-};
+typedef std::map<cRZString, uint32, cRZStringLessNoCase> tGroupMap;
+typedef std::list<int> tFactoryList;
 
 struct sResourceKey {  // guess
     sResourceKey() {}
@@ -192,7 +160,7 @@ public:
 
 cITSStateRegistry* GetStateRegistry();
 
-__forceinline sGroupIterator FindLanguageGroup(sGroupMap& map) {  // guess
+__forceinline tGroupMap::iterator FindLanguageGroup(tGroupMap& map) {  // guess
     cRZString name(GetTSGlobals()->GetLanguage()->GetName());
     return map.find(name);
 }
@@ -386,10 +354,10 @@ public:
     bool InvalidateKey(const sResourceKey& key);  // guess
 
     int mUnknown14[3];
-    sFactoryList mFactories;
-    int mUnknown24[3];
-    sGroupMap mGroups;
-    sGroupMap mSimGroups;
+    tFactoryList mFactories;
+    int mUnknown28[2];
+    tGroupMap mGroups;
+    tGroupMap mSimGroups;
     int mUnknown40[11];
     uint32 mLotGroup;
     uint32 mUnknown70;
@@ -420,13 +388,11 @@ bool cTSUIThumbnailService::RemoveFactory(int factory) {
     if (!factory) {
         mFactories.clear();
     } else {
-        sFactoryNode* end = mFactories.mHead;
-        sFactoryNode* node = end->mNext;
-        while (node != end) {
-            if (node->mValue == factory)
-                node = mFactories.erase(node).mNode;
+        for (tFactoryList::iterator it = mFactories.begin(), end = mFactories.end(); it != end;) {
+            if (*it == factory)
+                it = mFactories.erase(it);
             else
-                node = node->mNext;
+                ++it;
         }
     }
     return true;
@@ -440,18 +406,18 @@ bool cTSUIThumbnailService::GetThumbnailData(uint32 instance, uint32 a, uint32 b
 
 bool cTSUIThumbnailService::GetThumbnail(uint32 instance, uint32 iid, void** out) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mSimGroups);
+        tGroupMap::iterator it = FindLanguageGroup(mSimGroups);
         if (it != mSimGroups.end())
-            return GetRecord(0x8c3ce95a, it.mNode->mValue, instance, 0, iid, (uint32)out, 0, 0);
+            return GetRecord(0x8c3ce95a, it->second, instance, 0, iid, (uint32)out, 0, 0);
     }
     return false;
 }
 
 bool cTSUIThumbnailService::Invalidate(uint32 instance) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mSimGroups);
+        tGroupMap::iterator it = FindLanguageGroup(mSimGroups);
         if (it != mSimGroups.end())
-            return InvalidateRecord(0x8c3ce95a, it.mNode->mValue, instance, 0);
+            return InvalidateRecord(0x8c3ce95a, it->second, instance, 0);
     }
     return false;
 }
@@ -473,8 +439,8 @@ bool cTSUIThumbnailService::GetObjectThumbnail(cThumbnailObject* obj, uint32 a, 
 
 bool cTSUIThumbnailService::GetGuidImage(uint32 guid, uint32 a, uint32 b, uint32 c) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mGroups);
-        if (it != mGroups.end()) return GetRecord(0x6c27daef, it.mNode->mValue, guid, 0, a, b, 0, c);
+        tGroupMap::iterator it = FindLanguageGroup(mGroups);
+        if (it != mGroups.end()) return GetRecord(0x6c27daef, it->second, guid, 0, a, b, 0, c);
     }
     return false;
 }
@@ -494,8 +460,8 @@ bool cTSUIThumbnailService::GetObjectImage(cThumbnailObject* obj, uint32 a, void
 
 bool cTSUIThumbnailService::GetGuidImageSimple(uint32 guid, uint32 a, void** b) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mGroups);
-        if (it != mGroups.end()) return GetRecord(0x6c27daef, it.mNode->mValue, guid, 0, a, (uint32)b, 0, 0);
+        tGroupMap::iterator it = FindLanguageGroup(mGroups);
+        if (it != mGroups.end()) return GetRecord(0x6c27daef, it->second, guid, 0, a, (uint32)b, 0, 0);
     }
     return false;
 }
@@ -522,10 +488,10 @@ bool cTSUIThumbnailService::InvalidateObject(cThumbnailObject* obj) {
 
 bool cTSUIThumbnailService::InvalidateGuid(uint32 guid) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mGroups);
+        tGroupMap::iterator it = FindLanguageGroup(mGroups);
         if (it != mGroups.end()) {
-            InvalidateRecord(0x6c27daef, it.mNode->mValue, guid, 0);
-            InvalidateRecord(0x4d4ee395, it.mNode->mValue, guid, 0);
+            InvalidateRecord(0x6c27daef, it->second, guid, 0);
+            InvalidateRecord(0x4d4ee395, it->second, guid, 0);
             return true;
         }
     }
@@ -556,8 +522,8 @@ bool cTSUIThumbnailService::GetObjectShadowImage(cThumbnailObject* obj, uint32 a
 
 bool cTSUIThumbnailService::GetGuidShadowImage(uint32 guid, uint32 a, void** b) {
     if (GetTSGlobals()) {
-        sGroupIterator it = FindLanguageGroup(mGroups);
-        if (it != mGroups.end()) return GetRecord(0x4d4ee395, it.mNode->mValue, guid, 0, a, (uint32)b, 0, 0);
+        tGroupMap::iterator it = FindLanguageGroup(mGroups);
+        if (it != mGroups.end()) return GetRecord(0x4d4ee395, it->second, guid, 0, a, (uint32)b, 0, 0);
     }
     return false;
 }
