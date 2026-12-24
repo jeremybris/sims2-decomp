@@ -236,8 +236,8 @@ public:
 
 class cITSObjectDefinition : public cIGZUnknown {
 public:
-    virtual void DefUnknown03();
-    virtual void DefUnknown04();
+    virtual int DefUnknown03(int value);  // guess
+    virtual cITSObjectDefinition* DefUnknown04();  // guess
     virtual void DefUnknown05();
     virtual void DefUnknown06();
     virtual void DefUnknown07();
@@ -349,7 +349,7 @@ public:
     virtual void Unknown008();
     virtual void Unknown009();
     virtual void Unknown010();
-    virtual void Unknown011();
+    virtual int Method011();  // guess
     virtual bool Method012(int a, int b, int c);  // guess
     virtual short GetData(short index);  // guess
     virtual void Method014(int index, short value);  // guess
@@ -386,13 +386,13 @@ public:
     virtual void Unknown045();
     virtual void Unknown046();
     virtual short GetID();  // guess
-    virtual void Unknown048();
+    virtual void Method048(cITSObject* object);  // guess
     virtual void Unknown049();
     virtual void Unknown050();
     virtual int Method051();  // guess
     virtual void Unknown052();
     virtual void Unknown053();
-    virtual void Unknown054();
+    virtual short Unknown054();  // guess
     virtual void Unknown055();
     virtual void Unknown056();
     virtual void Unknown057();
@@ -435,7 +435,7 @@ public:
     virtual void Unknown094();
     virtual cITSObject* GetInteractionLeader();  // guess
     virtual cITSObject* Method096();  // guess
-    virtual void Unknown097();
+    virtual int Unknown097();  // guess
     virtual int GetType();  // guess
     virtual void Unknown099();
     virtual void Unknown100();
@@ -557,7 +557,7 @@ public:
     virtual void Method216();  // guess
     virtual void Unknown217();
     virtual void Unknown218();
-    virtual void Unknown219();
+    virtual bool Unknown219();  // guess
     virtual void Unknown220();
     virtual void Unknown221();
     virtual void Unknown222();
@@ -601,7 +601,7 @@ public:
     virtual void Unknown260();
     virtual void Unknown261();
     virtual void Unknown262();
-    virtual void Unknown263();
+    virtual bool Unknown263(cITSObject* object, int version);  // guess
     virtual void Unknown264();
     virtual void Unknown265();
     virtual void Unknown266();
@@ -655,9 +655,9 @@ public:
     virtual void Unknown314();
     virtual void Unknown315();
     virtual void Unknown316();
-    virtual void Unknown317();
-    virtual void Unknown318();
-    virtual void Unknown319();
+    virtual void Unknown317();  // guess
+    virtual void Unknown318(int a, int b);  // guess
+    virtual void Unknown319();  // guess
     virtual void Unknown320();
     virtual void Unknown321();
     virtual void Method322();  // guess
@@ -669,7 +669,7 @@ public:
     virtual bool Method328();
     virtual void Unknown329();
     virtual void Unknown330();
-    virtual void Unknown331();
+    virtual bool Unknown331();
     virtual void Unknown332();
     virtual void Unknown333();
     virtual void Unknown334();
@@ -678,7 +678,7 @@ public:
     virtual void Unknown337();
     virtual void Unknown338();
     virtual void Unknown339();
-    virtual void Unknown340();
+    virtual void Unknown340(int value);  // guess
     virtual void Method341();
 };
 
@@ -731,6 +731,24 @@ public:
     uint32 mRefCount;  // guess
 };
 
+namespace nTSWorld {  // guess
+
+class cWorldDBMessageData : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    ~cWorldDBMessageData() {}  // guess
+    uint32 mRefCount;  // guess (+0x4)
+};
+
+class cSupportChanged : public cWorldDBMessageData {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+};
+
+}  // namespace nTSWorld
+
 class cITSObjectTable {  // guess
 public:
     virtual void ObjectTableUnknown00();
@@ -753,11 +771,11 @@ public:
     virtual void ObjectTableUnknown17();
     virtual void ObjectTableUnknown18();
     virtual void ObjectTableUnknown19();
-    virtual void ObjectTableUnknown20();
+    virtual void ObjectTableUnknown20(uint16 value);  // guess
     virtual void ObjectTableUnknown21();
-    virtual void ObjectTableUnknown22();
+    virtual cITSObjectDefinition* ObjectTableUnknown22(cITSObjectSelector* selector);  // guess
     virtual void ObjectTableUnknown23();
-    virtual void ObjectTableUnknown24();
+    virtual bool ObjectTableUnknown24(int value);  // guess
     virtual void ObjectTableUnknown25();
     virtual void ObjectTableUnknown26();
     virtual void ObjectTableUnknown27();
@@ -785,13 +803,13 @@ public:
     virtual void HostUnknown15();
     virtual void HostUnknown16();
     virtual void HostUnknown17();
-    virtual void HostUnknown18();
+    virtual cITSObjectTable* HostUnknown18();  // guess
     virtual void HostUnknown19();
     virtual void HostUnknown20();
     virtual void HostUnknown21();
     virtual void HostUnknown22();
     virtual void HostUnknown23();
-    virtual void HostUnknown24();
+    virtual cITSObjectTable* HostUnknown24();  // guess
     virtual void HostUnknown25();
     virtual cITSObjectTable* GetObjectTable();  // guess
 };
@@ -838,6 +856,118 @@ public:
     virtual uint32 Release();
 };
 
+class cITSQueryTarget : public cIGZUnknown {  // guess
+public:
+    virtual void Target03(int a, int b);  // guess
+    virtual void Target04();  // guess
+    virtual void Target05();  // guess
+    virtual void Target06();  // guess
+    virtual bool Target07();  // guess
+};
+
+struct cTSStateKey {  // guess
+    uint32 mType;
+    int mTarget;
+    int mOwner;
+    uint32 mGroup;
+    cTSStateKey(uint32 type, int target, int owner, uint32 group)
+        : mType(type), mTarget(target), mOwner(owner), mGroup(group) {}
+};
+
+class cITSStateRegistry {  // guess
+public:
+    virtual void Registry00();
+    virtual void Registry01();
+    virtual void Registry02();
+    virtual void Registry03();
+    virtual void Registry04();
+    virtual bool GetResource(const cTSStateKey& key, uint32 type, void** out, int a, int b);  // guess
+    virtual void Registry06();
+    virtual void Registry07();
+    virtual void Registry08();
+    virtual void Registry09();
+    virtual void Registry10();
+    virtual void Registry11();
+    virtual void Registry12();
+    virtual void Registry13();
+    virtual void Registry14();
+    virtual void Registry15();
+    virtual void Registry16();
+    virtual void Registry17();
+    virtual void Registry18();
+    virtual void Registry19();
+    virtual void Registry20();
+    virtual void Registry21();
+    virtual void Registry22();
+    virtual void Registry23();
+    virtual void Registry24();
+    virtual void Registry25();
+    virtual void Registry26();
+    virtual void Registry27();
+    virtual void Registry28();
+    virtual void Registry29();
+    virtual void Registry30();
+    virtual void Registry31();
+    virtual void Registry32();
+    virtual void Registry33();
+    virtual void Registry34();
+    virtual void Registry35();
+    virtual void Registry36();
+    virtual void Registry37();
+    virtual void Registry38();
+    virtual void Registry39();
+    virtual void Registry40();
+    virtual void Registry41();
+    virtual void Registry42();
+    virtual void Registry43();
+    virtual void Registry44();
+    virtual void Registry45();
+    virtual void Registry46();
+    virtual void Registry47();
+    virtual void Registry48();
+    virtual void Registry49();
+    virtual void Registry50();
+    virtual void Registry51();
+    virtual void Registry52();
+    virtual void Registry53();
+    virtual void Registry54();
+    virtual void Registry55();
+    virtual void Registry56();
+    virtual void Registry57();
+    virtual void Registry58();
+    virtual void Registry59();
+    virtual void Registry60();
+    virtual void Registry61();
+    virtual void Registry62();
+    virtual void Registry63();
+    virtual void Registry64();
+    virtual void Registry65();
+    virtual void Registry66();
+    virtual void Registry67();
+    virtual void Registry68();
+    virtual void Registry69();
+    virtual void Registry70();
+    virtual void Registry71();
+    virtual void Registry72();
+    virtual void Registry73(cIGZSerializable* owner, cITSObject* object, uint16 id, int value);  // guess
+};
+
+cITSStateRegistry* GetStateRegistry();  // guess
+
+class cTSOldPortalReader : public cIGZSerializable {  // guess
+public:
+    cTSOldPortalReader(cITSObject* owner) : mObject(), mFlags(0) {
+        owner->QueryInterface(0x5a6216f6, (void**)mObject.AsPPObj());
+    }
+    virtual ~cTSOldPortalReader() {}
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual uint32 GetGZCLSID();
+    cRZAutoRefCount<cIGZUnknown> mObject;
+    int mFlags;
+};
+
 class cTSObject : public cITSObject, public cEdithObject {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -859,19 +989,52 @@ public:
     void SetPartScale(int a, float b);  // guess
     bool PlacePart(int a, int b, int c, int d, int e, int f);  // guess
     bool TestPart(int a, int b, int c, int d, int e);  // guess
+    virtual int Unknown097();  // guess
+    virtual void Method206();  // guess
+    virtual void Method178(int a, float b);  // guess
+    virtual bool Method183(int a, int b, int c, int d, int e);  // guess
+    virtual bool Unknown331();  // guess
+    virtual void Unknown340(int value);  // guess
+    virtual void Unknown318(int a, int b);  // guess
+    virtual bool Method326();  // guess
+    virtual bool Unknown263(cITSObject* object, int version);  // guess
+    void Part5aead0();  // guess
+    virtual void Unknown342();
+    virtual void Unknown343(int a, int b);
+    virtual void Unknown344();
+    virtual void Unknown345();
+    virtual void Unknown346();
+    virtual void Unknown347();
+    virtual void Unknown348();
+    virtual void Unknown349();
+    virtual void Unknown350();
+    virtual void Unknown351();
+    virtual void Unknown352();
+    virtual void Unknown353();
+    virtual void Unknown354();
+    virtual void Unknown355();
+    virtual void Unknown356();
+    virtual bool Unknown357();  // guess
+    virtual void Unknown358();
+    bool Part542fa0();  // guess
+    void Part543050();  // guess
+    void Part5455d0(int value);  // guess
+    virtual void Unknown333();  // guess
     void ResetPosition(int value);  // guess
     void UpdateLight();  // guess
     void PostLoadPart(int version, int flag);  // guess
     cPortalSlot GetPortalSlot(int mask);  // guess
     bool GetFlag230() const { return (m230 >> 10) & 1; }  // guess
 
-    char mPad78[0xe];
+    char mPad78[0xc];
+    short m84;  // guess (+0x84)
     bool mPlaced;  // guess (+0x86)
     char mPad87[0x21];
     short mA8;  // guess (+0xa8)
     char mPadAA[0x6];
     uint16 mWallFlags;  // guess (+0xb0)
-    char mPadB2[0x4];
+    char mPadB2[0x2];
+    short mB4;  // guess (+0xb4)
     short mFlagsB6;  // guess (+0xb6)
     char mPadB8[0x8];
     uint16 mC0;  // guess (+0xc0)
@@ -893,7 +1056,8 @@ public:
     uint16 m130;  // guess (+0x130)
     char mPad132[0x18];
     short m14A;  // guess (+0x14a)
-    char mPad14C[0x8];
+    char mPad14C[0x6];
+    short m152;  // guess (+0x152)
     short m154;  // guess (+0x154)
     char mPad156[0x14];
     short mFlags16A;  // guess (+0x16a)
@@ -908,7 +1072,8 @@ public:
     FTilePt mPosition;  // guess (+0x1d0)
     int mLevel;  // guess (+0x1d8)
     short m1DC;  // guess (+0x1dc)
-    char mPad1DE[0x4];
+    short m1DE;  // guess (+0x1de)
+    short m1E0;  // guess (+0x1e0)
     bool mBeingHeld;  // guess (+0x1e2)
     char mPad1E3[0x41];
     float m224;  // guess (+0x224)
@@ -919,10 +1084,15 @@ public:
     cITSObjectModule* mModule;  // guess (+0x238)
     char mPad23C[0x4];
     cITSObjectSelector* mSelector;  // guess (+0x240)
-    char mPad244[0x50];
+    char mPad244[0x4d];
+    bool m291;  // guess (+0x291)
+    bool m292;  // guess (+0x292)
+    bool m293;  // guess (+0x293)
     int m294;  // guess (+0x294)
     int m298;  // guess (+0x298)
-    char mPad29C[0x54];
+    char mPad29C[0x28];
+    cRZAutoRefCount<cIGZUnknown> m2C4;  // guess (+0x2c4)
+    char mPad2C8[0x28];
 };
 
 class cIEdithMTObject : public cIGZSerializable {
@@ -1055,6 +1225,14 @@ public:
     virtual bool Method145();  // guess
     virtual bool Method146();  // guess
     virtual bool Method147();  // guess
+    virtual bool Unknown357();  // guess
+    virtual void Unknown359(cIEdithMTObject* leader);  // guess
+    virtual void Unknown360(cIEdithMTObject* next);  // guess
+    virtual void Unknown361();
+    virtual void Unknown362();
+    virtual void MtUnknown14();  // guess
+    cIEdithMTObject* mNext;  // guess (+0x2f8)
+    void RemoveFromLeaderList();  // guess
 };
 
 class cITSRoomRef {  // guess
@@ -1840,4 +2018,242 @@ void cEdithMTObject::Method211() {
 
 void cEdithMTObject::Method212() {
     Method238(0x21, 0, 0, 0, 0);
+}
+
+bool cTSObject::Part542fa0() {
+    return m84 > 0;
+}
+
+void cTSObject::Part5455d0(int value) {
+    Method014(9, value);
+}
+
+void cTSObject::Method178(int a, float b) {
+    Method171(*(const cTSLocation*)reinterpret_cast<const void*>(a), b, 1);
+    if (!Method104()) Method208();
+}
+
+bool cTSObject::Method183(int a, int b, int c, int d, int e) {
+    int data = GetData(9);
+    return Method182(data, a, b, c, d, e);
+}
+
+void cTSObject::Unknown333() {
+    if (m291 && !m292) Unknown223();
+}
+
+void cTSObject::Part543050() {
+    m293 = false;
+    m291 = true;
+    cITSObjectTable* table = mHost->HostUnknown18();
+    if (table) table->ObjectTableUnknown20((uint16)GetID());
+}
+
+int cTSObject::Unknown097() {
+    cITSObjectDefinition* definition = mHost->HostUnknown24()->ObjectTableUnknown22(mSelector);
+    if (!definition) return 0;
+    return definition->DefUnknown04()->DefUnknown03(0x3d);
+}
+
+void cTSObject::Method206() {
+    if (!Method104()) Method238(0x31, 0, 0, 0, 0);
+    Unknown354();
+}
+
+void cTSObject::Unknown340(int value) {
+    Unknown329();
+}
+
+bool cTSObject::Unknown331() {
+    if (Unknown219()) return false;
+    if (Method145()) return false;
+    cITSObjectTable* table = mHost->HostUnknown18();
+    if (Method225()) Part5aead0();
+    Unknown355();
+    return table->ObjectTableUnknown24(GetID());
+}
+
+bool nTSWorld::cSupportChanged::QueryInterface(uint32 id, void** out) {
+    if (id == 0x6c7065ac) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    if (!out) return false;
+    switch (id) {
+    case 1:
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+uint32 nTSWorld::cWorldDBMessageData::Release() {
+    mRefCount -= 1;
+    if (mRefCount == 0) {
+        delete this;
+        return 0;
+    }
+    return mRefCount;
+}
+
+void cEdithMTObject::Method198(int value) {
+    Method215();
+    ResetPosition(value);
+    long x, y;
+    uint16 id;
+    GetModule()->GetFootprintSize(x, y);
+    int size = GetModule()->GetValue(0x38);
+    SetOffset(x, y, size);
+    if (mLeader) id = mLeader->AsITSObject()->GetID();
+    else id = AsITSObject()->GetID();
+    AsITSObject()->Method014(0x13, id);
+    Method216();
+}
+
+// Not matching yet (tile copy store scheduling differs).
+void cEdithMTObject::Method197(const FTilePt& tile, int level, bool flag) {
+    Method215();
+    FTilePt position(tile.x, tile.y);
+    mPosition.x = position.x;
+    mPosition.y = position.y;
+    Method037(level);
+    cTSLocation location = TileToLocation(position, level);
+    cITSLot* lot = GetCurrentLot();
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    uint16 room = lot->GetTiles()->GetTileRoom(location, 2, 1);
+    int roomIndex;
+    if (system) {
+        cITSLotRooms* rooms = system->GetRooms();
+        if (rooms) roomIndex = rooms->FindRoom(room, location);
+        else roomIndex = -1;
+    } else {
+        roomIndex = -1;
+    }
+    Method038(room, roomIndex, 0);
+    int count = Method066();
+    for (int i = 0; i < count; i++) {
+        cITSObject* object = Method069(i);
+        if (object) object->Method197(tile, level, true);
+    }
+    Method216();
+}
+
+bool cEdithMTObject::Unknown357() {
+    return GetLeader() == this;
+}
+
+void cTSObject::Unknown343(int, int) {
+    if (!mPlaced) return;
+    if (m1DE != mB4) Unknown344();
+    if (m1E0 != m152) Unknown056();
+}
+
+void cTSObject::Unknown344() {
+    short old = m1DE;
+    short value = Unknown054();
+    cTSMessageServer* server = GetMessageServer();
+    cQueryRef<cTSWantMessage> message(new cTSWantMessage);
+    message->SetType(0x91);
+    message->SetObject(m1CC);
+    message->SetOldValue(old);
+    message->SetNewValue(value);
+    server->Post(message.mPtr);
+}
+
+bool cTSObject::Method326() {
+    cQueryRef<cITSQueryTarget> target;
+    std::vector<cRZAutoRefCount<cIGZUnknown>, cRZAllocator<cRZAutoRefCount<cIGZUnknown> > > list;
+    GetList(list);
+    for (size_t i = 0, n = list.size(); i < n; i++) {
+        if (list[i]->QueryInterface(0xaae90adb, target.AsPPVoid())) return target->Target07();
+    }
+    return false;
+}
+
+void cTSObject::Unknown318(int a, int b) {
+    cQueryRef<cITSQueryTarget> target;
+    std::vector<cRZAutoRefCount<cIGZUnknown>, cRZAllocator<cRZAutoRefCount<cIGZUnknown> > > list;
+    GetList(list);
+    for (size_t i = 0, n = list.size(); i < n; i++) {
+        if (list[i]->QueryInterface(0x1d517d52, target.AsPPVoid())) target->Target03(a, b);
+    }
+}
+
+bool cTSObject::Unknown263(cITSObject* object, int version) {
+    cITSStateRegistry* registry = GetStateRegistry();
+    if (version < 0x84) {
+        switch (GetType()) {
+        case 8:
+        case 9:
+        case 10:
+        case 12: {
+            cTSOldPortalReader reader(this);
+            registry->Registry73(&reader, object, m1CC, version);
+            goto done;
+        }
+        }
+    }
+    registry->Registry73(this, object, m1CC, version);
+done:
+    cTSStateKey key(0x3053cf74, object->Method011(), m1CC, 0x99c7f5a);
+    if (m2C4.mPtr) {
+        cIGZUnknown* old = m2C4.mPtr;
+        m2C4.mPtr = 0;
+        old->Release();
+    }
+    registry->GetResource(key, 0x3053cf67, (void**)&m2C4.mPtr, 0, 0);
+    reinterpret_cast<cITSObject*>(reinterpret_cast<char*>(this) + 4)->Method048(object);
+    return true;
+}
+
+// Not matching yet (register allocation/local stack layout differs).
+void cEdithMTObject::MtUnknown14() {
+    cIEdithMTObject* leader = GetLeader();
+    long leaderX, leaderY, leaderZ;
+    leader->GetOffset(leaderX, leaderY, leaderZ);
+    int direction = leader->AsITSObject()->GetData(1);
+    for (cIEdithMTObject* part = leader; part; part = part->GetNextMTO()) {
+        long x, y, z;
+        part->GetOffset(x, y, z);
+        x -= leaderX;
+        y -= leaderY;
+        z -= leaderZ;
+        long normal[2] = {0, 0};
+        switch (direction & 7) {
+        case 0: normal[0] = x; normal[1] = y; break;
+        case 2: normal[0] = -y; normal[1] = x; break;
+        case 4: normal[0] = -x; normal[1] = -y; break;
+        case 6: normal[0] = y; normal[1] = -x; break;
+        }
+        cQueryRef<cEdithMTObject> object;
+        part->QueryInterface(0xfa623054, object.AsPPVoid());
+        object->SetNormalizedOffset(normal[0], normal[1], z);
+    }
+}
+
+void cEdithMTObject::RemoveFromLeaderList() {
+    if (GetLeader() == this) {
+        cIEdithMTObject* next = GetNextMTO();
+        if (next) {
+            for (cIEdithMTObject* part = next; part; part = part->GetNextMTO()) {
+                cQueryRef<cEdithMTObject> object;
+                part->QueryInterface(0xfa623054, object.AsPPVoid());
+                object->Unknown359(next);
+            }
+            cQueryRef<cEdithMTObject> object;
+            next->QueryInterface(0xfa623054, object.AsPPVoid());
+            object->Unknown359(0);
+        }
+    } else {
+        cIEdithMTObject* leader = GetLeader();
+        while (leader->GetNextMTO() != this) leader = leader->GetNextMTO();
+        cQueryRef<cEdithMTObject> object;
+        leader->QueryInterface(0xfa623054, object.AsPPVoid());
+        cIEdithMTObject* nextPart = GetNextMTO();
+        object->Unknown360(nextPart);
+    }
+    Unknown360(0);
+    Unknown359(0);
 }
