@@ -81,10 +81,16 @@ def cmd_classes(args):
     print("\n".join(f"{n:4} {k}" for n, k in rows[:args.count]))
 
 
+def is_thunk(game, a, size):
+    """A compiler-made stub that only adjusts `this` and jumps on."""
+    code = game.read(a, a + size)
+    return size <= 20 and code[:2] in (b"\x83\xe9", b"\x81\xe9", b"\x2b\x49")
+
+
 def cmd_packet(args):
     game, by = Game(), open_functions()
     names = {int(v, 16): k for k, v in project.load("symbols.json").items()}
-    rows = [r for r in sorted(by[args.cls]) if 5 < r[3] <= args.max][:args.limit]
+    rows = [r for r in sorted(by[args.cls]) if 5 < r[3] <= args.max and not is_thunk(game, r[2], r[3])][:args.limit]
     mac = sorted({m for m in re.findall(r"_ZNK?%d%s(\d+\w+)" % (len(args.cls), args.cls), (WORK / "mac.sym").read_text(errors="replace"))})
     out = [f"# {args.cls}", "", "Method names in the Mac version (order unknown): " + (", ".join(mac) or "none"), ""]
     for off, slot, a, size in rows:
