@@ -1,4 +1,5 @@
 #include <cmath>
+#include <cstring>
 #include <deque>
 #include <set>
 #include <vector>
@@ -6,6 +7,8 @@
 #include "cRZString.h"
 
 class cTSPersonObject;
+class cTSObj067;
+class cITSPerson;
 class cTSInteraction;
 
 // String loaded from a string-set resource.
@@ -154,6 +157,22 @@ public:
     virtual bool Find(uint16 key, uint32 iid, cTSJobData** out);  // guess
 };
 
+class cTSObj067 {  // guess
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual int V11();
+};
+
 class cTSPersonObject : public cIGZUnknown {
 public:
     virtual void Object003();
@@ -220,7 +239,7 @@ public:
     virtual void Object064();
     virtual void Object065();
     virtual int GetStringGroup(uint32 id);  // guess
-    virtual void Object067();
+    virtual cTSObj067* Object067();
     virtual void Object068();
     virtual void Object069();
     virtual void Object070();
@@ -381,6 +400,51 @@ public:
     virtual void Interaction020();
     virtual void Interaction021();
     virtual int GetPriority();  // guess
+    virtual void Interaction023();
+    virtual void Interaction024();
+    virtual void Interaction025();
+    virtual void Interaction026();
+    virtual void Interaction027();
+    virtual void Interaction028();
+    virtual void Interaction029();
+    virtual void Interaction030();
+    virtual void Interaction031();
+    virtual void Interaction032();
+    virtual void Interaction033();
+    virtual void Interaction034();
+    virtual void Interaction035();
+    virtual void Interaction036();
+    virtual void Interaction037();
+    virtual void Interaction038();
+    virtual void Interaction039();
+    virtual void Interaction040();
+    virtual void Interaction041();
+    virtual void Interaction042();
+    virtual void Interaction043();
+    virtual void Interaction044();
+    virtual void Interaction045();
+    virtual void Interaction046();
+    virtual void Interaction047();
+    virtual void Interaction048();
+    virtual void Interaction049();
+    virtual void Interaction050();
+    virtual void Interaction051();
+    virtual void Interaction052();
+    virtual void Interaction053();
+    virtual void Interaction054();
+    virtual void Interaction055();
+    virtual void Interaction056();
+    virtual void Interaction057();
+    virtual void Interaction058();
+    virtual void Interaction059();
+    virtual void Interaction060();
+    virtual void Interaction061();
+    virtual void Interaction062();
+    virtual void Interaction063();
+    virtual void Interaction064();
+    virtual void Interaction065();
+    virtual void Interaction066();
+    virtual void Interaction067(cITSPerson* person);
 };
 
 class cTSInteraction : public cITSInteraction {
@@ -566,6 +630,8 @@ typedef cServicePtr<cITSWorldSystem, 0x4a037ee3, 0x49ff7d6f> tWorldSystemPtr;
 // Primary base of cTSPerson.
 class cTSPersonList;
 
+class cTSRefIface;
+
 class cITSObject : public cIGZSerializable {
 public:
     virtual void Object006();
@@ -624,7 +690,7 @@ public:
     virtual void Object059();
     virtual void Object060();
     virtual cTSPersonObject* GetObject();  // guess
-    virtual void Object062();
+    virtual void Object062(cTSRefIface* iface, int value);
     virtual cTSPersonList* GetPersonList();  // guess
     virtual void Object064();
     virtual void Object065();
@@ -693,7 +759,7 @@ public:
     virtual float GetDistance(cITSObject* other, float scale);  // guess
     virtual void Object129();
     virtual void Object130();
-    virtual void Object131();
+    virtual short Object131();
     virtual void Object132();
     virtual void Object133();
     virtual void Object134();
@@ -727,7 +793,7 @@ public:
     virtual void Object162();
     virtual void Object163();
     virtual void Object164();
-    virtual void Object165();
+    virtual unsigned short Object165();
     virtual void Object166();
     virtual void Object167();
     virtual void Object168();
@@ -969,6 +1035,52 @@ public:
     virtual void Catalog040();
     virtual void Catalog041();
     virtual cTSPersonObject* Find(int guid);  // guess
+    virtual void Catalog043();
+    virtual void Catalog044();
+    virtual void Catalog045();
+    virtual void Catalog046();
+    virtual void Catalog047();
+    virtual void Catalog048();
+    virtual void Catalog049();
+    virtual void Catalog050();
+    virtual void Catalog051();
+    virtual void Catalog052();
+    virtual void Catalog053();
+    virtual void Catalog054();
+    virtual void Catalog055();
+    virtual void Catalog056();
+    virtual void Catalog057();
+    virtual void Catalog058();
+    virtual void Catalog059();
+    virtual void Catalog060();
+    virtual void Catalog061();
+    virtual void Catalog062();
+    virtual void Catalog063();
+    virtual void Catalog064();
+    virtual void Catalog065();
+    virtual void Catalog066();
+    virtual void Catalog067();
+    virtual void Catalog068();
+    virtual void Catalog069();
+    virtual void Catalog070();
+    virtual void Catalog071();
+    virtual void Catalog072();
+    virtual void Catalog073();
+    virtual void Catalog074();
+    virtual void Catalog075();
+    virtual void Catalog076();
+    virtual void Catalog077();
+    virtual void Catalog078();
+    virtual void Catalog079();
+    virtual void Catalog080();
+    virtual void Catalog081();
+    virtual void Catalog082();
+    virtual void Catalog083();
+    virtual void Catalog084();
+    virtual void Catalog085();
+    virtual bool Catalog086(int a, int b, void* data, int d);
+    virtual void Catalog087();
+    virtual void Catalog088(int id, int value, int zero, void* data);
 };
 
 class cTSScriptTable : public cIGZUnknown {
@@ -1350,8 +1462,8 @@ public:
     virtual void List025();
     virtual void List026();
     virtual void List027();
-    virtual void List028();
-    virtual void List029();
+    virtual void List028(cITSPerson*** out);
+    virtual void List029(cITSPerson*** out);
     virtual void List030();
     virtual void List031();
     virtual void List032();
@@ -1394,7 +1506,7 @@ public:
     virtual void Person024();
     virtual bool GetNextClosePerson(short* id, float* distance, float* angle);  // guess
     virtual void Person026();
-    virtual void Person027();
+    virtual int Person027();
     virtual void Person028();
     virtual void Person029();
     virtual void Person030();
@@ -1504,6 +1616,17 @@ public:
     virtual int CountObjectReferences();  // guess
     virtual int GetObjectReference(int index);  // guess
     virtual short GetObjectReferenceFrame(int index);  // guess
+    virtual void Person137();
+    virtual void Person138();
+    virtual void Person139();
+    virtual void Person140();
+    virtual void Person141();
+    virtual void Person142();
+    virtual void Person143();
+    virtual void Person144();
+    virtual cTSPersonList* Person145();
+    virtual void Person146(int id);
+    virtual bool Person147(int arg);
 };
 
 struct cTSObjectReference {  // guess
@@ -1596,6 +1719,7 @@ typedef std::deque<cAutoRef<cTSInteraction> > tInteractionQueue;
 
 class cTSPerson : public cTSObject, public cITSPerson {
 public:
+    cTSPerson();
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual bool GetNextClosePerson(short* id, float* distance, float* angle);
@@ -1651,6 +1775,8 @@ public:
     virtual int CountObjectReferences();
     virtual int GetObjectReference(int index);
     virtual short GetObjectReferenceFrame(int index);
+    virtual void Person146(int id);
+    virtual bool Person147(int arg);
 
     virtual void OnClosePeopleListChanged(short id, bool added, bool changedRoom);
     virtual void OnVisiblePeopleListChanged(short id, bool added, bool changedRoom);  // guess
@@ -1661,6 +1787,8 @@ public:
     int SetInteractionData();
     short Method101a(int id);                         // guess
     short GetCollegeConstant(uint32 id, long index);      // guess
+    short GetVariant(int id);  // guess
+    void Person148();  // guess
 
     char mUnknown2f4[0x10];
     long mTime;                  // 304, guess
@@ -1710,6 +1838,10 @@ public:
     int mUnknown904;
     int mUnknown908;
 };
+
+// guess: stands in for the constructor, so the vtable is emitted here
+// Not matching yet
+cTSPerson::cTSPerson() {}
 
 bool cTSPerson::Write(cIGZOStream& stream) {
     cTSObject::Write(stream);
@@ -2462,4 +2594,416 @@ void cTSPerson::UpdateVisiblePeopleList() {
             if (mbNotifyVisiblePeople) OnVisiblePeopleListChanged(id, true, false);
         }
     }
+}
+
+class cTSPersonBaseView {  // guess
+public:
+    cTSPerson* GetPersonBase();
+};
+
+cTSPerson* cTSPersonBaseView::GetPersonBase() {
+    return reinterpret_cast<cTSPerson*>(reinterpret_cast<char*>(this) - 0x2f0);
+}
+
+class cTSPersonFieldView {  // guess
+public:
+    int GetField(int index);
+    char pad0[0x614];
+    int m614;
+    int m618;
+};
+
+int cTSPersonFieldView::GetField(int index) {
+    if (index == 1) return m614;
+    if (index == 2) return m618;
+    return 0;
+}
+
+class cTSRefIface {  // guess
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05(int value);
+    virtual void V06();
+    virtual void V07();
+    virtual void V08(int value);
+    virtual void V09();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual bool V18();
+};
+
+class cITSNeighborhoodSystem : public cIGZUnknown {  // guess
+public:
+    virtual void N03();
+    virtual void N04();
+    virtual void N05();
+    virtual void N06();
+    virtual void N07();
+    virtual void N08();
+    virtual void N09();
+    virtual void N10();
+    virtual void N11();
+    virtual void N12();
+    virtual void N13();
+    virtual void N14();
+    virtual void N15();
+    virtual void N16();
+    virtual void N17();
+    virtual void N18();
+    virtual void N19();
+    virtual void N20();
+    virtual void N21();
+    virtual void N22();
+    virtual void N23();
+    virtual void N24();
+    virtual void N25();
+    virtual cITSObject* GetAt68();
+};
+cITSNeighborhoodSystem* GetNeighborhoodSystem();
+
+class cTSRefView {  // guess
+public:
+    bool Apply(cTSRefIface* target);
+    char pad0[4];
+    int m4;
+    short m8;
+    unsigned char ma;
+};
+
+bool cTSRefView::Apply(cTSRefIface* target) {
+    cITSObject* object = GetNeighborhoodSystem()->GetAt68();
+    object->Object062(target, m4);
+    target->V08(m8);
+    target->V05(ma);
+    return !target->V18();
+}
+
+bool IsExpansionInstalled(uint32 id);
+extern const short gTSDirectionTable[];
+extern const float kTSDirectionScale;
+
+class cTSAgeView {  // guess
+public:
+    short GetValue();
+    char pad0[0x3ca];
+    unsigned short m3ca;
+    char pad3cc[0xe8];
+    short m4b4;
+    char pad4b6[0x14];
+    short m4ca;
+};
+
+// Not matching yet
+short cTSAgeView::GetValue() {
+    short age = m3ca;
+    switch (m4ca) {
+    case 0:
+        if (age > 50) return 4;
+        if (age > 18) return m4b4 != 0 ? 14 : 0;
+        if (age > 15) return 3;
+        if (age > 2) return 1;
+        return age > 1 ? 2 : 13;
+    case 1:
+        if (age > 50) return 6;
+        if (age > 18) return 5;
+        return 11;
+    case 2:
+        if (age > 50) return 8;
+        return age <= 18 ? 11 : 7;
+    case 3:
+        if (age > 50) return 10;
+        return age > 18 ? 9 : 12;
+    }
+    return 0;
+}
+
+class cTS8060Table;  // guess
+class cTS8060Post;  // guess
+
+class cTS8060Context {  // guess
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual cTS8060Table* V10();
+};
+
+class cTS8060Table {  // guess
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual cTS8060Post* V16(int value);
+};
+
+class cTS8060Post {  // guess
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual void V10();
+    virtual void V11();
+    virtual void V12();
+    virtual void V13();
+    virtual void V14();
+    virtual void V15();
+    virtual void V16();
+    virtual void V17();
+    virtual void V18();
+    virtual void V19();
+    virtual void V20();
+    virtual void V21();
+    virtual void V22();
+    virtual void V23();
+    virtual void V24();
+    virtual void V25();
+    virtual void V26();
+    virtual void V27();
+    virtual void V28();
+    virtual void V29();
+    virtual void V30();
+    virtual void V31();
+    virtual void V32();
+    virtual void V33();
+    virtual void V34();
+    virtual void V35();
+    virtual void V36();
+    virtual void V37();
+    virtual void V38();
+    virtual void V39();
+    virtual void V40(cIGZString& out);
+};
+
+class cTS8060Inner {  // guess
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void V04();
+    virtual void V05();
+    virtual void V06();
+    virtual void V07();
+    virtual void V08();
+    virtual void V09();
+    virtual int V10(int a, int b, int c);
+};
+
+class cTS8060View : public cITSObject {  // guess
+public:
+    void Run(cIGZString& out, bool flag);
+    char pad4[0x3c];
+    cTS8060Context* m40;
+    char pad44[0x2ac];
+    cTS8060Inner m2f0;
+};
+
+void cTS8060View::Run(cIGZString& out, bool flag) {
+    if (flag) {
+        GetObject()->GetDescription(out);
+        return;
+    }
+    cTS8060Table* table = m40->V10();
+    if (table) {
+        cTS8060Post* post = table->V16((short)m2f0.V10(0x1f, 1, 1));
+        if (post) {
+            post->V40(out);
+            return;
+        }
+    }
+    GetObject()->GetDescription(out);
+}
+
+extern const char* gTS20Text;
+
+class cTS20View {  // guess
+public:
+    bool SetText(const char* text);
+    bool SetNumber(short id);
+    bool HelperText(const char* text);
+    bool HelperNum(short id);
+    char pad0[0x18];
+    cRZString mName;
+};
+
+bool cTS20View::SetText(const char* text) {
+    cRZString local;
+    local.FromChar(text);
+    if (static_cast<cIGZString&>(local).IsEqual(gTS20Text, (uint32)-1, true)) {
+        mName.clear();
+    } else {
+        mName.Append(local);
+    }
+    return HelperText(text);
+}
+
+bool cTS20View::SetNumber(short id) {
+    cRZString local;
+    local.Sprintf("%d", id);
+    mName.Append(local);
+    return HelperNum(id);
+}
+
+short cTSPerson::GetVariant(int id) {
+    int guid = (GetPersonData(0x5a, true) << 16) | (uint16)GetPersonData(0x59, true);
+    if (guid) {
+        cTSPersonObject* object = mContext->GetCatalog()->Find(guid);
+        if (object) {
+            cTSOutRef<cTSJobData> data;
+            cTSJobProvider* provider = object->GetProvider();
+            provider->Find(id, 0x5b267c89, data.AsOut());
+            if (data) return data->GetValue(GetPersonData(0x39, true));
+        }
+    }
+    return 0;
+}
+
+struct cTS807Data {  // guess
+    int header;
+    short neighbor;
+    short found;
+};
+
+void cTSPerson::Person146(int id) {
+    cTSObjectCatalog* catalog = mContext->GetCatalog();
+    int value = GetObject()->Object067()->V11();
+    int found;
+    int* pf = &found;
+    memset(pf, 0, sizeof(found));
+    cTSPersonList* list = Person145();
+    if (list) {
+        cITSPerson** begin;
+        cITSPerson** end;
+        list->List028(&begin);
+        list->List029(&end);
+        unsigned short index = 1;
+        for (; begin != end; ++begin, ++index) {
+            cAutoRef<cITSPerson> person(*begin);
+            if (person && person->Person027() == id) {
+                found = index;
+                break;
+            }
+        }
+    }
+    cTS807Data data;
+    data.header = 0x30001;
+    data.neighbor = GetNeighborID();
+    data.found = (short)found;
+    catalog->Catalog088(id, value, 0, &data);
+}
+
+extern int gTS251IdA;  // guess
+extern int gTS251IdB;  // guess
+
+struct cTS251Msg {  // guess
+    short id;
+    char bytes[12];
+    short tail;
+};
+
+bool cTSPerson::Person147(int arg) {
+    cTSObjectCatalog* catalog = mContext->GetCatalog();
+    int idA = gTS251IdA;
+    cTS251Msg msg;
+    msg.id = GetNeighborID();
+    short* p = reinterpret_cast<short*>(msg.bytes);
+    p[0] = 0;
+    p[1] = 0;
+    p[2] = 0;
+    p[3] = 0;
+    p[4] = 0;
+    p[5] = 0;
+    msg.tail = 0;
+    if (!catalog->Catalog086(arg, idA, &msg, 0)) return false;
+    int idB = gTS251IdB;
+    cTS251Msg msg2;
+    msg2.id = GetNeighborID();
+    short* p2 = reinterpret_cast<short*>(msg2.bytes);
+    p2[0] = 0;
+    p2[1] = 0;
+    p2[2] = 0;
+    p2[3] = 0;
+    p2[4] = 0;
+    p2[5] = 0;
+    msg2.tail = 0;
+    return catalog->Catalog086(arg, idB, &msg2, 0);
+}
+
+void cTSPerson::Person148() {
+    for (unsigned i = 0; i < mSubActions.size(); ) {
+        unsigned oldSize = mSubActions.size();
+        unsigned oldI = i;
+        mSubActions.at(i)->Interaction067(this);
+        if (oldSize == mSubActions.size()) i = oldI;
+        else i = oldI - 1;
+        ++i;
+    }
+    mSubActions.clear();
+    SetPersonData(0x1a, mSubActions.size(), true);
+    mUnknown5c4.AsOut();
+    mUnknown618 = 0;
+    SetPersonData(0x4d, 0, true);
+    SetPersonData(0x4e, 0, true);
+    SetPersonData(0x4c, 0, true);
+    SetPersonData(0x4b, 0, true);
+    SetPersonData(0x9d, 0, true);
+}
+
+class cTSFloatInner : public cITSObject {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+};
+
+class cTSFloatView {  // guess
+public:
+    float Get(cITSObject* other);
+    char pad0[0x2f0];
+    cTSFloatInner mInner;
+};
+
+float cTSFloatView::Get(cITSObject* other) {
+    if (!IsExpansionInstalled(0x80)) return 1.0f;
+    if (!other) return 1.0f;
+    if (other->Object131() != 0) return 1.0f;
+    short index = (short)mInner.Object165();
+    return (float)gTSDirectionTable[index] * kTSDirectionScale;
 }
