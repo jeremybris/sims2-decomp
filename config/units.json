@@ -9235,6 +9235,36 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcGoOnVacationDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@VcNeighborRef@@@std@@@std@@YAXPAVcNeighborRef@@QAV1@AAV?$allocator@VcNeighborRef@@@0@@Z": "a02226cc",
+   "??$_Emplace_back_with_unused_capacity@ABVcNeighborRef@@@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@AAEAAVcNeighborRef@@ABV2@@Z": "a0243a5b",
+   "??$_Emplace_one_at_back@ABVcNeighborRef@@@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@AAEAAVcNeighborRef@@ABV2@@Z": "a0705669",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcNeighborRef@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIVcNeighborRef@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcNeighborRef@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIVcNeighborRef@@@std@@PAX@1@@Z": "a0213d81",
+   "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIVcNeighborRef@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIVcNeighborRef@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIVcNeighborRef@@@std@@PAX@std@@@1@PAU01@@Z": "a0213e70",
+   "??_G?$pair@$$CBIVcNeighborRef@@@std@@QAEPAXI@Z": "a021455d",
+   "??_GcNeighborRef@@QAEPAXI@Z": "a021450d",
+   "??_GcTSWinProcGoOnVacationDialog@@UAEPAXI@Z": "a0706f70",
+   "?ConfigureListBoxes@cTSWinProcGoOnVacationDialog@@UAEXXZ": "a0706fa9",
+   "?DoWinProcMessage@cTSWinProcGoOnVacationDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0708f23",
+   "?MoveSelectedItem@cTSWinProcGoOnVacationDialog@@UAE_NAAV?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@0J@Z": "a0707903",
+   "?OnCancel@cTSWinProcGoOnVacationDialog@@UAE_NXZ": "a0707963",
+   "?OnOk@cTSWinProcGoOnVacationDialog@@UAE_NXZ": "a070798a",
+   "?QueryInterface@cTSWinProcGoOnVacationDialog@@UAE_NIPAPAX@Z": "a0707cd4",
+   "?SetMode@cTSWinProcGoOnVacationDialog@@UAEXJJ_N@Z": "a0707d4f",
+   "?Shutdown@cTSWinProcGoOnVacationDialog@@UAE_NPAX0@Z": "a0709166",
+   "?clear@?$_Tree@V?$_Tmap_traits@IVcNeighborRef@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcNeighborRef@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
+   "?clear@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@QAEXXZ": "a0225aac",
+   "?erase@?$vector@VcNeighborRef@@V?$allocator@VcNeighborRef@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@VcNeighborRef@@@std@@@std@@@2@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@VcNeighborRef@@@std@@@std@@@2@@Z": "a0603b26",
+   "?onCommand@cTSWinProcGoOnVacationDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0709042"
+  },
+  "locals": {
+   "__ehhandler$??_G?$pair@$$CBIVcNeighborRef@@@std@@QAEPAXI@Z": "a0d18e90",
+   "__ehhandler$??_GcNeighborRef@@QAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcInventory.cpp": {
   "category": "game",
   "functions": {
