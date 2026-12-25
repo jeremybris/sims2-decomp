@@ -6615,6 +6615,41 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSNeighborhoodManager.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate_at_least_helper@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@YAPAV?$cRefHolder@VcITSNeighborhoodInfo@@@@AAV?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@AAI@Z": "a01d4b10",
+   "??$_Assign_counted_range@PAV?$cRefHolder@VcITSNeighborhoodInfo@@@@@?$vector@V?$cRefHolder@VcITSNeighborhoodInfo@@@@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@AAEXPAV?$cRefHolder@VcITSNeighborhoodInfo@@@@I@Z": "a041d6e0",
+   "??$_Destroy_range@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@YAXPAV?$cRefHolder@VcITSNeighborhoodInfo@@@@QAV1@AAV?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@Z": "a014a460",
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBKV?$cRefHolder@VcITSNeighborhoodInfo@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBKV?$cRefHolder@VcITSNeighborhoodInfo@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBKV?$cRefHolder@VcITSNeighborhoodInfo@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBKV?$cRefHolder@VcITSNeighborhoodInfo@@@@@std@@PAX@1@@Z": "a01fc790",
+   "??$_Uninitialized_copy_n@PAV?$cRefHolder@VcITSNeighborhoodInfo@@@@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@YAPAV?$cRefHolder@VcITSNeighborhoodInfo@@@@PAV1@I0AAV?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@Z": "a0172b10",
+   "??_GcTSNeighborhoodManager@@UAEPAXI@Z": "a04a1fb0",
+   "?AddSpecialTutorialNeighborhood@cTSNeighborhoodManager@@UAEXABUcGZPersistResourceKey@@J@Z": "a04a5cc0",
+   "?FirstNeighborhoodInfo@cTSNeighborhoodManager@@UAEPAVcITSNeighborhoodInfo@@XZ": "a04a3f10",
+   "?GetGZCLSID@cTSNeighborhoodManager@@UAEIXZ": "a04a4050",
+   "?GetTemplateNeighborhoods@cTSNeighborhoodManager@@UAEHAAV?$vector@V?$cRefHolder@VcITSNeighborhoodInfo@@@@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@PAVcITSNeighborhoodInfoFilter@@@Z": "a04a4070",
+   "?QueryInterface@cTSNeighborhoodManager@@UAE_NIPAPAX@Z": "a04a5480",
+   "?Read@cTSNeighborhoodManager@@UAE_NAAVcIGZIStream@@@Z": "a04a54f0",
+   "?Release@cTSNeighborhoodManager@@UAEIXZ": "a04a5540",
+   "?SetKey@cTSNeighborhoodManager@@UAE_NABUcGZPersistResourceKey@@@Z": "a04a5de0",
+   "?TemplateNeighborhoods@cTSNeighborhoodManager@@UAE_NAAV?$vector@V?$cRefHolder@VcITSNeighborhoodInfo@@@@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@KK@Z": "a04a5df0",
+   "?Write@cTSNeighborhoodManager@@UAE_NAAVcIGZOStream@@@Z": "a04a60d0",
+   "?_Xlength@?$vector@V?$cRefHolder@VcITSNeighborhoodInfo@@@@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@CAXXZ": "a01443b0",
+   "?deallocate@?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@QAEXPAV?$cRefHolder@VcITSNeighborhoodInfo@@@@I@Z": "a0197100"
+  },
+  "locals": {
+   "__ehhandler$??$_Allocate_at_least_helper@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@YAPAV?$cRefHolder@VcITSNeighborhoodInfo@@@@AAV?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@AAI@Z": "a0d1a9d1",
+   "__ehhandler$??$_Assign_counted_range@PAV?$cRefHolder@VcITSNeighborhoodInfo@@@@@?$vector@V?$cRefHolder@VcITSNeighborhoodInfo@@@@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@AAEXPAV?$cRefHolder@VcITSNeighborhoodInfo@@@@I@Z": "a0d1a6ed",
+   "__ehhandler$??$_Destroy_range@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@YAXPAV?$cRefHolder@VcITSNeighborhoodInfo@@@@QAV1@AAV?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@Z": "a0d18e90",
+   "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBKV?$cRefHolder@VcITSNeighborhoodInfo@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBKV?$cRefHolder@VcITSNeighborhoodInfo@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBKV?$cRefHolder@VcITSNeighborhoodInfo@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBKV?$cRefHolder@VcITSNeighborhoodInfo@@@@@std@@PAX@1@@Z": "a0d18e90",
+   "__ehhandler$??$_Uninitialized_copy_n@PAV?$cRefHolder@VcITSNeighborhoodInfo@@@@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@YAPAV?$cRefHolder@VcITSNeighborhoodInfo@@@@PAV1@I0AAV?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@Z": "a0d18ecd",
+   "__ehhandler$?AddSpecialTutorialNeighborhood@cTSNeighborhoodManager@@UAEXABUcGZPersistResourceKey@@J@Z": "a0d3fb05",
+   "__ehhandler$?GetTemplateNeighborhoods@cTSNeighborhoodManager@@UAEHAAV?$vector@V?$cRefHolder@VcITSNeighborhoodInfo@@@@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@PAVcITSNeighborhoodInfoFilter@@@Z": "a0d18c5d",
+   "__ehhandler$?TemplateNeighborhoods@cTSNeighborhoodManager@@UAE_NAAV?$vector@V?$cRefHolder@VcITSNeighborhoodInfo@@@@V?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@@std@@KK@Z": "a0d18c5d",
+   "__ehhandler$?deallocate@?$cRZAllocator@V?$cRefHolder@VcITSNeighborhoodInfo@@@@@@QAEXPAV?$cRefHolder@VcITSNeighborhoodInfo@@@@I@Z": "a0d1a9d1"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSNeighborhood_b.cpp": {
   "category": "game",
   "functions": {
