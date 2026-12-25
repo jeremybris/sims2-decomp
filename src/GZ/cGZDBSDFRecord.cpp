@@ -105,7 +105,7 @@ public:
     virtual void Serial44(); virtual void Serial45(); virtual void Serial46(); virtual void Serial47();
     virtual void Serial48(); virtual void Serial49(); virtual void Serial50();
     virtual bool SetFieldVoid(const void* data, uint32 size);
-    virtual void Serial52();
+    virtual uint32 GetSize();  // guess: shares slot 52 with Serial52
     virtual bool SetSize(uint32 size);
     virtual uint32 GetPosition();
     virtual bool SeekAbsolute(uint32 position);  // guess
@@ -116,10 +116,15 @@ class cIGZPersistDBRecord : public cIGZUnknown {
 public:
     virtual void Record03();  // guess
     virtual bool SetKey(const cGZPersistResourceKey& key);  // guess
-    virtual void Record05(); virtual void Record06(); virtual void Record07(); virtual void Record08();
-    virtual void Record09(); virtual void Record10(); virtual void Record11(); virtual void Record12();
-    virtual void Record13(); virtual void Record14(); virtual void Record15(); virtual void Record16();
-    virtual void Record17(); virtual void Record18();
+    virtual void Record05(); virtual void Record06(); virtual void Record07();
+    virtual bool GetFieldVoid(void* data, uint32 size);
+    virtual bool SetFieldVoid(const void* data, uint32 size);
+    virtual uint32 GetSize();
+    virtual bool SetSize(uint32 size);
+    virtual uint32 GetPosition();
+    virtual bool SeekAbsolute(uint32 position);
+    virtual bool SeekRelative(long offset);
+    virtual void Record15(); virtual void Record16(); virtual void Record17(); virtual void Record18();
 };
 
 class cGZPersistDBRecord : public cIGZPersistDBRecord {
@@ -136,6 +141,7 @@ public:
 
 class cRZOStream : public cIGZUnknown {
 public:
+    virtual void Flush();
     virtual ~cRZOStream();
     char mOStreamData[0xc];  // guess
 };
