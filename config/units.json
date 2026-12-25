@@ -6635,19 +6635,35 @@
  "src/TS/cTSArchiveReader.cpp": {
   "category": "game",
   "functions": {
+   "??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@DV?$allocator@D@std@@@std@@AAEXIABU_Value_init_tag@1@@Z": "a0152c50",
+   "??0cPackageInfo@@QAE@XZ": "a0cc8810",
+   "??0cTSArchiveReader@@QAE@XZ": "a0cc8920",
+   "??1cPackageInfo@@QAE@XZ": "a0cc9700",
    "??_GcTSArchiveReader@@UAEPAXI@Z": "a0cc9d20",
+   "?CreateArchiveFile@@YAPAVcTSArchiveFile@@XZ": "a0cca760",
    "?GetArchiveVersion@cTSArchiveReader@@UAEIXZ": "a0cca7e0",
+   "?GetInterfaceID@cTSArchiveFile@@QBEIXZ": "a0cca7d0",
+   "?GetInterfaceID@cTSArchiveReader@@QBEIXZ": "a0cca7c0",
    "?GetPackageFileCount@cTSArchiveReader@@UAE_NAAK@Z": "a0cca8b0",
+   "?GetPackageFileInfo@cTSArchiveReader@@UAE_NKAAUcPackageInfo@@@Z": "a0cca8f0",
    "?GetPackageFileInfo@cTSArchiveReader@@UAE_NKAAVcIGZString@@AAK00AA_NAAVcTSCrc128@@0@Z": "a0ccaa00",
    "?GetRequiredCodeVersion@cTSArchiveReader@@UAEIXZ": "a0ccab40",
    "?GetRequiredPackageCount@cTSArchiveReader@@UAE_NAAK@Z": "a0ccabe0",
    "?GetRequiredPackageInfo@cTSArchiveReader@@UAE_NKAAVcIGZString@@@Z": "a0ccac10",
    "?GetRequiredProductCount@cTSArchiveReader@@UAE_NAAK@Z": "a0ccab60",
    "?GetRequiredProductInfo@cTSArchiveReader@@UAE_NKAAVcIGZString@@@Z": "a0ccab90",
+   "?QueryInterface@cTSArchiveFile@@UAE_NIPAPAX@Z": "a0ccb620",
    "?QueryInterface@cTSArchiveReader@@UAE_NIPAPAX@Z": "a0ccb5f0",
-   "?Release@cTSArchiveReader@@UAEIXZ": "a0ccb9e0"
+   "?Release@cTSArchiveReader@@UAEIXZ": "a0ccb9e0",
+   "?SetFullPath@cTSArchiveFile@@UAE_NABVcIGZString@@@Z": "a0cca1c0",
+   "?SetLanguage@cTSArchiveReader@@UAE_NABVcRZString@@@Z": "a0ccc270",
+   "?SetPath@cTSArchiveFile@@UAE_NABVcIGZString@@@Z": "a0ccc250",
+   "?_Xlength@?$vector@DV?$allocator@D@std@@@std@@CAXXZ": "a01443b0",
+   "?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXI@Z": "a09b2ec0"
   },
   "locals": {
+   "__ehhandler$??0cTSArchiveReader@@QAE@XZ": "a0d8a831",
+   "__ehhandler$?CreateArchiveFile@@YAPAVcTSArchiveFile@@XZ": "a0d8a9d7",
    "__ehhandler$?GetPackageFileInfo@cTSArchiveReader@@UAE_NKAAVcIGZString@@AAK00AA_NAAVcTSCrc128@@0@Z": "a0d1967d"
   },
   "profile": "cpp"
