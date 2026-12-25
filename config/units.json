@@ -8433,6 +8433,28 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSTradeableRewardsService.cpp": {
+  "category": "game",
+  "functions": {
+   "?GenerateUnlockCode@cTSTradeableRewardsService@@UAE_NAAVcIGZString@@JABV2@@Z": "a0cb7bc0",
+   "?GetCount@cTSTradeableRewardsService@@UAEIXZ": "a0cb7c30",
+   "?GetRewardId@cTSTradeableRewardsService@@UAEJK@Z": "a0cb7c90",
+   "?GetRewardOwnerName@cTSTradeableRewardsService@@UAE_NJAAVcIGZString@@@Z": "a0cb7cc0",
+   "?GetRewardsInfo@cTSTradeableRewardsService@@UAEIAAV?$vector@V?$cAutoPtr@VcITSTradeableRewardInfo@@@@V?$allocator@V?$cAutoPtr@VcITSTradeableRewardInfo@@@@@std@@@std@@I@Z": "a0cb7d00",
+   "?Init@cTSTradeableRewardsService@@UAE_NXZ": "a0cb7e60",
+   "?IsBinLocked@cTSTradeableRewardsService@@UAE_NABUcGZPersistResourceKey@@@Z": "a0cb7ef0",
+   "?QueryInterface@cTSTradeableRewardsService@@UAE_NIPAPAX@Z": "a0cb8300",
+   "?SetRewardOwnerName@cTSTradeableRewardsService@@UAE_NJABVcIGZString@@@Z": "a0cb8af0",
+   "?UnlockRandomReward@cTSTradeableRewardsService@@UAEJXZ": "a0cb8c70",
+   "?UnlockReward@cTSTradeableRewardsService@@UAE_NABVcIGZString@@@Z": "a0cb8f00",
+   "?ValidatePersonalString@cTSTradeableRewardsService@@UAE_NABVcIGZString@@@Z": "a0cb8f90"
+  },
+  "locals": {
+   "__ehhandler$?GetRewardsInfo@cTSTradeableRewardsService@@UAEIAAV?$vector@V?$cAutoPtr@VcITSTradeableRewardInfo@@@@V?$allocator@V?$cAutoPtr@VcITSTradeableRewardInfo@@@@@std@@@std@@I@Z": "a0d89b24",
+   "__ehhandler$?UnlockRandomReward@cTSTradeableRewardsService@@UAEJXZ": "a0d89be5"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSTreeConstants.cpp": {
   "category": "game",
   "functions": {
