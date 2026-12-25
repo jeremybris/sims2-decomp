@@ -429,10 +429,11 @@ public:
     bool check_label_font();
     bool create_main_caption();
     void on_layout(long width, long height);
-    void update_font_flags_label();
+    bool update_font_flags_label();
     void update_label_color();
-    void update_font_flags_button();
+    bool update_font_flags_button();
     void update_button_colors();
+    static bool enumfunc_btncolors(cIGZWin* win, unsigned long id, void* object, void* data);  // guess
     static bool enumfunc_btnfont(cIGZWin* win, unsigned long id, void* object, void* data);
 
     uint32 mUnknownFC;
@@ -715,4 +716,47 @@ bool cGZWinOptGrp::AutoSize() {
     cRZRect info;
     if (GetMinMaxInfo(info)) SetSize(info.mLeft, info.mTop);
     return true;
+}
+
+bool cGZWinOptGrp::set_opt_grp_flag(long flag, bool value) {
+    if (value)
+        mUnknownFC |= flag;
+    else
+        mUnknownFC &= ~flag;
+    switch (flag) {
+    case 1:
+        if (value)
+            create_main_caption();
+        else
+            RemoveChild(GetChildFromID(0x2e3a3e5));
+        break;
+    case 4:
+    case 8:
+        Invalidate();
+        break;
+    }
+    return true;
+}
+
+bool cGZWinOptGrp::update_font_flags_label() {
+    if (!GetFlag(1)) return true;
+    if (!mLabelFont) return false;
+    cRZColor color = ConvertNativeColor(mLabelFont->GetTextColor());
+    set_opt_grp_flag(0x100000, mColors[0] != color.mColor);
+    set_opt_grp_flag(0x400000, mColors[1] != color.mColor);
+    return true;
+}
+
+bool cGZWinOptGrp::update_font_flags_button() {
+    if (!mBtnFont) return false;
+    cRZColor color = ConvertNativeColor(mBtnFont->GetTextColor());
+    set_opt_grp_flag(0x1000000, mColors[2] != color.mColor);
+    set_opt_grp_flag(0x2000000, mColors[3] != color.mColor);
+    set_opt_grp_flag(0x4000000, mColors[4] != color.mColor);
+    return true;
+}
+
+void cGZWinOptGrp::update_button_colors() {
+    Invalidate();
+    EnumChildren(0x8810, enumfunc_btncolors, mColors);
 }
