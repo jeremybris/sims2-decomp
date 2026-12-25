@@ -1,5 +1,6 @@
 #include <string.h>
 #include <algorithm>
+#include <set>
 #include <unordered_map>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -8,6 +9,22 @@
 class cITSObjectSelector;
 class cITSObject;
 class cITSResource;
+
+// The engine's allocator for standard containers.
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+    cRZAllocator() {}
+    template <class U>
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count, int extra = 0);  // defined in the engine library
+    void deallocate(T* ptr, size_t count);  // defined in the engine library
+    bool operator==(const cRZAllocator&) const { return true; }
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
+
+typedef std::set<unsigned int, std::less<unsigned int>, cRZAllocator<unsigned int> > tSelectorSet;
 
 class cITSNamedString {
 public:
@@ -49,7 +66,7 @@ public:
     virtual void Def07();
     virtual bool IsSingleTile();
     virtual bool IsMaster();
-    virtual void Def10();
+    virtual int Def10();  // guess
     virtual short GetSubIndex(int x, int y);
 };
 
@@ -71,11 +88,11 @@ public:
     virtual void Sel16();
     virtual void Sel17();
     virtual cITSBehavior* GetBehavior();
-    virtual void Sel19();
-    virtual void Sel20();
+    virtual void Sel19(int value);  // guess
+    virtual void Sel20(int value);  // guess
     virtual void Sel21();
     virtual void Sel22();
-    virtual void Sel23();
+    virtual void Sel23(int value);  // guess
     virtual void Sel24();
     virtual void Sel25();
     virtual void Sel26();
@@ -83,7 +100,7 @@ public:
     virtual int GetGUID();
     virtual void Sel29();
     virtual void Sel30();
-    virtual void Sel31();
+    virtual void Sel31(int value);  // guess
     virtual void Sel32();
     virtual void Sel33();
     virtual void Sel34();
@@ -107,7 +124,7 @@ public:
     virtual void Sel52();
     virtual void Sel53();
     virtual void Sel54();
-    virtual void Sel55();
+    virtual void Sel55(int value);  // guess
     virtual void Sel56();
     virtual void Sel57();
     virtual void SetActive(int active);
@@ -125,9 +142,14 @@ public:
     virtual void Sel70();
     virtual void Sel71();
     virtual void Sel72();
-    virtual void Sel73();
+    virtual int Sel73();  // guess
     virtual void Sel74();
     virtual class cITSResourceSource* GetSource();
+    virtual int Sel76();  // guess
+    virtual void Sel77();  // guess
+    virtual void Sel78();  // guess
+    virtual void Sel79();  // guess
+    virtual void Sel80();  // guess
 };
 
 struct cTSResourceID {  // guess
@@ -286,6 +308,25 @@ public:
     virtual void Out04();
     virtual void Out05();
     virtual int WriteID(int id);
+    virtual void Out07();
+    virtual void Out08();
+    virtual void WriteInt(int value);  // guess
+    virtual void Out10();
+    virtual void Out11();
+    virtual void Out12();
+    virtual void Out13();
+    virtual void Out14();
+    virtual void Out15();
+    virtual void Out16();
+    virtual void Out17();
+    virtual bool EndVersion();  // guess
+    virtual void SetVersion(class cStreamVersion* version);  // guess
+};
+
+class cStreamVersion {
+public:
+    cStreamVersion(uint32 version);  // guess
+    char mData[0x14];  // guess
 };
 
 class cITSLoadStream {
@@ -418,16 +459,16 @@ public:
     virtual void Obj16();
     virtual void Obj17();
     virtual cITSNamedString* GetNameString();
-    virtual void Set4C(int value);
+    virtual void Set4C(void* value);  // guess
     virtual void Obj20();
-    virtual void Obj21();
+    virtual int Obj21();  // guess
     virtual void Obj22();
     virtual void Set5C(int value);
     virtual void Obj24();
     virtual void Obj25();
     virtual void Obj26();
     virtual void Obj27();
-    virtual void Obj28();
+    virtual int Obj28();  // guess
     virtual void Obj29();
     virtual void Obj30();
     virtual void Obj31();
@@ -466,6 +507,15 @@ public:
     virtual void Obj64();
     virtual void Obj65();
     virtual int GetGUID();
+    virtual cITSObjectDefinition* Obj67();  // guess
+    virtual void Obj68();  // guess
+    virtual void Obj69();  // guess
+    virtual int Obj70();  // guess
+};
+
+class cITSObjectResource : public cIGZUnknown {  // guess
+public:
+    virtual void Use(int a, int b, void* c, void* d, int e);  // guess
 };
 
 class cITSResource : public cIGZUnknown {
@@ -807,7 +857,7 @@ public:
     virtual void Extra52();
     virtual void Extra53();
     virtual void Extra54(cITSObject* object);
-    virtual void Extra55(int a, int b);
+    virtual void Extra55(int a, tSelectorSet& b);  // guess
     virtual int Extra56();
     virtual void Extra57(std::vector<HoleRecord>& other);
 };
@@ -822,7 +872,7 @@ public:
     virtual void ReadBehavior(cITSLoadStream* stream, cITSBehavior** out);
     virtual ~cTSObjectFolder();
     virtual void ResetObject(cITSObject* object);
-    virtual void Finder07();
+    virtual void Finder07(cITSObject* object);
     virtual void LoadObjectRecord(cITSObject* object);
     virtual void CopyFromDefinition(cITSObject* object);
     virtual void Shutdown();
@@ -862,6 +912,7 @@ public:
     virtual bool Extra50(cITSObjectSelector* selector);
     virtual bool Extra51(cITSObjectSelector* selector);
     virtual void Extra54(cITSObject* object);  // guess
+    virtual void Extra55(int a, tSelectorSet& b);  // guess
     virtual int Extra56();  // guess
     virtual void Extra57(std::vector<HoleRecord>& other);
 
@@ -916,6 +967,85 @@ public:
     tPtr<cTSResourceIDList> mIDs;
     int mRefCount;
 };
+
+// guess: class, member and method names here are inferred from behaviour.
+class ObjectSaveTypeTable : public cIGZUnknown {
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual bool Save(cITSSaveStream* stream);  // guess
+    virtual void Load(cITSLoadStream* stream);  // guess
+    virtual int GetObjectType();  // guess
+    virtual ~ObjectSaveTypeTable();
+
+    void WriteSelector(cITSSaveStream* stream, cITSObjectSelector* selector);  // guess
+
+    cTSObjectFolder* mFolder;  // guess
+    char mPad08[4];  // guess
+    tPtr<cIGZUnknown> mService;  // guess
+    uint32 mRefCount;  // guess
+};
+
+int GetObjectFolderType() {  // guess
+    return 0x9b14358f;
+}
+
+bool ObjectSaveTypeTable::QueryInterface(uint32 id, void** out) {
+    if (id == 1 || id == 0xe4fda3d4) {
+        *out = static_cast<ObjectSaveTypeTable*>(this);
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+uint32 ObjectSaveTypeTable::Release() {
+    if (mRefCount <= 1) {
+        delete this;
+        return 0;
+    }
+    return --mRefCount;
+}
+
+int ObjectSaveTypeTable::GetObjectType() {
+    return 0x6f626a74;
+}
+
+ObjectSaveTypeTable::~ObjectSaveTypeTable() {}
+
+bool ObjectSaveTypeTable::Save(cITSSaveStream* stream) {
+    stream->SetVersion(new cStreamVersion(0x55));
+    int type = GetObjectType();
+    stream->WriteInt(type);
+    stream->WriteInt(0x55);
+    stream->WriteInt(0);
+    for (tSelectorList::iterator it = mFolder->mSelectors.begin(); it != mFolder->mSelectors.end(); ++it) {
+        WriteSelector(stream, *it);
+    }
+    for (tSelectorList::iterator it = mFolder->mExtraSelectors->begin(); it != mFolder->mExtraSelectors->end(); ++it) {
+        WriteSelector(stream, *it);
+    }
+    stream->WriteInt(0);
+    return !stream->EndVersion();
+}
+
+void cTSObjectFolder::ResetSelector(cITSObjectSelector* selector) {
+    selector->Sel19(0);
+    selector->Sel20(0);
+    selector->SetRecord(0);
+    selector->Sel55(0);
+    selector->Sel23(0);
+    selector->Sel31(0);
+    if (selector->Sel73() != -1) {
+        cITSObjectSelector* other = mSemiGlobals[selector->Sel73()];
+        other->Sel19(0);
+        other->Sel20(0);
+        other->SetRecord(0);
+        other->Sel55(0);
+        other->Sel23(0);
+    }
+}
 
 cTSObjectFolder::cTSObjectFolder() {}
 
@@ -991,6 +1121,27 @@ void cTSObjectFolder::ResetObject(cITSObject* object) {
     object->SetRecord(0);
     object->SetDC(0);
     object->Set5C(0);
+}
+
+// Not matching yet.
+void cTSObjectFolder::Finder07(cITSObject* object) {
+    ITSStateRegistry* registry = GetStateRegistry();
+    tPtr<cIGZUnknown> record;
+    int type = object->GetType();
+    int guid = object->GetGUID();
+    cTSResourceKey key = { 0x4f424a44, guid, type, 0 };
+    registry->GetRecord(&key, 0x3b4b7a05, (void**)record.AsPPObj(), 0, 0);
+    if (record) {
+        object->SetRecord(record);
+        tPtr<cITSObjectResource> resource;
+        GetResourceFactory()->GetResource(0x1b269450, 0x7b269499, (cITSResource**)resource.AsPPObj());
+        resource->Use(object->Obj28(), object->Obj21(), mService, object->Obj67(), object->Obj70());
+        object->Set4C(resource);
+        object->Set5C(0);
+        if (object->Obj67()->Def10() == 1) {
+            CopyFromDefinition(object);
+        }
+    }
 }
 
 void cTSObjectFolder::LoadObjectRecord(cITSObject* object) {
@@ -1360,6 +1511,17 @@ void cTSObjectFolder::Extra57(std::vector<HoleRecord>& other) {
 
 int cTSObjectFolder::Extra56() {
     return mTerrain.mField08;
+}
+
+// Not matching yet.
+void cTSObjectFolder::Extra55(int a, tSelectorSet& b) {
+    b.clear();
+    int count = CountObjectSelectors();
+    for (int i = 0; i < count; i++) {
+        cITSObjectSelector* const selector = GetNthSelector(i);
+        if (!selector || selector->Sel76() != a) continue;
+        b.insert((unsigned int)selector);
+    }
 }
 
 void cTSObjectFolder::Extra54(cITSObject* object) {
