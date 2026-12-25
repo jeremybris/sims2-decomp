@@ -11269,9 +11269,23 @@
  "src/TSUI/PhoneBookThumbnail.cpp": {
   "category": "game",
   "functions": {
-   "?Shutdown@cTSWinProcNeighborsPhoneBookGridThumbnail@@UAE_NHH@Z": "a06e15af"
+   "??$_Emplace@I@?$list@IV?$cRZAllocator@I@@@std@@QAEPAU?$_List_node@IPAX@1@QAU21@$$QAI@Z": "a05ed3a8",
+   "??_GcTSWinProcSetAspirationDialog@@UAEPAXI@Z": "a06dc219",
+   "?CheckSomething@cTSWinProcSetAspirationDialog@@UAE_NXZ": "a06dc5ad",
+   "?CreateDialog@cTSWinProcSetAspirationDialog@@UAE_NXZ": "a06dc4e2",
+   "?DoWinProcMessage@cTSWinProcSetAspirationDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06ddbc4",
+   "?QueryInterface@cTSWinProcSetAspirationDialog@@UAE_NIPAPAX@Z": "a06dc9ca",
+   "?SetupDialog@cTSWinProcSetAspirationDialog@@UAE_NH@Z": "a06dc5d4",
+   "?Shutdown@cTSWinProcNeighborsPhoneBookGridThumbnail@@UAE_NHH@Z": "a06e15af",
+   "?Shutdown@cTSWinProcSetAspirationDialog@@UAE_NHH@Z": "a06ddd14",
+   "?UpdateState@cTSWinProcSetAspirationDialog@@UAE_NXZ": "a06dd2e6",
+   "?onCommand@cTSWinProcSetAspirationDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06ddc90"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??$_Emplace@I@?$list@IV?$cRZAllocator@I@@@std@@QAEPAU?$_List_node@IPAX@1@QAU21@$$QAI@Z": "a0d18d70",
+   "__ehhandler$?CreateDialog@cTSWinProcSetAspirationDialog@@UAE_NXZ": "a0d54167",
+   "__ehhandler$?SetupDialog@cTSWinProcSetAspirationDialog@@UAE_NH@Z": "a0d5bd52"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSMainToolbar.cpp": {
