@@ -6876,6 +6876,31 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSFloatConstants.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSFloatConstant@@QAE@XZ": "a04df1c0",
+   "?Get@cTSFloatConstants@@UAEMPBDM_N@Z": "a04df320",
+   "?GetDescription@cTSFloatConstants@@UAEPBDPBD@Z": "a04df380",
+   "?GetGZCLSID@cTSFloatConstants@@UAEIXZ": "a04df3f0",
+   "?GetNthLabel@cTSFloatConstants@@UAEPBDJ@Z": "a04df400",
+   "?Has@cTSFloatConstants@@UAE_NPBD@Z": "a04df460",
+   "?Load@cTSFloatConstants@@UAEXPAVcITSObjectFileRefs@@F@Z": "a04df4a0",
+   "?QueryInterface@cTSFloatConstants@@UAE_NIPAPAX@Z": "a04df4d0",
+   "?Read@cTSFloatConstants@@UAE_NAAVcIGZIStream@@@Z": "a04df5e0",
+   "?Remove@cTSFloatConstants@@UAEXPBD@Z": "a04df760",
+   "?RemoveAll@cTSFloatConstants@@UAEXXZ": "a04df840",
+   "?RemoveRef@cTSFloatConstants@@UAEIXZ": "a04df870",
+   "?Save@cTSFloatConstants@@UAEXPAVcITSObjectFileRefs@@F@Z": "a04df880",
+   "?SetDescription@cTSFloatConstants@@UAEXPBD0@Z": "a04dfa30",
+   "?Write@cTSFloatConstants@@UAE_NAAVcIGZOStream@@@Z": "a04dfae0"
+  },
+  "locals": {
+   "__ehhandler$?Read@cTSFloatConstants@@UAE_NAAVcIGZIStream@@@Z": "a0d4284c",
+   "__ehhandler$?Write@cTSFloatConstants@@UAE_NAAVcIGZOStream@@@Z": "a0d3f644"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSGameStateController.cpp": {
   "category": "game",
   "functions": {
