@@ -6953,6 +6953,43 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPersistContext.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate_at_least_helper@V?$allocator@PAUcTSResourceInfo@@@std@@@std@@YAPAPAUcTSResourceInfo@@AAV?$allocator@PAUcTSResourceInfo@@@0@AAI@Z": "a0158c00",
+   "??$_Emplace_reallocate@ABQAUcTSResourceInfo@@@?$vector@PAUcTSResourceInfo@@V?$allocator@PAUcTSResourceInfo@@@std@@@std@@AAEPAPAUcTSResourceInfo@@QAPAU2@ABQAU2@@Z": "a016f440",
+   "??$_Find_last@UcGZPersistResourceKey@@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcTSResourceInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@4@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@PAX@std@@@1@ABUcGZPersistResourceKey@@I@Z": "a01f5570",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@PAX@std@@@1@PAU01@@Z": "a01f9b80",
+   "??$_Reallocate@$0A@@?$vector@PAUcTSResourceInfo@@V?$allocator@PAUcTSResourceInfo@@@std@@@std@@AAEXAAI@Z": "a0171f20",
+   "??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcTSResourceInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@1@V21@@Z": "a01fa500",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "?ClearResources@cTSPersistContext@@UAE_NXZ": "a01fa7f0",
+   "?GetAppFlags@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@AAI@Z": "a01fa940",
+   "?GetDirtyFlag@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@AA_N@Z": "a01fa990",
+   "?GetResource@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@IPAPAX@Z": "a01faa00",
+   "?HasResource@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@@Z": "a01faa60",
+   "?LoadResource@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@IPAPAX@Z": "a01faaa0",
+   "?PurgeResource@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fab80",
+   "?QueryInterface@cTSPersistContext@@UAE_NIPAPAX@Z": "a01fabb0",
+   "?RemoveResource@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@@Z": "a01fabf0",
+   "?RemoveResourcesByGroup@cTSPersistContext@@UAE_NABI@Z": "a01fac50",
+   "?SaveResources@cTSPersistContext@@UAE_N_NI@Z": "a01fad60",
+   "?SetAppFlags@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@I@Z": "a01faf00",
+   "?SetDirtyFlag@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@_N@Z": "a01faf50",
+   "?UnregisterResources@cTSPersistContext@@UAE_NI@Z": "a01fafb0",
+   "?_Change_array@?$vector@PAUcTSResourceInfo@@V?$allocator@PAUcTSResourceInfo@@@std@@@std@@AAEXQAPAUcTSResourceInfo@@II@Z": "a0176ea0",
+   "?_Xlength@?$vector@PAUcTSResourceInfo@@V?$allocator@PAUcTSResourceInfo@@@std@@@std@@CAXXZ": "a01443b0"
+  },
+  "locals": {
+   "__ehhandler$??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@PAX@std@@@1@PAU01@@Z": "a0d18b50",
+   "__ehhandler$??$erase@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@std@@$0A@@?$_Hash@V?$_Umap_traits@UcGZPersistResourceKey@@UcTSResourceInfo@@V?$_Uhash_compare@UcGZPersistResourceKey@@UcGZPersistResourceKeyHash@@U?$equal_to@UcGZPersistResourceKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@4@$0A@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcTSResourceInfo@@@std@@@std@@@std@@@1@V21@@Z": "a0d18b40",
+   "__ehhandler$?LoadResource@cTSPersistContext@@UAE_NABUcGZPersistResourceKey@@IPAPAX@Z": "a0d1cd3d",
+   "__ehhandler$?RemoveResourcesByGroup@cTSPersistContext@@UAE_NABI@Z": "a0d18b40",
+   "__ehhandler$?SaveResources@cTSPersistContext@@UAE_N_NI@Z": "a0d1e91d",
+   "__ehhandler$?UnregisterResources@cTSPersistContext@@UAE_NI@Z": "a0d18b40"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPersistSystem.cpp": {
   "category": "game",
   "functions": {
