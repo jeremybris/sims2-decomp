@@ -393,7 +393,7 @@ public:
     virtual bool StopCompletionNotification();
 
     bool _StaticInit();
-    void _StaticShutdown();
+    bool _StaticShutdown();
     bool _CreateHandles();
     bool _DestroyHandles();
     void _LoadAndAddPacket();
@@ -840,10 +840,10 @@ bool cGZSndEa::_StaticInit() {
     return false;
 }
 
-// Not matching yet
-void cGZSndEa::_StaticShutdown() {
+bool cGZSndEa::_StaticShutdown() {
     reinterpret_cast<cRZAutoRefCount<cIGZSndEaRenderer>*>(&m_pRenderer)->operator=(0);
     gRenderer = 0;
+    return false;
 }
 
 bool cGZSndEa::_CommitInputDryLevel(float level) {

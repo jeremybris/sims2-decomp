@@ -89,12 +89,26 @@ struct cHTMLAnchor {  // guess
     cIGZString* mName;  // guess
 };
 
+class cHTMLLayoutText;
+
 class cHTMLLayoutRoot {  // guess
 public:
     cHTMLLayoutRoot(long a, long b, long c);
     virtual ~cHTMLLayoutRoot();
+    virtual void AddChild(cHTMLLayoutText* child);  // guess
     char mData[0x44];
 };
+
+class cHTMLDocument;
+
+class cHTMLLayoutText {  // guess
+public:
+    cHTMLLayoutText(cHTMLDocument* document, cRZString& text, cHTMLTag& tag, uint32 unknown);
+    char mData[0x70];
+};
+
+bool IsSpaceAt(const cRZString& text, unsigned long position);                    // guess
+unsigned long NextPosition(const cRZString& text, unsigned long position);  // guess
 
 class cIHTMLDocument : public cIGZUnknown {
 public:
@@ -368,3 +382,19 @@ bool cHTMLDocument::DoMessage(cIGZMessage2* message) {
 cHTMLDocument::cHTMLDocument() {}  // Not matching yet
 
 cHTMLDocument::~cHTMLDocument() {}  // Not matching yet
+
+void cHTMLDocument::AbortAllImageRequests() {
+    while (IsSpaceAt(mBaseURL, mPosition))
+        mPosition = NextPosition(mBaseURL, mPosition);
+}
+
+void cHTMLDocument::BuildLayout(cRZString& url, cHTMLLayoutRoot* root) {
+    root->AddChild(new cHTMLLayoutText(this, url, mCurrentTag, mUnknown1d4));
+}
+
+void cHTMLDocument::FinishLayout() {
+    if (!mTagList.empty()) {
+        mCurrentTag = mTagList.back();
+        mTagList.pop_back();
+    }
+}
