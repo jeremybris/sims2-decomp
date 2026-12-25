@@ -637,7 +637,7 @@ public:
     virtual bool OnSeasonChanged();                                           // guess
     virtual bool OnSeasonQuadrantChanged();                                   // guess
 
-    cSubPanel& GetSubPanel(long index);              // guess
+    cSubPanel* GetSubPanel(long index);              // guess
     cITSWinProcUCPSubPanel* GetCurSubPanel();        // guess
     void InitSeasonProgression();                    // guess
     void UpdateSeasonProgression();                  // guess
@@ -852,7 +852,7 @@ bool cTSWinProcLivePanelBase::onSelPersonChanged() {
     if (GetNeighborhoodSystem() && GetNeighborhoodSystem()->GetActiveFamily()) {
         mPerson = GetNeighborhoodSystem()->GetActiveFamily()->GetSelectedPerson();
         for (size_t i = 0; i < mSubPanels.size(); i++) {
-            if (GetSubPanel(i).second) GetSubPanel(i).second->onSelPersonChanged(mPerson);
+            if (GetSubPanel(i)->second) GetSubPanel(i)->second->onSelPersonChanged(mPerson);
         }
     }
     if (mPerson && mPerson->GetSimObject()->GetPersonData()) {
@@ -925,7 +925,7 @@ bool cTSWinProcLivePanelBase::DoMessage(cIGZMessage2* message) {
                     if (mPerson && mPerson->GetSimObject()->GetNeighborID() == standard->GetData1()) {
                         mPerson = 0;
                         for (size_t i = 0; i < mSubPanels.size(); i++) {
-                            if (GetSubPanel(i).second) GetSubPanel(i).second->onSelPersonChanged(0);
+                            if (GetSubPanel(i)->second) GetSubPanel(i)->second->onSelPersonChanged(0);
                             result = true;
                         }
                     }
@@ -935,4 +935,9 @@ bool cTSWinProcLivePanelBase::DoMessage(cIGZMessage2* message) {
         return result;
     }
     return false;
+}
+
+cSubPanel* cTSWinProcLivePanelBase::GetSubPanel(long index) {
+    if (index >= 0 && index < mSubPanels.size()) return &mSubPanels[index];
+    return 0;
 }

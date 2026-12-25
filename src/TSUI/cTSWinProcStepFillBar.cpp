@@ -237,6 +237,7 @@ public:
     void Initialize();                               // guess
     void RefreshFillBar(long from, long to, float amount);             // guess
     void RefreshAnimationFrame(unsigned long frame, bool increasing);  // guess
+    bool SendMsg(cIGZWin* target, cGZMessage& message);  // guess
     void SendMsg(cIGZWin* target, uint32 type, uint32 data1, cITSWinProcFillBar* data2, uint32 data3);  // guess
 
     cIGZWin* mOwner;                    // guess
@@ -504,4 +505,18 @@ void cTSWinProcStepFillBar::SetMaxFillValue(long value) {
 void cTSWinProcStepFillBar::SetMinFillValue(long value) {
     mMinFillValue = value;
     if (value < mMinValue) mMinFillValue = mMinValue;
+}
+
+void cTSWinProcStepFillBar::ResetFollowButton() {
+    if (mButton && mFill) MoveFollowButton(mValue, false);
+}
+
+void cTSWinProcStepFillBar::SendMsg(cIGZWin* target, uint32 type, uint32 data1, cITSWinProcFillBar* data2,
+                                    uint32 data3) {
+    cGZMessage message;
+    message.type = type;
+    message.data = data1;
+    message.data2 = reinterpret_cast<uint32>(data2);
+    message.data3 = data3;
+    SendMsg(target, message);
 }
