@@ -9315,6 +9315,7 @@
    "?FlagB2@cTSUserToolObject@@QAE_NXZ": "a067ef90",
    "?GetCost@cTSUserToolObject@@QAEHHHH@Z": "a067e965",
    "?GetID@cTSUserToolElevator@@UAEIXZ": "a06a0724",
+   "?GetPicker@cTSUserToolObject@@QAEPAVcTSDirectionPicker@@XZ": "a067b182",
    "?Grabbable@cTSUserToolElevator@@UAE_NPAVcIObject@@@Z": "a06a07fe",
    "?HasCatalogResource@@YA_NPAVcITSObject@@@Z": "a067efda",
    "?HasObject@cTSUserToolObject@@QAE_NXZ": "a067be89",
