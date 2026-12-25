@@ -1181,3 +1181,27 @@ unsigned long cGZFont::GetStringVisibleWidth(const void* text, unsigned long len
     }
     return width;
 }
+
+long cGZFont::MapAntialiasingMode(long mode) {
+    switch (mode) {
+    case 2:
+        return 2;
+    case 3:
+        return 3;
+    case 1:
+    default:
+        return 1;
+    }
+}
+
+bool cGZFont::HasNewline(const void* text, unsigned long length) {
+    const char* p = static_cast<const char*>(text);
+    const char* end = p + length;
+    while (p < end) {
+        unsigned long used;
+        uint32 c = ConvertCharToUnicode(p, length, &used);
+        if (c == '\n' || c == '\r') return true;
+        p += used;
+    }
+    return false;
+}
