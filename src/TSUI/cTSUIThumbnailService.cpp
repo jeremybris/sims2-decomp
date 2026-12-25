@@ -226,6 +226,98 @@ public:
     int mRefCount;
 };
 
+class cTSUIThumbnailPeer : public cIGZUnknown {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+};
+
+class cTSUIRefCounted {  // guess
+public:
+    virtual void U00();
+    virtual void U01();
+    virtual void U02();
+    virtual void U03();
+    virtual void U04(uint32 value);  // guess
+    uint32 Detach();  // guess
+
+    uint32 mCount;  // guess (+4)
+};
+
+struct cTSMapLike {  // guess
+    int Find(void* out, int key);  // guess
+};
+
+class cTSHelperMap {  // guess
+public:
+    int mPad0[2];
+    cTSMapLike mMap;  // guess (+8)
+    int FindKey(int key);  // guess
+};
+
+struct cRZRect {  // guess
+    long left, top, right, bottom;
+    bool operator==(const cRZRect& other) const;
+};
+
+struct sThumbnailInfo {  // guess
+    cRZRect rect;
+    uint32 m10;
+    uint32 m14;
+    bool m18;
+    bool operator==(const sThumbnailInfo& other) const;
+};
+
+class cTSUIThumbCacheObject : public cIGZUnknown {  // guess
+public:
+    virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
+    virtual void U08(); virtual void U09(); virtual void U10(); virtual void U11(); virtual void U12();
+    virtual int GetSize();  // guess
+};
+
+template <class T>
+class cTSUIThumbRef {  // guess
+public:
+    cTSUIThumbRef() : mPtr(0) {}
+    cTSUIThumbRef(T* ptr) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    cTSUIThumbRef(const cTSUIThumbRef& other) : mPtr(other.mPtr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cTSUIThumbRef() {
+        if (mPtr) mPtr->Release();
+    }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+
+    T* mPtr;
+};
+
+class cTSUIThumbCacheEntry {  // guess
+public:
+    cTSUIThumbCacheEntry() {}
+    cTSUIThumbCacheEntry(const sThumbnailInfo& info, cTSUIThumbCacheObject* item)
+        : mInfo(info), mPtr(item) {}
+    cTSUIThumbCacheEntry(const cTSUIThumbCacheEntry& other)
+        : mInfo(other.mInfo), mPtr(other.mPtr) {}
+    ~cTSUIThumbCacheEntry() {}
+    sThumbnailInfo mInfo;
+    cTSUIThumbRef<cTSUIThumbCacheObject> mPtr;  // guess (+0x1c)
+};
+
+class cTSUIThumbCache {  // guess
+public:
+    bool Add(const sThumbnailInfo& info, cTSUIThumbCacheObject* item);  // guess
+    bool Find(const sThumbnailInfo& info, uint32 iid, void** out);  // guess
+
+    char mPad0[0x20];
+    std::list<cTSUIThumbCacheEntry> mList;  // guess (+0x20)
+    uint32 mTotal;  // guess (+0x28)
+    uint32 mLimit;  // guess (+0x2c)
+};
+
 class cITSUIThumbnailService : public cIGZUnknown {
 public:
     virtual bool RemoveFactory(int factory) = 0;  // guess
@@ -417,6 +509,7 @@ public:
     bool InvalidateKey(const sResourceKey& key);  // guess
     void RegisterKey(uint32 a, uint32 b);  // guess
     void UnregisterKey(uint32 a, uint32 b);  // guess
+    uint32 GetGZCLSID();  // guess
 
     cRZAutoPtr<cITSStateRenderer> mRenderer;
     cTerrainMessageRegistration mMessageRegistration;
@@ -864,4 +957,95 @@ bool cTSUIThumbnailService::Unknown37(uint32 a, uint32 b, uint32 c, uint32 d, ui
     mRenderer->U18();
     if (result) return DrawThumbnailImage(buffer, b, c, d, e, 1);
     return false;
+}
+
+bool cTSUIService::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    switch (id) {
+    case 0xbd09a11:
+        *out = this;
+        AddRef();
+        return true;
+    default:
+        return false;
+    }
+}
+
+bool cTSUIThumbnailPeer::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+    case 1:
+        *out = this;
+        AddRef();
+        return true;
+    case 0x8865cd89:
+        *out = this;
+        AddRef();
+        return true;
+    default:
+        return false;
+    }
+}
+
+uint32 cTSUIRefCounted::Detach() {
+    if (mCount <= 1) {
+        U04(1);
+        return 0;
+    }
+    --mCount;
+    return mCount;
+}
+
+uint32 cTSUIThumbnailService::GetGZCLSID() {
+    return 0xec278fac;
+}
+
+bool sThumbnailInfo::operator==(const sThumbnailInfo& other) const {
+    return rect == other.rect && m10 == other.m10 && m14 == other.m14 && m18 == other.m18;
+}
+
+bool cTSUIThumbCache::Add(const sThumbnailInfo& info, cTSUIThumbCacheObject* item) {
+    if (item) {
+        {
+            cTSUIThumbCacheEntry entry(info, item);
+            mList.insert(mList.begin(), entry);
+        }
+        mTotal += item->GetSize();
+        while (mTotal > mLimit) {
+            if (mList.empty()) break;
+            cTSUIThumbCacheEntry& back = mList.back();
+            if (back.mPtr) mTotal -= back.mPtr->GetSize();
+            mList.pop_back();
+        }
+        return !mList.empty();
+    }
+    return false;
+}
+
+bool cTSUIThumbCache::Find(const sThumbnailInfo& info, uint32 iid, void** out) {
+    for (std::list<cTSUIThumbCacheEntry>::iterator it = mList.begin(), end = mList.end(); it != end; ++it) {
+        if (it->mInfo == info) {
+            cTSUIThumbCacheEntry entry = *it;
+            mList.erase(it);
+            mList.insert(mList.begin(), entry);
+            return entry.mPtr->QueryInterface(iid, out);
+        }
+    }
+    return false;
+}
+
+// Not matching yet
+int FindLastChar(const char* base, uint32 count, uint32 pos, char ch) {
+    if (!count) return -1;
+    if (pos > count - 1) pos = count - 1;
+    const char* p = base + pos;
+    while (*p != ch) {
+        if (p == base) return -1;
+        --p;
+    }
+    return (int)(p - base);
+}
+
+int cTSHelperMap::FindKey(int key) {
+    char buffer[8];
+    return mMap.Find(buffer, key);
 }
