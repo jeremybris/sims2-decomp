@@ -24,7 +24,7 @@ public:
 class cRZIStream : public cIGZIStream {
 public:
     uint32 mRefCount;
-    uint32 mUnknown8;       // guess
+    bool mbNativeOrder;     // guess
     uint32 mUnknownC;       // guess
     std::istream* mStream;  // guess
     bool mbBinary;          // guess
@@ -58,6 +58,8 @@ public:
     bool GetBinaryCharStr(char* text, unsigned long size);  // guess
     bool GetBinaryGZStr(cIGZString& text);                  // guess
 };
+
+long long __stdcall Swap64(long long value);  // guess
 
 cRZIFStream::cRZIFStream() {}  // guess
 
@@ -161,4 +163,13 @@ bool cRZIFStream::GetGZStr(cIGZString& text) {
 bool cRZIFStream::GetVoid(void* data, unsigned long size) {
     mStream->read((char*)data, size);
     return mStream->good();
+}
+
+bool cRZIFStream::GetBinarySint64(long long& value) {
+    if (GetVoid(&value, 8)) {
+        if (!mbNativeOrder)
+            value = Swap64(value);
+        return true;
+    }
+    return false;
 }
