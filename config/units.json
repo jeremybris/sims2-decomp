@@ -11542,7 +11542,24 @@
  "src/TSSG/TerrainPaintStrategy.cpp": {
   "category": "game",
   "functions": {
-   "??_GcTerrainPaintAlphaTextureUpdateStrategy@nTSSG@@UAEPAXI@Z": "a0294c30"
+   "??_GcTerrain@nTSSG@@UAEPAXI@Z": "a0294c00",
+   "??_GcTerrainPaintAlphaTextureUpdateStrategy@nTSSG@@UAEPAXI@Z": "a0294c30",
+   "?CompareItems@cTerrain@nTSSG@@QAE_NPBVcTerrainSortItem@2@0@Z": "a0294b90",
+   "?GetHeight@cTerrain@nTSSG@@UAEMII@Z": "a0296e20",
+   "?GetTerrainClassID@nTSSG@@YAIXZ": "a0295860",
+   "?GetWaterTextureName@cTerrain@nTSSG@@QAEXAAVcRZString@@@Z": "a0298710",
+   "?InitTerrainCanvas@nTSSG@@YA_NXZ": "a0298050",
+   "?NotifyTarget@cTerrain@nTSSG@@QAEXXZ": "a0295ea0",
+   "?Reset@cTerrain@nTSSG@@UAEXXZ": "a0297190",
+   "?SetActive@cTerrain@nTSSG@@UAEX_N@Z": "a02957c0",
+   "?SetChannelEnabled@cTerrain@nTSSG@@UAEXH_N@Z": "a0297150",
+   "?SetHeight@cTerrain@nTSSG@@UAEXIIM@Z": "a0297460",
+   "?SetValue@cTerrain@nTSSG@@UAEXIIM@Z": "a0297a90",
+   "?SetVertex@cTerrain@nTSSG@@QAEXUcTerrainVertex@2@@Z": "a0295d30",
+   "?ShutdownTerrainCanvas@nTSSG@@YA_NXZ": "a0298070",
+   "?Terrain09@cTerrain@nTSSG@@UAEXXZ": "a02962c0",
+   "?Terrain10@cTerrain@nTSSG@@UAEXXZ": "a02964c0",
+   "?UpdateAll@cTerrain@nTSSG@@UAEXXZ": "a02962a0"
   },
   "locals": {
    "__ehhandler$??_GcTerrainPaintAlphaTextureUpdateStrategy@nTSSG@@UAEPAXI@Z": "a0d18e90"
