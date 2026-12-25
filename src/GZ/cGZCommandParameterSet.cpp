@@ -84,6 +84,8 @@ public:
     cRZVariant mNullParameter;  // guess
 };
 
+cGZCommandParameterSet::cGZCommandParameterSet() : mRefCount(0) {}
+
 bool cGZCommandParameterSet::QueryInterface(uint32 id, void** out) {
     if (id == 0x4b8c39e4) {
         *out = this;
@@ -101,6 +103,14 @@ bool cGZCommandParameterSet::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return false;
+}
+
+uint32 cGZCommandParameterSet::AddRef() {
+    return ++mRefCount;
+}
+
+uint32 cGZCommandParameterSet::GetParameterCount() {
+    return mParameters.size();
 }
 
 uint32 cGZCommandParameterSet::Release() {

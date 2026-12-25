@@ -1,15 +1,26 @@
+#include <map>
 #include <string>
 #include <vector>
 
 #include "cRZString.h"
 
-class cTSCrc128 {  // guess
+class cTSCrc128 {
 public:
-    unsigned __int64 mLow;  // guess
-    unsigned __int64 mHigh;  // guess
+    cTSCrc128() {  // Not matching yet
+        for (int i = 3; i >= 0; i--) mData[i] = 0;
+    }
+    bool operator==(const cTSCrc128& o) const {  // Not matching yet
+        return mData[0] == o.mData[0] && mData[1] == o.mData[1] && mData[2] == o.mData[2] && mData[3] == o.mData[3];
+    }
+
+    union {
+        uint32 mData[4];  // guess
+        unsigned __int64 mAlign[2];  // guess
+    };
 };
 
 struct cPackageInfo {
+    cPackageInfo();  // guess
     cRZString GetName() const;  // guess
     bool IsInstalled() const;  // guess
 
@@ -24,12 +35,13 @@ struct cPackageInfo {
 
 class cRZFile {
 public:
+    cRZFile();
     cRZFile(const cRZString& path);
     virtual void Unknown00();
     virtual void Unknown01();
     virtual void Unknown02();
     virtual bool Open(long accessMode, long creationMode, long shareMode);
-    virtual void Unknown04();
+    virtual bool IsOpen();  // guess
     virtual void Close();
     virtual void Unknown06();
     virtual void Unknown07();
@@ -53,8 +65,8 @@ public:
     virtual void Unknown25();
     virtual void Unknown26();
     virtual void Unknown27();
-    virtual void SetPath(const char* path);
     virtual void SetPath(const cIGZString& path);
+    virtual void SetPath(const char* path);
     ~cRZFile();
 
     uint32 mData[38];  // guess
@@ -107,6 +119,7 @@ public:
     virtual ~cTSArchiveReader();
 
     bool ParseHeader();  // guess
+    uint32 GetInterfaceID() const;  // guess
 
     uint32 mRefCount;  // guess
     cRZString mArchivePath;  // guess
@@ -115,7 +128,7 @@ public:
     cRZFile mFile;  // guess
     bool mbHeaderParsed;  // guess
     uint32 mHeaderSize;  // guess
-    uint32 mUnknown10C[2];  // guess
+    std::map<cRZString, cRZString> mUnknown10C;  // guess
     std::vector<char> mHeader;  // guess
     std::vector<cPackageInfo> mPackages;  // guess
     std::vector<cRZString> mRequiredProducts;  // guess
@@ -124,7 +137,41 @@ public:
     uint32 mArchiveVersion;  // guess
 };
 
-cTSArchiveReader::cTSArchiveReader() : mFile(mArchivePath) {}  // guess
+class cTSArchiveFile : public cIGZUnknown {  // guess
+public:
+    cTSArchiveFile();  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Unknown03();  // guess
+    virtual void Unknown04();  // guess
+    virtual bool SetPath(const cIGZString& path);  // guess
+    virtual void Unknown06();  // guess
+    virtual void Unknown07();  // guess
+    virtual void Unknown08();  // guess
+    virtual void Unknown09();  // guess
+    virtual void Unknown10();  // guess
+    virtual bool SetFullPath(const cIGZString& path);  // guess
+    virtual void Unknown12();  // guess
+    virtual ~cTSArchiveFile();  // guess
+
+    uint32 GetInterfaceID() const;  // guess
+
+    uint32 mRefCount;  // guess
+    cRZString mUnknown08;  // guess
+    cRZString mPath;  // guess
+    uint32 mUnknown48[6];  // guess
+    cRZString mFullPath;  // guess
+};
+
+cPackageInfo::cPackageInfo() : mUnknown10("0"), mSize(0) {}
+
+cTSArchiveReader::cTSArchiveReader() : mRefCount(0), mFile(), mbHeaderParsed(false), mHeaderSize(0), mRequiredCodeVersion(0), mArchiveVersion(0) {}
+
+// Not matching yet
+cTSArchiveReader::~cTSArchiveReader() {
+    if (mFile.IsOpen()) mFile.Close();
+}
 
 bool cTSArchiveReader::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -145,18 +192,19 @@ uint32 cTSArchiveReader::Release() {
 
 // Not matching yet
 bool cTSArchiveReader::SetArchivePath(const cIGZString& path) {
-    cRZString newPath(path);
-    if (StringNotEqual(mArchivePath, newPath)) {
-        mbHeaderParsed = false;
-        mArchivePath = newPath;
-        mFile.SetPath(mArchivePath);
-    }
+    const cRZString newPath(path);
+    if (StringNotEqual(mArchivePath, newPath)) mbHeaderParsed = false;
+    std::string& target = mArchivePath;
+    const std::string& source = newPath;
+    if (&target != &source) target.assign(source.data(), source.size());
+    mFile.SetPath(mArchivePath);
     return !mArchivePath.empty();
 }
 
-// Not matching yet
 bool cTSArchiveReader::SetLanguage(const cRZString& language) {
-    mLanguage = language;
+    std::string& target = mLanguage;
+    const std::string& source = language;
+    if (&target != &source) target.assign(source.data(), source.size());
     return !mLanguage.empty();
 }
 
@@ -185,10 +233,36 @@ bool cTSArchiveReader::GetPackageFileInfo(unsigned long index, cIGZString& name,
     return false;
 }
 
-// Not matching yet
 bool cTSArchiveReader::GetPackageFileInfo(unsigned long index, cPackageInfo& info) {
     if (ParseHeader() && index < mPackages.size()) {
-        info = mPackages[index];
+        const cPackageInfo& package = mPackages[index];
+        info.mCrc = package.mCrc;
+        {
+            const std::string& source = package.mUnknown10;
+            std::string& target = info.mUnknown10;
+            if (&target != &source) target.assign(source.data(), source.size());
+        }
+        {
+            const std::string& source = package.mUnknown30;
+            std::string& target = info.mUnknown30;
+            if (&target != &source) target.assign(source.data(), source.size());
+        }
+        {
+            const std::string& source = package.mUnknown50;
+            std::string& target = info.mUnknown50;
+            if (&target != &source) target.assign(source.data(), source.size());
+        }
+        {
+            const std::string& source = package.mUnknown70;
+            std::string& target = info.mUnknown70;
+            if (&target != &source) target.assign(source.data(), source.size());
+        }
+        {
+            const std::string& source = package.mUnknown90;
+            std::string& target = info.mUnknown90;
+            if (&target != &source) target.assign(source.data(), source.size());
+        }
+        info.mSize = package.mSize;
         return true;
     }
     return false;
@@ -243,14 +317,48 @@ bool cTSArchiveReader::SaveArchiveDescription(const cRZString& path) {
         cRZFile file(path);
         if (file.Open(2, 1, 1)) {
             mFile.Seek(0, 0);
-            mHeader.resize(mHeaderSize);
-            if (mFile.Read(&mHeader[0], mHeaderSize) && file.Write(&mHeader[0], mHeaderSize)) {
-                result = true;
-            } else {
-                result = false;
+            std::vector<char>* header = &mHeader;
+            header->resize(mHeaderSize);
+            if (mFile.Read(&(*header)[0], mHeaderSize)) {
+                if (file.Write(&(*header)[0], mHeaderSize)) result = true;
             }
             file.Close();
         }
     }
     return result;
+}
+
+uint32 cTSArchiveReader::GetInterfaceID() const {  // guess
+    return 0x2d524d58;
+}
+
+bool cTSArchiveFile::QueryInterface(uint32 id, void** out) {
+    if (id == 1 || id == 0xad50ac22) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+bool cTSArchiveFile::SetPath(const cIGZString& path) {  // guess
+    mPath = path;
+    return true;
+}
+
+bool cTSArchiveFile::SetFullPath(const cIGZString& path) {  // guess
+    bool result = false;
+    if (path.Strlen()) {
+        mFullPath = path;
+        result = true;
+    }
+    return result;
+}
+
+uint32 cTSArchiveFile::GetInterfaceID() const {  // guess
+    return 0xad50ac22;
+}
+
+cTSArchiveFile* CreateArchiveFile() {  // guess
+    return new cTSArchiveFile();
 }
