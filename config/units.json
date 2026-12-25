@@ -532,6 +532,9 @@
  },
  "src/GZ/cGZDBSegmentPackedFile.cpp": {
   "category": "game",
+  "copies": {
+   "?deallocate@?$cRZAllocator@UcGZPersistResourceKey@@@@QAEXPAUcGZPersistResourceKey@@I@Z": "a09b2a90"
+  },
   "functions": {
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@PAX@1@@Z": "a0146370",
    "??$_Erase_tree@V?$cRZFastSTLAllocatorThreadSafe@U?$_Tree_node@UHoleRecord@@PAX@std@@@@@?$_Tree_val@U?$_Tree_simple_types@UHoleRecord@@@std@@@std@@QAEXAAV?$cRZFastSTLAllocatorThreadSafe@U?$_Tree_node@UHoleRecord@@PAX@std@@@@PAU?$_Tree_node@UHoleRecord@@PAX@1@@Z": "a09a3900",

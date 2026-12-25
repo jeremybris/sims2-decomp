@@ -43,7 +43,7 @@ def check_unit(item, index, symbols):
     good, errors = {}, []
     copies = unit.get("copies", {})
     for name in copies:
-        if "@std@@" not in name or unit["functions"].get(name) != copies[name]:
+        if not project.library_name(name) or unit["functions"].get(name) != copies[name]:
             errors.append(f"{source}: {name}: a second copy must be a standard library function matched in this file")
     symbols = {**symbols, **copies}
     for name, at in unit["functions"].items():
