@@ -5702,6 +5702,16 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZStopwatch.cpp": {
+  "category": "game",
+  "functions": {
+   "?Restart@cRZStopwatch@@QAEXXZ": "a01c95ec",
+   "?Start@cRZStopwatch@@QAEXXZ": "a01c982b",
+   "?Stop@cRZStopwatch@@QAEXXZ": "a01c9842"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZString.cpp": {
   "category": "game",
   "functions": {
@@ -6640,6 +6650,14 @@
    "__ehhandler$?erase@?$_Tree@V?$_Tmap_traits@JV?$cRefHolder@VcITSObjectGroup@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$cRefHolder@VcITSObjectGroup@@@@@std@@@3@$0A@@std@@@std@@QAEIABJ@Z": "a0d18e90"
   },
   "profile": "cpp"
+ },
+ "src/TS/cFlagSet.cpp": {
+  "category": "game",
+  "functions": {
+   "?Test@cFlagSet@@QAE_NI@Z": "a0232ee8"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
  },
  "src/TS/cSLTokenRecord.cpp": {
   "category": "game",
@@ -11764,6 +11782,14 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSCatalogThumbnail.cpp": {
+  "category": "game",
+  "functions": {
+   "?Hide@cTSCatalogThumbnail@@QAEXXZ": "a07ce303"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TSUI/cTSMainToolbar.cpp": {
   "category": "game",
   "functions": {
@@ -11861,6 +11887,14 @@
    "__ehhandler$?UnlockSim@cTSMainToolbar@@UAEXXZ": "a0d1b5b4"
   },
   "profile": "cpp_size"
+ },
+ "src/TSUI/cTSSeasonDial.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetSeason@cTSSeasonDial@@QAE_NJ@Z": "a07d4c2e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
  },
  "src/TSUI/cTSUIModeCinematic.cpp": {
   "category": "game",
