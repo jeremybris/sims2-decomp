@@ -7872,6 +7872,40 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSTreeConstants.cpp": {
+  "category": "game",
+  "functions": {
+   "??1?$vector@V?$tProductPtr@VcTSTreeConstant@@@@V?$allocator@V?$tProductPtr@VcTSTreeConstant@@@@@std@@@std@@QAE@XZ": "a014c060",
+   "??_GcTSTreeConstants@@UAEPAXI@Z": "a044bf30",
+   "?Append@cTSTreeConstants@@UAEXPBVcITSTreeConstants@@@Z": "a044c1d0",
+   "?Copy@cTSTreeConstants@@UAEXPBVcITSTreeConstants@@@Z": "a044c2d0",
+   "?GetGZCLSID@cTSTreeConstants@@UAEIXZ": "a044c510",
+   "?GetName@cTSTreeConstants@@UBEXAAVcIGZString@@@Z": "a044c550",
+   "?GetNthConstant@cTSTreeConstants@@UBEPAVcTSTreeConstant@@J@Z": "a044c570",
+   "?GetUIMap@cTSTreeConstants@@UAEAAV?$vector@V?$cObjectRef@VcIGZUnknown@@@@V?$allocator@V?$cObjectRef@VcIGZUnknown@@@@@std@@@std@@XZ": "a044c5d0",
+   "?Load@cTSTreeConstants@@UAEHPAVcITSObjectFileRefs@@F@Z": "a044c6d0",
+   "?QueryInterface@cTSTreeConstants@@UAE_NIPAPAX@Z": "a044c910",
+   "?Read@cTSTreeConstants@@UAE_NAAVcIGZIStream@@@Z": "a044caa0",
+   "?Release@cTSTreeConstants@@UAEIXZ": "a044cc80",
+   "?Save@cTSTreeConstants@@UAEHXZ": "a044cf80",
+   "?SetName@cTSTreeConstants@@UAEXABVcIGZString@@@Z": "a044cfd0",
+   "?Write@cTSTreeConstants@@UAE_NAAVcIGZOStream@@@Z": "a044d0d0",
+   "?clear@?$vector@V?$cObjectRef@VcIGZUnknown@@@@V?$allocator@V?$cObjectRef@VcIGZUnknown@@@@@std@@@std@@QAEXXZ": "a0176f00",
+   "?clear@?$vector@V?$tProductPtr@VcTSTreeConstant@@@@V?$allocator@V?$tProductPtr@VcTSTreeConstant@@@@@std@@@std@@QAEXXZ": "a0176f00"
+  },
+  "locals": {
+   "__ehhandler$??1?$vector@V?$tProductPtr@VcTSTreeConstant@@@@V?$allocator@V?$tProductPtr@VcTSTreeConstant@@@@@std@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??_GcTSTreeConstants@@UAEPAXI@Z": "a0d18b50",
+   "__ehhandler$?Copy@cTSTreeConstants@@UAEXPBVcITSTreeConstants@@@Z": "a0d1967d",
+   "__ehhandler$?GetUIMap@cTSTreeConstants@@UAEAAV?$vector@V?$cObjectRef@VcIGZUnknown@@@@V?$allocator@V?$cObjectRef@VcIGZUnknown@@@@@std@@@std@@XZ": "a0d1f0ad",
+   "__ehhandler$?Load@cTSTreeConstants@@UAEHPAVcITSObjectFileRefs@@F@Z": "a0d3b7f5",
+   "__ehhandler$?Read@cTSTreeConstants@@UAE_NAAVcIGZIStream@@@Z": "a0d3b82c",
+   "__ehhandler$?Write@cTSTreeConstants@@UAE_NAAVcIGZOStream@@@Z": "a0d19104",
+   "__ehhandler$?clear@?$vector@V?$cObjectRef@VcIGZUnknown@@@@V?$allocator@V?$cObjectRef@VcIGZUnknown@@@@@std@@@std@@QAEXXZ": "a0d18e90",
+   "__ehhandler$?clear@?$vector@V?$tProductPtr@VcTSTreeConstant@@@@V?$allocator@V?$tProductPtr@VcTSTreeConstant@@@@@std@@@std@@QAEXXZ": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSTreeProperties.cpp": {
   "category": "game",
   "functions": {
