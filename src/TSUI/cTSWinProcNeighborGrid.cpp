@@ -95,7 +95,7 @@ public:
     virtual void Win25();
     virtual void Win26();
     virtual void Win27();
-    virtual void Redraw();  // guess
+    virtual int Redraw();  // guess
     virtual void Win29();
     virtual void Win30();
     virtual void Win31();
@@ -128,7 +128,7 @@ public:
     virtual void Win58();
     virtual int* GetArea();  // guess
     virtual void Win60();
-    virtual void SetHeight(int height);  // guess
+    virtual cIGZWin* Win61();  // guess
     virtual void Win62();
     virtual void Win63();
     virtual void Win64();
@@ -136,7 +136,7 @@ public:
     virtual void Win66(int delta);
     virtual void Win67();
     virtual void Win68();
-    virtual void Win69();
+    virtual bool Win69();  // guess
     virtual void Win70();
     virtual void Win71();
     virtual void Win72();
@@ -292,6 +292,22 @@ public:
     virtual void N08();
     virtual void N09();
     virtual cNeighborhood* GetNeighborhood();
+    virtual void N10();
+    virtual void N11();
+    virtual void N12();
+    virtual void N13();
+    virtual void N14();
+    virtual void N15();
+    virtual void N16();
+    virtual void N17();
+    virtual void N18();
+    virtual void N19();
+    virtual void N20();
+    virtual void N21();
+    virtual void N22();
+    virtual void N23();
+    virtual void N24();
+    virtual cIGZWin* GetSimWindow();  // guess
 };
 cITSNeighborhoodSystem* GetNeighborhoodSystem();  // guess
 
@@ -448,15 +464,17 @@ public:
     int GetGridMode();                                                  // guess
     void SetGridMode(int mode);                                         // guess
     int GetPageCount(int index);                                        // guess
-    void UpdateSelection();                                             // guess
+    void SyncSelection();                                               // guess
     bool IsInPage(uint32 index);                                        // guess
     void EnsureIndexVisible(uint32 index);                              // guess
+    void EnsureKeyVisible(int key);                                     // guess
+    void EnsureSelectedVisible();                                       // guess
     bool IsSelectedKey(int key);                                        // guess
     int GetSelectedKey();                                               // guess
     int GetSelectedIndex();                                             // guess
     int GetSelectedPageOffset();                                        // guess
     void SetStyle(uint32 flag, bool value);                             // guess
-    void Select(uint32 index, bool select, bool keep, bool notify);     // guess
+    bool Select(int index, bool select, bool keep, bool notify);        // guess
     bool IsSelected(uint32 index);                                      // guess
     int GetSelectionMode();                                             // guess
     void ClearSelection();                                              // guess
@@ -562,10 +580,10 @@ public:
     virtual void M35();
     virtual cSimObject* GetSimObject();
     virtual void M37();
-    virtual void M38();
+    virtual void M38(cIGZWin* window);  // guess
     virtual void M39();
     virtual void M40();
-    virtual void SomeA4(int a, int b);
+    virtual void SomeA4(cIGZWin* window, bool value);  // guess
     virtual void M42();
     virtual int GetCurrentSim();
     virtual void M44();
@@ -728,6 +746,7 @@ public:
     void SetId(uint32 id);  // guess
     void ClearId(uint32 id);  // guess
     void RefreshState();  // guess
+    void UpdateState();   // guess
 
     char pad10[0x60];
     cRZStopwatch mTimer;  // guess
@@ -784,6 +803,7 @@ class cIGZCatalogResource;
 void SendNotification(cGZWin* target, uint32 type, uint32 command, uint32 id, uint32 data);  // guess
 void UpdateThumbnailButton(cIGZWin* window, uint32 id, bool value, uint32 extra);  // guess
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);  // guess
+void SetWindowVisible(cIGZWin* window, uint32 id, bool value);    // guess
 void TakeThumbnailExtra(cIGZUnknown** out, uint32 group);  // guess
 void RegisterNotification(cIGZWin* window, uint32 id, void* out);  // guess
 bool CheckWindowChild(cIGZWin* window, uint32 id);  // guess
@@ -1122,7 +1142,7 @@ void cTSWinProcGrid::SetGridMode(int mode) {
             int key = *mSelected.begin();
             mSelected.clear();
             mSelected.insert(key);
-            UpdateSelection();
+            SyncSelection();
         }
         mStyle = (mStyle | 0x800) & ~0x1000;
         break;
@@ -1622,4 +1642,119 @@ void cTSWinProcCustomerThumbnail::SetSim(int id, uint32 group) {
     mGroup = group;
     cIGZUnknown** extra = mExtra.AsPPObj();
     TakeThumbnailExtra(extra, mGroup);
+}
+
+void cTSWinProcGrid::SetStyle(uint32 flag, bool value) {
+    uint32 mode = flag & 0x1800;
+    if (mode) {
+        if (value) {
+            switch (mode) {
+            case 0x800: SetGridMode(1); break;
+            case 0x1000: SetGridMode(2); break;
+            case 0x1800: SetGridMode(3); break;
+            default: break;
+            }
+        } else {
+            SetGridMode(0);
+        }
+        flag &= ~0x1800;
+    }
+    if (value) mStyle |= flag;
+    else mStyle &= ~flag;
+}
+
+void cTSWinProcGrid::ClearSelection() {
+    if (mSelected.size()) {
+        mSelected.clear();
+        SyncSelection();
+    }
+}
+
+void OpenNeighbor(uint32 id) {
+    cIGZWin* window = GetSimFromHandle(LookupSimHandle(id));
+    if (window) GetSimulatorMode()->M38(window);
+}
+
+void ShowNeighborInfo(uint32 id) {
+    cIGZWin* window = GetSimFromHandle(LookupSimHandle(id));
+    if (!window) return;
+    cTSSimulatorMode* mode = GetSimulatorMode();
+    int value = window->Win08()->Win61()->Redraw();
+    bool different = value != mode->GetCurrentSim();
+    mode->SomeA4(window, different);
+}
+
+void cTSWinProcManageBusiness::UpdateInternal() {
+    int state = GetSimulatorMode()->GetState();
+    bool enabled = !GetNeighborhoodSystem()->GetSimWindow()->Win69() &&
+                   (state == 2 || state == 3 || state == 4 || state == 0xb);
+    SetWindowVisible(mWindow, 0xab05, enabled);
+    if (!enabled && mId == 0xac05) {
+        ClearId(0xac05);
+        mId = 0;
+    }
+}
+
+void cTSWinProcManageBusiness::UpdateState() {
+    cIGZWin* child = mWindow->GetChildByIndex(0xa001);
+    if (!child) return;
+    child->SetFlag(1, !child->IsVisible());
+    if (!child->IsVisible()) ClearId(mId);
+    else SetId(mId);
+    SetButtonEnabled(mWindow, 0xa005, child->IsVisible());
+}
+
+void cTSWinProcGrid::EnsureKeyVisible(int key) {
+    EnsureIndexVisible(Grid31(key));
+}
+
+void cTSWinProcGrid::EnsureSelectedVisible() {
+    EnsureKeyVisible(GetSelectedKey());
+}
+
+bool cTSWinProcGrid::Select(int index, bool select, bool keep, bool notify) {
+    int mode = GetGridMode();
+    if (!IsValidIndex(index)) return false;
+    if (!mode) return false;
+    std::set<int>::iterator it = mSelected.find(index);
+    if (select) {
+        if (it == mSelected.end()) {
+            if (mode == 1 || !keep) mSelected.clear();
+            mSelected.insert(index);
+        }
+    } else {
+        if (it != mSelected.end()) mSelected.erase(it);
+    }
+    if (notify) EnsureSelectedVisible();
+    SyncSelection();
+    return true;
+}
+
+bool cTSWinProcGrid::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
+    switch (message.type) {
+    case 0x1004:
+    case 0x2004:
+    case 0x3304:
+    case 0x5504:
+        SetPage(mPageNumber - 1);
+        return true;
+    case 0x1005:
+    case 0x2005:
+    case 0x3305:
+    case 0x5505:
+        SetPage(mPageNumber + 1);
+        return true;
+    case 0x1009:
+    case 0x3309:
+        SetViewMode(1, true);
+        Refresh();
+        return true;
+    case 0x2009:
+    case 0x5509:
+        SetViewMode(0, true);
+        Refresh();
+        return true;
+    default:
+        return false;
+    }
 }
