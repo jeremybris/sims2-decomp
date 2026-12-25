@@ -759,3 +759,10 @@ bool cTSAudioAmbienceManager::_IsFreshnessScoreLoaded(uint32 group, uint32 insta
     mScores.erase(it);
     return true;
 }
+
+bool cTSAudioAmbienceManager::_GetPlayer(uint32 group, uint32 instance, cRZAutoRefCount<cIFreshPlayer>& player) {
+    uint32 key = group;
+    std::map<uint32, cFreshnessScore>::iterator it = mScores.find(key);
+    if (it == mScores.end()) return false;
+    return it->second.mPlayer->QueryInterface(0xdc1cf595, reinterpret_cast<void**>(&player));
+}
