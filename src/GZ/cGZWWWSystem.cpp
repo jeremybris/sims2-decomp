@@ -5,8 +5,26 @@
 #include <utility>
 #include <vector>
 
-#include "cRZHTTPClient.h"
 #include "cRZString.h"
+
+class cRZHTTPClient {  // guess
+public:
+    cRZHTTPClient();  // guess
+    virtual void HTTP00();
+    virtual void HTTP01();
+    virtual void HTTP02();
+    virtual void HTTP03();
+    virtual void Init();
+    void Shutdown(bool wait);
+    void SetOwner(void* owner);  // guess
+    void SetCacheDirectory(const cRZString& directory);
+    void SetCacheSubdirectory(const cRZString& directory);
+    void CancelRequest(uint32 jobID);
+
+private:
+    char mUnknown04[0x140];  // guess
+    cRZString mCacheSubdirectory;  // guess
+};
 
 // guess: 8-byte lock object.
 class cRZCriticalSection {
@@ -99,7 +117,18 @@ public:
     const cRZString& GetPath() const;  // guess
     long GetProtocol() const;  // guess
 
-    char mUnknown00[0x12c];
+    uint32 mUnknown00;  // guess
+    uint32 mUnknown04;  // guess
+    cRZString mUnknown08;  // guess
+    cRZString mUnknown28;  // guess
+    cRZString mUnknown48;  // guess
+    cRZString mUnknown68;  // guess
+    cRZString mUnknown88;  // guess
+    cRZString mUnknownA8;  // guess
+    cRZString mUnknownC8;  // guess
+    cRZString mUnknownE8;  // guess
+    cRZString mUnknown108;  // guess
+    uint32 mUnknown128;  // guess
 };
 
 class cRZFile {  // guess
@@ -143,6 +172,7 @@ public:
 
 class cRZWWWCache {  // guess
 public:
+    cRZWWWCache();  // guess
     virtual void Cache00();
     virtual void Init();
     virtual void Shutdown();
@@ -156,17 +186,26 @@ public:
     virtual void Cache10();
     virtual void Cache11();
     virtual bool IsVisitedURL(const cRZString& url);
+
+    char mUnknown00[0x7c];  // guess
 };
 
 class cRZFTPClient {  // guess
 public:
+    cRZFTPClient();  // guess
+    virtual void FTP00();  // guess
+    virtual void FTP01();  // guess
     void Init();
     void Shutdown(bool wait);
+    void SetOwner(void* owner);  // guess
     void SetCacheDirectory(const cRZString& directory);
     uint32 RequestFile(const cRZString& url, long unknown1, long unknown2);
+
+    char mUnknown00[0x58];  // guess
 };
 
 struct Cookie {  // guess
+    Cookie();  // guess
     std::string mField00;
     std::vector<std::pair<std::string, std::string> > mHeaders;  // guess
     std::string mField24;
@@ -253,9 +292,7 @@ public:
 
         uint32 mID;
         long mType;
-        long mUnknown08;
-        std::string mURL;
-        long mUnknown24;
+        cRZString mURL;  // guess
         long mStatus;
         long mTime;
         long mProgress;
@@ -320,6 +357,7 @@ public:
 };
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
+    cRZSystemService(uint32 unknownA, uint32 unknownB);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
 };
@@ -393,8 +431,20 @@ public:
     std::list<cIGZWWWSystemURLHandler*> mURLHandlers;
 };
 
-// guess: only here so that the deleting destructor and its thunks are emitted.
-cGZWWWSystem::cGZWWWSystem() {}
+cGZWWWSystem::cGZWWWSystem()
+    : cRZSystemService(0x449b1939, 0), mbInitialized(false), mUnknown28(0), mLastJobID(1),
+      mDefaultTarget(0), mDefaultCustomData(0), mbUseCookies(true), mbUseCache(false), mCache(0) {
+    mCache = new cRZWWWCache;
+    mCache->Cache03();
+    mCookieManager = new cRZCookieManager;
+    mCookieManager->AddRef();
+    mHTTPClient = new cRZHTTPClient;
+    mHTTPClient->HTTP01();
+    mHTTPClient->SetOwner(this);
+    mFTPClient = new cRZFTPClient;
+    mFTPClient->FTP01();
+    mFTPClient->SetOwner(this);
+}
 
 bool cGZWWWSystem::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -919,18 +969,19 @@ uint32 cRZCookieManager::AddRef() {
     return ++mRefCount;
 }
 
-// Not matching yet
 uint32 cRZCookieManager::Release() {
     mLock.Lock();
-    if (mRefCount > 1) {
-        --mRefCount;
-        uint32 count = mRefCount;
+    uint32 count = mRefCount;
+    if (count > 1) {
+        --count;
+        mRefCount = count;
         mLock.Unlock();
-        return count;
+    } else {
+        mLock.Unlock();
+        count = 0;
+        delete this;
     }
-    mLock.Unlock();
-    delete this;
-    return 0;
+    return count;
 }
 
 void cRZCookieManager::SetEnabled(bool enabled) {
@@ -1077,3 +1128,29 @@ bool cRZCookieManager::CopyString(const std::string& from, std::string& to) {
     to = temp;
     return true;
 }
+
+Cookie::Cookie() {}
+
+cIGZWWWSystem::Job::~Job() {}
+
+cIGZWWWSystem::Job& cIGZWWWSystem::Job::operator=(const Job& other) {
+    mID = other.mID;
+    mType = other.mType;
+    mURL = other.mURL;
+    mStatus = other.mStatus;
+    mTime = other.mTime;
+    mProgress = other.mProgress;
+    mRAMDataPreference = other.mRAMDataPreference;
+    mbDataIsPath = other.mbDataIsPath;
+    mData = other.mData;
+    mClientJobID = other.mClientJobID;
+    mResponse = other.mResponse;
+    mClient = other.mClient;
+    mTarget = other.mTarget;
+    mCustomData = other.mCustomData;
+    return *this;
+}
+
+cRZURL::~cRZURL() {}
+
+template class std::vector<std::pair<std::string, std::string> >;
