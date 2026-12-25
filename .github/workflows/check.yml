@@ -39,7 +39,7 @@ jobs:
           key: toolchain-${{ hashFiles('config/toolchain.json') }}
       - run: python tools/get_compiler.py
       - name: Test function reservations
-        run: python tools/test_claim.py
+        run: python tools/test_claim.py && python tools/test_targets.py && python tools/test_preflight.py
       - name: Source rules
         run: python tools/test_check_rules.py && python tools/check_rules.py
       - name: Test regression and review policy

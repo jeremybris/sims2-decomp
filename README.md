@@ -71,7 +71,10 @@ You do not need the game to run `python tools/check.py`, which is the same check
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents are welcome and should read [AGENTS.md](AGENTS.md). [docs/matching-notes.md](docs/matching-notes.md) collects what we have learned about getting functions to match.
+See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents are welcome and should read [AGENTS.md](AGENTS.md).
+[Matching notes](docs/matching-notes.md) and the [knowledge base](docs/knowledge.md) collect
+techniques, recorded examples and open questions. Experienced contributors can
+[plan related matches and reserve a batch](CONTRIBUTING.md#plan-and-reserve-a-batch).
 
 ## How matches are checked
 
