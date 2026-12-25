@@ -173,6 +173,9 @@ public:
     long ResetAbsolutePostOperations();  // guess
     void ReleaseSubOperations();  // guess
     long CommitPending();  // guess
+    bool ShutdownPreOperations();  // guess
+    bool ShutdownAbsolutePostOperations();  // guess
+    bool ShutdownPostOperations();  // guess
 
     typedef std::vector<cRZAutoRefCount<cITSUserToolUndoable> > tOperations;  // guess
 
@@ -183,8 +186,8 @@ public:
     long mState;  // guess
     cIGZWin* mWorld;  // guess
     bool mbNoCharge;  // guess
-    tOperations mAbsolutePostOperations;  // guess
     tOperations mPreOperations;  // guess
+    tOperations mAbsolutePostOperations;  // guess
     tOperations mPostOperations;  // guess
     float mCost;  // guess
     int mUnknown4c[2];  // guess
@@ -296,11 +299,11 @@ long cTSUserToolUndoable::Cost() {
 long cTSUserToolUndoable::TotalCost() {
     if (NoCharge()) return 0;
     long total = Cost();
-    for (tOperations::iterator it = mPreOperations.begin(); it != mPreOperations.end(); ++it)
+    for (tOperations::iterator it = mAbsolutePostOperations.begin(); it != mAbsolutePostOperations.end(); ++it)
         total += (*it)->TotalCost();
     for (tOperations::iterator it = mPostOperations.begin(); it != mPostOperations.end(); ++it)
         total += (*it)->TotalCost();
-    for (tOperations::iterator it = mAbsolutePostOperations.begin(); it != mAbsolutePostOperations.end(); ++it)
+    for (tOperations::iterator it = mPreOperations.begin(); it != mPreOperations.end(); ++it)
         total += (*it)->TotalCost();
     return total;
 }
@@ -323,4 +326,183 @@ bool cTSUserToolUndoable::DoMessage(cIGZMessage2* message) {
     if (!message) return false;
     cRefHolder<cIGZUnknown> data;
     return message->QueryInterface(0x65297976, data.AsPPVoid()) ? true : false;
+}
+
+long cTSUserToolUndoable::CommitPending() {
+    long error = CommitSelf();
+    mState = error == 0 ? 2 : 4;
+    return error;
+}
+
+long cTSUserToolUndoable::CommitPreOperations() {
+    long error = 0;
+    for (tOperations::iterator it = mPreOperations.begin(); it != mPreOperations.end(); ++it) {
+        error = (*it)->CommitIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+long cTSUserToolUndoable::CommitPostOperations() {
+    long error = 0;
+    for (tOperations::iterator it = mPostOperations.begin(); it != mPostOperations.end(); ++it) {
+        error = (*it)->CommitIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+long cTSUserToolUndoable::CommitAbsolutePostOperations() {
+    long error = 0;
+    for (tOperations::iterator it = mAbsolutePostOperations.begin(); it != mAbsolutePostOperations.end(); ++it) {
+        error = (*it)->CommitIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+long cTSUserToolUndoable::RedoPreOperations() {
+    long error = 0;
+    for (tOperations::iterator it = mPreOperations.begin(); it != mPreOperations.end(); ++it) {
+        error = (*it)->RedoIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+long cTSUserToolUndoable::RedoPostOperations() {
+    long error = 0;
+    for (tOperations::iterator it = mPostOperations.begin(); it != mPostOperations.end(); ++it) {
+        error = (*it)->RedoIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+long cTSUserToolUndoable::RedoAbsolutePostOperations() {
+    long error = 0;
+    for (tOperations::iterator it = mAbsolutePostOperations.begin(); it != mAbsolutePostOperations.end(); ++it) {
+        error = (*it)->RedoIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+// Undo and reset go through the lists backwards, so they start with the absolute post operations.
+// The recorded names of the Pre and AbsolutePost functions below look swapped.
+long cTSUserToolUndoable::UndoPreOperations() {
+    long error = 0;
+    for (tOperations::reverse_iterator it = mAbsolutePostOperations.rbegin(); it != mAbsolutePostOperations.rend(); ++it) {
+        error = (*it)->UndoIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+long cTSUserToolUndoable::UndoPostOperations() {
+    long error = 0;
+    for (tOperations::reverse_iterator it = mPostOperations.rbegin(); it != mPostOperations.rend(); ++it) {
+        error = (*it)->UndoIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+long cTSUserToolUndoable::UndoAbsolutePostOperations() {
+    long error = 0;
+    for (tOperations::reverse_iterator it = mPreOperations.rbegin(); it != mPreOperations.rend(); ++it) {
+        error = (*it)->UndoIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+long cTSUserToolUndoable::ResetPreOperations() {
+    long error = 0;
+    for (tOperations::reverse_iterator it = mAbsolutePostOperations.rbegin(); it != mAbsolutePostOperations.rend(); ++it) {
+        error = (*it)->ResetIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+long cTSUserToolUndoable::ResetPostOperations() {
+    long error = 0;
+    for (tOperations::reverse_iterator it = mPostOperations.rbegin(); it != mPostOperations.rend(); ++it) {
+        error = (*it)->ResetIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+long cTSUserToolUndoable::ResetAbsolutePostOperations() {
+    long error = 0;
+    for (tOperations::reverse_iterator it = mPreOperations.rbegin(); it != mPreOperations.rend(); ++it) {
+        error = (*it)->ResetIt();
+        if (error) {
+            error = 1;
+            break;
+        }
+    }
+    return error;
+}
+
+bool cTSUserToolUndoable::ShutdownPreOperations() {
+    bool result = true;
+    for (tOperations::iterator it = mPreOperations.begin(); it != mPreOperations.end(); ++it) result = (*it)->Shutdown();
+    return result;
+}
+
+bool cTSUserToolUndoable::ShutdownAbsolutePostOperations() {
+    bool result = true;
+    for (tOperations::iterator it = mAbsolutePostOperations.begin(); it != mAbsolutePostOperations.end(); ++it) result = (*it)->Shutdown();
+    return result;
+}
+
+bool cTSUserToolUndoable::ShutdownPostOperations() {
+    bool result = true;
+    for (tOperations::iterator it = mPostOperations.begin(); it != mPostOperations.end(); ++it) result = (*it)->Shutdown();
+    return result;
+}
+
+void cTSUserToolUndoable::ReleaseSubOperations() {
+    ShutdownPreOperations();
+    mPreOperations.clear();
+    ShutdownAbsolutePostOperations();
+    mAbsolutePostOperations.clear();
+    ShutdownPostOperations();
+    mPostOperations.clear();
 }

@@ -10529,21 +10529,42 @@
  "src/TS/cTSUserToolUndoable.cpp": {
   "category": "game",
   "functions": {
+   "??$_Destroy_range@V?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@std@@@std@@YAXPAV?$cRZAutoRefCount@VcITSUserToolUndoable@@@@QAV1@AAV?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@0@@Z": "a02226cc",
+   "??_G?$cRZAutoRefCount@VcITSUserToolUndoable@@@@QAEPAXI@Z": "a021450d",
    "??_GcTSUserToolUndoable@@UAEPAXI@Z": "a078ed3c",
+   "?CommitAbsolutePostOperations@cTSUserToolUndoable@@QAEJXZ": "a078ef8c",
    "?CommitIt@cTSUserToolUndoable@@UAEJXZ": "a078ef38",
+   "?CommitPending@cTSUserToolUndoable@@QAEJXZ": "a078eefa",
+   "?CommitPostOperations@cTSUserToolUndoable@@QAEJXZ": "a078ef12",
+   "?CommitPreOperations@cTSUserToolUndoable@@QAEJXZ": "a078efb2",
    "?Cost@cTSUserToolUndoable@@UAEJXZ": "a078efdb",
    "?Init@cTSUserToolUndoable@@UAE_NXZ": "a078f080",
    "?PostUndoMessage@cTSUserToolUndoable@@UAEXI@Z": "a078f558",
    "?QueryInterface@cTSUserToolUndoable@@UAE_NIPAPAX@Z": "a078f110",
+   "?RedoAbsolutePostOperations@cTSUserToolUndoable@@QAEJXZ": "a078f1cc",
    "?RedoIt@cTSUserToolUndoable@@UAEJXZ": "a078f178",
+   "?RedoPostOperations@cTSUserToolUndoable@@QAEJXZ": "a078f152",
+   "?RedoPreOperations@cTSUserToolUndoable@@QAEJXZ": "a078f1f2",
    "?Release@cTSUserToolUndoable@@UAEIXZ": "a078f218",
+   "?ReleaseSubOperations@cTSUserToolUndoable@@QAEXXZ": "a078f250",
+   "?ResetAbsolutePostOperations@cTSUserToolUndoable@@QAEJXZ": "a078f332",
    "?ResetIt@cTSUserToolUndoable@@UAEJXZ": "a078f27f",
+   "?ResetPostOperations@cTSUserToolUndoable@@QAEJXZ": "a078f2d6",
+   "?ResetPreOperations@cTSUserToolUndoable@@QAEJXZ": "a078f304",
    "?SetCost@cTSUserToolUndoable@@UAEXJ@Z": "a078f360",
    "?Shutdown@cTSUserToolUndoable@@UAE_NXZ": "a078f377",
+   "?ShutdownAbsolutePostOperations@cTSUserToolUndoable@@QAE_NXZ": "a078f3c9",
+   "?ShutdownPostOperations@cTSUserToolUndoable@@QAE_NXZ": "a078f3ac",
+   "?ShutdownPreOperations@cTSUserToolUndoable@@QAE_NXZ": "a078f3e6",
    "?TotalCost@cTSUserToolUndoable@@UAEJXZ": "a078f403",
-   "?UndoIt@cTSUserToolUndoable@@UAEJXZ": "a078f494"
+   "?UndoAbsolutePostOperations@cTSUserToolUndoable@@QAEJXZ": "a078f52a",
+   "?UndoIt@cTSUserToolUndoable@@UAEJXZ": "a078f494",
+   "?UndoPostOperations@cTSUserToolUndoable@@QAEJXZ": "a078f466",
+   "?UndoPreOperations@cTSUserToolUndoable@@QAEJXZ": "a078f4fc",
+   "?clear@?$vector@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@V?$allocator@V?$cRZAutoRefCount@VcITSUserToolUndoable@@@@@std@@@std@@QAEXXZ": "a0225aac"
   },
   "locals": {
+   "__ehhandler$??_G?$cRZAutoRefCount@VcITSUserToolUndoable@@@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?PostUndoMessage@cTSUserToolUndoable@@UAEXI@Z": "a0d1b5b4"
   },
   "profile": "cpp_size"
