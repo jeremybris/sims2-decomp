@@ -5,6 +5,7 @@
 
 class cITSObject;
 class cIPathObstacleInfo;
+struct cTSRoutePortalInfo;  // guess
 
 // Owning pointer whose assignment is expanded inline.
 template <class T>
@@ -58,10 +59,33 @@ struct cTilePt {
 
 struct cTSRouteGoal {
     cTilePt pos;
-    char pad8[0xc];
+    short level;        // guess
+    short pad0a;        // guess
+    float score;        // guess
+    union {
+        long chair;     // guess
+        short objectId; // guess
+    };
     short slot;
-    char pad16[6];
+    short containerId;  // guess
+    unsigned short pad18;  // guess
+    bool usable;        // guess
+    bool blocked;       // guess
+    cTSRouteGoal();
 };
+
+struct cTSRoutePortalInfo {  // guess
+    int m00;
+    int m04;
+    short m08;
+    short mA;
+    short m0C;
+    short m0E;
+    short m10;
+    short m12;
+};
+
+unsigned char ReadPortal(cIPath* path, uint32 index, cTSRoutePortalInfo* info, int type);  // guess
 
 class cITSTerrain;
 class cITSLocatable;
@@ -372,17 +396,37 @@ public:
 
     void Construct(void* a, void* b, void* c, void* d, bool e, bool f, bool g);
     char FindPathWithPlanner(const cITSObject* object, cIPath** path, cIPathObstacleInfo** info);
+    bool GetUnknown22(cTSRoutePortalInfo* info, int n);  // guess
+    bool GetUnknown60();  // guess
+    short GetUnknown68();  // guess
+    void SetUnknown68(short v);  // guess
+    short GetUnknown18();  // guess
+    float GetUnknown3C();  // guess
+    cTilePt* Get2C();  // guess
+    void Set128(short v);  // guess
 
     char pad4[4];
     cITSRouter* mRouter;
     cITSTerrain* mTerrain;
     cITSLocatable* mLocatable;
-    char pad14[0x34];
+    int mCurrentGoal;  // guess
+    short mUnknown18;  // guess
+    char pad1A[6];  // guess
+    short m20;  // guess
+    char pad22[0xa];  // guess
+    cTilePt m2c;  // guess
+    cTilePt m34;  // guess
+    float m3C;  // guess
+    float m40;  // guess
+    float m44;  // guess
     float mCheckValue;
     short mCheckId;
     uint32 mCheckSection;
     short mCheckRoom;
-    char pad56[0x14];
+    char pad56[0xa];
+    bool mUnknown60;  // guess
+    char pad61[7];  // guess
+    short mUnknown68;  // guess
     short mWalkingStyle;
     char pad6c[0x50];
     uint32 mRefCount;
@@ -633,4 +677,124 @@ void cTSRoute::Set108(float v) {
 
 float cTSRoute::Get10C() {
     return m10C;
+}
+
+// Not matching yet
+cTSRouteGoal::cTSRouteGoal() {
+    pos.x = 0;
+    pos.y = 0;
+    level = -1;
+    score = 100.0f;
+    slot = 0;
+    containerId = 0;
+    chair = 0;
+    pad18 = 0;
+    usable = true;
+    blocked = false;
+}
+
+bool GoalLess(const cTSRouteGoal& a, const cTSRouteGoal& b) {
+    return a.score > b.score;
+}
+
+// Not matching yet
+int FlagsToMask(signed char flags) {  // guess
+    union {
+        int mask;
+        struct {
+            unsigned b0 : 1;
+            unsigned b1 : 1;
+            unsigned b2 : 1;
+            unsigned b3 : 1;
+            unsigned b4 : 1;
+            unsigned b5 : 1;
+            unsigned b6 : 1;
+            unsigned b7 : 1;
+        } bits;
+    } u;
+    u.mask = 0;
+    if (!flags)
+        return 0;
+    if (flags & 1) {
+        u.bits.b0 = 1;
+        u.bits.b1 = 1;
+        u.bits.b7 = 1;
+    }
+    if (flags & 2) {
+        u.bits.b1 = 1;
+        u.bits.b2 = 1;
+        u.bits.b0 = 1;
+    }
+    if (flags & 4) {
+        u.bits.b2 = 1;
+        u.bits.b3 = 1;
+        u.bits.b1 = 1;
+    }
+    if (flags & 8) {
+        u.bits.b3 = 1;
+        u.bits.b4 = 1;
+        u.bits.b2 = 1;
+    }
+    if (flags & 0x10) {
+        u.bits.b4 = 1;
+        u.bits.b5 = 1;
+        u.bits.b3 = 1;
+    }
+    if (flags & 0x20) {
+        u.bits.b5 = 1;
+        u.bits.b6 = 1;
+        u.bits.b4 = 1;
+    }
+    if (flags & 0x40) {
+        u.bits.b6 = 1;
+        u.bits.b7 = 1;
+        u.bits.b5 = 1;
+    }
+    if (flags < 0) {
+        u.bits.b7 = 1;
+        u.bits.b0 = 1;
+        u.bits.b6 = 1;
+    }
+    return u.mask;
+}
+
+// Not matching yet
+bool cTSRoute::GetUnknown22(cTSRoutePortalInfo* info, int n) {
+    if (!IsNextPathNodeAStairStart(n))
+        return false;
+    info[0].mA = 0;
+    info[1].mA = 0;
+    info[0].m0E = -1;
+    info[1].m0E = -1;
+    if (!ReadPortal(mPath, mIndex + n, info, 1))
+        return false;
+    return ReadPortal(mPath, (mIndex + 1) + n, info + 1, 2) != 0;
+}
+
+bool cTSRoute::GetUnknown60() {
+    return mUnknown60;
+}
+
+short cTSRoute::GetUnknown68() {
+    return mUnknown68;
+}
+
+void cTSRoute::SetUnknown68(short v) {
+    mUnknown68 = v;
+}
+
+short cTSRoute::GetUnknown18() {
+    return mUnknown18;
+}
+
+float cTSRoute::GetUnknown3C() {
+    return m3C;
+}
+
+cTilePt* cTSRoute::Get2C() {
+    return &m2c;
+}
+
+void cTSRoute::Set128(short v) {
+    m128 = v;
 }
