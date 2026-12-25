@@ -9422,8 +9422,29 @@
  "src/TS/cTSProductAwning.cpp": {
   "category": "game",
   "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0cITSProduct32BitGUID@@QAE@XZ": "a0c15755",
+   "??0cITSProductAwning@@QAE@XZ": "a0c2406f",
+   "??0cTSProductAwning@@QAE@XZ": "a0c240a4",
+   "??1cRZString@@UAE@XZ": "a0141193",
    "??_GcTSProductAwning@@UAEPAXI@Z": "a0c24274",
+   "?AwningUnknown00@cTSProductAwning@@$4PPPPPPPM@A@AEXJ@Z": "a0c246aa",
+   "?AwningUnknown00@cTSProductAwning@@UAEXJ@Z": "a0c246b2",
+   "?AwningUnknown01@cTSProductAwning@@$4PPPPPPPM@A@AEXPBD@Z": "a0c2457e",
+   "?AwningUnknown01@cTSProductAwning@@UAEXPBD@Z": "a0c24586",
+   "?AwningUnknown05@cTSProductAwning@@$4PPPPPPPM@A@AEXPBD@Z": "a0c24522",
+   "?AwningUnknown05@cTSProductAwning@@UAEXPBD@Z": "a0c2452a",
+   "?AwningUnknown08@cTSProductAwning@@$4PPPPPPPM@A@AEXPBD@Z": "a0c244ec",
+   "?AwningUnknown08@cTSProductAwning@@UAEXPBD@Z": "a0c244f4",
+   "?AwningUnknown14@cTSProductAwning@@$4PPPPPPPM@A@AEPBDXZ": "a0c2432c",
+   "?AwningUnknown14@cTSProductAwning@@UAEPBDXZ": "a0c24334",
+   "?AwningUnknown24@cTSProductAwning@@$4PPPPPPPM@A@AEPBDXZ": "a0c24365",
+   "?AwningUnknown24@cTSProductAwning@@UAEPBDXZ": "a0c2436d",
+   "?AwningUnknown25@cTSProductAwning@@$4PPPPPPPM@A@AEPBDJ@Z": "a0c242dd",
+   "?AwningUnknown25@cTSProductAwning@@UAEPBDJ@Z": "a0c242e5",
    "?GuidUnknown00@cTSProduct32BitGUID@@$4PPPPPPPM@BIE@AEXXZ": "a0c2463a",
+   "?QueryInterface@cTSProductAwning@@$4PPPPPPPM@A@AE_NIPAPAX@Z": "a0c24474",
+   "?QueryInterface@cTSProductAwning@@UAE_NIPAPAX@Z": "a0c2447c",
    "?Unknown00@cTSProduct@@$4PPPPPPPM@BJA@AEXXZ": "a0c245f4",
    "?Unknown01@cTSProduct@@$4PPPPPPPM@BJA@AEXXZ": "a0c2469c",
    "?Unknown02@cTSProduct@@$4PPPPPPPM@BJA@AEXXZ": "a0c246bf",
@@ -9458,9 +9479,13 @@
    "?Unknown31@cTSProduct@@$4PPPPPPPM@BJA@AEXXZ": "a0c24386",
    "?Unknown32@cTSProduct@@$4PPPPPPPM@BJA@AEXXZ": "a0c24394",
    "?Unknown33@cTSProduct@@$4PPPPPPPM@BJA@AEXXZ": "a0c243f6",
-   "?Unknown34@cTSProduct@@$4PPPPPPPM@BJA@AEXXZ": "a0c24404"
+   "?Unknown34@cTSProduct@@$4PPPPPPPM@BJA@AEXXZ": "a0c24404",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??0cTSProductAwning@@QAE@XZ": "a0d843e2"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSRelationshipTable.cpp": {
