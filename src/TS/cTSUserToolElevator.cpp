@@ -1691,6 +1691,11 @@ bool cTSUserToolObject::FlagB0() {
     return mUnknownB0;
 }
 
+// The two members are the pickers; this file declares them under a second guessed class name.
+cTSDirectionPicker* cTSUserToolObject::GetPicker() {
+    return (cTSDirectionPicker*)(mUseSecondType ? mTypeB : mTypeA);
+}
+
 bool cTSUserToolObject::HasObject() {
     if (GetPicker()) {
         if (GetPicker()->HasObject())
