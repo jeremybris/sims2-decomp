@@ -1491,3 +1491,6 @@ bool cGZDBSegmentPackedFile::AllocateSpaceInternal(uint32& offset, uint32 size) 
     }
     return result;
 }
+
+// Ordered record index specialization, distinct from the modifiable hash index.
+template class std::map<cGZPersistResourceKey, cGZDBRecordInfo>;

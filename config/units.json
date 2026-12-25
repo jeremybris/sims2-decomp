@@ -554,6 +554,7 @@
    "?deallocate@?$cRZAllocator@UcGZPersistResourceKey@@@@QAEXPAUcGZPersistResourceKey@@I@Z": "a09b2a90"
   },
   "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@UcGZDBRecordInfo@@@std@@PAX@1@@Z": "a0146370",
    "??$_Erase_tree@V?$cRZFastSTLAllocatorThreadSafe@U?$_Tree_node@UHoleRecord@@PAX@std@@@@@?$_Tree_val@U?$_Tree_simple_types@UHoleRecord@@@std@@@std@@QAEXAAV?$cRZFastSTLAllocatorThreadSafe@U?$_Tree_node@UHoleRecord@@PAX@std@@@@PAU?$_Tree_node@UHoleRecord@@PAX@1@@Z": "a09a3900",
    "??$_Find_hint@UHoleRecord@@@?$_Tree@V?$_Tset_traits@UHoleRecord@@U?$less@UHoleRecord@@@std@@V?$cRZFastSTLAllocatorThreadSafe@UHoleRecord@@@@$0A@@std@@@std@@IBE?AU?$_Tree_find_hint_result@PAU?$_Tree_node@UHoleRecord@@PAX@std@@@1@QAU?$_Tree_node@UHoleRecord@@PAX@1@ABUHoleRecord@@@Z": "a09a3940",
    "??$_Find_last@I@?$_Hash@V?$_Uset_traits@IV?$_Uhash_compare@IU?$hash@I@std@@U?$equal_to@I@2@@std@@V?$allocator@I@2@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@IPAX@std@@@1@ABII@Z": "a015ac20",
@@ -5665,6 +5666,18 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/IntSet.cpp": {
+  "category": "game",
+  "functions": {
+   "??$insert@$0A@$0A@@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@@std@@_N@1@ABH@Z": "a02c4870",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@QAEPAU?$_Tree_node@HPAX@2@U?$_Tree_id@PAU?$_Tree_node@HPAX@std@@@2@QAU32@@Z": "a0148bb0",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "__ehhandler$??$insert@$0A@$0A@@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@H@std@@@std@@@std@@_N@1@ABH@Z": "a0d29c8d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/StringNotEqual.cpp": {
   "category": "game",
   "functions": {
@@ -8256,6 +8269,7 @@
    "?SetCatalogResource@cTSObjectSelector@@UAEXPAVcIGZUnknown@@@Z": "a04daab0",
    "?SetDefinition@cTSObjectSelector@@UAEXPAVcITSObjectDefinition@@@Z": "a04da950",
    "?SetNeedsReset@cTSObjectSelector@@UAEX_N@Z": "a04daa30",
+   "?SetObjectName@cTSObjectSelector@@UAEXPBD@Z": "a04daa70",
    "?SetSaveType@cTSObjectSelector@@UAEXF@Z": "a04da940",
    "?SetUnknown76@cTSObjectSelector@@UAEXF@Z": "a04daaa0",
    "?Unknown03@cEdithObjectTestSim@@UAE_NHPAVcIEdithMTObjectStub@@_N1@Z": "a0451060",
