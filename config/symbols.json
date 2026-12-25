@@ -4834,6 +4834,7 @@
  "?clear@?$_Tree@V?$_Tmap_traits@IVcTSUIGroupInfoRef@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIVcTSUIGroupInfoRef@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0217ec1",
  "?clear@?$_Tree@V?$_Tmap_traits@JPAUGZWinTreeView_TreeNode@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAUGZWinTreeView_TreeNode@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a06cbec5",
  "?clear@?$_Tree@V?$_Tmap_traits@JPAVcITSSelectThumbnail@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a06cbec5",
+ "?clear@?$_Tree@V?$_Tmap_traits@JURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@@std@@@4@$0A@@std@@@std@@QAEXXZ": "a0949da0",
  "?clear@?$_Tree@V?$_Tmap_traits@JVcRZString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVcRZString@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a0911424",
  "?clear@?$_Tree@V?$_Tmap_traits@PAVcITSObjectSelector@@V?$tProductPtr@VcITSProductObject@@@@U?$less@PAVcITSObjectSelector@@@std@@V?$allocator@U?$pair@QAVcITSObjectSelector@@V?$tProductPtr@VcITSProductObject@@@@@std@@@4@$0A@@std@@@std@@QAEXXZ": "a0c14ba9",
  "?clear@?$_Tree@V?$_Tmap_traits@UcGZPersistResourceKey@@PAVcITSClothingThumbnail@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSClothingThumbnail@@@std@@@4@$0A@@std@@@std@@QAEXXZ": "a05eaff9",

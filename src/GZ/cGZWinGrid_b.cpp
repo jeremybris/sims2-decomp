@@ -63,6 +63,37 @@ public:
     virtual void Font11();
     virtual uint32 GetTextColor();        // guess
     virtual uint32 GetBackgroundColor();  // guess
+    virtual void Font14();
+    virtual void Font15();
+    virtual void Font16();
+    virtual void Font17();
+    virtual void Font18();
+    virtual void Font19();
+    virtual void Font20();
+    virtual void Font21();
+    virtual void Font22();
+    virtual void Font23();
+    virtual void Font24();
+    virtual void Font25();
+    virtual void Font26();
+    virtual void Font27();
+    virtual void Font28();
+    virtual void Font29();
+    virtual void Font30();
+    virtual void Font31();
+    virtual void Font32();
+    virtual void Font33();
+    virtual void Font34();
+    virtual void Font35();
+    virtual void Font36();
+    virtual long Font37(long a, long b);  // guess
+    virtual void Font38();
+    virtual void Font39();
+    virtual void Font40();
+    virtual void Font41();
+    virtual void Font42();
+    virtual void Font43();
+    virtual long Font44(const char* text, long length, long width);  // guess
 };
 
 class cIGZFontSys : public cIGZUnknown {  // guess
@@ -83,7 +114,7 @@ public:
     virtual void Buffer7();
     virtual void Buffer8();
     virtual void Buffer9();
-    virtual void Buffer10();
+    virtual long Buffer10();  // guess
     virtual void Buffer11();
     virtual const cRZRect& GetArea();  // guess
 };
@@ -149,7 +180,7 @@ public:
     virtual void Win18();
     virtual void Win19();
     virtual void Win20();
-    virtual void Win21();
+    virtual void Win21(cIGZWin* window);
     virtual void Win22();
     virtual void Win23();
     virtual void Win24();
@@ -161,7 +192,7 @@ public:
     virtual void Win30();
     virtual void Win31();
     virtual void Win32();
-    virtual void Win33();
+    virtual void Win33(long value);
     virtual void Win34();
     virtual void Win35();
     virtual void Win36();
@@ -375,11 +406,34 @@ public:
         }
     };
     typedef std::map<long, Row> Rows;
+    struct AllIterator {
+        cRZSparseMatrix* mMatrix;
+        typename Rows::iterator mRow;
+        typename std::map<long, Entry>::iterator mCell;
+        AllIterator& operator++();
+    };
+    AllIterator Begin();  // guess
     struct CellInfo {
         long x;
         long y;
         T value;
     };
+    struct CellIterator {
+        cRZSparseMatrix* mMatrix;
+        Row* mRow;
+        typename std::map<long, Entry>::iterator mIt;
+        CellIterator() {}
+        CellIterator& operator++() {
+            ++mIt;
+            return *this;
+        }
+        Entry& operator*() const { return mIt->second; }
+        Entry* operator->() const { return &mIt->second; }
+        bool operator==(const CellIterator& other) const;
+        bool operator!=(const CellIterator& other) const { return !(*this == other); }
+    };
+    CellIterator GetRowBegin(long row);  // guess
+    CellIterator GetRowEnd(long row);    // guess
 
     bool FindRow(long y, Row** out) {
         Rows::iterator it = mRows.find(y);
@@ -486,6 +540,67 @@ public:
     long mMaxX;
     bool mUnknown1C;
 };
+
+// Not matching yet.
+template <class T> typename cRZSparseMatrix<T>::AllIterator cRZSparseMatrix<T>::Begin() {
+    AllIterator it;
+    it.mMatrix = this;
+    it.mRow = mRows.begin();
+    while (it.mRow != mRows.end() && it.mRow->second.cols.empty())
+        ++it.mRow;
+    if (it.mRow != mRows.end())
+        it.mCell = it.mRow->second.cols.begin();
+    else
+        it.mCell = typename std::map<long, Entry>::iterator();
+    return it;
+}
+
+// Not matching yet.
+template <class T> typename cRZSparseMatrix<T>::AllIterator& cRZSparseMatrix<T>::AllIterator::operator++() {
+    ++mCell;
+    if (mCell != mRow->second.cols.end()) return *this;
+    do {
+        ++mRow;
+        if (mRow == mMatrix->mRows.end()) return *this;
+    } while (mRow->second.cols.empty());
+    mCell = mRow->second.cols.begin();
+    return *this;
+}
+
+template <class T> bool cRZSparseMatrix<T>::CellIterator::operator==(const CellIterator& other) const {
+    if (mRow == 0 && other.mRow == 0) return true;
+    return mRow == other.mRow && mIt == other.mIt;
+}
+
+// Not matching yet.
+template <class T> typename cRZSparseMatrix<T>::CellIterator cRZSparseMatrix<T>::GetRowBegin(long row) {
+    Row* found = 0;
+    CellIterator out;
+    if (FindRow(row, &found)) {
+        out.mRow = found;
+        out.mIt = found->cols.begin();
+    } else {
+        out.mRow = 0;
+        out.mIt = typename std::map<long, Entry>::iterator();
+    }
+    out.mMatrix = this;
+    return out;
+}
+
+// Not matching yet.
+template <class T> typename cRZSparseMatrix<T>::CellIterator cRZSparseMatrix<T>::GetRowEnd(long row) {
+    Row* found = 0;
+    CellIterator out;
+    if (FindRow(row, &found)) {
+        out.mRow = found;
+        out.mIt = found->cols.end();
+    } else {
+        out.mRow = 0;
+        out.mIt = typename std::map<long, Entry>::iterator();
+    }
+    out.mMatrix = this;
+    return out;
+}
 
 class cIGZWinGrid : public cIGZUnknown {
 public:
@@ -791,20 +906,22 @@ public:
     virtual bool PlayEventSound(long index);                          // guess
 
     void FinalRelease();
-    void DisposeOfAllCellData();         // guess
+    bool DisposeOfAllCellData();         // guess
     void SetDefaultFormatting();         // guess
     void RecalculateAll();               // guess
     void SetScrollBarValues();           // guess
-    void UpdateScrollBars(bool vertical, bool horizontal);  // guess
+    bool UpdateScrollBars(bool vertical, bool horizontal);  // guess
     long GetColumnWidthInternal(long column);
     long GetRowHeightInternal(long row);
     void DisposeOfCellData(long column, long row, CellData* data, bool destroy);
+    void RemoveCellWindow(long column, long row, cIGZWin* window);  // guess
     CellData** FindCell(long column, long row);  // guess
     long GetColumnWidth(long column);    // guess
     long GetRowHeight(long row);         // guess
     void UpdateColumnWidth(long column, long count, long width);  // guess
     void UpdateRowHeight(long row, long count, long height);  // guess
     long GetCellHeight(long column, long row, CellData* data);  // guess
+    bool FindCellByText(const char* text, long length, long column, long columnCount, long row, long rowCount, long* outColumn, long* outRow, bool matchLength);  // guess
     void AdjustCells(long column, long row, long flags, long count);  // guess
     void DrawCell(GridCellDrawInfo* info);  // guess
     bool TransferCell(long srcColumn, long srcRow, long dstColumn, long dstRow, bool copy);  // guess
@@ -1460,6 +1577,80 @@ void cGZWinGrid::FinalRelease() {
     reinterpret_cast<cIGZWin*>(reinterpret_cast<char*>(this) + 4)->Destroy(true);
 }
 
+bool cGZWinGrid::DisposeOfAllCellData() {
+    cRZSparseMatrix<CellData*>::CellInfo* list =
+        new cRZSparseMatrix<CellData*>::CellInfo[mCells.mCount];
+    cRZSparseMatrix<CellData*>& cells = mCells;
+    long found = cells.GetElements(0, 0x7fffffff, 0, 0x7fffffff, list);
+    for (long i = 0; i < found; i++)
+        DisposeOfCellData(list[i].x, list[i].y, list[i].value, true);
+    delete list;
+    cells.mRows.clear();
+    cells.mCount = 0;
+    return true;
+}
+
+bool cGZWinGrid::UpdateScrollBars(bool vertical, bool horizontal) {
+    bool changed = false;
+    if (vertical) {
+        if (mVerticalScrollBar) {
+            changed = true;
+            Win21(mVerticalScrollBar->AsIGZWin());
+            mVerticalScrollBar->Release();
+            mVerticalScrollBar.mPtr = 0;
+        }
+    }
+    if (horizontal) {
+        if (mHorizontalScrollBar) {
+            changed = true;
+            Win21(mHorizontalScrollBar->AsIGZWin());
+            mHorizontalScrollBar->Release();
+            mHorizontalScrollBar.mPtr = 0;
+        }
+    }
+    if (changed) mInvalid = true;
+    return true;
+}
+
+long cGZWinGrid::GetCellHeight(long column, long row, CellData* data) {
+    long height = mUnknown164;
+    if (!data) {
+        CellData** cell;
+        if (mCells.GetElement(column, row, cell)) data = *cell;
+    }
+    if (data) {
+        switch ((long)data->mExtraData) {
+        case 1:
+            if (data->mWindow) height = ((cIGZWin*)data->mWindow)->GetH();
+            break;
+        case 2: {
+            cRZString* text = (cRZString*)data->mWindow;
+            if (text && !text->empty()) {
+                CellFormat format;
+                if (GetCellFormat(column, row, format) && format.mFont) {
+                    long lineHeight = format.mFont->Font37(0, 0);
+                    if (lineHeight) {
+                        long lines;
+                        if (!(mFlags & 0x20800)) {
+                            long width = GetColumnWidthInternal(column);
+                            lines = format.mFont->Font44(text->c_str(), text->size(), width);
+                        } else {
+                            lines = 1;
+                        }
+                        height = lines * lineHeight;
+                    }
+                }
+            }
+            break;
+        }
+        case 4:
+            if (data->mWindow) height = ((cIGZBuffer*)data->mWindow)->Buffer10();
+            break;
+        }
+    }
+    return height + mCellGutterTop + mCellGutterBottom;
+}
+
 // Not matching yet: SetCellUserData.
 bool cGZWinGrid::SetCellUserData(long column, long row, void* data) {
     mExtraDataType = 1;
@@ -1471,15 +1662,16 @@ bool cGZWinGrid::SetCellUserData(long column, long row, void* data) {
         return true;
     }
     if (data) {
-        CellData* newCell = new CellData(0, 0, 0, 0, 0, 0);
-        newCell->mUserData = data;
-        mCells.SetElement(column, row, newCell, false);
+        CellData* entry = new CellData(0, 0, 0, 0, 0, 0);
+        entry->mUserData = data;
+        mCells.SetElement(column, row, entry, false);
     }
     return true;
 }
 
 // Not matching yet: TransferCell.
 bool cGZWinGrid::TransferCell(long srcColumn, long srcRow, long dstColumn, long dstRow, bool copy) {
+    CellData* sourceCell = 0;
     CellData** cell;
     if (!IsCellWithinBounds(srcColumn, srcRow)) return false;
     if (srcColumn == dstColumn && srcRow == dstRow) return true;
@@ -1487,7 +1679,6 @@ bool cGZWinGrid::TransferCell(long srcColumn, long srcRow, long dstColumn, long 
         if (!copy) ClearCell(srcColumn, srcRow);
         return true;
     }
-    CellData* sourceCell = 0;
     if (copy) {
         if (!mCells.GetElement(srcColumn, srcRow, cell)) {
             ClearCell(dstColumn, dstRow);
@@ -1556,7 +1747,7 @@ bool cGZWinGrid::SetScrollBarImageHorizontal(cIGZBuffer* buffer, const cRZRect& 
         cIGZWinScrollBar* scrollBar = mHorizontalScrollBar;
         if (scrollBar) {
             if (mHorizontalImageRect.IsEmpty())
-                mHorizontalScrollBar->SetImage(buffer->GetArea(), buffer, 0);
+                scrollBar->SetImage(buffer->GetArea(), buffer, 0);
             else
                 scrollBar->SetImage(mHorizontalImageRect, buffer, 0);
         }
@@ -1573,7 +1764,7 @@ bool cGZWinGrid::SetScrollBarImageVertical(cIGZBuffer* buffer, const cRZRect& re
         cIGZWinScrollBar* scrollBar = mVerticalScrollBar;
         if (scrollBar) {
             if (mVerticalImageRect.IsEmpty())
-                mVerticalScrollBar->SetImage(buffer->GetArea(), buffer, 0);
+                scrollBar->SetImage(buffer->GetArea(), buffer, 0);
             else
                 scrollBar->SetImage(mVerticalImageRect, buffer, 0);
         }
@@ -1695,6 +1886,77 @@ long cGZWinGrid::GetRowHeightInternal(long row) {
         UpdateRowHeight(row, 1, height);
     }
     return height;
+}
+
+// Not matching yet: FindCellByText.
+bool cGZWinGrid::FindCellByText(const char* text, long length, long column, long columnCount, long row, long rowCount, long* outColumn, long* outRow, bool matchLength) {
+    if (text) {
+        if (length == -1 || length == 0) length = (long)strlen(text);
+        cRZSparseMatrix<CellData*>::AllIterator it = mCells.Begin();
+        while (it.mRow != mCells.mRows.end() || it.mCell != typename std::map<long, cRZSparseMatrix<CellData*>::Entry>::iterator()) {
+            CellData* cell = it.mCell->second.value;
+            if (cell && cell->mUnknown04[0] >= column) {
+                if (columnCount == 0x7fffffff || cell->mUnknown04[0] < column + columnCount) {
+                    if (cell->mUnknown04[1] >= row) {
+                        if (rowCount == 0x7fffffff || cell->mUnknown04[1] < row + rowCount) {
+                            if (cell->mExtraData == (void*)2) {
+                                cRZString* str = (cRZString*)cell->mWindow;
+                                if (str) {
+                                    if (!matchLength || str->size() == (uint32)length) {
+                                        if (str->find(text, 0, length) < str->size()) {
+                                            *outColumn = cell->mUnknown04[0];
+                                            *outRow = cell->mUnknown04[1];
+                                            return true;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            ++it;
+        }
+    }
+    return false;
+}
+
+// Not matching yet: UpdateColumnWidth.
+void cGZWinGrid::UpdateColumnWidth(long column, long count, long width) {
+    long maxColumn = 0x7fffffff;
+    if (mColumnCount != -1 && mColumnCount != 0)
+        maxColumn = mColumnCount - 1;
+    if (count == 0x7fffffff) {
+        count = 0x7fffffff - column;
+        if (maxColumn < 0x7fffffff)
+            count = maxColumn - column + 1;
+        if (width == -1) {
+            cRZSparseMatrix<CellFormatExtra>::CellIterator it = mColumnFormats.GetRowBegin(0);
+            cRZSparseMatrix<CellFormatExtra>::CellIterator end = mColumnFormats.GetRowEnd(0);
+            while (it != end) {
+                it->value.mSize2 = (uint16)-1;
+                ++it;
+            }
+            return;
+        }
+    }
+    if (count == 0) return;
+    while (count > 0) {
+        count--;
+        CellFormatExtra* format;
+        if (!mColumnFormats.GetElement(column, 0, format)) {
+            if (width != -1) {
+                CellFormatExtra newFormat;
+                mColumnFormats.SetElement(column, 0, newFormat, false);
+                if (mColumnFormats.GetElement(column, 0, format)) {
+                    format->mSize2 = width;
+                }
+            }
+        } else {
+            format->mSize2 = width;
+        }
+        column++;
+    }
 }
 
 template <class T>
