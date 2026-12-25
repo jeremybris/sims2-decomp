@@ -42,11 +42,11 @@ public:
     virtual bool IsPlaying() = 0;  // guess
     virtual bool Idle() = 0;  // guess
     virtual bool Stop() = 0;  // guess
-    virtual void Snd10() = 0; virtual void Snd11() = 0; virtual void Snd12() = 0; virtual void Snd13() = 0;
-    virtual void Snd14() = 0; virtual void Snd15() = 0; virtual void Snd16() = 0; virtual void Snd17() = 0;
-    virtual void Snd18() = 0; virtual void Snd19() = 0; virtual void Snd20() = 0; virtual void Snd21() = 0;
-    virtual void Snd22() = 0; virtual void Snd23() = 0; virtual void Snd24() = 0; virtual void Snd25() = 0;
-    virtual void Snd26() = 0; virtual void Snd27() = 0; virtual void Snd28() = 0; virtual void Snd29() = 0;
+    virtual void Snd10() = 0; virtual void Snd11() = 0; virtual uint32 Snd12() = 0; virtual void Snd13() = 0;
+    virtual bool Snd14() = 0; virtual bool Snd15() = 0; virtual bool Snd16() = 0; virtual bool Snd17(long value) = 0;
+    virtual bool Snd18() = 0; virtual bool Snd19() = 0; virtual long Snd20() = 0; virtual bool Snd21(long value) = 0;
+    virtual void Snd22() = 0; virtual void Snd23() = 0; virtual long Snd24() = 0; virtual bool Snd25(long value) = 0;
+    virtual long Snd26() = 0; virtual bool Snd27(long value) = 0; virtual long Snd28() = 0; virtual void Snd29() = 0;
     virtual void Snd30() = 0; virtual void Snd31() = 0; virtual void Snd32() = 0; virtual void Snd33() = 0;
     virtual void Snd34() = 0; virtual void Snd35() = 0; virtual void Snd36() = 0;
 };
@@ -97,7 +97,26 @@ public:
 
 class cIGZSndStreamed : public cIGZUnknown {
 public:
-    virtual void Streamed03() = 0;  // guess
+    virtual void Streamed03(long value) = 0;  // guess
+    virtual void SetBufferTime(float time) = 0;  // guess
+};
+
+class cIGZSndEaEffects : public cIGZUnknown {  // guess
+public:
+    virtual bool SetInputDryLevel(float level) = 0;
+    virtual bool SetInputEffectLevel(float level) = 0;
+    virtual bool SetLowPassCutoff(long cutoff) = 0;
+    virtual bool SetHighPassCutoff(long cutoff) = 0;
+    virtual bool SetTimeMultiplier(float multiplier) = 0;
+};
+
+class cIGZSndEa3d : public cIGZUnknown {  // guess
+public:
+    virtual void Commit3D() = 0;
+    virtual void Set20C(float x, float y, float z) = 0;
+    virtual void Get20C(float* x, float* y, float* z) = 0;
+    virtual void Set20CAll(float value) = 0;
+    virtual void GetMagnitude(float* out) = 0;
 };
 
 class cHitChannel : public cIGZSnd,
@@ -138,6 +157,21 @@ public:
     virtual cIGZSndDataSource* GetDataSource();
     virtual bool GetElapsedTimeMsec(unsigned long& time);
 
+    virtual bool Snd14();  // guess
+    virtual bool Snd15();  // guess
+    virtual bool Snd16();  // guess
+    virtual bool Snd17(long value);  // guess
+    virtual bool Snd18();  // guess
+    virtual bool Snd19();  // guess
+    virtual long Snd20();  // guess
+    virtual bool Snd21(long value);  // guess
+    virtual long Snd24();  // guess
+    virtual bool Snd25(long value);  // guess
+    virtual long Snd26();  // guess
+    virtual bool Snd27(long value);  // guess
+    virtual void Streamed03(long value);  // guess
+    virtual void SetBufferTime(float time);  // guess
+
     virtual ~cHitChannel();
     virtual void Channel38();
     virtual void Channel39();
@@ -145,8 +179,21 @@ public:
     virtual bool DoIdle();       // guess
     virtual bool DoStop();       // guess
     virtual bool DoIsPlaying();  // guess
+    virtual void Extra44();  // guess
+    virtual void Extra45();  // guess
+    virtual void Extra46();  // guess
+    virtual void Extra47();  // guess
+    virtual void Extra48(float* out);  // guess
+    virtual void Extra49();  // guess
+    virtual void Extra50();  // guess
+    virtual void Extra51();  // guess
+    virtual void Extra52();  // guess
+    virtual bool Extra53(float value);  // guess
+    virtual void Extra54();  // guess
 
     cIGZSndRegisterSet& RegisterSet() { return *this; }  // guess
+    bool Refresh();  // guess
+    void CreateSound();  // guess
     bool HandleNotifySetPropertyValue(long id);
     __forceinline bool FindProperty(const uint32& id, cIProperty& value);
 
@@ -271,10 +318,13 @@ __forceinline bool cHitChannel::SetVelocity(float x, float y, float z) {
     return true;
 }
 
-// Not matching yet
 void cHitChannel::GetAll(float* x, float* y, float* z, float* vx, float* vy, float* vz) {
-    cHitChannel::GetVelocity(vx, vy, vz);
-    cHitChannel::GetPosition(x, y, z);
+    if (vx) *vx = (float)RegisterSet().GetRegisterValue(0xff444c9a);
+    if (vy) *vy = (float)RegisterSet().GetRegisterValue(0xffc20061);
+    if (vz) *vz = (float)RegisterSet().GetRegisterValue(0xffce9997);
+    if (x) *x = (float)RegisterSet().GetRegisterValue(0xffcc4d2d);
+    if (y) *y = (float)RegisterSet().GetRegisterValue(0xff4a01d6);
+    if (z) *z = (float)RegisterSet().GetRegisterValue(0xff469820);
 }
 
 bool cHitChannel::SetAll(float x, float y, float z, float vx, float vy, float vz) {
@@ -349,7 +399,7 @@ bool cHitChannel::SetRegisterFloat(uint32 id, float value, bool notify) {
         if (mapped)
             key = mapped;
     }
-    mSets.front()->SetProperty(key, cPropertyFloat32(value));
+    mSets.front()->SetProperty((uint32)key, cPropertyFloat32(value));
     bool result = true;
     if (!notify)
         result = HandleNotifySetPropertyValue(key);
@@ -391,4 +441,124 @@ bool cHitChannel::GetElapsedTimeMsec(unsigned long& time) {
     return result;
 }
 
+bool cHitChannel::Snd14() {  // guess
+    bool result = true;
+    Refresh();
+    if (mSound) {
+        result = mSound->Snd14();
+        Refresh();
+        Extra44();
+    }
+    return result;
+}
+
+bool cHitChannel::Snd15() {  // guess
+    if (mSound)
+        mSound->Snd15();
+    return true;
+}
+
+bool cHitChannel::Snd16() {  // guess
+    if (mSound)
+        return mSound->Snd16();
+    return false;
+}
+
+bool cHitChannel::Snd17(long value) {  // guess
+    RegisterSet().SetRegisterValue(0x18, 1, false);
+    return true;
+}
+
+// Not matching yet
+bool cHitChannel::Snd18() {  // guess
+    RegisterSet().SetRegisterValue(0x18, 0, false);
+    return true;
+}
+
+bool cHitChannel::Snd19() {  // guess
+    return RegisterSet().GetRegisterValue(0x18) != 0;
+}
+
+long cHitChannel::Snd20() {  // guess
+    return RegisterSet().GetRegisterValue(0xff90aac8);
+}
+
+bool cHitChannel::Snd21(long value) {  // guess
+    return RegisterSet().SetRegisterValue(0xff90aac8, value, false);
+}
+
+long cHitChannel::Snd24() {  // guess
+    return RegisterSet().GetRegisterValue(0xff3ec880);
+}
+
+bool cHitChannel::Snd25(long value) {  // guess
+    return RegisterSet().SetRegisterValue(0xff3ec880, value, false);
+}
+
+long cHitChannel::Snd26() {  // guess
+    return RegisterSet().GetRegisterValue(0xff099db2);
+}
+
+bool cHitChannel::Snd27(long value) {  // guess
+    return RegisterSet().SetRegisterValue(0xff099db2, value, false);
+}
+
+void cHitChannel::Streamed03(long value) {  // guess
+    if (mSound) {
+        cRZAutoRefCount<cIGZSndStreamed> streamed;
+        mSound->QueryInterface(0xc60e969, (void**)streamed.AsPPObj());
+        if (streamed)
+            streamed->Streamed03(value);
+    }
+}
+
+void cHitChannel::SetBufferTime(float time) {  // guess
+    if (mSound) {
+        cRZAutoRefCount<cIGZSndStreamed> streamed;
+        mSound->QueryInterface(0xc60e969, (void**)streamed.AsPPObj());
+        if (streamed)
+            streamed->SetBufferTime(time);
+    }
+}
+
+void cHitChannel::Extra48(float* out) {  // guess
+    cRZAutoRefCount<cIGZSndEa3d> ea3d;
+    if (mSound) {
+        if (mSound->QueryInterface(0x6b0446eb, (void**)ea3d.AsPPObj()))
+            ea3d->GetMagnitude(out);
+    }
+}
+
+bool cHitChannel::Extra53(float value) {  // guess
+    bool result = false;
+    cRZAutoRefCount<cIGZSndEaEffects> effects;
+    if (mSound) {
+        if (mSound->QueryInterface(0x4b79c1a9, (void**)effects.AsPPObj()))
+            result = effects->SetTimeMultiplier(value);
+    }
+    return result;
+}
+
+bool cHitChannel::Refresh() {  // guess
+    if (!mSound)
+        CreateSound();
+    mSoundHolder->SetDataSource(mDataSource, 2);
+    Extra45();
+    Extra44();
+    return true;
+}
+
 cHitChannel::cHitChannel() {}  // Not matching yet
+
+class cHitSmallObject {  // guess
+public:
+    virtual ~cHitSmallObject();
+    char mData[0x20];  // guess
+};
+
+cHitSmallObject::~cHitSmallObject() {
+    LookupRegisterID(0);
+    LookupRegisterID(1);
+    LookupRegisterID(2);
+    LookupRegisterID(3);
+}
