@@ -3239,6 +3239,28 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinMgrW32.cpp": {
+  "category": "game",
+  "functions": {
+   "?FlushInputMessageQueue@cGZWinMgrW32@@UAEJXZ": "a0971302",
+   "?GZShowCursor@cGZWinMgrW32@@UAEJ_N@Z": "a0971314",
+   "?GZWinMsgPost_Keyboard@cGZWinMgrW32@@UAE_NIII@Z": "a0971333",
+   "?GetCanvas@cGZWinMgrW32@@UAEPAVcIGZCanvas@@XZ": "a09713b7",
+   "?Init@cGZWinMgrW32@@UAE_NXZ": "a09714f4",
+   "?LoadUIScaleSetting@cGZWinMgrW32@@UAEXXZ": "a09719de",
+   "?MainToUnscaled@cGZWinMgrW32@@UAEXAAJ0@Z": "a097163c",
+   "?ResizeMainWindow@cGZWinMgrW32@@UAEXXZ": "a0971a55",
+   "?ScaleRect@cGZWinMgrW32@@UAEXAAUcRect@@@Z": "a0971035",
+   "?ScreenToMain@cGZWinMgrW32@@UAEXAAJ0@Z": "a0971694",
+   "?SetCursorPosition@cGZWinMgrW32@@UAEXJJ@Z": "a0971823",
+   "?SetMainWindow@cGZWinMgrW32@@UAE_NPAVcIGZWin@@@Z": "a0971897",
+   "?SetUIScaleHeight@cGZWinMgrW32@@UAEXM@Z": "a09717c7",
+   "?Shutdown@cGZWinMgrW32@@UAE_NXZ": "a0971955",
+   "?UnscaleRect@cGZWinMgrW32@@UAEXAAUcRect@@@Z": "a09710b5"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinOptGrp.cpp": {
   "category": "game",
   "functions": {
