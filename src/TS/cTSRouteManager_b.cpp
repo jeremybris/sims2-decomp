@@ -7,6 +7,7 @@
 
 class cExternalContext;
 class cLocation;
+class cTSLocation;
 class cIPath;
 class cIPathObstacleInfo;
 struct cPathNodeData;
@@ -28,7 +29,7 @@ public:
     virtual void Unknown10();
     virtual void Unknown11();
     virtual void Unknown12();
-    virtual void Unknown13();
+    virtual short Unknown13(short value);  // guess
     virtual void Unknown14();
     virtual void Unknown15();
     virtual void Unknown16();
@@ -53,7 +54,7 @@ public:
     virtual void Unknown35();
     virtual void Unknown36();
     virtual void Unknown37();
-    virtual void Unknown38();
+    virtual bool Unknown38();  // guess
     virtual void Unknown39();
     virtual void Unknown40();
     virtual void Unknown41();
@@ -723,10 +724,27 @@ public:
         Clear();
         return (void**)&mPtr;
     }
+    T** AsPPObj() {
+        Clear();
+        return &mPtr;
+    }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
 
     T* mPtr;
+};
+
+class cTSPathFilter {  // name from the game's type information; fields and methods are guesses
+public:
+    virtual void Init(const short* id);  // guess
+    virtual float GetUnknown1() const;  // guess
+    virtual bool IsUnknown7Clear() const;  // guess
+    virtual float AdjustAngle(float angle, const void* info) const;  // guess
+
+    short mUnknown4;  // guess
+    char mUnknown6;  // guess
+    char mUnknown7;  // guess
+    float mUnknown8;  // guess
 };
 
 class cMessageSubscriptions {  // guess
@@ -755,6 +773,27 @@ extern const int kGroundLevel;         // guess
 static const float kNoDirection = -999.0f;   // guess
 static const float kFullTurn = 6.2831855f;      // guess
 static const float kSoftBorder = 0.12499f;  // guess
+
+struct cTSTileLocation {  // guess
+    int x;
+    int y;
+    int z;
+};
+
+float DirectionToRadians(uint16 direction);
+
+cTSTileLocation* LocationToTile(cTSTileLocation* out, const cTSLocation& location);  // guess
+
+class cTSTileIterator {  // guess
+public:
+    cTSTileIterator(int level, cITSWorldSystem* world);  // guess
+    ~cTSTileIterator();  // guess
+    bool IsDone();  // guess
+    void GetCurrent(cTSTileLocation* out);  // guess
+    void Next();  // guess
+
+    char mData[0x24];  // guess
+};
 
 // Turns the game's direction into the planner's, which runs the other way.
 static inline void FlipDirection(float& direction) {  // guess
@@ -905,7 +944,7 @@ public:
                           cIPathObstacleInfo** info);
     virtual void SetStackElementDataAtError(uint16 index, short a, short b, short c, short d);
     virtual void Unknown37();
-    virtual void Unknown38();
+    virtual void Unknown38(const char* text);  // guess
     virtual const char* GetExtraErrorText();
 };
 
@@ -952,6 +991,7 @@ public:
                           const std::vector<cGoalLocation>& goals, cIPath** path, int* goal, const int* rooms, uint32 flags,
                           cIPathObstacleInfo** info);
     virtual void SetStackElementDataAtError(uint16 index, short a, short b, short c, short d);
+    virtual void Unknown38(const char* text);  // guess
     virtual const char* GetExtraErrorText();
     virtual ~cTSRouteManager();
     virtual void UpdateFloors();  // guess
@@ -979,6 +1019,7 @@ public:
     void MoveRoof(uint32 id, const cWorldPoint& from, const cWorldPoint& to, cITSWorldSystem* world, int value);  // guess
     void AddPool(uint32 id);                                                          // guess
     void UpdateFloorTile(const cFloorChange& change, cITSWorldSystem* world);          // guess
+    void RemovePostAtLocation(const cTSLocation* location, int unused);  // guess
 
     cMessageSubscriptions mSubscriptions;
     uint32 mRefCount;
@@ -1203,8 +1244,104 @@ void cTSRouteManager::SetStackElementDataAtError(uint16 index, short a, short b,
     mErrorD[index] = d;
 }
 
+// Not matching yet.
+void cTSRouteManager::Unknown38(const char* text) {
+    mExtraErrorText.assign(text);
+}
+
 const char* cTSRouteManager::GetExtraErrorText() {
     return mExtraErrorText.ToChar();
+}
+
+int GetRouteManagerTypeId() {  // guess
+    return 0xcc6db270;
+}
+
+int GetTileLocationKey(const cTSTileLocation& tile);  // guess
+
+float cTSPathFilter::GetUnknown1() const {
+    return 0.35f;
+}
+
+bool cTSPathFilter::IsUnknown7Clear() const {
+    return mUnknown7 == 0;
+}
+
+float cTSPathFilter::AdjustAngle(float angle, const void* info) const {
+    if (mUnknown6 != 0) {
+        if (info == 0) {
+            union {
+                float f;
+                int i;
+            } bits;
+            float offset = mUnknown8;
+            bits.f = offset / 0.7853981852531433f + 12582912.0f;
+            int base = bits.i - 0x4b400000;
+            int count = 0;
+            float delta = angle - offset;
+            while (delta > 3.1415927410125732f) delta -= kFullTurn;
+            while (delta < -3.1415927410125732f) delta += kFullTurn;
+            while (delta < -0.6981316804885864f) {
+                delta += 0.7853981852531433f;
+                count--;
+            }
+            while (delta > 0.6981316804885864f) {
+                delta -= 0.7853981852531433f;
+                count++;
+            }
+            return (float)(count + base) * 0.7853981852531433f;
+        }
+        union {
+            float f;
+            int i;
+        } bits;
+        bits.f = angle / 0.7853981852531433f + 12582912.0f;
+        return (float)(bits.i - 0x4b400000) * 0.7853981852531433f;
+    }
+    return angle;
+}
+
+void cTSPathFilter::Init(const short* id) {
+    mUnknown4 = 0;
+    mUnknown6 = 0;
+    mUnknown7 = 1;
+    mUnknown8 = 0.0f;
+    if (!id) return;
+    cITSObjectManager* objects = GetNeighborhoodSystem()->GetObjectManager();
+    cITSObject* object = objects->GetObject(*id);
+    if (!object) return;
+    cAutoRef<cITSObject> iface;
+    if (object->QueryInterface(0x5a69d3d5, (void**)iface.AsPPObj())) {
+        if (!iface->Unknown38()) {
+            short direction = object->Unknown13(1);
+            float angle = DirectionToRadians(direction);
+            mUnknown4 = *id;
+            mUnknown8 = -angle;
+            mUnknown6 = 1;
+            mUnknown7 = 0;
+        }
+    }
+}
+
+// Not matching yet.
+bool cTSRouteManager::AddObjectRectangle(uint32 id, float x1, float y1, float x2, float y2, int room, float cost,
+                                         ePassabilityState state, void* callback, void* data, bool flag) {
+    if (!mIsSetup) return false;
+    if (x1 > x2) return false;
+    if (y1 > y2) return false;
+    bool added = mPlanner->AddRectangle(id, x1, y1, x2, y2, room, cost, state, kOwnerObject, callback, data, flag);
+    if (!added) return false;
+    if ((uint32)state <= 1) return true;
+    int newState;
+    if (state <= 3) {
+        newState = 2;
+    } else if (state <= 5) {
+        newState = 4;
+    } else {
+        newState = state > 9 ? 10 : 8;
+    }
+    return mPlanner->AddRectangle(id, x1 - kSoftBorder, y1 - kSoftBorder, x2 + kSoftBorder, y2 + kSoftBorder, room,
+                                  FLT_MAX, (ePassabilityState)newState, kOwnerObject, callback, data, flag);
 }
 
 inline cTSRouteManager::~cTSRouteManager() {
@@ -1508,6 +1645,29 @@ bool cTSRouteManager::RemoveCurvedPoolRectangles(uint32 id) {
     return mPlanner->RemoveRectangles(kOwnerCurvedPool, id);
 }
 
+void cTSRouteManager::RemovePostAtLocation(const cTSLocation* location, int unused) {
+    if (!mIsSetup) return;
+    cTSTileLocation tile;
+    cTSTileLocation* result = LocationToTile(&tile, *location);
+    int key = GetTileLocationKey(*result);
+    if (RemovePostRectangles(key)) {
+        HasPostRectangle(key);
+    }
+}
+
+void cTSRouteManager::RemoveFloor(int level) {
+    if (!mIsSetup) return;
+    cITSWorldSystem* world = tWorldSystemPtr::Get();
+    cTSTileIterator it(level, world);
+    while (!it.IsDone()) {
+        cTSTileLocation tile;
+        it.GetCurrent(&tile);
+        int key = GetTileLocationKey(tile);
+        mPlanner->HasRectangle((eRectangleOwner)2, key);
+        it.Next();
+    }
+}
+
 void cPlannerTuning::Init(const short* id) {
     mUnknown4 = 0;
     mUnknown8 = 0.0f;
@@ -1525,3 +1685,5 @@ void cPlannerTuning::AdjustOffset(float* x, float* y, float angle, const void* i
     *x -= (float)sin(angle) * scale;
     *y -= (float)cos(angle) * scale;
 }
+
+
