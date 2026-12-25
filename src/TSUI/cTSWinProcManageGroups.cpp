@@ -1,5 +1,6 @@
 // cTSWinProcManageGroups: the neighborhood group management dialog.
 #include <map>
+#include <set>
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
@@ -206,7 +207,7 @@ public:
     virtual uint32 GetID();  // guess
     virtual uint32 GetGUID();  // guess
     virtual bool HasImage();  // guess
-    virtual void GroupInfo_9();
+    virtual std::set<uint32>& GetMembers();  // guess
     virtual bool HasMember(uint32 sim);  // guess
     virtual void GroupInfo_11();
     virtual const cIGZString& GetName(char* buffer);  // guess
@@ -686,5 +687,17 @@ void cTSWinProcManageGroups::FillEligibleList() {
             if (!mCurrentGroup || !mCurrentGroup.mPtr->HasMember(sim)) AddEntryToEligibleListBox(sim);
         }
         mEligibleList->Refresh();
+    }
+}
+
+void cTSWinProcManageGroups::FillMembersList() {
+    if (mMembersList) {
+        mMembersList->RemoveAll(true);
+        if (mCurrentGroup) {
+            std::set<uint32>& members = mCurrentGroup.mPtr->GetMembers();
+            for (std::set<uint32>::iterator it = members.begin(), end = members.end(); it != end; ++it)
+                AddEntryToMemberListBox(*it);
+        }
+        mMembersList->Refresh();
     }
 }

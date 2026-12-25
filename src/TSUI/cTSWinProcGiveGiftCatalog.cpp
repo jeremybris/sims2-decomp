@@ -914,7 +914,7 @@ public:
     virtual void ITSGiveGift_3();
     virtual void ITSGiveGift_4();
     virtual void ITSGiveGift_5();
-    virtual void ITSGiveGift_6();
+    virtual void SelectItem(uint32 index);  // guess
     virtual void ITSGiveGift_7();
     virtual void ITSGiveGift_8();
     virtual void ITSGiveGift_9();
@@ -1149,4 +1149,8 @@ void cTSWinProcGiveGiftCatalog::CleanupObjectList() {
     mTokens.clear();
     GetNeighborhoodSystem()->GetPersonManager()->Update();
     if (globals) globals->Resume();
+}
+
+void cTSWinProcGiveGiftCatalog::OnThumbnailClicked(uint32 type, uint32 data) {
+    if (mOwner && type < mTokens.size()) SelectItem(type);
 }
