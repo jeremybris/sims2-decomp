@@ -98,6 +98,9 @@ template <class T>
 class cAutoPtr {
 public:
     cAutoPtr() : mPtr(0) {}
+    cAutoPtr(T* other) : mPtr(other) {
+        if (mPtr) mPtr->AddRef();
+    }
     cAutoPtr(const cAutoPtr& other) : mPtr(other.mPtr) {
         if (mPtr) mPtr->AddRef();
     }
@@ -127,27 +130,56 @@ public:
     T* mPtr;
 };
 
+class cTSVisualEffect;
+
+class cTSEffectQueueEntry {  // guess
+public:
+    cTSEffectQueueEntry();
+    ~cTSEffectQueueEntry();
+    cRZString mName;
+    int mIndex;
+    int mState;
+    cRZString mType;
+    cAutoPtr<cTSVisualEffect> mObject;
+};
+
 class cITSEffectsCollider : public cIGZUnknown {};
 class cITSEffectsConstraint : public cIGZUnknown {};
 class cITSOverlayManager : public cIGZUnknown {};
 class cIViewerRefNode : public cIGZUnknown {};
 class cISceneNode : public cIGZUnknown {};
 
-class cTSVisualEffect {  // guess
+class cITSVisualEffect {  // guess
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Unknown04(bool value);
     virtual void Unknown05();
     virtual void Unknown06();
     virtual void SetPaused(bool paused);  // guess
     virtual void SetHidden(bool hidden);  // guess
+};
 
+class cTSVisualEffectSecondary {  // guess
+public:
+    virtual void SecondaryUnknown00();
+    virtual void SecondaryUnknown01();
+    virtual void SecondaryUnknown02();
+    virtual void SecondaryUnknown03();
+};
+
+class cTSVisualEffect : public cITSVisualEffect, public cTSVisualEffectSecondary {  // guess
+public:
+    cTSVisualEffect();  // guess
     void Restart();  // guess
 
-    char mUnknown04[0x34];
+    char mUnknown08[8];
+    int mUnknown10;  // guess
+    std::string mName;  // guess
+    char mUnknown2C[8];  // guess
+    int mIndex;  // guess
     bool mIsStopped;  // guess, 0x38
     bool mUnknown39;
     bool mUnknown3A;
@@ -158,6 +190,7 @@ public:
 
     unsigned int mManual : 1;  // guess, 0x44
     unsigned int mOrphan : 1;  // guess
+    char mUnknown48[0x148];  // guess
 };
 
 class cParserBaseA {  // guess
@@ -428,19 +461,24 @@ public:
     virtual ~cTSEffectsManager();
 
     void ShutdownAllActiveEffects();
+    cTSVisualEffect* AcquireEffect();  // guess
     void UpdateParticleDensity();  // guess
     void SendUnknownWantMessage();  // guess
     void SendWantMessage(const char* name);  // guess
     void UpdateEffectMessage();  // guess
     int FindMappedEffect(unsigned long long key);  // guess
     void RefreshSettings();  // guess
+    void ProcessDeferredEffects();  // guess
+    void ActivateEffect(cTSVisualEffect* effect, int a, int b);  // guess
+    void NotifyActiveEffects();  // guess
 
     uint32 mRefCount;                        // 0x80
     int mState;                              // 0x84
     std::bitset<3> mFlags;                   // 0x88
     bool mUnknown8C;
     bool mIsLODFixed;                        // guess, 0x8d
-    char mUnknown8E[0x9ca];
+    bool mUnknown8E;                         // guess
+    char mUnknown8F[0x9c9];
     bool mUnknownA58;                        // guess
     bool mUnknownA59;                        // guess
     char mUnknownA5A[2];
@@ -449,8 +487,8 @@ public:
     int mUnknownA64;                         // guess
     float mUnknownA68;                       // guess
     char mUnknownA6C[8];
-    std::vector<cTSVisualEffect*> mEffects;  // 0xa74
-    char mUnknownA80[0xc];
+    std::vector<cAutoPtr<cTSVisualEffect>> mEffects;  // 0xa74
+    std::vector<int> mUnknownA80;            // guess
     std::vector<int> mActiveEffects;         // 0xa8c
     std::vector<int> mLiveEffects;           // 0xa98
     cITSEffectsSystem* mUnknownAA4;          // guess
@@ -499,6 +537,11 @@ public:
     class cCheatCommand {  // guess
     public:
         virtual ~cCheatCommand() {}
+        virtual void Unknown00();
+        virtual void Unknown01();
+        virtual void Unknown02();
+        virtual void Unknown03();
+        virtual const char* GetCommandName();
     };
 };
 
@@ -506,12 +549,14 @@ class cTSCheatParser {  // guess
 public:
     cTSCheatParser(int flag);
     ~cTSCheatParser();
+    void AddCommand(const char* name, const char* text);  // guess
     char mUnknown[0xa4];
 };
 
 class cTSEffectCheat : public cITSCheatSystem::cCheatCommand {
 public:
     cTSEffectCheat(cTSEffectsManager* owner);  // guess: stub, not matching yet
+    void AddParserCommand(const char* text);  // guess
     char mUnknown04[0xc];
     std::vector<cAutoPtr<cITSEffectsCollider>> mUnknown10;
     cTSCheatParser mUnknown1C;
@@ -521,6 +566,7 @@ public:
 class cTSEffectsManagerCheat : public cITSCheatSystem::cCheatCommand {
 public:
     cTSEffectsManagerCheat(cTSEffectsManager* owner);  // guess: stub, not matching yet
+    void AddParserCommand(const char* text);  // guess
     char mUnknown04[0xc];
     cTSCheatParser mUnknown10;
 };
@@ -539,6 +585,19 @@ cTSEffectCheat::cTSEffectCheat(cTSEffectsManager* owner) : mUnknown1C(1) {  // g
 cTSEffectsManagerCheat::cTSEffectsManagerCheat(cTSEffectsManager* owner) : mUnknown10(1) {  // guess: stub, not matching yet
     for (int i = 0; i < 0xc; i++) mUnknown04[i] = 0;
     (void)owner;
+}
+
+cTSEffectQueueEntry::cTSEffectQueueEntry()  // guess
+    : mName(), mIndex(-1), mState(1), mType(), mObject(0) {}
+
+cTSEffectQueueEntry::~cTSEffectQueueEntry() {}  // guess
+
+void cTSEffectCheat::AddParserCommand(const char* text) {  // guess
+    mUnknown1C.AddCommand(GetCommandName(), text);
+}
+
+void cTSEffectsManagerCheat::AddParserCommand(const char* text) {  // guess
+    mUnknown10.AddCommand(GetCommandName(), text);
 }
 
 
@@ -560,6 +619,18 @@ cTSEffectsManager::cTSEffectsManager() {}  // guess: stub, not matching yet
 
 cTSEffectsManager* CreateEffectsManager() {  // guess
     return new cTSEffectsManager;
+}
+
+uint32 GetTSEffectsManagerClassID() {  // guess
+    return 0x49822f75;
+}
+
+const char* GetTSEffectTypeName() {  // guess
+    return "effect";
+}
+
+const char* GetTSEffectsManagerTypeName() {  // guess
+    return "effectsManager";
 }
 
 bool cTSEffectsManager::QueryInterface(uint32 id, void** out) {
@@ -646,6 +717,60 @@ bool cTSEffectsManager::HasVisualEffect(const char* name) {
     return false;
 }
 
+// Not matching yet
+void cTSEffectsManager::ShutdownAllActiveEffects() {
+    for (std::vector<cAutoPtr<cTSVisualEffect>>::iterator it = mEffects.begin(); it != mEffects.end(); ++it) {
+        cTSVisualEffect* effect = *it;
+        effect->SecondaryUnknown01();
+        *it = 0;
+    }
+    mActiveEffects.clear();
+    mLiveEffects.clear();
+    mEffects.clear();
+}
+
+// Not matching yet
+cTSVisualEffect* cTSEffectsManager::AcquireEffect() {  // guess
+    if (!mLiveEffects.empty()) {
+        mUnknownA80.push_back(mLiveEffects.back());
+        mLiveEffects.pop_back();
+        return mEffects[mUnknownA80.back()];
+    }
+    cTSVisualEffect* raw = new cTSVisualEffect;
+    int index = (int)mEffects.size();
+    mUnknownA80.push_back(index);
+    cAutoPtr<cTSVisualEffect> effect(raw);
+    mEffects.push_back(effect);
+    return effect;
+}
+
+void cTSEffectsManager::NotifyActiveEffects() {  // guess
+    mUnknownB00 = 0;
+    mUnknown8E = true;
+    for (std::vector<int>::iterator it = mActiveEffects.begin(); it != mActiveEffects.end(); ++it) {
+        cTSVisualEffect* effect = mEffects[*it];
+        if (effect->mUnknown10 == 1) {
+            effect->Unknown04(true);
+        }
+    }
+    mUnknown8E = false;
+}
+
+void cTSEffectsManager::ProcessDeferredEffects() {  // guess
+    if (mUnknown8E) return;
+    int remaining = 10;
+    while (!mUnknownA80.empty()) {
+        if (remaining-- <= 0) break;
+        size_t oldCount = mActiveEffects.size();
+        mActiveEffects.insert(mActiveEffects.end(), mUnknownA80.begin(), mUnknownA80.end());
+        mUnknownA80.clear();
+        std::vector<int>::iterator it = mActiveEffects.begin() + oldCount;
+        for (; it != mActiveEffects.end(); ++it) {
+            ActivateEffect(mEffects[*it], 1, 0);
+        }
+    }
+}
+
 void cTSEffectsManager::SetState(int state) {
     if (state != mState) {
         if (state == 1) {
@@ -653,14 +778,14 @@ void cTSEffectsManager::SetState(int state) {
         } else {
             if (state == 3 || mState == 3) {
                 bool paused = state == 3;
-                for (std::vector<cTSVisualEffect*>::iterator it = mEffects.begin(); it != mEffects.end(); ++it) {
+                for (std::vector<cAutoPtr<cTSVisualEffect>>::iterator it = mEffects.begin(); it != mEffects.end(); ++it) {
                     (*it)->SetHidden(paused);
                     (*it)->SetPaused(paused);
                 }
             }
             if (state == 2 || mState == 2) {
                 bool paused = state == 2;
-                for (std::vector<cTSVisualEffect*>::iterator it = mEffects.begin(); it != mEffects.end(); ++it) {
+                for (std::vector<cAutoPtr<cTSVisualEffect>>::iterator it = mEffects.begin(); it != mEffects.end(); ++it) {
                     (*it)->SetPaused(paused);
                 }
             }
@@ -752,6 +877,8 @@ void cTSEffectsManager::SendWantMessage(const char* name) {
     }
 }
 
+
+
 void cTSEffectsManager::UpdateEffectMessage() {
     mParser->SetPaused(mFlags[1]);
     if (!mUnknownAA4->IsActive()) {
@@ -798,10 +925,10 @@ int cTSEffectsManager::FindMappedEffect(unsigned long long key) {
     auto range = mUnknownMapB80.equal_range(key);
     int bestLOD = 0;
     int index = -1;
+    uint32 limit = mUnknownA5C;
     for (std::unordered_map<unsigned long long, int, XorHash>::iterator it = range.first; it != range.second; ++it) {
         int value = it->second;
         int lod = mDescriptions[value].mLOD;
-        uint32 limit = mUnknownA5C;
         if ((uint32)lod > limit) continue;
         if (lod <= bestLOD) continue;
         index = value;

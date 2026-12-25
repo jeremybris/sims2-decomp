@@ -7473,12 +7473,18 @@
  "src/TS/cTSEffectsManager.cpp": {
   "category": "game",
   "functions": {
+   "??$_Hash_array_representation@D@std@@YAIQBDI@Z": "a04fea40",
+   "??0cTSEffectQueueEntry@@QAE@XZ": "a0bc4640",
    "??1?$vector@V?$cAutoPtr@VcITSEffectsCollider@@@@V?$allocator@V?$cAutoPtr@VcITSEffectsCollider@@@@@std@@@std@@QAE@XZ": "a014c060",
+   "??1cTSEffectQueueEntry@@QAE@XZ": "a0bc5420",
    "??_EcTSEffectsManager@@W7AEPAXI@Z": "a0bc591d",
    "??_GcTSEffectCheat@@UAEPAXI@Z": "a0bc5930",
+   "??_GcTSEffectsManager@@UAEPAXI@Z": "a0bc5970",
    "??_GcTSEffectsManagerCheat@@UAEPAXI@Z": "a0bc59a0",
    "?AddEffectResources@cTSEffectsManager@@UAEXABV?$vector@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@std@@@std@@@Z": "a0bc5b20",
    "?AddFilePaths@cTSEffectsManager@@UAEXPBD0@Z": "a0bc5c10",
+   "?AddParserCommand@cTSEffectCheat@@QAEXPBD@Z": "a0bc6630",
+   "?AddParserCommand@cTSEffectsManagerCheat@@QAEXPBD@Z": "a0bc6650",
    "?AddRef@cTSEffectsManager@@W3AEIXZ": "a0bc5d08",
    "?AddRef@cTSEffectsManager@@W7AEIXZ": "a0bc5d10",
    "?AppFlag@cTSEffectsManager@@UAE_NI@Z": "a0bc5d20",
@@ -7487,10 +7493,15 @@
    "?Flag@cTSEffectsManager@@UAE_NI@Z": "a0bc86c0",
    "?GetEffectNames@cTSEffectsManager@@UAEHPAPADHHPBD@Z": "a0bc8c20",
    "?GetStatsString@cTSEffectsManager@@UAEXAAVcIGZString@@@Z": "a0bc8cb0",
+   "?GetTSEffectTypeName@@YAPBDXZ": "a0bc9a90",
+   "?GetTSEffectsManagerClassID@@YAIXZ": "a0bc8750",
+   "?GetTSEffectsManagerTypeName@@YAPBDXZ": "a0bc9aa0",
    "?GetUnknownBCC@cTSEffectsManager@@UAEHXZ": "a0bc7340",
    "?HasVisualEffect@cTSEffectsManager@@UAE_NPBD@Z": "a0bc8f00",
+   "?NotifyActiveEffects@cTSEffectsManager@@QAEXXZ": "a0bc97f0",
    "?OverlayManager@cTSEffectsManager@@UAEPAVcITSOverlayManager@@H@Z": "a0bc9e10",
    "?Parser@cTSEffectsManager@@UAEPAVcParserBaseB@@XZ": "a0bc9e80",
+   "?ProcessDeferredEffects@cTSEffectsManager@@QAEXXZ": "a0bc59d0",
    "?QueryInterface@cTSEffectsManager@@UAE_NIPAPAX@Z": "a0bc9ea0",
    "?QueryInterface@cTSEffectsManager@@W3AE_NIPAPAX@Z": "a0bc9ef7",
    "?QueryInterface@cTSEffectsManager@@W7AE_NIPAPAX@Z": "a0bc9eff",
@@ -7518,11 +7529,15 @@
    "?Unknown21@cTSEffectsManager@@UAEPAMXZ": "a0bc8d80",
    "?Unknown22@cTSEffectsManager@@UAEPAMXZ": "a0bc8d80",
    "?UpdateEffectMessage@cTSEffectsManager@@QAEXXZ": "a0bc9e20",
-   "?Viewer@cTSEffectsManager@@UAEPAVcIViewerRefNode@@XZ": "a0bca330"
+   "?Viewer@cTSEffectsManager@@UAEPAVcIViewerRefNode@@XZ": "a0bca330",
+   "?clear@?$list@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@QAEXXZ": "a04b72c0",
+   "?clear@?$vector@V?$cAutoPtr@VcTSVisualEffect@@@@V?$allocator@V?$cAutoPtr@VcTSVisualEffect@@@@@std@@@std@@QAEXXZ": "a0176f00"
   },
   "locals": {
    "??_EcTSEffectsManager@@UAEPAXI@Z": "a0bc5970",
+   "__ehhandler$??0cTSEffectQueueEntry@@QAE@XZ": "a0d80558",
    "__ehhandler$??1?$vector@V?$cAutoPtr@VcITSEffectsCollider@@@@V?$allocator@V?$cAutoPtr@VcITSEffectsCollider@@@@@std@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??1cTSEffectQueueEntry@@QAE@XZ": "a0d18e90",
    "__ehhandler$?AddEffectResources@cTSEffectsManager@@UAEXABV?$vector@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@std@@@std@@@Z": "a0d22ce5",
    "__ehhandler$?AddFilePaths@cTSEffectsManager@@UAEXPBD0@Z": "a0d570e5",
    "__ehhandler$?CreateEffectsManager@@YAPAVcTSEffectsManager@@XZ": "a0d808f7",
@@ -7531,7 +7546,8 @@
    "__ehhandler$?RegisterConstraint@cTSEffectsManager@@UAEXPBDPAVcITSEffectsConstraint@@@Z": "a0d257cd",
    "__ehhandler$?RenderTargetTextureHandle@cTSEffectsManager@@UAEHXZ": "a0d1bd7d",
    "__ehhandler$?SendUnknownWantMessage@cTSEffectsManager@@QAEXXZ": "a0d80830",
-   "__ehhandler$?SetFilePaths@cTSEffectsManager@@UAEXPBD0@Z": "a0d570e5"
+   "__ehhandler$?SetFilePaths@cTSEffectsManager@@UAEXPBD0@Z": "a0d570e5",
+   "__ehhandler$?clear@?$vector@V?$cAutoPtr@VcTSVisualEffect@@@@V?$allocator@V?$cAutoPtr@VcTSVisualEffect@@@@@std@@@std@@QAEXXZ": "a0d18e90"
   },
   "profile": "cpp"
  },
