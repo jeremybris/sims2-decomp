@@ -5,6 +5,8 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 
+static uint32 sUnknownA10FAEC4;  // guess
+
 struct cGZPersistResourceKey {
     cGZPersistResourceKey(uint32 t, uint32 g, uint32 i, uint32 h) : type(t), group(g), instance(i), instanceHigh(h) {}
     uint32 type;
@@ -172,7 +174,9 @@ public:
     virtual bool GetResource(uint32 instance, uint32 high, uint32 riid, void** out);  // guess
     virtual void Man18(); virtual void Man19(); virtual void Man20(); virtual void Man21(); virtual void Man22();
     virtual void Man23(); virtual void Man24(); virtual void Man25(); virtual void Man26(); virtual void Man27();
-    virtual void Man28(); virtual void Man29(); virtual void Man30(); virtual void Man31(); virtual void Man32();
+    virtual void Man28(); virtual void Man29();
+    virtual void Man30(void* owner, const char* message);  // guess
+    virtual void Man31(); virtual void Man32();
     virtual void Man33(); virtual void Man34(); virtual void Man35();
     virtual cIHitGroup* GetGroup(uint32 id);  // guess
     virtual void Man37(); virtual void Man38(); virtual void Man39();
@@ -348,6 +352,7 @@ public:
     virtual bool SetUnknown1A(long value);  // guess
     virtual bool SetUnknown17(long value);  // guess
     virtual bool HandleNotifySetPropertyValue(long id);
+    virtual long GetRegisterValueBridge(uint32 id);  // guess
 
     virtual bool SetRegisterValue(uint32 id, long value, bool notify);
     virtual long GetRegisterValue(uint32 id);
@@ -407,8 +412,14 @@ public:
     void StartSource(long id, long unused);  // guess
     bool ExecuteInstructions();              // guess
     bool FindProperty(const uint32& id, cIProperty& value);  // guess
+    long GetRegisterId(long id);  // guess
+    long TranslateRegister(long id);  // guess
 
-    uint32 mUnknown20[12];
+    cRZString mUnknown20;                     // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknown40;  // guess
+    uint32 mUnknown44;                        // guess
+    uint32 mUnknown48;                        // guess
+    uint32 mUnknown4C;                        // guess
     long mDelay;                              // guess
     long mUnknown54;
     uint32 mUnknown58;
@@ -426,8 +437,8 @@ public:
     cSndRef<cIGZSnd> mPatchSound;             // guess
     cRZAutoRefCount<cIHitName> mUnknown94;    // guess
     cRZAutoRefCount<cIGZUnknown> mPatch;      // guess
-    cIHitPatchSource* mPatchSource;           // guess
-    uint32 mUnknownA0;
+    cRZAutoRefCount<cIHitPatchSource> mPatchSource;  // guess
+    cRZAutoRefCount<cIGZUnknown> mUnknownA0;         // guess
     cRZAutoRefCount<cIHitResourceManager> mResourceManager;  // guess
     std::list<cSndRef<cIGZSnd> > mSourceList; // guess
     bool mbEqual;                             // guess
@@ -437,12 +448,61 @@ public:
     cSndRef<cIHitList> mHitList;              // guess
     cSndRef<cIHitList> mActiveHitList;        // guess
     std::set<uint32> mSourceIds;              // guess
-    cRZAutoRefCount<cIHitCompletion> mCompletion;  // guess
+    cIHitCompletion* mCompletion;             // guess
     bool mbUnknownD4;                         // guess
     bool mbUnknownD5;                         // guess
 };
 
-cHitTrackPlayer::cHitTrackPlayer() {}  // Not matching yet
+// Not matching yet
+cHitTrackPlayer::cHitTrackPlayer() {}
+
+// Not matching yet
+cHitTrackPlayer::~cHitTrackPlayer() {
+    if (mCompletion) mCompletion->Release();
+    mHitList = 0;
+    mActiveHitList = 0;
+    mChannel = 0;
+    mPatchSound = 0;
+    --sUnknownA10FAEC4;
+}
+
+// Not matching yet
+long cHitTrackPlayer::GetRegisterValueBridge(uint32 id) {
+    cIGZSndRegisterSet* set =
+        reinterpret_cast<cIGZSndRegisterSet*>(reinterpret_cast<char*>(this) + 4);
+    return set->GetRegisterValue(id);
+}
+
+// Not matching yet
+long cHitTrackPlayer::GetRegisterId(long id) {
+    if (id <= 0x5a) return id;
+    GetHitMan()->Man30((void*)this, "Illegal Register Id");
+    return 1;
+}
+
+// Not matching yet
+long cHitTrackPlayer::TranslateRegister(long id) {
+    switch (id) {
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+        return id + 0x4d;
+    case 18:
+        return 0x50;
+    case 63:
+        return 0x51;
+    default:
+        break;
+    }
+    cRZString message;
+    message.Sprintf("Unknown dest register (%d) for setting 56bit instance id, please add.", id);
+    return -1;
+}
 
 bool cHitTrackPlayer::QueryInterface(uint32 id, void** out) {
     if (id == 1) {
@@ -856,27 +916,27 @@ bool cHitTrackPlayer::Snd10() {
 }
 
 uint32 cHitTrackPlayer::Snd12() {
-    return mUnknown20[10];
+    return mUnknown48;
 }
 
 void cHitTrackPlayer::SetName(uint32 name) {
-    mUnknown20[10] = name;
+    mUnknown48 = name;
 }
 
 bool cHitTrackPlayer::Snd14() {
-    if (++mUnknown20[11] == 1 && mChannel)
+    if (++mUnknown4C == 1 && mChannel)
         mPatchSound->Snd14();
     return true;
 }
 
 bool cHitTrackPlayer::Snd15() {
-    if (--mUnknown20[11] == 0 && mChannel)
+    if (--mUnknown4C == 0 && mChannel)
         mPatchSound->Snd15();
     return true;
 }
 
 bool cHitTrackPlayer::Snd16() {
-    return mUnknown20[11] != 0;
+    return mUnknown4C != 0;
 }
 
 bool cHitTrackPlayer::Pause(bool pause) {
@@ -976,18 +1036,18 @@ void cHitTrackPlayer::Source06() {
 }
 
 bool cHitTrackPlayer::SetCompletion(cIHitCompletion* completion) {
-    if (mCompletion.mPtr)
-        mCompletion.mPtr->Release();
-    mCompletion.mPtr = completion;
+    if (mCompletion)
+        mCompletion->Release();
+    mCompletion = completion;
     if (completion)
         completion->AddRef();
     return true;
 }
 
 bool cHitTrackPlayer::ClearCompletion() {
-    if (mCompletion.mPtr) {
-        mCompletion.mPtr->Release();
-        mCompletion.mPtr = 0;
+    if (mCompletion) {
+        mCompletion->Release();
+        mCompletion = 0;
     }
     return true;
 }

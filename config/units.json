@@ -4522,10 +4522,16 @@
   "functions": {
    "??$?0V?$allocator@U?$_Tree_node@IPAX@std@@@std@@@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE@ABV01@$$QAV?$allocator@U?$_Tree_node@IPAX@std@@@1@@Z": "a0b2e91f",
    "??$_Copy@$0A@@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAEXABV01@@Z": "a0b2eb2c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Destroy_range@V?$allocator@V?$cSndRef@VcITSPropertySet@@@@@std@@@std@@YAXPAV?$cSndRef@VcITSPropertySet@@@@QAV1@AAV?$allocator@V?$cSndRef@VcITSPropertySet@@@@@0@@Z": "a0b2ec28",
    "??$_Find@I@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@ABEPAU?$_Tree_node@IPAX@1@ABI@Z": "a01a9773",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@IPAX@std@@@std@@@?$_List_node@IPAX@std@@SAXAAV?$allocator@U?$_List_node@IPAX@std@@@1@PAU01@@Z": "a01af7ef",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@V?$cSndRef@VcIGZSnd@@@@PAX@std@@@std@@@?$_List_node@V?$cSndRef@VcIGZSnd@@@@PAX@std@@SAXAAV?$allocator@U?$_List_node@V?$cSndRef@VcIGZSnd@@@@PAX@std@@@1@PAU01@@Z": "a014199c",
    "??$_Freenode@V?$allocator@U?$_List_node@V?$cSndRef@VcIGZSnd@@@@PAX@std@@@std@@@?$_List_node@V?$cSndRef@VcIGZSnd@@@@PAX@std@@SAXAAV?$allocator@U?$_List_node@V?$cSndRef@VcIGZSnd@@@@PAX@std@@@1@PAU01@@Z": "a01419de",
    "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@IPAX@1@ABI@Z": "a0144d39",
+   "??1cHitTrackPlayer@@UAE@XZ": "a0b33672",
    "??_G?$cSndRef@VcIGZSnd@@@@QAEPAXI@Z": "a0142196",
+   "??_G?$cSndRef@VcITSPropertySet@@@@QAEPAXI@Z": "a0142196",
    "??_GcHitTrackPlayer@@UAEPAXI@Z": "a0b337c5",
    "?AddRef@cHitTrackPlayer@@UAEIXZ": "a0b337e7",
    "?AddRef@cHitTrackPlayer@@W3AEIXZ": "a0b337ef",
@@ -4632,11 +4638,18 @@
    "?UpdateSources@cHitTrackPlayer@@UAE_NXZ": "a0b375ae",
    "?UpdateView@cHitTrackPlayer@@UAEXXZ": "a0b30991",
    "?UpdateViewSource@cHitTrackPlayer@@QAE_NXZ": "a0b375b9",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Min@?$_Tree_val@U?$_Tree_simple_types@I@std@@@std@@SAPAU?$_Tree_node@IPAX@2@PAU32@@Z": "a014409f",
+   "?_Tidy@?$list@IV?$allocator@I@std@@@std@@AAEXXZ": "a01b2cb6",
+   "?_Tidy@?$list@V?$cSndRef@VcIGZSnd@@@@V?$allocator@V?$cSndRef@VcIGZSnd@@@@@std@@@std@@AAEXXZ": "a01441ac",
+   "?_Tidy@?$vector@V?$cSndRef@VcITSPropertySet@@@@V?$allocator@V?$cSndRef@VcITSPropertySet@@@@@std@@@std@@AAEXXZ": "a0b37674",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?_Unchecked_erase@?$list@IV?$allocator@I@std@@@std@@AAEPAU?$_List_node@IPAX@2@PAU32@QAU32@@Z": "a01c64c6",
    "?_Unchecked_erase@?$list@V?$cSndRef@VcIGZSnd@@@@V?$allocator@V?$cSndRef@VcIGZSnd@@@@@std@@@std@@AAEPAU?$_List_node@V?$cSndRef@VcIGZSnd@@@@PAX@2@QAU32@@Z": "a01b955e"
   },
-  "locals": {},
+  "locals": {
+   "?sUnknownA10FAEC4@@3IA": "a10faec4"
+  },
   "profile": "cpp_size_noeh"
  },
  "src/GZ/cRZCmdLine.cpp": {
