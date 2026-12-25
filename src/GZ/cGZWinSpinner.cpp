@@ -19,7 +19,20 @@ public:
 
 class cIGZWin;
 
-class cIGZBuffer : public cIGZUnknown {};  // guess
+struct cRZRect;
+
+class cIGZBuffer : public cIGZUnknown {  // guess
+public:
+    virtual void Buffer3();
+    virtual void Buffer4();
+    virtual void Buffer5();
+    virtual void Buffer6();
+    virtual void Buffer7();
+    virtual void Buffer8();
+    virtual void Buffer9();
+    virtual void Buffer10();
+    virtual void GetArea(cRZRect& area);  // guess
+};
 
 class cIGZFont : public cIGZUnknown {  // guess
 public:
@@ -126,7 +139,7 @@ public:
     virtual void Win53();
     virtual void Win54();
     virtual void Win55();
-    virtual void Win56();
+    virtual const cRZRect& GetArea();  // guess
     virtual void Win57();
     virtual void Win58();
     virtual void Win59();
@@ -134,7 +147,7 @@ public:
     virtual void SetH(long height);
     virtual void SetSize(long width, long height);
     virtual void Win63();
-    virtual void Win64();
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -349,7 +362,10 @@ public:
     uint32 mColors[3];
     cRZAutoRefCount<cIGZBuffer> mImage;
     cRZRect mImageArea;
-    char mUnknown168[0xc];
+    short mImageX;      // guess
+    short mImageY;      // guess
+    long mImageWidth;   // guess
+    long mImageHeight;  // guess
     unsigned char mGutterX;
     unsigned char mGutterY;
     uint32 mOutlineColors[4];
@@ -613,4 +629,23 @@ bool cGZWinSpinner::SetOutlineColor(long index, const cRZColor& color) {
 bool cGZWinSpinner::GetOutlineColor(long index, cRZColor& color) {
     color = mOutlineColors[index];
     return true;
+}
+
+void cGZWinSpinner::requery_area() {
+    cRZRect area = GetArea();
+    SetArea(area.mLeft, area.mTop, area.mRight, area.mBottom);
+}
+
+void cGZWinSpinner::calc_image_area() {
+    if (mImage) {
+        cRZRect area;
+        if (mFlags & 0x8000)
+            area = mImageArea;
+        else
+            mImage->GetArea(area);
+        mImageWidth = (area.mRight - area.mLeft) / 4;
+        mImageHeight = (area.mBottom - area.mTop) / 2;
+        mImageX = area.mLeft;
+        mImageY = area.mTop;
+    }
 }

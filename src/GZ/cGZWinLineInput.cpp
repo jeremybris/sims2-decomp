@@ -185,7 +185,7 @@ public:
     virtual void Win75();
     virtual void Win76();
     virtual void Win77();
-    virtual void Win78();
+    virtual cIGZWin* GetNotifyTarget();  // guess
     virtual void Win79();
     virtual void Win80();
     virtual void Win81();
@@ -273,7 +273,7 @@ public:
     virtual void Win163();
     virtual void Win164();
     virtual void Win165();
-    virtual void Win166();
+    virtual void NotifyParent(uint32 id, uint32 type, uint32 message, cIGZWin* target, long data);  // guess
     virtual void Win167();
     virtual void Win168();
     virtual void Win169();
@@ -639,4 +639,8 @@ bool cGZWinLineInput::GetMinMaxInfo(cRZRect& info) {
     info.mRight = 0x7fffffff;
     info.mBottom = 0x7fffffff;
     return true;
+}
+
+void cGZWinLineInput::delete_selection() {
+    NotifyParent(mID, 3, 0xa871112f, GetNotifyTarget(), 0);
 }
