@@ -9287,6 +9287,16 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSPersistCacheGen.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetCachedResourceListForType@cTSPersistCacheStrategyGenerational@@UAEIPAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@I@Z": "a01fbe70"
+  },
+  "locals": {
+   "__ehhandler$?GetCachedResourceListForType@cTSPersistCacheStrategyGenerational@@UAEIPAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@I@Z": "a0d1d79d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSPersistContext.cpp": {
   "category": "game",
   "functions": {
