@@ -6774,6 +6774,14 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/TS/cSculptTool.cpp": {
+  "category": "game",
+  "functions": {
+   "?SetSeaLevel@cSculptTool@@QAEXM@Z": "a06b55bd"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAnimTable.cpp": {
   "category": "game",
   "functions": {
