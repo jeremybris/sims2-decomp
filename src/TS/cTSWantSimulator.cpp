@@ -29,6 +29,27 @@ struct cTSWantFlags {  // guess
     short mUnknown8;
 };
 
+class cTSWantField18 {  // guess
+public:
+    char mPad[0x18];
+    int mField;  // guess (+0x18)
+    int GetField();  // guess
+};
+
+class cTSWantData {  // guess
+public:
+    cTSWantData();
+    virtual void U00();
+
+    int m4;   // guess
+    int m8;   // guess
+    int mC;   // guess
+    int m10;  // guess
+    int m14;  // guess
+    int m18;  // guess
+    int m1C;  // guess
+};
+
 class cITSWantInstance : public cIGZUnknown {
 public:
     virtual void Unknown03();
@@ -671,11 +692,14 @@ struct cGZPersistResourceKey {
 };
 
 struct cTSWantImages {
-    cTSWantImages() : mFirst(0), mSecond(0), mNameID(0) {}
+    cTSWantImages() : mFirst(0), mSecond(0), mLast(0) {}
 
     uint32 mFirst;   // guess
     uint32 mSecond;  // guess
-    uint16 mNameID;  // guess
+    union {
+        uint16 mNameID;  // guess
+        uint32 mLast;    // guess
+    };
 };
 
 class cITSWantSimulator : public cIGZUnknown {
@@ -808,6 +832,7 @@ public:
     bool SkipCheck();
     void Unknown31(cITSPerson* person, int value);
     void Unknown46(short id);
+    uint32 GetObjectClassID();  // guess
     virtual ~cTSWantSimulator();
     virtual int GetInfluenceScoreRaw(cITSPerson* person, bool adjusted);  // guess
 
@@ -1436,4 +1461,25 @@ void cTSWantSimulator::Unknown31(cITSPerson* person, int value) {  // guess
         message.mPtr->SetData(person);
         GetMessageServer()->Post(message.mPtr, 0);
     }
+}
+
+int cTSWantField18::GetField() {
+    return mField;
+}
+
+cTSWantData::cTSWantData()
+    : m4(0), m8(0xfa0c6390), mC(-1), m10(0), m14(0), m18(0), m1C(0) {}
+
+uint32 cTSWantSimulator::GetObjectClassID() {
+    return 0x2d7ee26b;
+}
+class cTSWantVecHolder {  // guess
+public:
+    std::vector<int> mVec;
+    std::vector<int>& Copy(const std::vector<int>& other);  // guess
+};
+
+std::vector<int>& cTSWantVecHolder::Copy(const std::vector<int>& other) {
+    if (&mVec != &other) mVec.assign(other.begin(), other.end());
+    return mVec;
 }
