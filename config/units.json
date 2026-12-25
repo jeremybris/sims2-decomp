@@ -9673,6 +9673,35 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcClothingPurchase.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
+   "??_GcTSWinProcClothingPurchaseDialog@@UAEPAXI@Z": "a06cffc8",
+   "?ApplyClothingChoice@cTSWinProcClothingPurchaseDialog@@UAE?AUcGZPersistResourceKey@@H@Z": "a06d05a8",
+   "?DoWinProcMessage@cTSWinProcClothingPurchaseDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06d34f8",
+   "?GetIsInCart@cTSWinProcClothingPurchaseDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a06d0a18",
+   "?GetIsInFamilyClothingBin@cTSWinProcClothingPurchaseDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a06d0a23",
+   "?GetTotalCost@cTSWinProcClothingPurchaseDialog@@UAEHXZ": "a06d0a4e",
+   "?OnAddToCart@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0ca1",
+   "?OnCancel@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0dda",
+   "?OnOk@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0e01",
+   "?OnRemoveFromCart@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0e3d",
+   "?QueryInterface@cTSWinProcClothingPurchaseDialog@@UAE_NIPAPAX@Z": "a06d10b3",
+   "?Show@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a06d0aff",
+   "?ShowGrid@cTSWinProcClothingPurchaseDialog@@UAE_NI@Z": "a06d263e",
+   "?Shutdown@cTSWinProcClothingPurchaseDialog@@UAE_NPAX0@Z": "a06d3967",
+   "?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a022ea36"
+  },
+  "locals": {
+   "__ehhandler$?ApplyClothingChoice@cTSWinProcClothingPurchaseDialog@@UAE?AUcGZPersistResourceKey@@H@Z": "a0d5b442",
+   "__ehhandler$?OnAddToCart@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a0d5b484",
+   "__ehhandler$?OnRemoveFromCart@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a0d5b49d",
+   "__ehhandler$?Show@cTSWinProcClothingPurchaseDialog@@UAE_NXZ": "a0d54167",
+   "__ehhandler$?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a0d18a50"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcCollectionsCatalog.cpp": {
   "category": "game",
   "functions": {
