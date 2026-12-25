@@ -1402,6 +1402,7 @@ bool cGZSndEa3d::SetAll(float a, float b, float c, float d, float e, float f) {
     return true;
 }
 
+// Not matching yet
 void cGZSndEa3d::Noop(long) {}
 
 void cGZSndEa3d::Get200(float* out) {
@@ -1460,6 +1461,7 @@ void cGZSndEa3d::GetMagnitude(float* out) {
     *out = (float)sqrt((double)(x * x + y * y + z * z));
 }
 
+// Not matching yet
 void cGZSndEa3d::Commit3D() {
     if (!IsPlaying()) return;
     _UpdateFields(&mField1B8);
