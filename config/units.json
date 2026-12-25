@@ -7872,6 +7872,36 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cTSStringSet.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@PAX@1@@Z": "a01eab00",
+   "??4?$map@CV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z": "a01eaf90",
+   "?AddString@cTSStringSet@@UAEJABVcIGZString@@C@Z": "a01eb550",
+   "?AddString@cTSStringSet@@UAEJPAVcITSStringSet@@J@Z": "a01eb510",
+   "?Copy@cTSStringSet@@UAEXPAVcITSStringSet@@@Z": "a01eb620",
+   "?Count@cTSStringSet@@UAEJC@Z": "a01eb6e0",
+   "?GetDescription@cTSStringSet@@UAE_NAAVcIGZString@@JC@Z": "a01ebb20",
+   "?GetExistingString@cTSStringSet@@UAE_NAAVcIGZString@@JC@Z": "a01ebb70",
+   "?GetString@cTSStringSet@@UAEABVcRZString@@JC@Z": "a01ebfb0",
+   "?GetString@cTSStringSet@@UAE_NAAVcIGZString@@JC@Z": "a01ec080",
+   "?QueryInterface@cTSStringSet@@UAE_NIPAPAX@Z": "a01ee280",
+   "?Release@cTSStringSet@@UAEIXZ": "a01ee330",
+   "?SetInfo@cTSStringSet@@UAEXPAVcITSObjectFileRefs@@GI@Z": "a01eebf0",
+   "?SetKey@cTSStringSet@@UAEXABUcGZPersistResourceKey@@@Z": "a01eeba0",
+   "?SetString@cTSStringSet@@UAEXPAVcITSStringSet@@JJ@Z": "a01eeca0",
+   "?_Xrange@?$vector@VcRZString@@V?$allocator@VcRZString@@@std@@@std@@CAXXZ": "a01ef450"
+  },
+  "locals": {
+   "?$TSS0@?1??GetString@cTSStringSet@@UAEABVcRZString@@JC@Z@4HA": "a10cc110",
+   "??__FsEmpty@?1??GetString@cTSStringSet@@UAEABVcRZString@@JC@Z@YAXXZ": "a0d90890",
+   "?sEmpty@?1??GetString@cTSStringSet@@UAEABVcRZString@@JC@Z@4V3@A": "a0ff25fc",
+   "__ehhandler$?Copy@cTSStringSet@@UAEXPAVcITSStringSet@@@Z": "a0d18c5d",
+   "__ehhandler$?GetString@cTSStringSet@@UAE_NAAVcIGZString@@JC@Z": "a0d1958d",
+   "__ehhandler$?SetString@cTSStringSet@@UAEXPAVcITSStringSet@@JJ@Z": "a0d1ba9d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSTreeConstants.cpp": {
   "category": "game",
   "functions": {
