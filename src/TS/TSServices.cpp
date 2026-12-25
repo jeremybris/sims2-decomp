@@ -42,6 +42,14 @@ public:
     virtual cTSScene* GetScene();  // guess
 };
 
+class cIGZServiceManager : public cIGZUnknown {
+public:
+    virtual void Manager03();
+    virtual void Manager04();
+    virtual bool GetService(uint32 serviceID, uint32 interfaceID, void** out);  // guess
+};
+cIGZServiceManager* GetServiceManager();
+
 class cServiceRef {
 public:
     void Release();
@@ -121,6 +129,60 @@ extern cTSGameMode* gGameMode;  // guess
 
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 cITSGraphics* GetGraphics();
+
+cLanguageSystemPtr::cLanguageSystemPtr() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0x441e5070, 0x54b7d5, reinterpret_cast<void**>(&mPtr));
+}
+
+cResourceManagerPtr::cResourceManagerPtr() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0x56b906e, 0x656b8efc, reinterpret_cast<void**>(&mPtr));
+}
+
+cWinMgrRef::cWinMgrRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0xa417445e, 0x5a4, &mPtr);
+}
+
+cNeighborhoodSystemRef::cNeighborhoodSystemRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0x7a3e667d, 0x7a3e566d, &mPtr);
+}
+
+cSimulatorModeRef::cSimulatorModeRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0xe92db716, 0x292db38c, &mPtr);
+}
+
+cGraphicsRef::cGraphicsRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0x9a353ce8, 0xfa353cdb, &mPtr);
+}
+
+cPersonGlobalsRef::cPersonGlobalsRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0xdae3783f, 0xdae3783e, &mPtr);
+}
+
+cModeSourceRef::cModeSourceRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0xbd09b0b, 0xebd09b07, &mPtr);
+}
+
+cCurrentLotRef::cCurrentLotRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0x4a037ee3, 0x49ff7d6f, &mPtr);
+}
 
 cITSTuning* GetTuning() {
     if (!gTuning) gTuning = GetNeighborhoodSystem()->GetTuning();
