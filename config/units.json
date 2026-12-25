@@ -7639,6 +7639,40 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSGameTipService.cpp": {
+  "category": "game",
+  "functions": {
+   "?CreateGameTip@cTSGameTipService@@UAEPAVcITSGameTip@@XZ": "a0cb5b30",
+   "?GetGameTip@cTSGameTipService@@UAE_NIPAPAVcITSGameTip@@@Z": "a0cb5dd0",
+   "?GetGameTipString@cTSGameTipService@@UAE_NJAAVcIGZString@@@Z": "a0cb5e40",
+   "?GetGameTipStringCount@cTSGameTipService@@UAEIXZ": "a0cb5e70",
+   "?GetGameTips@cTSGameTipService@@UAEHAAV?$vector@V?$cRefHolder@VcITSGameTip@@@@V?$allocator@V?$cRefHolder@VcITSGameTip@@@@@std@@@std@@PAVcITSGameTipFilter@@_N@Z": "a0cb5e90",
+   "?Init@cTSGameTipService@@UAE_NXZ": "a0cb6170",
+   "?QueryInterface@cTSGameTipService@@UAE_NIPAPAX@Z": "a0cb6320",
+   "?SaveGameTip@cTSGameTipService@@UAE_NPAVcITSGameTip@@@Z": "a0cb63e0",
+   "?SaveGameTip@cTSGameTipService@@UAE_NPAVcITSGameTip@@ABVcIGZString@@11@Z": "a0cb6490",
+   "?SetGroupID@cTSGameTipService@@UAEXI@Z": "a0cb6dc0",
+   "?Shutdown@cTSGameTipService@@UAE_NXZ": "a0cb6de0"
+  },
+  "locals": {
+   "__ehhandler$?CreateGameTip@cTSGameTipService@@UAEPAVcITSGameTip@@XZ": "a0d30384",
+   "__ehhandler$?GetGameTips@cTSGameTipService@@UAEHAAV?$vector@V?$cRefHolder@VcITSGameTip@@@@V?$allocator@V?$cRefHolder@VcITSGameTip@@@@@std@@@std@@PAVcITSGameTipFilter@@_N@Z": "a0d89985",
+   "__ehhandler$?Init@cTSGameTipService@@UAE_NXZ": "a0d3548c",
+   "__ehhandler$?SaveGameTip@cTSGameTipService@@UAE_NPAVcITSGameTip@@@Z": "a0d4886d",
+   "__ehhandler$?SaveGameTip@cTSGameTipService@@UAE_NPAVcITSGameTip@@ABVcIGZString@@11@Z": "a0d80acd"
+  },
+  "profile": "cpp"
+ },
+ "src/TS/cTSGameTipService_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?GameTipExists@cTSGameTipService@@QAE_NI@Z": "a0cb5d50"
+  },
+  "locals": {
+   "__ehhandler$?GameTipExists@cTSGameTipService@@QAE_NI@Z": "a0d54a7d"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSInventory.cpp": {
   "category": "game",
   "functions": {
