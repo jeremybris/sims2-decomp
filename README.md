@@ -27,6 +27,11 @@ Functions matched from contributor source: 7,645. Public library source: 404 fun
 
 The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after a successful build on `main`. If these totals change, a checked pull request synchronizes the table and progress history. That update can take a few minutes or wait until the maintainer's reviewer is online.
 
+[Repository health](https://mutterbutter123.github.io/sims2-decomp/health.html)
+shows byte coverage by function size, CI results, reservations and review delays at publication.
+[Hourly reports](https://github.com/mutterbutter123/sims2-decomp/actions/workflows/health.yml)
+refresh queue information between builds. [Measure a local session](docs/health.md).
+
 ## Status
 
 Early, but the compiler and its settings are confirmed on real gameplay, interface, engine, sound and web code. All of it uses Microsoft C++ 14.40 with `/GS-`, SSE2 and C++14 sized deletes. Other settings differ per source file:

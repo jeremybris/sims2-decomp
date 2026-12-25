@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   issues: read
   pull-requests: read
 concurrency:
@@ -53,6 +54,14 @@ jobs:
           } else {
             python tools/check.py --write --base HEAD
           }
+      - name: Test repository health metrics
+        run: python tools/test_health.py
+      - name: Generate public health snapshot
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/health.py --html docs/health.html
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

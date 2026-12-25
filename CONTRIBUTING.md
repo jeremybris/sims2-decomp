@@ -97,7 +97,7 @@ A pull request that meets these rules is reviewed and merged automatically, with
 2. Put `Closes #NUMBER` on its own line for each of your confirmed, unexpired claims: 1 to 20 per pull request. Don't close any other issue.
 3. Complete the template and tick every box that is true. All of them are needed.
 
-The maintainer's reviewer looks every five minutes while its computer is online. It handles the oldest ready pull request first and merges when all of these are true:
+The maintainer's reviewer looks every two minutes while its computer is online. It handles the oldest ready pull request first and merges when all of these are true:
 
 - GitHub's match check passes, and no reviewer has requested changes.
 - It only adds or changes files in `src/`, `include/`, `config/units.json` and `config/symbols.json`.
@@ -107,6 +107,12 @@ The maintainer's reviewer looks every five minutes while its computer is online.
 - It has under 3,000 added lines, at most 30 files and 120 KB of changes, in plain ASCII.
 - Every function you write is either recorded or has `// Not matching yet` right before it.
 - A review finds no sign of copied source, invented helpers or unrelated changes. An AI agent (Claude) does this for the maintainer.
+
+The reviewer keeps the next merge for the oldest eligible PR while it updates or runs checks.
+After 15 minutes on the same revision and base, a pending check can yield to other work.
+Held or failed PRs do not block others. GitHub requires a current branch before merge.
+Generated progress runs behind contribution reviews. The reviewer closes superseded, unchanged
+progress PRs after verifying their author, ancestry and generated contents. It leaves their branches intact.
 
 You don't have to keep up with `main`: the reviewer updates your branch when it's behind, unless there is a conflict. It also starts the check for first-time contributors when only the files above changed.
 

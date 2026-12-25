@@ -39,7 +39,7 @@ Without it, stop and ask before the first public step.
    - Tick a box only if it's true. The authorship and CC0 boxes are your contributor's statements:
      tick them only if they told you so, and your work keeps to it. Otherwise ask them.
 8. Follow it with `gh pr view NUMBER --json state,mergeable,statusCheckRollup` every few minutes until it's merged.
-   The reviewer runs about every five minutes while the maintainer's computer is online, one pull request at a time.
+   The reviewer runs about every two minutes while the maintainer's computer is online, one pull request at a time.
    It approves a newcomer's first check and updates a branch that is behind by itself.
    Fetch before pushing again, because it may have added a merge commit. Fix a failed check or a conflict yourself and push.
    If nothing happens for a day although the check passed, go through
