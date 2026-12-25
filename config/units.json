@@ -6615,6 +6615,32 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSNeighborhoodInfo.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetGZCLSID@cTSNeighborhoodInfo@@UAEIXZ": "a04a6900",
+   "?GetKey@cTSNeighborhoodInfo@@UBE?AUcGZPersistResourceKey@@XZ": "a04a6910",
+   "?GetSeasonOfQuadrant@cTSNeighborhoodInfo@@UAEHK@Z": "a04a6950",
+   "?IsEqual@cTSNeighborhoodInfo@@UAE_NJ@Z": "a04a6ae0",
+   "?IsEqual@cTSNeighborhoodInfo@@UAE_NPBD@Z": "a04a6af0",
+   "?IsFlag@cTSNeighborhoodInfo@@UAE_NK@Z": "a04a6700",
+   "?IsProduct13Allowed@cTSNeighborhoodInfo@@UAE_NXZ": "a04a6b30",
+   "?IsProduct16Allowed@cTSNeighborhoodInfo@@UAE_NXZ": "a04a6b50",
+   "?IsVacationNBHType@cTSNeighborhoodInfo@@UAE_NXZ": "a04a6b70",
+   "?Load@cTSNeighborhoodInfo@@UAEXXZ": "a04a6b90",
+   "?QueryInterface@cTSNeighborhoodInfo@@UAE_NIPAPAX@Z": "a04a6d00",
+   "?Read@cTSNeighborhoodInfo@@UAE_NAAVcIGZIStream@@@Z": "a04a6da0",
+   "?SetFlag@cTSNeighborhoodInfo@@UAEXK_N@Z": "a04a7140",
+   "?SetID@cTSNeighborhoodInfo@@UAEXJ@Z": "a04a7180",
+   "?SetKey@cTSNeighborhoodInfo@@UAE_NABUcGZPersistResourceKey@@@Z": "a04a71a0",
+   "?Unload@cTSNeighborhoodInfo@@UAEXXZ": "a04a7220",
+   "?Write@cTSNeighborhoodInfo@@UAE_NAAVcIGZOStream@@@Z": "a04a7310"
+  },
+  "locals": {
+   "__ehhandler$?Load@cTSNeighborhoodInfo@@UAEXXZ": "a0d1edc5"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSNeighborhoodManager.cpp": {
   "category": "game",
   "functions": {
