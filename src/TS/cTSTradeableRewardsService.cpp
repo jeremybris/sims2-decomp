@@ -1,5 +1,6 @@
 // cTSTradeableRewardsService: unlock codes and owner names of tradeable rewards.
 #include <map>
+#include <set>
 #include <vector>
 #include <wchar.h>
 
@@ -69,11 +70,11 @@ struct cTSReward {  // guess
     unsigned short mTableType;  // guess
     unsigned short mTableGroup;  // guess
     uint32 mTableInstance;       // guess
-    uint32 mUnknown10[2];
+    std::set<cGZPersistResourceKey> mUnknown10;  // guess
     unsigned long mValue;  // guess
     uint32 mFlags;
     cRZString mOwner;  // guess
-    uint32 mUnknown40[2];
+    std::set<cGZPersistResourceKey> mUnknown40;  // guess
 };
 
 class cHitRandom {
@@ -123,6 +124,8 @@ public:
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
+    cRZSystemService(uint32 serviceID, uint32 priority);  // guess
+    virtual ~cRZSystemService();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -141,7 +144,7 @@ public:
     virtual bool IsBinLocked(const cGZPersistResourceKey& key) = 0;
     virtual bool IsBinUnlocked(const cGZPersistResourceKey& key) = 0;
     virtual bool ValidatePersonalString(const cIGZString& text) = 0;
-    virtual bool FindPair(const cGZPersistResourceKey& key, cGZPersistResourceKey& other) = 0;
+    virtual bool FindPair(const cGZPersistResourceKey& key, cGZPersistResourceKey& other) const = 0;
     virtual uint32 GetCount() = 0;
     virtual long GetRewardId(unsigned long index) = 0;
     virtual bool GetRewardOwnerName(long id, cIGZString& owner) = 0;
@@ -149,6 +152,8 @@ public:
 
 class cTSTradeableRewardsService : public cRZSystemService, public cITSTradeableRewardsService {
 public:
+    cTSTradeableRewardsService();
+    virtual ~cTSTradeableRewardsService();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -162,7 +167,7 @@ public:
     virtual bool IsBinLocked(const cGZPersistResourceKey& key);
     virtual bool IsBinUnlocked(const cGZPersistResourceKey& key);
     virtual bool ValidatePersonalString(const cIGZString& text);
-    virtual bool FindPair(const cGZPersistResourceKey& key, cGZPersistResourceKey& other);
+    virtual bool FindPair(const cGZPersistResourceKey& key, cGZPersistResourceKey& other) const;
     virtual uint32 GetCount();
     virtual long GetRewardId(unsigned long index);
     virtual bool GetRewardOwnerName(long id, cIGZString& owner);
@@ -181,6 +186,12 @@ public:
     cAutoPtr<cIGZUnknown> mSegment;                                         // guess
     bool mDataInitialized;                                                  // guess
 };
+
+cTSTradeableRewardsService::cTSTradeableRewardsService()
+    : cRZSystemService(0x51817c0d, 0), mSegment(0), mDataInitialized(false) {}
+
+cTSTradeableRewardsService::~cTSTradeableRewardsService() {}
+
 
 bool cTSTradeableRewardsService::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -202,7 +213,6 @@ bool cTSTradeableRewardsService::Init() {
     return true;
 }
 
-// Not matching yet
 bool cTSTradeableRewardsService::Shutdown() {
     mRewards.clear();
     mBinPairs.clear();
@@ -296,14 +306,13 @@ bool cTSTradeableRewardsService::GenerateUnlockCode(cIGZString& code, long id, c
 
 bool cTSTradeableRewardsService::IsBinLocked(const cGZPersistResourceKey& key) {
     CheckDataInit();
-    for (std::map<cGZPersistResourceKey, cGZPersistResourceKey>::iterator it = mBinPairs.begin();
+    for (std::map<cGZPersistResourceKey, cGZPersistResourceKey>::const_iterator it = mBinPairs.begin();
          it != mBinPairs.end(); ++it) {
         if (it->second == key) return true;
     }
     return false;
 }
 
-// Not matching yet
 bool cTSTradeableRewardsService::IsBinUnlocked(const cGZPersistResourceKey& key) {
     CheckDataInit();
     return mBinPairs.find(key) != mBinPairs.end();
@@ -325,9 +334,8 @@ bool cTSTradeableRewardsService::ValidatePersonalString(const cIGZString& text) 
     return true;
 }
 
-// Not matching yet
-bool cTSTradeableRewardsService::FindPair(const cGZPersistResourceKey& key, cGZPersistResourceKey& other) {
-    std::map<cGZPersistResourceKey, cGZPersistResourceKey>::iterator it = mBinPairs.find(key);
+bool cTSTradeableRewardsService::FindPair(const cGZPersistResourceKey& key, cGZPersistResourceKey& other) const {
+    std::map<cGZPersistResourceKey, cGZPersistResourceKey>::const_iterator it = mBinPairs.find(key);
     if (it != mBinPairs.end()) {
         other = it->second;
         return true;

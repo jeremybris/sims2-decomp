@@ -73,6 +73,28 @@ public:
 class cIGZPersistResource : public cIGZUnknown {
 };
 
+class cIGZLanguageManager : public cIGZUnknown {
+public:
+    virtual bool Init();
+    virtual bool Shutdown();
+    virtual void AddAvailableLanguage(uint32 languageID);
+    virtual void RemoveAvailableLanguage(uint32 languageID);
+    virtual uint32 GetCurrentLanguage();
+};
+cIGZLanguageManager* GZLanguageManager();  // guess
+
+extern signed char gCurrentLanguage;  // guess: -1 until the first use
+
+inline signed char GetCurrentLanguage() {  // guess
+    if (gCurrentLanguage == -1) {
+        signed char language = GZLanguageManager()->GetCurrentLanguage();
+        if (language == -1 || language == 0) language = 1;
+        gCurrentLanguage = language - 1;
+    }
+    return gCurrentLanguage;
+}
+
+
 class cTSStringSet : public cITSStringSet, public cIGZPersistResource {
 public:
     cTSStringSet();
@@ -213,6 +235,14 @@ void cTSStringSet::SetString(cITSStringSet* other, long otherIndex, long index) 
     }
 }
 
+std::vector<cRZString>* cTSStringSet::CreateStrings(signed char language) {
+    signed char current = GetCurrentLanguage();
+    if (language == -1) language = current;
+    std::map<signed char, std::vector<cRZString> >::iterator it = mStrings.find(language);
+    if (it != mStrings.end()) return &it->second;
+    return &mStrings[language];
+}
+
 // Not matching yet.
 void cTSStringSet::SetString(const cIGZString& string, long index, signed char language) {
     if (index < 1) return;
@@ -269,7 +299,13 @@ bool cTSStringSet::GetDescription(cIGZString& string, long index, signed char la
 void cTSStringSet::SetDescription(const cIGZString& string, long index, signed char language) {
     if (index < 1) return;
     std::vector<cRZString>* descriptions = FindDescriptions(0);
-    if (!descriptions) descriptions = &mDescriptions[language];
+    if (!descriptions) {
+        signed char key = 0;
+        signed char current = GetCurrentLanguage();
+        if (key == -1) key = current;
+        std::map<signed char, std::vector<cRZString> >::iterator it = mDescriptions.find(key);
+        descriptions = it != mDescriptions.end() ? &it->second : &mDescriptions[key];
+    }
     uint32 size = descriptions->size();
     if (index > size) {
         for (uint32 i = size; i < index - 1; i++) descriptions->push_back(cRZString());

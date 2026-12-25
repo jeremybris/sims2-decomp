@@ -1,5 +1,6 @@
 // cTSRelationshipTable: relationship entries keyed by the other person's id.
 #include <unordered_map>
+#include <vector>
 
 #include "cRZAutoRefCount.h"
 
@@ -18,6 +19,9 @@ struct cGZPersistResourceKey {
 class cIGZPersistDBRecord : public cIGZUnknown {
 public:
     virtual const cGZPersistResourceKey& GetKey();  // guess
+    virtual void RecordUnknown04();
+    virtual void RecordUnknown05();
+    virtual bool Close();  // guess
 };
 
 class cIGZPersistDBSegment : public cIGZUnknown {
@@ -87,7 +91,53 @@ public:
 
 cITSStateRegistryOwner* GetStateRegistry();
 
+class cIGZPersistResourceManager : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26();
+    virtual void Unknown27();
+    virtual void Unknown28();
+    virtual void Unknown29();
+    virtual void Unknown30();
+    virtual void Unknown31();
+    virtual void Unknown32();
+    virtual void Unknown33();
+    virtual bool FindDBSegment(const cGZPersistResourceKey& key, cIGZPersistDBSegment** segment);  // guess
+};
+
+cIGZPersistResourceManager* GetResourceManager();  // guess
+
 class cIGZIStream : public cIGZUnknown {
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual bool ReadUint16(uint16& value);  // guess
+    virtual bool ReadSint32(long& value);    // guess
+    virtual bool ReadUint32(unsigned long& value);  // guess
 };
 
 class cIGZOStream : public cIGZUnknown {
@@ -110,7 +160,7 @@ public:
 class cITSRelationshipEntry : public cIGZUnknown {
 public:
     virtual cIGZPersistResource* AsPersistResource();        // guess
-    virtual void Unknown04();
+    virtual bool ResourceRead(cIGZPersistDBRecord* record);   // guess
     virtual bool ResourceWrite(cIGZPersistDBRecord* record);  // guess
     virtual unsigned long GetSize();                                 // guess
     virtual bool SetSize(unsigned long size);                        // guess
@@ -129,12 +179,12 @@ class cTSRelationshipEntry : public cITSRelationshipEntry,
                              public cIGZPersistResource,
                              public cIGZSerializable {  // guess
 public:
-    cTSRelationshipEntry(const cGZPersistResourceKey& key) : mRefCount(0), mKey(key), mValues() {}
+    cTSRelationshipEntry(cGZPersistResourceKey key) : mRefCount(0), mKey(key) {}
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual cIGZPersistResource* AsPersistResource();
-    virtual void Unknown04();
+    virtual bool ResourceRead(cIGZPersistDBRecord* record);
     virtual bool ResourceWrite(cIGZPersistDBRecord* record);
     virtual unsigned long GetSize();
     virtual bool SetSize(unsigned long size);
@@ -148,7 +198,7 @@ public:
 
     uint32 mRefCount;            // guess
     cGZPersistResourceKey mKey;  // guess
-    uint32 mValues[3];           // guess
+    std::vector<uint32> mValues;  // guess
 };
 
 class cITSRelationshipTable : public cIGZUnknown {  // guess
@@ -180,7 +230,7 @@ public:
         if (mPtr) mPtr->AddRef();
     }
     cTSRefHolder& operator=(T* other) {
-        if (mPtr != other) {
+        if (other != mPtr) {
             T* old = mPtr;
             if (other) other->AddRef();
             mPtr = other;
@@ -189,7 +239,7 @@ public:
         return *this;
     }
     cTSRefHolder& operator=(const cTSRefHolder& other) {
-        if (this != &other) *this = other.mPtr;
+        if (&other != this) *this = other.mPtr;
         return *this;
     }
     T* operator->() const { return mPtr; }
@@ -224,6 +274,7 @@ class cTSRelationshipTable : public cITSRelationshipTable, public cIGZSerializab
 public:
     typedef std::unordered_map<unsigned long, cTSRefHolder<cITSRelationshipEntry>, cTSGuidHash> tEntryMap;  // guess
 
+    cTSRelationshipTable();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -252,19 +303,37 @@ public:
     unsigned long mOwnerID;     // guess
     bool mbModified;     // guess
     tEntryMap mEntries;  // guess
-    cRZAutoRefCount<cIGZUnknown> mUnknown3C;  // guess
+    cTSRefHolder<cIGZPersistDBSegment> mSegment;  // guess
 };
 
-// Not matching yet
-cTSRelationshipTable::~cTSRelationshipTable() {
+cTSRelationshipTable::cTSRelationshipTable()
+    : mRefCount(0), mStateType(0), mStateGroup(0), mOwnerID(0), mbModified(false) {}
+
+cTSRelationshipTable::~cTSRelationshipTable() {}
+
+cITSRelationshipEntry* cTSRelationshipTable::GetRelationshipEntry(tEntryMap::iterator it) {
+    if (it == mEntries.end()) return 0;
+    if (it->second) return it->second;
+    CreateNewEntry(mOwnerID, it->first, &it);
+    cTSRefHolder<cITSRelationshipEntry> entry(it->second);
+    cTSRefHolder<cIGZPersistDBRecord> record;
+    if (mSegment) {
+        cGZPersistResourceKey key;
+        entry->AsPersistResource()->GetKey(key);
+        if (mSegment->OpenRecord(key, record.AsPPObj(), 1)) {
+            if (entry) entry->ResourceRead(record);
+            record->Close();
+        }
+    }
+    return entry;
 }
 
 // Not matching yet
 void cTSRelationshipTable::CreateNewEntry(unsigned long owner, unsigned long key, tEntryMap::iterator* result) {
     mOwnerID = owner;
-    cGZPersistResourceKey stateKey(mStateType, mStateGroup, (mOwnerID << 16) | key, 0);
-    cTSRefHolder<cITSRelationshipEntry> entry(new cTSRelationshipEntry(stateKey));
-    std::pair<tEntryMap::iterator, bool> inserted = mEntries.insert(std::make_pair(key, entry));
+    cTSRefHolder<cITSRelationshipEntry> entry(new cTSRelationshipEntry(
+        cGZPersistResourceKey(mStateType, mStateGroup, (mOwnerID << 16) | key, 0)));
+    std::pair<tEntryMap::iterator, bool> inserted = mEntries.insert(tEntryMap::value_type(key, entry));
     if (!inserted.second) inserted.first->second = entry;
     *result = inserted.first;
 }
@@ -310,7 +379,6 @@ unsigned long cTSRelationshipTable::GetEntrySize(unsigned long key) {
     return 0;
 }
 
-// Not matching yet
 bool cTSRelationshipTable::SetEntrySize(unsigned long type, unsigned long key, unsigned long size) {
     tEntryMap::iterator it = mEntries.find(key);
     if (it == mEntries.end()) CreateNewEntry(type, key, &it);
@@ -420,6 +488,54 @@ bool cTSRelationshipTable::Write(cIGZOStream& gzOut) {
                     segment->Flush();
                 }
             }
+        }
+    }
+    return true;
+}
+
+bool cTSRelationshipTable::Read(cIGZIStream& gzIn) {
+    mEntries.clear();
+    long version;
+    gzIn.ReadSint32(version);
+    cRZAutoRefCount<cIGZPersistDBRecord> streamRecord;
+    cGZPersistResourceKey key(0, 0, 0, 0);
+    if (gzIn.QueryInterface(0xe56b8f03, reinterpret_cast<void**>(&streamRecord.mPtr))) {
+        key = streamRecord->GetKey();
+        cIGZPersistResourceManager* manager = GetResourceManager();
+        manager->FindDBSegment(key, mSegment.AsPPObj());
+        if (version == 3) {
+            mStateType = GetGZCLSID();
+            mStateGroup = key.mGroup;
+        } else {
+            mStateType = key.mType;
+            mStateGroup = 0xac3a7122;
+        }
+    }
+    if (version < 0) {
+        long count;
+        gzIn.ReadSint32(count);
+        for (long i = 0; i < count; i++) {
+            long present;
+            gzIn.ReadSint32(present);
+            if (present) {
+                unsigned long id;
+                gzIn.ReadUint32(id);
+                key.mInstance = id;
+                cTSRefHolder<cTSRelationshipEntry> entry(new cTSRelationshipEntry(key));
+                entry->Read(gzIn);
+                mEntries[id] = entry;
+            } else {
+                mEntries[i] = 0;
+            }
+        }
+    } else {
+        if (version != 2 && version != 3) return false;
+        unsigned long count;
+        gzIn.ReadUint32(count);
+        for (unsigned long i = 0; i < count; i++) {
+            unsigned long id;
+            gzIn.ReadUint32(id);
+            mEntries[id] = 0;
         }
     }
     return true;
