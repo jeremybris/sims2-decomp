@@ -472,3 +472,138 @@ void cRZCursorManager::set_current_cursor(cIGZCursor* cursor) {
         mpCurrentCursor = cursor;
     }
 }
+
+class cRZUnknownServiceOwner {  // guess
+public:
+    bool InitService();  // guess
+    char mUnknown00[0x34];  // guess
+    cIGZServiceManager* mServiceManager;  // guess
+};
+
+bool cRZUnknownServiceOwner::InitService() {  // guess
+    mServiceManager = GetServiceManager();
+    return mServiceManager != 0;
+}
+
+class cRZUnknownConstantId {  // guess
+public:
+    uint32 GetId();  // guess
+};
+
+uint32 cRZUnknownConstantId::GetId() {  // guess
+    return 0xa3cad79a;
+}
+
+class cRZUnknownFlagItem : public cIGZUnknown {  // guess
+public:
+    bool GetFlag();  // guess
+    bool mFlag;  // guess
+};
+
+bool cRZUnknownFlagItem::GetFlag() {  // guess
+    return mFlag;
+}
+
+class cRZUnknownPredicate {  // guess
+public:
+    bool Accept(uint32 value);  // guess
+};
+
+bool cRZUnknownPredicate::Accept(uint32 value) {  // guess
+    return true;
+}
+
+class cRZUnknownByteSetter {  // guess
+public:
+    void SetFlag(bool value);  // guess
+    char mUnknown00[0x34];  // guess
+    bool mFlag;  // guess
+};
+
+void cRZUnknownByteSetter::SetFlag(bool value) {  // guess
+    mFlag = value;
+}
+
+class cRZUnknownTimeValue {  // guess
+public:
+    uint32 GetHour();  // guess
+    uint32 GetTotalSeconds();  // guess
+};
+
+uint32 cRZUnknownTimeValue::GetHour() {  // guess
+    return (GetTotalSeconds() % 86400) / 3600;
+}
+
+class cIGZUnknownTarget : public cIGZUnknown {  // guess
+public:
+    virtual void Target03();  // guess
+    virtual void Target04();  // guess
+    virtual void Target05();  // guess
+    virtual void Dispatch(int a, int b, int c);  // guess
+    virtual bool IsValid();  // guess
+};
+
+class cIGZUnknownSource : public cIGZUnknown {  // guess
+public:
+    virtual void Source03();  // guess
+    virtual cIGZUnknownTarget* GetTarget();  // guess
+    virtual void Source05();  // guess
+    virtual bool IsReady();  // guess
+    bool Check();  // guess
+};
+
+class cRZUnknownDispatcher {  // guess
+public:
+    void Dispatch(cIGZUnknownSource* source, int a, int b, int c);  // guess
+};
+
+void cRZUnknownDispatcher::Dispatch(cIGZUnknownSource* source, int a, int b, int c) {  // guess
+    if (source->IsReady() || source->Check()) {
+        source->GetTarget()->Dispatch(a, b, c);
+    }
+}
+
+class cRZUnknownSourceChecker {  // guess
+public:
+    bool CheckSource(cIGZUnknownSource* source);  // guess
+};
+
+bool cRZUnknownSourceChecker::CheckSource(cIGZUnknownSource* source) {  // guess
+    if (source->IsReady())
+        return source->GetTarget()->IsValid();
+    return true;
+}
+
+class cIGZUnknownDataSink : public cIGZUnknown {  // guess
+public:
+    virtual void Sink03(); virtual void Sink04(); virtual void Sink05(); virtual void Sink06();  // guess
+    virtual void Sink07(); virtual void Sink08(); virtual void Sink09(); virtual void Sink10();  // guess
+    virtual void Sink11(); virtual void Sink12(); virtual void Sink13(); virtual void Sink14();  // guess
+    virtual void Sink15(); virtual void Sink16();  // guess
+    virtual void SetData(void* data);  // guess
+};
+
+class cRZUnknownDataSource {  // guess
+public:
+    void SendTo(cIGZUnknownDataSink* sink);  // guess
+    char mUnknown00[0x10];  // guess
+    uint32 mData;  // guess
+};
+
+void cRZUnknownDataSource::SendTo(cIGZUnknownDataSink* sink) {  // guess
+    sink->SetData(&mData);
+}
+
+class cRZUnknownFlagOwner {  // guess
+public:
+    bool HandleFlags(uint32 flags);  // guess
+    char mUnknown00[0x34];  // guess
+    uint32 mFlagCount;  // guess
+};
+
+bool cRZUnknownFlagOwner::HandleFlags(uint32 flags) {  // guess
+    if (!(flags & 0x8000))
+        return true;
+    ++mFlagCount;
+    return true;
+}
