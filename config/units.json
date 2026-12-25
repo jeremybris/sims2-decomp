@@ -1111,6 +1111,29 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZLua5.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cGZLua5@@UAEIXZ": "a0c774a0",
+   "?CreateThread@cGZLua5@@UAEJPAPAVcIGZLua5Thread@@JI@Z": "a0c77800",
+   "?DestroyThread@cGZLua5@@UAE_NJ@Z": "a0c778d0",
+   "?GetGCCount@cGZLua5@@UAEJXZ": "a0c77ba0",
+   "?GetGCThreshold@cGZLua5@@UAEJXZ": "a0c77be0",
+   "?GetMainThread@cGZLua5@@UAEPAVcIGZLua5Thread@@XZ": "a0c774c0",
+   "?GetThread@cGZLua5@@UAEPAVcIGZLua5Thread@@J@Z": "a0c77e90",
+   "?InitDebugger@cGZLua5@@UAE_NPBD0@Z": "a0c77fb0",
+   "?Open@cGZLua5@@UAE_NJ@Z": "a0c78b10",
+   "?QueryInterface@cGZLua5@@UAE_NIPAPAX@Z": "a0c79050",
+   "?QueryInterface@cGZLua5Thread@@UAE_NIPAPAX@Z": "a0c790c0",
+   "?Release@cGZLua5@@UAEIXZ": "a0c79370",
+   "?ResumeThread@cGZLua5@@UAE_NJJPAJ@Z": "a0c79430",
+   "?SetErrorReporter@cGZLua5@@UAEXP6AXPAVcIGZLua5Thread@@JPBD@Z_N@Z": "a0c79520",
+   "?SetGCThreshold@cGZLua5@@UAEXJ@Z": "a0c79590",
+   "?ShutdownDebugger@cGZLua5@@UAE_NXZ": "a0c79810"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZMessageQueue.cpp": {
   "category": "game",
   "functions": {
