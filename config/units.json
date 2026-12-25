@@ -9409,6 +9409,36 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSelectItemsDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@PAX@1@@Z": "a05b4570",
+   "??$_Find@J@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@ABEPAU?$_Tree_node@JPAX@1@ABJ@Z": "a05b7d34",
+   "??$_Lower_bound_duplicate@J@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@JPAX@1@ABJ@Z": "a05b7da4",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "??_GcTSWinProcSelectItemsDialog@@UAEPAXI@Z": "a06cadd0",
+   "?CreateThumbnail@cTSWinProcSelectItemsDialog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cDialogPtr@VcIGZWin@@@@V?$cDialogPtr@VcIGZUnknown@@@@@std@@@Z": "a06cae2b",
+   "?DoWinProcMessage@cTSWinProcSelectItemsDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06cc1e3",
+   "?EnableOkButton@cTSWinProcSelectItemsDialog@@UAEX_N@Z": "a06caf5b",
+   "?GetItemCount@cTSWinProcSelectItemsDialog@@UAEIXZ": "a06cb022",
+   "?Init@cTSWinProcSelectItemsDialog@@UAE_NPAX0@Z": "a06cbfdc",
+   "?OnCancel@cTSWinProcSelectItemsDialog@@UAE_NXZ": "a06cb198",
+   "?OnOk@cTSWinProcSelectItemsDialog@@UAE_NXZ": "a06cb1bf",
+   "?QueryInterface@cTSWinProcSelectItemsDialog@@UAE_NIPAPAX@Z": "a06cb299",
+   "?RefreshThumbnails@cTSWinProcSelectItemsDialog@@UAEXI@Z": "a06cb55a",
+   "?Show@cTSWinProcSelectItemsDialog@@UAE_NXZ": "a06cb0be",
+   "?Shutdown@cTSWinProcSelectItemsDialog@@UAE_NPAX0@Z": "a06cc48c",
+   "?UpdateFunds@cTSWinProcSelectItemsDialog@@UAEXJ_N@Z": "a06cbcc0",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@PAX@2@PAU32@@Z": "a014409f",
+   "?clear@?$_Tree@V?$_Tmap_traits@JPAVcITSSelectThumbnail@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVcITSSelectThumbnail@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a06cbec5"
+  },
+  "locals": {
+   "__ehhandler$?CreateThumbnail@cTSWinProcSelectItemsDialog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cDialogPtr@VcIGZWin@@@@V?$cDialogPtr@VcIGZUnknown@@@@@std@@@Z": "a0d5b02b",
+   "__ehhandler$?Init@cTSWinProcSelectItemsDialog@@UAE_NPAX0@Z": "a0d1ff9d",
+   "__ehhandler$?Show@cTSWinProcSelectItemsDialog@@UAE_NXZ": "a0d54167"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSnapshotBin.cpp": {
   "category": "game",
   "functions": {
