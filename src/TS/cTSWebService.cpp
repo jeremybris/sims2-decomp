@@ -94,6 +94,52 @@ public:
 };
 cIGZMessageSink* GetGZMessageSink();
 
+class cTSWantMessage : public cIGZUnknown {  // guess
+public:
+    static void* operator new(size_t size);
+    cTSWantMessage();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void SetType(uint32 type);  // guess
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11(uint32 value);  // guess
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16(uint32 value);  // guess
+
+    char mData[0x28];  // guess
+};
+
+class cTSMessageServer {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Post(cTSWantMessage* message, int flags);  // guess
+};
+
+class cTSWantMessagePtr {  // guess
+public:
+    cTSWantMessagePtr(cTSWantMessage* p) : mPtr(p) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cTSWantMessagePtr() {
+        if (mPtr) mPtr->Release();
+    }
+    cTSWantMessage* operator->() const { return mPtr; }
+    cTSWantMessage* mPtr;
+};
+
 class cIGZUnitProvider {  // guess
 public:
     virtual void Unit00();
@@ -113,7 +159,7 @@ public:
     virtual void Settings01();
     virtual void Settings02();
     virtual void SetSetting(const cRZSettingKey& key, const cITSProperty& value);  // guess
-    virtual void Settings04();
+    virtual void RemoveSetting(const cRZSettingKey& key);  // guess
     virtual void RemoveNotification(cIGZMessageTarget2* target, uint32 type, const cRZSettingKey& key);  // guess
 };
 
@@ -185,15 +231,40 @@ public:
     bool CheckConnection(const cIGZString& url, int a, cIGZMessageTarget2* target, int b);  // guess
 };
 
+class cWebDownloadSource {  // guess
+public:
+    void Prepare();  // guess
+
+    char mUnknown00[0x94];  // guess
+    bool mbPrepared;  // guess
+    char mPad[3];  // guess
+    std::string mPath;  // guess
+};
+
 class cWebDownloadHandler {  // guess
 public:
     cWebDownloadHandler(uint32 type, const cIGZString& path);  // guess
 
-    uint32 mData[10];
+    uint32 mType;  // guess
+    cRZString mPath;  // guess
+    uint32 mUnknown24;  // guess
+};
+
+class cRZFile {  // guess
+public:
+    cRZFile(const cRZString& path);
+    ~cRZFile();
+    bool Open(long access, long creation, long share);
+    virtual void Close();
+    bool Write(const void* buffer, unsigned long count);
+
+    char mUnknown04[0x98];  // guess
 };
 
 class cTerrainMessageRegistration {
 public:
+    cTerrainMessageRegistration();  // guess
+    ~cTerrainMessageRegistration();  // guess
     void RemoveAll(cIGZMessageTarget2* target, int flags);
 
     uint32 mData[2];
@@ -201,9 +272,10 @@ public:
 
 class cHitRandom {
 public:
+    cHitRandom(int value);  // guess
     int Next(int limit);
 
-    uint32 mData[14];  // guess
+    uint32 mData[6];  // guess
 };
 
 class HTTPMessage {
@@ -334,7 +406,8 @@ public:
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
-    cRZSystemService();  // guess
+    cRZSystemService(uint32 id, uint32 id2);  // guess
+    ~cRZSystemService();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -363,28 +436,28 @@ public:
     virtual void CancelCurrentJob() = 0;
     virtual void SetTimeoutSeconds(long seconds) = 0;
     virtual void GenerateTransactionId() = 0;
-    virtual void Web21() = 0;
+    virtual bool GetAutoLogin() = 0;  // guess
     virtual void SetAutoLogin(bool value) = 0;
     virtual void Web23() = 0;
-    virtual uint32 GetLastError() = 0;
-    virtual void Web25() = 0;
-    virtual const cIGZString& GetScriptPath(int path) = 0;  // guess
+    virtual tWebResult GetLastError() = 0;  // guess
+    virtual const cIGZString& GetLastErrorString() = 0;  // guess
+    virtual const cIGZString& GetScriptPath(int path) = 0;
     virtual const cIGZString& GetServerPath(bool secure) = 0;
-    virtual void Web28() = 0;
-    virtual void Web29() = 0;
-    virtual void SetLoginDialogGZCLSID(uint32 clsid) = 0;  // guess
+    virtual void SetMessageTarget(void* target) = 0;  // guess
+    virtual void* GetMessageTarget() = 0;  // guess
+    virtual void SetLoginDialogGZCLSID(uint32 clsid) = 0;
 };
 
 class cTSWebService : public cRZSystemService, public cIGZMessageTarget2, public cITSWebService {
 public:
     cTSWebService();
+    ~cTSWebService();  // guess
 
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool Shutdown();
     virtual bool DoMessage(cIGZMessage2* message);
-    virtual uint32 GetLastError();
 
     virtual bool IsSessionEstablished();
     virtual bool IsLoginRequired();
@@ -402,9 +475,14 @@ public:
     virtual void CancelCurrentJob();
     virtual void SetTimeoutSeconds(long seconds);
     virtual void GenerateTransactionId();
+    virtual bool GetAutoLogin();
     virtual void SetAutoLogin(bool value);
+    virtual tWebResult GetLastError();
+    virtual const cIGZString& GetLastErrorString();
     virtual const cIGZString& GetScriptPath(int path);
     virtual const cIGZString& GetServerPath(bool secure);
+    virtual void SetMessageTarget(void* target);
+    virtual void* GetMessageTarget();
     virtual void SetLoginDialogGZCLSID(uint32 clsid);
 
     void SetLastError(tWebResult result);
@@ -414,6 +492,19 @@ public:
     bool SaveHttpBody(HTTPMessage* response, WebTransactionInfo* info);
     void BroadcastJobResult(unsigned long type, unsigned long jobID);
     void UpdateLoginInfo();  // guess
+    void PostJobMessage(uint32 type, uint32 data);  // guess
+    bool ReadFile(void** data, uint32* size, const char* path);  // guess
+    bool SaveDownloadedFile(cWebDownloadSource* source, cWebDownloadHandler* handler);  // guess
+
+    class cCheckIfFilesExistOnServerList : public cIGZUnknown {  // guess
+    public:
+        virtual bool QueryInterface(uint32 id, void** out);
+        virtual uint32 AddRef();
+        virtual uint32 Release();
+
+        std::vector<void*> mFiles;  // guess
+        uint32 mRefCount;  // guess
+    };
 
     cWebTransport* mpTransport;  // guess
     cWebHelper* mpHelper;  // guess
@@ -421,13 +512,15 @@ public:
     std::list<uint32> mJobs;  // guess
     uint32 mUnknown3C;  // guess
     cHitRandom mRandom;  // guess
+    cRZString mUnknown58;  // guess
     cRZString mServerPath;  // guess
     cRZString mSecureServerPath;  // guess
     cRZString mUserName;  // guess
     cRZString mPassword;  // guess
     cRZString** mpScriptPaths;  // guess
     cRZString mTransactionId;  // guess
-    uint32 mUnknown11C[9];  // guess
+    cRZString mErrorString;  // guess
+    uint32 mLastError;  // guess
     bool mbAutoLogin;  // guess
     bool mbRememberLogin;  // guess
     void* mpMessageTarget;  // guess
@@ -435,6 +528,20 @@ public:
     cRZString mPendingUserName;  // guess
     cRZString mPendingPassword;  // guess
 };
+
+// Not matching yet
+cTSWebService::cTSWebService()
+    : cRZSystemService(0x8bfc2f67, 0),
+      mpTransport(0),
+      mpHelper(0),
+      mRandom(-1),
+      mpScriptPaths(0),
+      mLastError(0),
+      mbAutoLogin(false),
+      mbRememberLogin(false),
+      mpMessageTarget(0),
+      mLoginDialogCLSID(0x4cbc9fc0) {
+}
 
 bool cTSWebService::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -449,6 +556,14 @@ bool cTSWebService::QueryInterface(uint32 id, void** out) {
     }
     AddRef();
     return true;
+}
+
+uint32 cTSWebService::AddRef() {
+    return cRZSystemService::AddRef();
+}
+
+uint32 cTSWebService::Release() {
+    return cRZSystemService::Release();
 }
 
 // Not matching yet.
@@ -758,11 +873,10 @@ bool cTSWebService::IsTransportInProgress() {
     return mJobs.size() > 0;
 }
 
-// Not matching yet.
 bool cTSWebService::IsJobComplete(uint32 jobID) {
     cWebJobStatus status;
-    if (mpTransport->GetJobStatus(jobID, &status)
-        && std::find(mJobs.begin(), mJobs.end(), jobID) != mJobs.end()) {
+    if (mpTransport->GetJobStatus(jobID, &status)) {
+        if (std::find(mJobs.begin(), mJobs.end(), jobID) == mJobs.end()) return true;
         return false;
     }
     return true;
@@ -781,6 +895,63 @@ void cTSWebService::GenerateTransactionId() {
     char buffer[64];
     sprintf(buffer, "%u", mRandom.Next(-1));
     mTransactionId.FromChar(buffer);
+}
+
+void cTSWebService::PostJobMessage(uint32 type, uint32 data) {
+    cTSWantMessagePtr message(new cTSWantMessage);
+    message->SetType(type);
+    message->Unknown11(GetLastError());
+    message->Unknown16(data);
+        ((cTSMessageServer*)GetMessageServer())->Post(message.mPtr, 0);
+}
+
+// Not matching yet.
+bool cTSWebService::SaveDownloadedFile(cWebDownloadSource* source, cWebDownloadHandler* handler) {
+    if (!handler) {
+        SetLastError((tWebResult)0x11);
+        return false;
+    }
+    cRZString path(handler->mPath);
+    if (!path.Strlen()) {
+        SetLastError((tWebResult)0x11);
+        return false;
+    }
+    cWebDownloadSource* src = source;
+    if (!src->mbPrepared) src->Prepare();
+    uint32 size;
+    void* data;
+    ReadFile(&data, &size, src->mPath.c_str());
+    cRZFile file(path);
+    file.Open(3, 1, 1);
+    file.Write(data, size);
+    file.Close();
+    operator delete[](data);
+    return true;
+}
+
+void cTSWebService::UpdateLoginInfo() {
+    cServiceRef settings;
+    {
+        cRZSettingKey key("autoLoginInfo");
+        settings->RemoveSetting(key);
+    }
+    mUserName.clear();
+}
+
+bool cTSWebService::GetAutoLogin() {
+    return mbAutoLogin;
+}
+
+tWebResult cTSWebService::GetLastError() {
+    return (tWebResult)mLastError;
+}
+
+void cTSWebService::SetMessageTarget(void* target) {
+    mpMessageTarget = target;
+}
+
+void* cTSWebService::GetMessageTarget() {
+    return mpMessageTarget;
 }
 
 void cTSWebService::SetAutoLogin(bool value) {
@@ -811,4 +982,33 @@ const cIGZString& cTSWebService::GetServerPath(bool secure) {
 
 void cTSWebService::SetLoginDialogGZCLSID(uint32 clsid) {
     mLoginDialogCLSID = clsid;
+}
+
+uint32 GetTSWebServiceCLSID() {  // guess
+    return 0x8bfc2f5c;
+}
+
+bool cTSWebService::cCheckIfFilesExistOnServerList::QueryInterface(uint32 id, void** out) {
+    if (out) {
+        switch (id) {
+            case 1:
+            case 0xd7ea665:
+                *out = this;
+                AddRef();
+                return true;
+        }
+    }
+    return false;
+}
+
+// Not matching yet
+uint32 cTSWebService::cCheckIfFilesExistOnServerList::AddRef() {
+    return ++mRefCount;
+}
+
+uint32 cTSWebService::cCheckIfFilesExistOnServerList::Release() {
+    if (mRefCount == 0) return 0;
+    if (--mRefCount != 0) return mRefCount;
+    delete this;
+    return 0;
 }
