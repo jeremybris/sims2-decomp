@@ -123,7 +123,7 @@ public:
     virtual void IGZWinListBox_23();
     virtual void SetCellText(int row, const cIGZString& text, int column, void* data);  // guess
     virtual void IGZWinListBox_25();
-    virtual void IGZWinListBox_26();
+    virtual void RemoveAll(bool redraw);  // guess
     virtual void IGZWinListBox_27();
     virtual void IGZWinListBox_28();
     virtual void IGZWinListBox_29();
@@ -138,7 +138,7 @@ public:
     virtual void IGZWinListBox_38();
     virtual void IGZWinListBox_39();
     virtual void IGZWinListBox_40();
-    virtual void IGZWinListBox_41();
+    virtual void SelectRow(int row, bool select, bool notify, bool scroll);  // guess
     virtual void IGZWinListBox_42();
     virtual int GetSelection();  // guess
     virtual void IGZWinListBox_44();
@@ -158,7 +158,7 @@ public:
     virtual void IGZWinListBox_58();
     virtual void IGZWinListBox_59();
     virtual void IGZWinListBox_60();
-    virtual void IGZWinListBox_61();
+    virtual void Refresh();  // guess
     virtual void SetSort(int column, int order, int (*compare)(const void*, const void*));  // guess
 };
 
@@ -204,10 +204,10 @@ public:
     virtual void GroupInfo_4();
     virtual void GroupInfo_5();
     virtual uint32 GetID();  // guess
-    virtual void GroupInfo_7();
+    virtual uint32 GetGUID();  // guess
     virtual bool HasImage();  // guess
     virtual void GroupInfo_9();
-    virtual void GroupInfo_10();
+    virtual bool HasMember(uint32 sim);  // guess
     virtual void GroupInfo_11();
     virtual const cIGZString& GetName(char* buffer);  // guess
 };
@@ -234,7 +234,12 @@ struct cNeighborRef {  // guess
     ~cNeighborRef() {
         if (mPtr) mPtr->Release();
     }
-    cIGZUnknown* mPtr;  // guess
+    cTSUIGroupInfo* mPtr;  // guess
+};
+
+struct cNamedGroup {  // guess
+    uint32 mUnknown00;
+    cTSUIGroupInfoRef mGroup;  // guess
 };
 
 class cIGZWinMgr : public cIGZUnknown {  // guess
@@ -394,7 +399,11 @@ public:
     void UpdateDisplayedSim(long sim, bool member);  // guess
     void UpdateAddAndRemoveButtons();  // guess
     void OnCurrentGroupChanged();  // guess
-    void SelectDefaultMember(int index);  // guess
+    void SelectDefaultMember(bool updateGroups);  // guess
+    void FillGroupsList();  // guess
+    void FillEligibleList();  // guess
+    void FillMembersList();  // guess
+    void AddEntryToEligibleListBox(uint32 id);  // guess
     void SelectDefaultEligable();  // guess
     bool OnCreateGroup();  // guess
     bool OnRemoveGroup();  // guess
@@ -406,7 +415,9 @@ public:
     cRZAutoRefCount<cIGZWinListBox> mMembersList;  // guess
     cIGZUnknown* mMemberImage;  // guess
     cRZAutoRefCount<cIGZWinText> mCaption;  // guess
-    char mNameBuffer[0x18];  // guess
+    char mNameBuffer[0x10];  // guess
+    bool mUnknown34;  // guess
+    char mUnknown35[7];
     cRZAutoRefCount<cIGZWinListBox> mEligibleList;  // guess
     cRZAutoRefCount<cIGZWinListBox> mGroupsList;  // guess
     char mUnknown44[0x70 - 0x44];  // guess
@@ -431,7 +442,9 @@ public:
     std::vector<uint32> mSims;  // guess
     std::map<uint32, cTSUIGroupInfoRef> mGroups;  // guess
     std::vector<cNeighborRef> mNeighbors;  // guess
-    char mUnknown108[0x11c - 0x108];  // guess
+    std::map<cRZString, cNamedGroup> mNamedGroups;  // guess
+    std::map<cRZString, cNamedGroup> mNamedGroups2;  // guess
+    char mUnknown118[4];
 };
 
 // Not matching yet
@@ -512,7 +525,7 @@ bool cTSWinProcManageGroups::onCommand(cIGZWin* window, const cGZMessage& messag
                 if (group && group != mCurrentGroup) {
                     mCurrentGroup = group;
                     OnCurrentGroupChanged();
-                    SelectDefaultMember(0);
+                    SelectDefaultMember(false);
                     SelectDefaultEligable();
                 }
             }
@@ -633,4 +646,45 @@ bool cTSWinProcManageGroups::Show() {
     }
     mShowing = false;
     return false;
+}
+
+void cTSWinProcManageGroups::PostShow() {
+    mNamedGroups.clear();
+    mNamedGroups2.clear();
+    mNeighbors.clear();
+}
+
+cTSUIGroupInfo* cTSWinProcManageGroups::GetNeighborGroupEntryByGUID(uint32 guid) {
+    for (std::vector<cNeighborRef>::iterator it = mNeighbors.begin(); it != mNeighbors.end(); ++it) {
+        if (it->mPtr->GetGUID() == guid) return it->mPtr;
+    }
+    return 0;
+}
+
+void cTSWinProcManageGroups::SelectDefaultMember(bool updateGroups) {
+    if (updateGroups) FillGroupsList();
+    FillEligibleList();
+    FillMembersList();
+    UpdateAddAndRemoveButtons();
+    UpdateMaxMembersCaption();
+}
+
+void cTSWinProcManageGroups::SelectDefaultEligable() {
+    if (mUnknown34) {
+        if (mCurrentGroup && mMembersList && mMembersList->GetRowCount())
+            mMembersList->SelectRow(0, true, true, false);
+        else if (mEligibleList && mEligibleList->GetRowCount())
+            mEligibleList->SelectRow(0, true, true, false);
+    }
+}
+
+void cTSWinProcManageGroups::FillEligibleList() {
+    if (mEligibleList) {
+        mEligibleList->RemoveAll(true);
+        for (std::vector<uint32>::iterator it = mSims.begin(); it != mSims.end(); ++it) {
+            uint32 sim = *it;
+            if (!mCurrentGroup || !mCurrentGroup.mPtr->HasMember(sim)) AddEntryToEligibleListBox(sim);
+        }
+        mEligibleList->Refresh();
+    }
 }
