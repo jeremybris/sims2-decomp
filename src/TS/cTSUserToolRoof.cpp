@@ -228,7 +228,32 @@ public:
 };
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
-class cITSRoofTexture : public cIGZUnknown {};  // guess
+class cITSRoofTexture : public cIGZUnknown {  // guess
+public:
+#define V(n) virtual void Texture##n();
+    V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18)
+    V(19) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33)
+#undef V
+    virtual int GetCount();  // guess
+};
+
+struct cRoofPreviewInfo {  // guess
+    int mUnknown00[4];
+    int mCount;  // guess
+    int mUnknown14[3];
+};
+
+class cITSRoofPreview : public cIGZUnknown {  // guess
+public:
+#define V(n) virtual void Preview##n();
+    V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18)
+    V(19) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33) V(34)
+    V(35) V(36) V(37) V(38) V(39) V(40) V(41)
+    virtual void SetVisible(int visible);  // guess
+    V(43) V(44) V(45) V(46) V(47) V(48) V(49) V(50) V(51)
+#undef V
+    virtual cRoofPreviewInfo GetInfo();  // guess
+};
 
 class cITSRoofMesh : public cIGZUnknown {  // guess
 public:
@@ -246,7 +271,7 @@ class cITSWorldObjects {  // guess
 public:
     virtual void W00(); virtual void W01(); virtual void W02(); virtual void W03(); virtual void W04();
     virtual void W05(); virtual void W06(); virtual void W07(); virtual void W08(); virtual void W09();
-    virtual void W10();
+    virtual void UpdateRoof(cITSRoofTexture* texture, int value);  // guess
     virtual void AddRoof(cITSRoofTexture* texture, cITSRoofMesh* mesh);  // guess
 };
 cITSWorldObjects* SomeGlobalUpdate();  // guess
@@ -311,7 +336,7 @@ public:
     bool mbDragging;                // guess
     cRefSlot<cITSRoofTexture> mTexture;  // guess
     cRefSlot<cITSRoofMesh> mMesh;        // guess
-    cRefSlot<cIGZUnknown> mPreview;      // guess
+    cRefSlot<cITSRoofPreview> mPreview;  // guess
 };
 
 cTSUserToolRoof::cTSUserToolRoof() {}
@@ -425,4 +450,16 @@ void cTSUserToolRoof::OnRelease(const cTSLocation& location) {
     if (mActiveDragMode == 0) UpdatePreview();
     mbDragging = false;
     mStartType = mNextType;
+}
+
+bool cTSUserToolRoof::IsGlassRoof(int type) {
+    return type == 23 || type == 24 || type == 25;
+}
+
+void cTSUserToolRoof::UpdatePreview() {
+    if (mTexture->GetCount()) SomeGlobalUpdate()->UpdateRoof(mTexture, 0);
+}
+
+void cTSUserToolRoof::RemovePreview() {
+    if (mPreview && mPreview->GetInfo().mCount) mPreview->SetVisible(0);
 }

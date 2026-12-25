@@ -503,7 +503,7 @@ public:
     bool GetRecord(uint32 type, uint32 group, uint32 instance, uint32 high, uint32 a, uint32 b, uint32 c,
                    uint32 d);  // guess
     bool GetCropKey(uint32 a, uint32 b, uint32 c, int d, sThumbnailIDs* ids, cRZString* name);  // guess
-    sResourceKey MakeCASKey(uint32 id);  // guess
+    sResourceKey MakeCASKey(const sResourceKey& key);  // guess
     bool GetKeyRecord(const sResourceKey& key, uint32 a, uint32 b, int c, uint32 d, uint32 e);  // guess
     bool HasKey(const sResourceKey& key);  // guess
     bool InvalidateKey(const sResourceKey& key);  // guess
@@ -874,7 +874,7 @@ bool cTSUIThumbnailService::GetCASThumbnail(uint32 a, uint32 b, uint32 c, uint32
 }
 
 bool cTSUIThumbnailService::GetCASThumbnailByID(uint32 a, uint32 b, uint32 c, uint32 d, uint32 e) {
-    return GetKeyRecord(MakeCASKey(b), c, d, 0, a, e);
+    return GetKeyRecord(MakeCASKey(*(const sResourceKey*)b), c, d, 0, a, e);
 }
 
 bool cTSUIThumbnailService::HasCASThumbnail(uint32 instance, uint32 unused) {
@@ -883,11 +883,11 @@ bool cTSUIThumbnailService::HasCASThumbnail(uint32 instance, uint32 unused) {
 }
 
 bool cTSUIThumbnailService::HasCASThumbnailByID(uint32 id) {
-    return HasKey(MakeCASKey(id));
+    return HasKey(MakeCASKey(*(const sResourceKey*)id));
 }
 
 bool cTSUIThumbnailService::InvalidateCASByID(uint32 id) {
-    return InvalidateKey(MakeCASKey(id));
+    return InvalidateKey(MakeCASKey(*(const sResourceKey*)id));
 }
 
 bool cTSUIThumbnailService::InvalidateCAS(uint32 a, uint32 b) {
@@ -1048,4 +1048,25 @@ int FindLastChar(const char* base, uint32 count, uint32 pos, char ch) {
 int cTSHelperMap::FindKey(int key) {
     char buffer[8];
     return mMap.Find(buffer, key);
+}
+
+bool cTSUIThumbnailService::CanUseCached(cThumbnailObject* obj) {
+    if (obj) return obj->GetGUID() == 0xf51a5e5b;
+    return false;
+}
+
+bool cTSUIThumbnailService::InvalidateRecord(uint32 type, uint32 group, uint32 instance, uint32 high) {
+    sResourceKey key;
+    key.mType = type;
+    key.mGroup = group;
+    key.mInstance = instance;
+    key.mInstanceHigh = high;
+    return InvalidateKey(key);
+}
+
+sResourceKey cTSUIThumbnailService::MakeCASKey(const sResourceKey& key) {
+    sResourceKey result = key;
+    if (result.mType == 0) result.mType = 0xc7e9a76;
+    if (result.mGroup == 0) result.mGroup = mCASGroup;
+    return result;
 }

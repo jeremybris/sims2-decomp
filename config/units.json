@@ -10955,9 +10955,12 @@
    "?Deactivate@cTSUserToolRoof@@UAEXXZ": "a06a0ff8",
    "?GetID@cTSUserToolRoof@@UAEIXZ": "a06a2770",
    "?Init@cTSUserToolRoof@@UAE_NPAVcIGZVariant@@@Z": "a06a27a1",
+   "?IsGlassRoof@cTSUserToolRoof@@QAE_NH@Z": "a06a8525",
    "?OnButtonDown@cTSUserToolRoof@@UAEXABUcRZPoint@@@Z": "a06a6fa9",
    "?OnRelease@cTSUserToolRoof@@UAEXABUcTSLocation@@@Z": "a06a7a6d",
-   "?Shutdown@cTSUserToolRoof@@UAE_NXZ": "a06a86b3"
+   "?RemovePreview@cTSUserToolRoof@@QAEXXZ": "a06a1ac4",
+   "?Shutdown@cTSUserToolRoof@@UAE_NXZ": "a06a86b3",
+   "?UpdatePreview@cTSUserToolRoof@@QAEXXZ": "a06a2776"
   },
   "locals": {},
   "profile": "cpp_size"
@@ -11829,6 +11832,7 @@
    "??_GcTSUIThumbCacheEntry@@QAEPAXI@Z": "a0725892",
    "??_GcTSUIThumbnailService@@UAEPAXI@Z": "a0725935",
    "?Add@cTSUIThumbCache@@QAE_NABUsThumbnailInfo@@PAVcTSUIThumbCacheObject@@@Z": "a072596f",
+   "?CanUseCached@cTSUIThumbnailService@@QAE_NPAVcThumbnailObject@@@Z": "a072c984",
    "?CropLot@cTSUIThumbnailService@@UAE_NIII@Z": "a072af98",
    "?DecodeLotThumbnailInstanceID@cTSUIThumbnailService@@UAE_NIPAI0PA_N1@Z": "a0725c48",
    "?Detach@cTSUIRefCounted@@QAEIXZ": "a072c480",
@@ -11871,7 +11875,9 @@
    "?InvalidateCASByID@cTSUIThumbnailService@@UAE_NI@Z": "a072aee6",
    "?InvalidateGuid@cTSUIThumbnailService@@UAE_NI@Z": "a072b789",
    "?InvalidateObject@cTSUIThumbnailService@@UAE_NPAVcThumbnailObject@@@Z": "a072b812",
+   "?InvalidateRecord@cTSUIThumbnailService@@QAE_NIIII@Z": "a072ba84",
    "?InvalidateSelector@cTSUIThumbnailService@@UAE_NPAVcITSObjectSelector@@@Z": "a072b834",
+   "?MakeCASKey@cTSUIThumbnailService@@QAE?AUsResourceKey@@ABU2@@Z": "a0726372",
    "?QueryInterface@cTSUIService@@UAE_NIPAPAX@Z": "a075f340",
    "?QueryInterface@cTSUIThumbnailPeer@@UAE_NIPAPAX@Z": "a072baec",
    "?QueryInterface@cTSUIThumbnailService@@UAE_NIPAPAX@Z": "a072bb24",
