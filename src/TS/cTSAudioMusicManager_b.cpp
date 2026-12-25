@@ -33,3 +33,7 @@ void cTSAudioMusicManager::_QueueMusicStart(uint32 type, const char* name) {
 uint32 cTSAudioMusicManager::_QueueString(const char* text) {
     return HashNameHigh(text, true);
 }
+
+bool cTSAudioMusicManager::_IsCurrentStatePlaying() {
+    return mCurrentState && mCurrentState->IsPlaying() ? true : false;
+}
