@@ -47,9 +47,25 @@ def active(issue, now):
             and now - created < dt.timedelta(days=7))
 
 
+def claim_links(pr):
+    return re.findall(r"(?im)^Closes #(\d+)[ \t]*$", (pr["body"] or "").replace("\r", ""))
+
+
+def check_empty_submission(pr):
+    # The PR's three-dot diff can still list files after a squash merge.
+    # Check the actual merge result, and allow ordinary issue closures.
+    links = set(claim_links(pr))
+    require(len(links) <= 20, "Link at most 20 issues using Closes #NUMBER lines.")
+    for n in links:
+        issue = api("issues/" + n)
+        require(not re.fullmatch(r"Claim: a[0-9a-f]{7}", issue["title"], re.I),
+                f"Claim #{n} linked but merging adds no new matches. Check for a previously "
+                "merged branch. Verify the pushed commit and the PR files, then push the intended work.")
+
+
 def claims(pr, added, issues, template, now):
     body = (pr["body"] or "").replace("\r", "")
-    numbers = re.findall(r"(?im)^Closes #(\d+)[ \t]*$", body)
+    numbers = claim_links(pr)
     require(1 <= len(numbers) <= 20 and len(numbers) == len(set(numbers)),
             "Include 1 to 20 distinct Closes #NUMBER lines for new matches.")
     expected = [s[6:].strip() for s in template.splitlines() if s.startswith("- [ ] ")]
@@ -84,6 +100,8 @@ def main():
         issues = api("issues?state=open&labels=claim&per_page=100", True)
         template = git("show", base + ":.github/pull_request_template.md").decode()
         claims(pr, new-old, issues, template, dt.datetime.now(dt.timezone.utc))
+    else:
+        check_empty_submission(pr)
     print(f"Preserved {len(old)} addresses, added {len(new-old)}.")
 
 

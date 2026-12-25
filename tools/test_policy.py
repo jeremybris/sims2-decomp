@@ -1,11 +1,28 @@
 import datetime as dt
 import unittest
+from unittest.mock import patch
 
 from coverage_guard import addresses, losses
-from pr_policy import claims, independent, oversized
+from pr_policy import check_empty_submission, claims, independent, oversized
 
 
 class Policy(unittest.TestCase):
+    @patch("pr_policy.api")
+    def test_claim_without_new_matches(self, api):
+        api.return_value = {"title": "Claim: a09350d2"}
+        for role in ("OWNER", "CONTRIBUTOR"):
+            with self.assertRaisesRegex(SystemExit, "merging adds no new matches"):
+                check_empty_submission(dict(body="Details\r\nCloses #744\r\n", author_association=role))
+        api.assert_called_with("issues/744")
+
+    @patch("pr_policy.api")
+    def test_non_match_updates(self, api):
+        for body in (None, "Refresh progress", "Refs #123"):
+            check_empty_submission(dict(body=body))
+        api.assert_not_called()
+        api.return_value = {"title": "Fix tooling"}
+        check_empty_submission(dict(body="Closes #123"))
+
     def test_net_gain_cannot_hide_loss(self):
         old = {"a": {"functions": {"x": "a0146370", "y": "a04daa70", "z": "a02c4870"}}}
         self.assertEqual(len(losses(old, {1, 2, 3, 4})), 3)

@@ -75,6 +75,14 @@ The `classes` and `packet` commands of `work.py` need tables extracted from the 
 
 ## Required checks for everyone
 
+Start each new PR on a fresh branch from current upstream main. A claim number makes a
+useful unique branch name, for example `claim/1234`. Keep using that branch for fixes to the same PR.
+After pushing, compare `git rev-parse HEAD` with the first column of
+`git ls-remote --exit-code FORK refs/heads/BRANCH` using your fork remote and branch name.
+If the push failed, the branch is missing or the commits differ, stop and check the destination.
+Check the files on GitHub's comparison page before opening the PR. An old branch can still
+show files after a squash merge. CI rejects a linked function claim if merging adds no matches.
+
 Run `git fetch origin main` and `python tools/check.py --base origin/main` before submitting.
 CI compares the rebuilt addresses to the base commit. A net increase cannot offset a missing
 address. Keep old matches working when refactoring. A duplicate registration may move as long

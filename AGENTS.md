@@ -33,7 +33,10 @@ Without it, stop and ask before the first public step.
    Never hand-edit hashes, addresses or progress. Only stage `src/`, `include/`, `config/units.json` and
    `config/symbols.json`. If a function changes `config/fingerprints.csv`, leave that function out and
    open an issue with its address.
-7. Push to the contributor's fork and open a ready-for-review pull request (not a draft) against upstream main:
+7. Use a fresh branch for each new PR, for example `claim/ISSUE-NUMBER`. Push to the contributor's fork.
+   Before opening a PR, verify that the remote branch points to local HEAD and the comparison includes
+   the intended changes. Stop on a rejected push or a different commit. See CONTRIBUTING.md.
+   Open a ready-for-review pull request (not a draft) against upstream main:
    - Fill in the template and name the AI model. Put `Closes #NUMBER` on its own line for every claim, and close no other issue.
    - Keep "allow edits by maintainers" on, so the branch can be updated for you when main moves.
    - Tick a box only if it's true. The authorship and CC0 boxes are your contributor's statements:
