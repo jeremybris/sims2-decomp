@@ -10,6 +10,14 @@ class cTSSound;
 class cIGZFontSys;
 class cIGZMessageSink;
 
+class cIGZServiceManager : public cIGZUnknown {
+public:
+    virtual void Manager03();
+    virtual void Manager04();
+    virtual bool GetService(uint32 serviceID, uint32 interfaceID, void** out);  // guess
+};
+cIGZServiceManager* GetServiceManager();
+
 class cServiceRef {
 public:
     void Release();
@@ -74,6 +82,42 @@ extern cIGZMessageTarget* gGZMessageTarget;  // guess
 extern cTSSound* gGZSound;  // guess
 extern cIGZFontSys* gGZFontSys;  // guess
 extern cIGZMessageSink* gGZMessageSink;  // guess
+
+cMessageServerPtr::cMessageServerPtr() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0x4fa845b, 0x652294c7, reinterpret_cast<void**>(&mPtr));
+}
+
+cSndViewManagerRef::cSndViewManagerRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0x23cecba0, 0x106077d2, &mPtr);
+}
+
+cWinFactoryRef::cWinFactoryRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0xc2c2eb0f, 0x22c2eb1f, &mPtr);
+}
+
+cHitManRef::cHitManRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0x1b2ce671, 0xbb1bd9a8, &mPtr);
+}
+
+cMessageServerRef::cMessageServerRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0x64063387, 0xc1085722, &mPtr);
+}
+
+cGraphicSystemRef::cGraphicSystemRef() {
+    mPtr = 0;
+    cIGZServiceManager* manager = GetServiceManager();
+    if (manager) manager->GetService(0xc416025c, 0x73283c, &mPtr);
+}
 
 cIGZGraphicSystem* GetGraphicSystem() {
     if (!gGZGraphicSystem) {
