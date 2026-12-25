@@ -324,11 +324,12 @@ struct cStartLocation {
 
 class cIPathPlanner : public cIGZUnknown {
 public:
-    virtual void Unknown03();
+    virtual void Setup(float maxY, float maxX, float minY, float minX, int lowestLevel, int levelCount, float size,
+                       float scale);  // guess
     virtual void Shutdown();  // guess
     virtual void Unknown05();
     virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void SetLevels(int lowestLevel, int levelCount);  // guess
     virtual bool AddRectangle(uint32 id, float x1, float y1, float x2, float y2, int room, float cost,
                               ePassabilityState state, eRectangleOwner owner, void* callback, void* data, int flag);
     virtual bool HasRectangle(eRectangleOwner owner, uint32 id);  // guess
@@ -426,6 +427,153 @@ public:
     virtual cITSClock* GetClock();  // guess
 };
 
+class cITSWorldSystem;
+
+struct cWorldPoint {  // guess
+    float x, y, z;
+};
+
+struct cWorldSegment {  // guess
+    float x1, y1;
+    int level1;
+    float x2, y2;
+    int level2;
+};
+
+struct cWallSegment {  // guess
+    int mValues[7];
+};
+
+class cITSRoofLayer : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26();
+    virtual void Unknown27();
+    virtual void GetRoofs(std::vector<uint32>& roofs);  // guess
+};
+
+class cITSPoolLayer : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void GetPools(std::vector<uint32>& pools);  // guess
+};
+
+class cITSWallLayer : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26();
+    virtual void Unknown27();
+    virtual void Unknown28();
+    virtual void Unknown29();
+    virtual bool HasWall(const cWorldSegment& segment);  // guess
+    virtual void Unknown31();
+    virtual void Unknown32();
+    virtual void Unknown33();
+    virtual void Unknown34();
+    virtual void Unknown35();
+    virtual void Unknown36();
+    virtual void Unknown37();
+    virtual void Unknown38();
+    virtual void Unknown39();
+    virtual void Unknown40();
+    virtual void Unknown41();
+    virtual void Unknown42();
+    virtual void Unknown43();
+    virtual void Unknown44();
+    virtual void Unknown45();
+    virtual void Unknown46();
+    virtual void Unknown47();
+    virtual void Unknown48();
+    virtual void Unknown49();
+    virtual int GetWallType(const cWorldSegment& segment);  // guess
+    virtual void Unknown51();
+    virtual void Unknown52();
+    virtual void Unknown53();
+    virtual void Unknown54();
+    virtual int GetWallCount();  // guess
+    virtual void GetWall(cWorldSegment& segment, int index);  // guess
+    virtual void Unknown57();
+    virtual void Unknown58();
+    virtual bool HasPost(const cWorldPoint& point);  // guess
+    virtual void Unknown60();
+    virtual void Unknown61();
+    virtual void Unknown62();
+    virtual void Unknown63();
+    virtual void Unknown64();
+    virtual int GetPostType(const cWorldPoint& point);  // guess
+};
+
+// Steps through the points of one level.
+class cWorldPointIterator {  // guess
+public:
+    cWorldPointIterator(int level, cITSWorldSystem* world);
+    ~cWorldPointIterator();
+    void Next();
+    bool IsDone();
+    void GetPoint(cWorldPoint& point);
+
+    int mValues[12];
+};
+
+cITSWorldSystem* GetWorldSystem();  // guess
+void ResetRoutingState();           // guess
+void ToWallSegment(cWallSegment& to, const cWorldSegment& from);  // guess
+bool IsFenceType(const int& type);         // guess
+float GetFenceHeight(const int& type);     // guess
+bool IsWallType(const int& type);          // guess
+bool IsPoolSegment(const cWallSegment& segment);  // guess
+
 class cITSWorldSystem : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
@@ -461,10 +609,10 @@ public:
     virtual void Unknown33();
     virtual void Unknown34();
     virtual void Unknown35();
-    virtual void Unknown36();
+    virtual cITSRoofLayer* GetRoofLayer();  // guess
     virtual void Unknown37();
-    virtual void Unknown38();
-    virtual void Unknown39();
+    virtual cITSPoolLayer* GetPoolLayer();  // guess
+    virtual cITSWallLayer* GetWallLayer();  // guess
     virtual void Unknown40();
     virtual void Unknown41();
     virtual void Unknown42();
@@ -484,7 +632,7 @@ public:
     virtual void Unknown56();
     virtual void Unknown57();
     virtual void Unknown58();
-    virtual void Unknown59();
+    virtual int GetPoolCurveAt(const cWorldPoint& point);  // guess
     virtual void Unknown60();
     virtual void Unknown61();
     virtual void Unknown62();
@@ -500,12 +648,12 @@ public:
     virtual void Unknown72();
     virtual void Unknown73();
     virtual void Unknown74();
-    virtual void Unknown75();
-    virtual void Unknown76();
+    virtual float GetMaxX();  // guess
+    virtual float GetMaxY();  // guess
     virtual void Unknown77();
     virtual void Unknown78();
-    virtual void Unknown79();
-    virtual void Unknown80();
+    virtual float GetMinX();  // guess
+    virtual float GetMinY();  // guess
     virtual void Unknown81();
     virtual void Unknown82();
     virtual void Unknown83();
@@ -515,6 +663,7 @@ public:
     virtual void Unknown87();
     virtual int GetLowestLevel();  // guess
     virtual int GetHighestLevel();  // guess
+    virtual int GetLevelCount();  // guess
 };
 
 class cIGZServiceManager : public cIGZUnknown {  // guess
@@ -570,6 +719,10 @@ public:
             old->Release();
         }
     }
+    void** AsOut() {  // guess
+        Clear();
+        return (void**)&mPtr;
+    }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
 
@@ -611,7 +764,101 @@ static inline void FlipDirection(float& direction) {  // guess
     }
 }
 
-class cIGZMessage2;
+class cIGZMessage2 : public cIGZUnknown {
+};
+
+class cIGZMessage2Standard : public cIGZMessage2 {
+public:
+    virtual void Unknown03();
+    virtual uint32 GetType();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual bool HasData1();  // guess
+    virtual uint32 GetData1();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26();
+    virtual void Unknown27();
+    virtual void Unknown28();
+    virtual void Unknown29();
+    virtual void Unknown30();
+    virtual void Unknown31();
+    virtual cIGZUnknown* GetVoid();  // guess
+};
+
+// What the messages about the lot carry.
+class cPostMessageData : public cIGZUnknown {  // guess
+public:
+    uint32 mUnknown04;
+    int mType;
+    cWorldPoint mPoint;
+};
+
+class cWallMessageData : public cIGZUnknown {  // guess
+public:
+    uint32 mUnknown04;
+    int mType;
+    uint32 mUnknown0C[2];
+    cWorldSegment mSegment;
+};
+
+class cWallRemovedMessageData : public cIGZUnknown {  // guess
+public:
+    uint32 mUnknown04;
+    int mType;
+    cWorldSegment mSegment;
+};
+
+struct cFloorChange {  // guess
+    int x, y;
+    int level;
+    unsigned char flags;
+};
+
+class cFloorMessageData : public cIGZUnknown {  // guess
+public:
+    uint32 mUnknown04;
+    uint32 mUnknown08;
+    cFloorChange mChange;
+};
+
+class cLevelMessageData : public cIGZUnknown {  // guess
+public:
+    uint32 mUnknown04;
+    cFloorChange mChange;
+};
+
+class cRoofMessageData : public cIGZUnknown {  // guess
+public:
+    uint32 mUnknown04;
+    uint32 mID;
+    cWorldPoint mFrom;
+    cWorldPoint mTo;
+    int mUnknown24;
+};
+
+class cPoolMessageData : public cIGZUnknown {  // guess
+public:
+    uint32 mUnknown04;
+    std::vector<cWorldPoint> mPoints;
+};
+
+static const float kLowFenceHeight = 1.4f;  // guess
 
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
@@ -669,6 +916,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool DoMessage(cIGZMessage2* message);
     virtual void Shutdown();
     virtual void OnPreSimulate();
     virtual void Unknown07(bool value);
@@ -718,11 +966,19 @@ public:
     virtual bool HasPostRectangle(uint32 id);
     virtual bool RemovePostRectangles(uint32 id);
     virtual bool RemoveCurvedPoolRectangles(uint32 id);  // guess
+    virtual void AddCurvedPoolRectangles(const std::vector<cWorldPoint>& points);  // guess
 
     void UpdateDirtyFootprints();
-    void RefreshLevel(int level);  // guess
     void RemoveFloor(int level);
     void AddFloor(int level);
+    void AddWall(const cWallSegment& segment, bool add, bool low, int room);           // guess
+    void AddPost(int type, const cWorldPoint& point, cITSWorldSystem* world);          // guess
+    void RemovePost(const cWorldPoint& point, cITSWorldSystem* world);                 // guess
+    void AddPosts();                                                                  // guess
+    void AddRoof(uint32 id, cITSWorldSystem* world);                                   // guess
+    void MoveRoof(uint32 id, const cWorldPoint& from, const cWorldPoint& to, cITSWorldSystem* world, int value);  // guess
+    void AddPool(uint32 id);                                                          // guess
+    void UpdateFloorTile(const cFloorChange& change, cITSWorldSystem* world);          // guess
 
     cMessageSubscriptions mSubscriptions;
     uint32 mRefCount;
@@ -748,13 +1004,6 @@ public:
     cRZString mExtraErrorText;
 };
 
-// Not matched; stands in for the class's other users of the level set, which
-// decide whether the compiler expands the set's functions inline.
-void cTSRouteManager::RefreshLevel(int level) {  // guess
-    mDirtyLevels.insert(level);
-    for (std::set<int>::iterator it = mDirtyLevels.begin(); it != mDirtyLevels.end(); ++it) AddFloor(*it);
-    mDirtyLevels.clear();
-}
 
 void cTSRouteManager::UpdateDirtyFootprints() {
     if (mDirtyObjects.empty()) return;
@@ -963,6 +1212,198 @@ inline cTSRouteManager::~cTSRouteManager() {
     delete mTuningB;
     mTuningA = 0;
     mTuningB = 0;
+}
+
+// Not matching yet.
+bool cTSRouteManager::DoMessage(cIGZMessage2* pMessage) {
+    if (!pMessage) return false;
+    cAutoRef<cIGZMessage2Standard> message(0);
+    if (!pMessage->QueryInterface(0x65297976, (void**)&message.mPtr)) return false;
+    cITSWorldSystem* world = GetWorldSystem();
+    cITSWallLayer* walls = world->GetWallLayer();
+    switch (message->GetType()) {
+    case 0xb5:
+    case 0xb6:
+    case 0xbd:
+        mIsSetup = false;
+        mDirtyLevels.clear();
+        if (message->GetType() == 0xb5) mPlanner->Unknown05();
+        break;
+    case 0xb3: {
+        ResetRoutingState();
+        mIsSetup = true;
+        mPlanner->Setup(world->GetMaxY(), world->GetMaxX(), world->GetMinY(), world->GetMinX(), world->GetLowestLevel(),
+                        world->GetLevelCount(), 0.125f, 1.0f);
+        if (mIsSetup) {
+            cITSWallLayer* layer = tWorldSystemPtr::Get()->GetWallLayer();
+            int count = layer->GetWallCount();
+            for (int i = 0; i < count; i++) {
+                cWorldSegment segment;
+                layer->GetWall(segment, i);
+                int type = layer->GetWallType(segment);
+                if (layer->HasWall(segment)) {
+                    cWallSegment wall;
+                    ToWallSegment(wall, segment);
+                    AddWall(wall, true, IsFenceType(type) && GetFenceHeight(type) < kLowFenceHeight, -1);
+                }
+            }
+        }
+        if (mIsSetup) {
+            cITSWorldSystem* system = tWorldSystemPtr::Get();
+            int lowest = system->GetLowestLevel();
+            int highest = system->GetHighestLevel();
+            for (int level = lowest; level <= highest; level++) AddFloor(level);
+        }
+        if (mIsSetup) {
+            cITSWorldSystem* system = tWorldSystemPtr::Get();
+            std::vector<uint32> roofs;
+            system->GetRoofLayer()->GetRoofs(roofs);
+            for (std::vector<uint32>::iterator it = roofs.begin(), end = roofs.end(); it != end; ++it) AddRoof(*it, system);
+        }
+        AddPosts();
+        if (mIsSetup) {
+            std::vector<cWorldPoint> points;
+            cITSWorldSystem* system = tWorldSystemPtr::Get();
+            int lowest = system->GetLowestLevel();
+            int highest = system->GetHighestLevel();
+            for (int level = lowest; level <= highest; level++) {
+                for (cWorldPointIterator it(level, system); !it.IsDone(); it.Next()) {
+                    cWorldPoint point;
+                    it.GetPoint(point);
+                    if (system->GetPoolCurveAt(point) != -1) points.push_back(point);
+                }
+            }
+            if (!points.empty()) AddCurvedPoolRectangles(points);
+        }
+        if (mIsSetup) {
+            std::vector<uint32> pools;
+            tWorldSystemPtr::Get()->GetPoolLayer()->GetPools(pools);
+            for (std::vector<uint32>::iterator it = pools.begin(), end = pools.end(); it != end; ++it) AddPool(*it);
+        }
+        break;
+    }
+    case 0x8b:
+        UpdateFloors();
+        break;
+    case 0xb4cf016:
+        mUnknown1C = true;
+        break;
+    case 0xcb7042a4:
+        mUnknown1D = true;
+        break;
+    case 0x522ced95:
+        AddFloors();
+        break;
+    case 0xb537176: {
+        cAutoRef<cPostMessageData> data(0);
+        message->GetVoid()->QueryInterface(0x4b4bcfd9, data.AsOut());
+        cWorldPoint point = data->mPoint;
+        RemovePost(point, world);
+        if (world->GetWallLayer()->HasPost(point)) {
+            int type = world->GetWallLayer()->GetPostType(point);
+            if (IsWallType(type)) AddPost(type, point, world);
+        }
+        break;
+    }
+    case 0xb4cf313: {
+        cAutoRef<cWallMessageData> data(0);
+        message->GetVoid()->QueryInterface(0x2ab8190c, data.AsOut());
+        cWorldSegment segment = data->mSegment;
+        cWallSegment wall;
+        ToWallSegment(wall, segment);
+        int type = data->mType;
+        bool low = IsFenceType(type) && GetFenceHeight(type) < kLowFenceHeight;
+        if (IsWallType(type)) AddWall(wall, true, low, -1);
+        break;
+    }
+    case 0x2b4cf319: {
+        cAutoRef<cWallRemovedMessageData> data(0);
+        message->GetVoid()->QueryInterface(0x4ab8192e, data.AsOut());
+        cWorldSegment segment = data->mSegment;
+        cWallSegment wall;
+        ToWallSegment(wall, segment);
+        int type = data->mType;
+        if (IsWallType(type) && !IsPoolSegment(wall)) AddWall(wall, false, false, -1);
+        break;
+    }
+    case 0x2b4cf327: {
+        cAutoRef<cFloorMessageData> data(0);
+        message->GetVoid()->QueryInterface(0x6ab81938, data.AsOut());
+        cFloorChange change = data->mChange;
+        mDirtyLevels.insert(change.level);
+        if (change.flags & 1) UpdateFloorTile(change, world);
+        break;
+    }
+    case 0x2b4cf334: {
+        cAutoRef<cLevelMessageData> data(0);
+        message->GetVoid()->QueryInterface(0xabaa824, data.AsOut());
+        cFloorChange change = data->mChange;
+        mDirtyLevels.insert(change.level);
+        break;
+    }
+    case 0x2b4d1900: {
+        int lowest = world->GetLowestLevel();
+        int highest = world->GetHighestLevel();
+        std::vector<int> gone;
+        for (std::set<int>::iterator it = mDirtyLevels.begin(), end = mDirtyLevels.end(); it != end; ++it) {
+            int level = *it;
+            if (level < lowest || level > highest) gone.push_back(level);
+        }
+        for (std::vector<int>::iterator it = gone.begin(), end = gone.end(); it != end; ++it)
+            mDirtyLevels.erase(mDirtyLevels.find(*it));
+        mPlanner->SetLevels(lowest, world->GetLevelCount());
+        break;
+    }
+    case 0x8b4e14b8: {
+        cAutoRef<cPostMessageData> data(0);
+        message->GetVoid()->QueryInterface(0x4b4bcfd9, data.AsOut());
+        int type = data->mType;
+        if (IsWallType(type)) {
+            cWorldPoint point = data->mPoint;
+            AddPost(type, point, world);
+        }
+        break;
+    }
+    case 0x8b4e14c0: {
+        cAutoRef<cPostMessageData> data(0);
+        message->GetVoid()->QueryInterface(0x4b4bcfd9, data.AsOut());
+        cWorldPoint point = data->mPoint;
+        RemovePost(point, world);
+        break;
+    }
+    case 0x8b994da6: {
+        cAutoRef<cRoofMessageData> data(0);
+        message->GetVoid()->QueryInterface(0xcb994ee1, data.AsOut());
+        AddRoof(data->mID, world);
+        break;
+    }
+    case 0xab994dc0: {
+        cAutoRef<cRoofMessageData> data(0);
+        message->GetVoid()->QueryInterface(0xcb994ee1, data.AsOut());
+        MoveRoof(data->mID, data->mFrom, data->mTo, world, data->mUnknown24);
+        break;
+    }
+    case 0xec910cbc:
+        if (message->HasData1()) AddPool(message->GetData1());
+        break;
+    case 0xec910cc2:
+        if (message->HasData1()) {
+            uint32 id = message->GetData1();
+            if (RemoveCurvedPoolRectangles(id)) {
+                mPlanner->RemoveRectangles(kOwnerCurvedPool, id);
+                mPlanner->RemoveRectangles(kOwnerWall, id);
+            }
+        }
+        break;
+    case 0xf057c9ab: {
+        cAutoRef<cPoolMessageData> data(0);
+        message->GetVoid()->QueryInterface(0xf057cc9e, data.AsOut());
+        std::vector<cWorldPoint> points(data->mPoints);
+        AddCurvedPoolRectangles(points);
+        break;
+    }
+    }
+    return true;
 }
 
 void cTSRouteManager::UpdateFloors() {

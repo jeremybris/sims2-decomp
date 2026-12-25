@@ -152,6 +152,12 @@ def cmd_add(args):
             ok[name] = f"{base:08x}"
         else:
             refused[name] = "fingerprint differs"
+    # A second copy counts only if it was recorded itself, so drop whatever relies on a refused one.
+    while bad := {n for n in ok for r in funcs[n].refs if r.key in copies and r.key not in ok and not r.local}:
+        for n in bad:
+            refused[n] = "uses a second copy that doesn't match: " + next(
+                r.key for r in funcs[n].refs if r.key in copies and r.key not in ok)
+            del ok[n]
     unit["functions"], unit["locals"] = ok, {k: f"{v:08x}" for k, v in locals_.items()}
     unit.pop("copies", None)
     if any(k in ok for k in copies):
@@ -172,7 +178,7 @@ def cmd_add(args):
 def is_copy(game, funcs, name, base):
     """The game has some standard library functions twice, once for the engine and once for the
     game code. Accept a second address only if this file's own copy of the function matches there."""
-    return "@std@@" in name and name in funcs and MAIN[0] <= base < MAIN[1] and not compare(game, funcs[name], base)
+    return project.library_name(name) and name in funcs and MAIN[0] <= base < MAIN[1] and not compare(game, funcs[name], base)
 
 
 def fix_extent(game, index, base, size):

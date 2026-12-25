@@ -1006,35 +1006,6 @@ uint32 cTSPersistSystem::PS32(cIGZPersistDBSegment* segment, const cGZPersistRes
     return 0;
 }
 
-// Not matching yet: needs the group map functions of cTSPersistSystem_b.cpp in the same file.
-bool cTSPersistSystem::PS34(const cGZPersistResourceKey& key, uint32 id, void** out) {
-    cRZAutoLock lock(mSegmentMutex);
-    uint32 group = key.mGroup;
-    tGroupMap::iterator found = mGroupSegments.find(group);
-    tSegmentList* list = found != mGroupSegments.end() ? &found->second : BuildGroupMap(group);
-    uint32 best = 0;
-    cIGZPersistDBSegment* bestSegment = 0;
-    cRZAutoRefCount<cIGZUnknown> packaged;
-    bool bestPackaged = false;
-    for (tSegmentList::iterator it = list->begin(); it != list->end(); ++it) {
-        cIGZPersistDBSegment* segment = *it;
-        uint32 score = PS32(segment, key);
-        packaged = 0;
-        bool isPackaged = segment->QueryInterface(0x286d4a6a, reinterpret_cast<void**>(packaged.AsPPObj()));
-        if (score > best) {
-            best = score;
-            bestSegment = segment;
-            bestPackaged = isPackaged;
-        } else if (!bestPackaged && score == best && isPackaged) {
-            best = score;
-            bestSegment = segment;
-            bestPackaged = isPackaged;
-        }
-    }
-    if (bestSegment) return bestSegment->QueryInterface(id, out);
-    return false;
-}
-
 // Not matching yet: the game calls the filter constructor.
 uint32 cTSPersistSystem::PS36(tKeyList& keys, uint32 group, uint32 type) {
     cRZAutoLock lock(mSegmentMutex);
@@ -1139,18 +1110,6 @@ bool cTSPersistSystem::PS25(const cIGZString& path, bool onlyOwn) {
     SplitPath(cRZString(path), 0, 0, &name, 0);
     uint32 group = GetGroupId(name);
     return DeleteGroupSegments(group, onlyOwn);
-}
-
-// Not matching yet: needs the group map functions of cTSPersistSystem_b.cpp in the same file.
-void cTSPersistSystem::PS27(const cIGZString& path) {
-    cRZAutoLock lock(mSegmentMutex);
-    cRZString name;
-    SplitPath(cRZString(path), 0, 0, &name, 0);
-    uint32 group = GetGroupId(name);
-    tGroupMap::iterator found = mGroupSegments.find(group);
-    tSegmentList* list = found != mGroupSegments.end() ? &found->second : BuildGroupMap(group);
-    if (!list) return;
-    for (tSegmentList::iterator it = list->begin(), end = list->end(); it != end; ++it) PS26(*it);
 }
 
 bool cTSPersistSystem::PS28(cIGZPersistDBSegment* segment) {

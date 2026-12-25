@@ -3,6 +3,8 @@
 #include <vector>
 #include "cRZString.h"
 
+class cIGZPersistResource;
+
 // Owning pointer whose assignment is inlined.
 template <class T>
 class cRefPtr {  // guess
@@ -21,6 +23,33 @@ public:
     T* mPtr;
 };
 
+class cIGZAllocator : public cIGZUnknown {  // guess
+public:
+    virtual void* Allocate(size_t size);  // guess
+    virtual void Free(void* ptr);  // guess
+};
+
+cIGZAllocator* GetAllocator();  // guess
+
+__forceinline cIGZAllocator* Allocator() {  // guess
+    static cIGZAllocator* sAllocator = GetAllocator();
+    return sAllocator;
+}
+
+// The engine's allocator for standard containers.
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+    cRZAllocator() {}
+    template <class U>
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
+    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
+    bool operator==(const cRZAllocator&) const { return true; }
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
+
 struct cGZPersistResourceKey {
     cGZPersistResourceKey() {}
     cGZPersistResourceKey(uint32 type, uint32 group, uint32 instance, uint32 extra)  // guess
@@ -37,17 +66,20 @@ struct cGZPersistResourceKey {
 };
 
 struct cRZRect {
+    cRZRect() {}
+    cRZRect(long left, long top, long right, long bottom)
+        : mLeft(left), mTop(top), mRight(right), mBottom(bottom) {}
+    bool Contains(long x, long y) const {  // guess
+        return x >= mLeft && y >= mTop && x <= mRight && y <= mBottom;
+    }
     bool Intersects(const cRZRect& r) const {  // guess
-        if (mRight < r.mLeft || mLeft > r.mRight || mBottom < r.mTop || mTop > r.mBottom) return false;
-        long left = r.mLeft;
-        if (mLeft > left) left = mLeft;
-        long top = r.mTop;
-        if (mTop > top) top = mTop;
-        long right = r.mRight;
-        if (mRight < right) right = mRight;
-        long bottom = r.mBottom;
-        if (mBottom < bottom) bottom = mBottom;
-        return right - left > 0 && bottom - top > 0;
+        if (r.mRight < mLeft || r.mLeft > mRight || r.mBottom < mTop || r.mTop > mBottom) return false;
+        cRZRect overlap;
+        overlap.mLeft = r.mLeft > mLeft ? r.mLeft : mLeft;
+        overlap.mTop = r.mTop > mTop ? r.mTop : mTop;
+        overlap.mRight = r.mRight < mRight ? r.mRight : mRight;
+        overlap.mBottom = r.mBottom < mBottom ? r.mBottom : mBottom;
+        return overlap.mRight - overlap.mLeft > 0 && overlap.mBottom - overlap.mTop > 0;
     }
 
     long mLeft;    // guess
@@ -61,6 +93,9 @@ template <class T>
 class cRefHolder {
 public:
     cRefHolder() : mPtr(0) {}
+    cRefHolder(T* ptr) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
     cRefHolder(const cRefHolder& other) : mPtr(other.mPtr) {
         if (mPtr) mPtr->AddRef();
     }
@@ -68,7 +103,7 @@ public:
         if (mPtr) mPtr->Release();
     }
     cRefHolder& operator=(const cRefHolder& other) {
-        if (this != &other) {
+        if (&other != this) {
             T* added = other.mPtr;
             T* old = mPtr;
             if (added != old) {
@@ -93,7 +128,32 @@ public:
     T* mPtr;
 };
 
-class cITSNeighborhoodInfo : public cIGZUnknown {};
+class cITSNeighborhood;
+class cITSNeighborhoodInfo : public cIGZUnknown {
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual const cIGZString& GetPrefix();  // guess
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual cIGZPersistResource* AsResource();  // guess
+};
 class cITSInventory;
 class cITSNeighborhoodGroupData : public cIGZUnknown {
 public:
@@ -104,8 +164,8 @@ public:
     virtual void Unknown07();
     virtual void Unknown08();
     virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
+    virtual void RemoveEntry(long id);  // guess
+    virtual void AddEntry(long id);  // guess
     virtual void Unknown12();
     virtual void Unknown13();
     virtual void Unknown14();
@@ -115,7 +175,7 @@ public:
 };
 
 class cIGZPersistResource;
-class cITSLotFlags {  // guess
+class cITSBaseLotInfo {
 public:
     virtual void Unknown00();
     virtual void Unknown01();
@@ -134,9 +194,9 @@ public:
     virtual void Unknown14();
     virtual void Unknown15();
     virtual void Unknown16();
-    virtual void Unknown17();
+    virtual void SetLotName(const cIGZString& name);  // guess
     virtual void Unknown18();
-    virtual void Unknown19();
+    virtual const cIGZString& GetLotName();  // guess
     virtual void Unknown20();
     virtual void Unknown21();
     virtual void Unknown22();
@@ -147,11 +207,11 @@ public:
 class cITSLotInfo : public cIGZUnknown {
 public:
     virtual void Unknown03();
-    virtual cITSLotFlags* GetFlags();  // guess
+    virtual cITSBaseLotInfo* GetBaseLotInfo();  // guess
     virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void SetLotGroupName(const cIGZString& name);  // guess
     virtual void Unknown07();
-    virtual void Unknown08();
+    virtual cITSLotInfo* Unknown08();  // guess
     virtual void Unknown09();
     virtual void Unknown10();
     virtual void Unknown11();
@@ -160,7 +220,7 @@ public:
     virtual void Unknown14();
     virtual void Unknown15();
     virtual void Unknown16();
-    virtual void Unknown17();
+    virtual void SetLotID(long id);  // guess
     virtual long GetLotID();  // guess
     virtual void Unknown19();
     virtual void Unknown20();
@@ -173,7 +233,7 @@ public:
     virtual void Unknown27();
     virtual void Unknown28();
     virtual bool SaveFiles(long id, uint32 group);  // guess
-    virtual void Unknown30();
+    virtual void LoadFiles(long id, uint32 group);  // guess
     virtual void Unknown31();
     virtual int GetLotType();  // guess
 };
@@ -195,7 +255,7 @@ public:
     virtual void Unknown12();
     virtual void Unknown13();
     virtual void Unknown14();
-    virtual void SetGZString(const cIGZString& value);
+    virtual void SetGZString(const cIGZString& value);  // guess
     virtual void Unknown16();
     virtual void Unknown17();
     virtual bool GetError();  // guess
@@ -284,6 +344,8 @@ public:
 };
 cIGZPersistResourceManager* GetResourceManager();
 
+typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > KeyList;
+
 class cITSStateRegistry {
 public:
     virtual void Unknown00();
@@ -291,7 +353,7 @@ public:
     virtual void Unknown02();
     virtual void Unknown03();
     virtual void Unknown04();
-    virtual void Unknown05();
+    virtual bool LoadRecord(const cGZPersistResourceKey& key, uint32 iid, void** out, int a, int b);  // guess
     virtual void Unknown06();
     virtual void Unknown07();
     virtual void Unknown08();
@@ -304,14 +366,15 @@ public:
     virtual void Unknown15();
     virtual bool Unknown16(cIGZPersistResource* record, int flags);  // guess
     virtual void RemoveRecord(const cGZPersistResourceKey& key);  // guess
-    virtual void Unknown18();
+    virtual bool Unknown18(const cIGZString& name, cITSLotInfo* lot, int a);  // guess
     virtual void Unknown19();
     virtual void Unknown20();
     virtual void Unknown21();
-    virtual void Unknown22();
+    virtual bool Unknown22(uint32 iid, void** out, int a, const cIGZString& name, cITSLotInfo* lot, int b,
+                           int c);  // guess
     virtual void Unknown23();
     virtual void Unknown24();
-    virtual void Unknown25();
+    virtual void Unknown25(cITSLotInfo* lot, int flags);  // guess
     virtual void Unknown26();
     virtual void Unknown27();
     virtual void Unknown28();
@@ -322,16 +385,13 @@ public:
     virtual void Unknown33();
     virtual void Unknown34();
     virtual void Unknown35();
-    virtual void GetRecordKeys(std::vector<cGZPersistResourceKey>& keys, uint32 group, uint32 type);  // guess
+    virtual uint32 GetRecordKeys(KeyList& keys, uint32 group, uint32 type);  // guess
 };
 cITSStateRegistry* GetStateRegistry();
 
-struct cTSLotKey {  // guess
-    uint32 mUnknown00[2];
-};
-cTSLotKey MakeLotKey(cITSLotInfo* lot);  // guess
+cGZPersistResourceKey MakeLotKey(cITSLotInfo* lot);  // guess
 
-class cITSLotRegistry {  // guess
+class cITSResourceMonitor {  // guess
 public:
     virtual void Unknown00();
     virtual void Unknown01();
@@ -339,7 +399,7 @@ public:
     virtual void Unknown03();
     virtual void Unknown04();
     virtual void Unknown05();
-    virtual void RemoveLot(const cTSLotKey& key);  // guess
+    virtual void NotifyChanged(const cGZPersistResourceKey& key);  // guess
 };
 
 class cITSPerson {
@@ -811,7 +871,7 @@ public:
 };
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
-class cITSGlobals {
+class cITSUserInfo {  // guess
 public:
     virtual void Unknown00();
     virtual void Unknown01();
@@ -820,6 +880,19 @@ public:
     virtual void Unknown04();
     virtual void Unknown05();
     virtual void Unknown06();
+    virtual void Unknown07();
+    virtual const cIGZString& GetName();  // guess
+};
+
+class cITSGlobals {
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual cITSUserInfo* GetUserInfo();  // guess
     virtual void Unknown07();
     virtual void Unknown08();
     virtual void Unknown09();
@@ -847,9 +920,59 @@ public:
     virtual void Unknown31();
     virtual void Unknown32();
     virtual void Unknown33();
-    virtual cITSLotRegistry* GetService(uint32 id);  // guess
+    virtual cITSResourceMonitor* GetService(uint32 id);  // guess
 };
 cITSGlobals* GetTSGlobals();
+
+class cGZMessage : public cIGZUnknown {  // guess
+public:
+    static void* operator new(size_t size);
+    static void operator delete(void* ptr);
+    cGZMessage();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void SetType(uint32 type);  // guess
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void SetData1(long value);  // guess
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26();
+    virtual void Unknown27();
+    virtual void Unknown28();
+    virtual void Unknown29();
+    virtual void SetString(cIGZString* string);  // guess
+
+    char mPad04[0x28];
+};
+
+class cIGZMessageServer : public cIGZUnknown {
+public:
+    virtual bool MessageSend(cGZMessage* message);
+    virtual bool MessagePost(cGZMessage* message, bool highPriority);
+};
+cIGZMessageServer* GetMessageServer();  // guess
+
+void GetNeighborhoodFolder(const cIGZString& prefix, cIGZString& out, int a, int b);  // guess
+void LoadResourceString(uint32 group, cIGZString& out, int id, int a, int language);  // guess
 
 const std::vector<long>* GetPersistentPersonFields();  // guess
 
@@ -864,6 +987,7 @@ public:
 
 typedef std::map<short, cRefHolder<cITSInventory> > InventoryMap;
 typedef std::map<long, cRefHolder<cITSLotInfo> > LotMap;
+typedef std::map<cRZString, cRefHolder<cITSLotInfo> > SegmentMap;
 
 class cITSNeighborhood : public cIGZSerializable {
 public:
@@ -879,10 +1003,10 @@ public:
     virtual void Unknown15() = 0;
     virtual uint32 Unknown16() = 0;
     virtual void Unknown17() = 0;
-    virtual void Unknown18() = 0;
+    virtual bool LoadLotInfos() = 0;
     virtual void UnloadLotInfos() = 0;  // guess
     virtual bool SaveLotInfos() = 0;  // guess
-    virtual bool RemoveLot(long lot) = 0;  // guess
+    virtual bool CleanupLotReferences(long lot) = 0;  // guess
     virtual bool SaveLotInfo(cITSLotInfo* lot) = 0;  // guess
     virtual void Unknown23() = 0;
     virtual short GetNeighborhoodVar(int index) = 0;
@@ -899,7 +1023,7 @@ public:
     virtual void Unknown35() = 0;
     virtual int Unknown36() = 0;
     virtual cITSInventory* GetInventoryByFamilyID(short id) = 0;  // guess
-    virtual void Unknown38() = 0;
+    virtual cITSInventory* GetInventoryByLotID(short id) = 0;
     virtual cITSInventory* GetInventoryByNeighborID(short id) = 0;  // guess
     virtual void ClearAllFamilyInventory() = 0;  // guess
     virtual void ClearAllLotInventory() = 0;  // guess
@@ -919,19 +1043,20 @@ public:
     virtual cITSLotInfo* NextLotInfo() = 0;  // guess
     virtual void Unknown56() = 0;
     virtual cITSLotInfo* GetLotInfo(long lot) = 0;  // guess
-    virtual void Unknown58() = 0;
+    virtual cITSLotInfo* GetLotAtVertex(long x, long y) = 0;
     virtual cITSLotInfo* GetALotInRectangle(const cRZRect& rect) = 0;  // guess
     virtual void GetLotsInRectangle(const cRZRect& rect, std::vector<long>& lots) = 0;  // guess
-    virtual void Unknown61() = 0;
-    virtual void Unknown62() = 0;
-    virtual void Unknown63() = 0;
+    virtual bool AddNewLot(cITSLotInfo* lot) = 0;
+    virtual bool RemoveLot(long lot) = 0;
+    virtual bool RenameLot(cITSLotInfo* lot, const cIGZString& name) = 0;
     virtual const char* GetRegionType() = 0;  // guess
     virtual void Unknown65() = 0;
     virtual void Unknown66() = 0;
     virtual void Unknown67() = 0;
-    virtual void Unknown68() = 0;
+    virtual long AcquireNextAvailableLotID() = 0;
     virtual void Unknown69() = 0;
-    virtual void Unknown70() = 0;
+    virtual void GenerateLotGroupName(cRZString& name, const cITSLotInfo* lot,
+                                      const cITSNeighborhoodInfo* info) = 0;
     virtual void Unknown71() = 0;
     virtual void Unknown72() = 0;
     virtual void Unknown73() = 0;
@@ -1000,13 +1125,15 @@ public:
     virtual float GetStaticConstantYardScoreMultiplier();
     virtual int Unknown36();
     virtual bool Shutdown();  // guess
+    virtual bool LoadLotInfos();
     virtual void UnloadLotInfos();  // guess
     virtual bool SaveLotInfos();  // guess
-    virtual bool RemoveLot(long lot);  // guess
+    virtual bool CleanupLotReferences(long lot);  // guess
     virtual bool SaveLotInfo(cITSLotInfo* lot);  // guess
     virtual void UpdateInstanceVisitorTypes();  // guess
     virtual void SavePersistentData(cITSPerson* person);  // guess
     virtual cITSInventory* GetInventoryByFamilyID(short id);  // guess
+    virtual cITSInventory* GetInventoryByLotID(short id);
     virtual cITSInventory* GetInventoryByNeighborID(short id);  // guess
     virtual void ClearAllFamilyInventory();  // guess
     virtual void ClearAllLotInventory();  // guess
@@ -1022,8 +1149,12 @@ public:
     virtual cITSLotInfo* FirstLotInfo();  // guess
     virtual cITSLotInfo* NextLotInfo();  // guess
     virtual cITSLotInfo* GetLotInfo(long lot);  // guess
+    virtual cITSLotInfo* GetLotAtVertex(long x, long y);
     virtual cITSLotInfo* GetALotInRectangle(const cRZRect& rect);  // guess
     virtual void GetLotsInRectangle(const cRZRect& rect, std::vector<long>& lots);  // guess
+    virtual bool AddNewLot(cITSLotInfo* lot);
+    virtual bool RemoveLot(long lot);
+    virtual bool RenameLot(cITSLotInfo* lot, const cIGZString& name);
     virtual const char* GetRegionType();  // guess
     virtual ~cTSNeighborhood();
 
@@ -1039,7 +1170,7 @@ public:
     uint32 mTileCountY;  // guess
     cRZString mRegionType;  // guess
     LotMap mLots;  // guess
-    std::map<cRZString, cRefHolder<cIGZUnknown> > mLotSegments;  // guess
+    SegmentMap mLotSegments;  // guess
     long mNextLotID;  // guess
     LotMap::iterator mLotIterator;  // guess
     cRefPtr<cITSInventory> mUnknown74;
@@ -1047,7 +1178,7 @@ public:
     InventoryMap mLotInventories;       // guess
     InventoryMap mNeighborInventories;  // guess
     char mUnknown90[0x10];
-    uint32 mStoryAlbumIsLocal : 1;
+    uint32 mFlags;  // guess
     char mUnknownA4[0xc];
     bool mInitialized;
     unsigned char mUnknownB1;  // guess
@@ -1080,7 +1211,7 @@ bool cTSNeighborhood::SaveLotInfo(cITSLotInfo* lot) {
     bool result = registry->Unknown16(lot->AsResource(), 0);
     if (result) {
         result &= lot->SaveFiles(lot->GetLotID(), GetGroup());
-        if (result) lot->GetFlags()->ClearFlag(0x20);
+        if (result) lot->GetBaseLotInfo()->ClearFlag(0x20);
     }
     return result;
 }
@@ -1157,7 +1288,323 @@ cITSLotInfo* cTSNeighborhood::NextLotInfo() {
     return lot;
 }
 
-// Not matching yet.
+// Not matching yet
+bool cTSNeighborhood::LoadLotInfos() {
+    if (!mLotInfosLoaded) {
+        uint32 group = mInfo->AsResource()->GetGroup();
+        mLotInfosLoaded = true;
+        cITSStateRegistry* registry = GetStateRegistry();
+        KeyList keys;
+        uint32 count = registry->GetRecordKeys(keys, group, 0xbf999e7);
+        for (uint32 i = 0; i < count; i++) {
+            cRefHolder<cITSLotInfo> lot;
+            if (!registry->LoadRecord(keys[i], 0x6bf97e03, reinterpret_cast<void**>(&lot.mPtr), 0, 0)) continue;
+            long id = lot->GetLotID();
+            if (id == 0) continue;
+            if (id >= mNextLotID) mNextLotID = id + 1;
+            lot->LoadFiles(id, group);
+            const cIGZString& name = lot->GetBaseLotInfo()->GetLotName();
+            cRZString groupName;
+            GenerateLotGroupName(groupName, lot, mInfo);
+            lot->SetLotGroupName(groupName);
+            bool exists = false;
+            if (lot && mInfo) {
+                cRZString folder;
+                GetNeighborhoodFolder(mInfo->GetPrefix(), folder, 1, -1);
+                exists = GetStateRegistry()->Unknown18(folder, lot->Unknown08(), 0);
+            }
+            if (!exists) {
+                groupName = mInfo->GetPrefix();
+                groupName.Append(cRZString("_"));
+                groupName.Append(name);
+                lot->SetLotGroupName(groupName);
+                if (lot && mInfo) {
+                    cRZString folder;
+                    GetNeighborhoodFolder(mInfo->GetPrefix(), folder, 1, -1);
+                    exists = GetStateRegistry()->Unknown18(folder, lot->Unknown08(), 0);
+                }
+            }
+            if (exists) {
+                lot->GetBaseLotInfo()->ClearFlag(0x20);
+                std::pair<LotMap::iterator, bool> added = mLots.insert(LotMap::value_type(id, lot));
+                if (added.second) {
+                    if (!mLotSegments.insert(SegmentMap::value_type(name, lot)).second)
+                        mLots.erase(added.first);
+                }
+            }
+        }
+    }
+    return true;
+}
+
+// Not matching yet
+bool cTSNeighborhood::AddNewLot(cITSLotInfo* lot) {
+    long id = lot->GetLotID();
+    if (id == 0 || id == -1) {
+        id = AcquireNextAvailableLotID();
+        lot->SetLotID(id);
+    }
+    mLots.insert(LotMap::value_type(lot->GetLotID(), lot));
+    cRZString name(lot->GetBaseLotInfo()->GetLotName());
+    mLotSegments.insert(SegmentMap::value_type(name, lot));
+    cITSGlobals* globals = GetTSGlobals();
+    globals->GetUserInfo();
+    cRZString groupName;
+    GenerateLotGroupName(groupName, lot, mInfo);
+    lot->SetLotGroupName(groupName);
+    cRZString text;
+    LoadResourceString(0x6ced477c, text, 1, 0, -1);
+    cITSStateRegistry* registry = GetStateRegistry();
+    cRefHolder<cIGZUnknown> record;
+    registry->Unknown22(0x3b2271bb, reinterpret_cast<void**>(&record.mPtr), 1, text, lot->Unknown08(), 1, 1);
+    cIGZMessageServer* server = GetMessageServer();
+    cRefHolder<cGZMessage> message(new cGZMessage);
+    message->SetType(0xae);
+    message->SetData1(id);
+    message->SetString(new cRZString(globals->GetUserInfo()->GetName()));
+    server->MessagePost(message, false);
+    cITSResourceMonitor* monitor = globals->GetService(0xd0590041);
+    uint32 group = GetGroup();
+    cGZPersistResourceKey key(0x104f6a6e, group, lot->GetLotID(), 0);
+    monitor->NotifyChanged(key);
+    mGroupData->AddEntry(id);
+    mLotInfosLoaded = true;
+    return true;
+}
+
+bool cTSNeighborhood::RemoveLot(long lot) {
+    LotMap::iterator it = mLots.find(lot);
+    if (it != mLots.end()) {
+        cRefHolder<cITSLotInfo> info(it->second);
+        GetTSGlobals();
+        cIGZMessageServer* server = GetMessageServer();
+        cRefHolder<cGZMessage> message(new cGZMessage);
+        message->SetType(0xaf);
+        message->SetData1(lot);
+        server->MessageSend(message);
+        GetStateRegistry()->Unknown25(info->Unknown08(), 1);
+        mLots.erase(it);
+        const cIGZString& name = info->GetBaseLotInfo()->GetLotName();
+        mLotSegments.erase(cRZString(name));
+        if (mFamilyInventories.find(static_cast<short>(lot)) != mFamilyInventories.end())
+            mFamilyInventories.erase(mFamilyInventories.find(static_cast<short>(lot)));
+        cRefHolder<cGZMessage> removed(new cGZMessage);
+        removed->SetType(0xb0);
+        server->MessagePost(removed, false);
+        if (mGroupData) mGroupData->RemoveEntry(lot);
+        return true;
+    }
+    return false;
+}
+
+// Not matching yet
+bool cTSNeighborhood::RenameLot(cITSLotInfo* lot, const cIGZString& name) {
+    bool result = true;
+    if (lot) {
+        cRZString oldName(lot->GetBaseLotInfo()->GetLotName());
+        result = mLotSegments.insert(SegmentMap::value_type(name, lot)).second;
+        if (result) {
+            lot->GetBaseLotInfo()->SetLotName(name);
+            mLotSegments.erase(oldName);
+        }
+    }
+    return result;
+}
+
+cITSLotInfo* cTSNeighborhood::GetLotInfo(long lot) {
+    LotMap::iterator it = mLots.find(lot);
+    if (it != mLots.end()) return it->second;
+    return 0;
+}
+
+cITSLotInfo* cTSNeighborhood::GetLotAtVertex(long x, long y) {
+    for (LotMap::iterator it = mLots.begin(); it != mLots.end(); ++it) {
+        cITSLotInfo* lot = it->second;
+        if (lot->GetLotID() != 0 && !lot->GetBaseLotInfo()->HasFlag(0x10)) {
+            cRZRect bounds = lot->GetBounds();
+            if (bounds.Contains(x, y)) return lot;
+        }
+    }
+    return 0;
+}
+
+cITSLotInfo* cTSNeighborhood::GetALotInRectangle(const cRZRect& rect) {
+    for (LotMap::iterator it = mLots.begin(); it != mLots.end(); ++it) {
+        cITSLotInfo* lot = it->second;
+        if (lot->GetLotID() != 0 && !lot->GetBaseLotInfo()->HasFlag(0x10)) {
+            cRZRect bounds = lot->GetBounds();
+            if (bounds.Intersects(rect)) return lot;
+        }
+    }
+    return 0;
+}
+
+void cTSNeighborhood::GetLotsInRectangle(const cRZRect& rect, std::vector<long>& lots) {
+    lots.clear();
+    for (LotMap::iterator it = mLots.begin(); it != mLots.end(); ++it) {
+        cITSLotInfo* lot = it->second;
+        long id = lot->GetLotID();
+        if (id != 0 && !lot->GetBaseLotInfo()->HasFlag(0x10)) {
+            cRZRect bounds = lot->GetBounds();
+            if (bounds.Intersects(rect) && std::find(lots.begin(), lots.end(), id) == lots.end())
+                lots.push_back(id);
+        }
+    }
+}
+
+bool cTSNeighborhood::CleanupLotReferences(long lot) {
+    bool result = false;
+    LotMap::iterator it = mLots.find(lot);
+    if (it != mLots.end()) {
+        cITSLotInfo* info = it->second;
+        result = true;
+        if (info) {
+            if (info->GetLotType() == 3) {
+                InventoryMap::iterator inventory = GetNeighborInventoryBegin();
+                InventoryMap::iterator end = GetNeighborInventoryEnd();
+                for (; inventory != end; ++inventory) {
+                    cITSInventory* tokens = inventory->second;
+                    if (tokens) {
+                        bool removed = HasLotToken(tokens, 0xeaa2454, lot, 0);
+                        removed |= HasLotToken(tokens, 0x2eaa244c, lot, 0);
+                        if (removed) tokens->Unknown19();
+                    }
+                }
+            }
+            cITSResourceMonitor* monitor = GetTSGlobals()->GetService(0xd0590041);
+            cGZPersistResourceKey key = MakeLotKey(info);
+            monitor->NotifyChanged(key);
+        }
+    }
+    return result;
+}
+
+cITSInventory* cTSNeighborhood::GetInventoryByFamilyID(short id) {
+    if (mFamilyInventories.find(id) == mFamilyInventories.end()) {
+        if (id == 0) {
+            if (mPrimary) return mPrimary->GetInventoryByFamilyID(0);
+            cRefHolder<cITSInventory> inventory;
+            GetResourceFactory()->CreateInstance(0xaba73af, 0xaba72b8, inventory.AsPPVoid());
+            mFamilyInventories[id] = inventory;
+            if (inventory) {
+                inventory->Init(1, id);
+                inventory->SetOwnerId(GetGroup());
+            }
+            return inventory;
+        }
+        if (mLots.find(id) == mLots.end() && mGroupData) return mGroupData->GetInventory(id);
+        cRefHolder<cITSInventory> inventory;
+        GetResourceFactory()->CreateInstance(0xaba73af, 0xaba72b8, inventory.AsPPVoid());
+        mFamilyInventories[id] = inventory;
+        if (inventory) {
+            inventory->Init(1, id);
+            inventory->SetOwnerId(GetGroup());
+        }
+    }
+    return mFamilyInventories[id];
+}
+
+cITSInventory* cTSNeighborhood::GetInventoryByLotID(short id) {
+    if (mPrimary) return mPrimary->GetInventoryByLotID(id);
+    if (mLotInventories.find(id) == mLotInventories.end()) {
+        cRefHolder<cITSInventory> inventory;
+        GetResourceFactory()->CreateInstance(0xaba73af, 0xaba72b8, inventory.AsPPVoid());
+        mLotInventories[id] = inventory;
+        if (inventory) {
+            inventory->Init(2, id);
+            inventory->SetOwnerId(GetGroup());
+        }
+    }
+    return mLotInventories[id];
+}
+
+cITSInventory* cTSNeighborhood::GetInventoryByNeighborID(short id) {
+    if (mPrimary) return mPrimary->GetInventoryByNeighborID(id);
+    if (mNeighborInventories.find(id) == mNeighborInventories.end()) {
+        cRefHolder<cITSInventory> inventory;
+        GetResourceFactory()->CreateInstance(0xaba73af, 0xaba72b8, inventory.AsPPVoid());
+        mNeighborInventories[id] = inventory;
+        if (inventory) {
+            inventory->Init(3, id);
+            cITSNeighborList* neighbors = GetNeighborhoodSystem()->GetNeighborList();
+            if (neighbors) {
+                cITSNeighbor* neighbor = neighbors->GetNeighbor(id, 1);
+                if (neighbor) {
+                    uint32 guid = neighbor->GetDefinition()->GetDescription()->GetGUID();
+                    inventory->SetOwnerId(guid);
+                }
+            }
+        }
+    }
+    return mNeighborInventories[id];
+}
+
+void cTSNeighborhood::DeleteAllInventoryTokensOfSelector(long selector) {
+    if (mPrimary) mPrimary->DeleteAllInventoryTokensOfSelector(selector);
+    if (GetNeighborhoodSystem() && GetNeighborhoodSystem()->GetGlobalInventoryOwner())
+        GetNeighborhoodSystem()->GetGlobalInventoryOwner()->RemoveTokensOfSelector(selector);
+    if (mUnknown74) mUnknown74->RemoveTokensOfSelector(selector);
+    InventoryMap::iterator it;
+    for (it = mFamilyInventories.begin(); it != mFamilyInventories.end(); ++it) {
+        if (it->second) it->second->RemoveTokensOfSelector(selector);
+    }
+    for (it = mLotInventories.begin(); it != mLotInventories.end(); ++it) {
+        if (it->second) it->second->RemoveTokensOfSelector(selector);
+    }
+    for (it = mNeighborInventories.begin(); it != mNeighborInventories.end(); ++it) {
+        if (it->second) it->second->RemoveTokensOfSelector(selector);
+    }
+}
+
+bool cTSNeighborhood::SaveLotInfos() {
+    if (!mLotInfosLoaded) return true;
+    cITSStateRegistry* registry = GetStateRegistry();
+    KeyList keys;
+    registry->GetRecordKeys(keys, GetGroup(), 0xbf999e7);
+    bool result = true;
+    for (LotMap::iterator it = mLots.begin(); it != mLots.end(); ++it) {
+        cITSLotInfo* lot = it->second;
+        if (lot) {
+            if (lot->GetBaseLotInfo()->HasFlag(0x20)) result &= SaveLotInfo(lot);
+            KeyList::iterator key = std::find(keys.begin(), keys.end(), lot->AsResource()->GetKey());
+            if (key != keys.end()) keys.erase(key);
+        }
+    }
+    for (KeyList::iterator key = keys.begin(), end = keys.end(); key != end; ++key) registry->RemoveRecord(*key);
+    return result;
+}
+
+bool cTSNeighborhood::Write(cIGZOStream& stream) {
+    stream.SetUint32('NGBH');
+    stream.SetUint32(0xcb);
+    stream.SetUint32(0);
+    stream.SetUserData(new cStreamVersion(0xcb));
+    stream.SetUint32(mTileCountX);
+    stream.SetUint32(mTileCountY);
+    stream.SetGZString(mRegionType);
+    for (int i = 0; i < 16; i++) stream.SetUint16(mVars[i]);
+    mUnknown74->Write(stream);
+    InventoryMap::iterator it;
+    stream.SetSint32(mFamilyInventories.size());
+    for (it = mFamilyInventories.begin(); it != mFamilyInventories.end(); ++it) {
+        stream.SetSint32(it->first);
+        it->second->Write(stream);
+    }
+    stream.SetSint32(mLotInventories.size());
+    for (it = mLotInventories.begin(); it != mLotInventories.end(); ++it) {
+        stream.SetSint32(it->first);
+        it->second->Write(stream);
+    }
+    stream.SetSint32(mNeighborInventories.size());
+    for (it = mNeighborInventories.begin(); it != mNeighborInventories.end(); ++it) {
+        stream.SetSint32(it->first);
+        it->second->Write(stream);
+    }
+    stream.SetUint8(mUnknownB1);
+    stream.SetUint32(mFlags);
+    return !stream.GetError();
+}
+
 void cTSNeighborhood::UnloadLotInfos() {
     mLotInfosLoaded = false;
     cIGZPersistResourceManager* manager = GetResourceManager();

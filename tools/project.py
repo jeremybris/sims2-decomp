@@ -4,6 +4,7 @@ import glob
 import json
 import os
 import pathlib
+import re
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -71,3 +72,8 @@ def compile_unit(source, unit):
     if r.returncode:
         raise RuntimeError(f"{source} does not compile:\n{r.stdout}{r.stderr}")
     return obj
+
+
+def library_name(name):
+    """Standard library functions, and the engine's allocator for standard containers."""
+    return "@std@@" in name or re.match(r"\?\w+@\?\$cRZAllocator@", name) is not None

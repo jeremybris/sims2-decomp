@@ -222,6 +222,7 @@ def conflicts(game, f, base, symbols, text, built):
             continue
         if symbols.setdefault(r.key, target) != target and ts2.is_copy(game, built, r.key, target):
             symbols[r.key] = target
+            out += conflicts(game, built[r.key], target, symbols, text, built)  # the copy must be right too
         elif symbols[r.key] != target:
             out.append(f"uses {r.key} for {target:08x}, but that name is {symbols[r.key]:08x}")
     return out
