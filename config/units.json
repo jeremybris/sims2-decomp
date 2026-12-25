@@ -6876,6 +6876,31 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cTSFloatConstants.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSFloatConstant@@QAE@XZ": "a04df1c0",
+   "?Get@cTSFloatConstants@@UAEMPBDM_N@Z": "a04df320",
+   "?GetDescription@cTSFloatConstants@@UAEPBDPBD@Z": "a04df380",
+   "?GetGZCLSID@cTSFloatConstants@@UAEIXZ": "a04df3f0",
+   "?GetNthLabel@cTSFloatConstants@@UAEPBDJ@Z": "a04df400",
+   "?Has@cTSFloatConstants@@UAE_NPBD@Z": "a04df460",
+   "?Load@cTSFloatConstants@@UAEXPAVcITSObjectFileRefs@@F@Z": "a04df4a0",
+   "?QueryInterface@cTSFloatConstants@@UAE_NIPAPAX@Z": "a04df4d0",
+   "?Read@cTSFloatConstants@@UAE_NAAVcIGZIStream@@@Z": "a04df5e0",
+   "?Remove@cTSFloatConstants@@UAEXPBD@Z": "a04df760",
+   "?RemoveAll@cTSFloatConstants@@UAEXXZ": "a04df840",
+   "?RemoveRef@cTSFloatConstants@@UAEIXZ": "a04df870",
+   "?Save@cTSFloatConstants@@UAEXPAVcITSObjectFileRefs@@F@Z": "a04df880",
+   "?SetDescription@cTSFloatConstants@@UAEXPBD0@Z": "a04dfa30",
+   "?Write@cTSFloatConstants@@UAE_NAAVcIGZOStream@@@Z": "a04dfae0"
+  },
+  "locals": {
+   "__ehhandler$?Read@cTSFloatConstants@@UAE_NAAVcIGZIStream@@@Z": "a0d4284c",
+   "__ehhandler$?Write@cTSFloatConstants@@UAE_NAAVcIGZOStream@@@Z": "a0d3f644"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cTSGameStateController.cpp": {
   "category": "game",
   "functions": {
@@ -8362,6 +8387,36 @@
   },
   "locals": {},
   "profile": "cpp_size"
+ },
+ "src/TS/cTSRelationshipTable.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Find_last@K@?$_Hash@V?$_Umap_traits@KV?$cTSRefHolder@VcITSRelationshipEntry@@@@V?$_Uhash_compare@KUcTSGuidHash@@U?$equal_to@K@std@@@std@@V?$allocator@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@@1@ABKI@Z": "a015ac20",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@@1@PAU01@@Z": "a01d5dd0",
+   "??$fill@PAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@@std@@@std@@@std@@V12@@std@@YAXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@@std@@@std@@@0@0ABV10@@Z": "a015b5e0",
+   "?GetEntrySize@cTSRelationshipTable@@UAEKK@Z": "a055aef0",
+   "?GetFirstKey@cTSRelationshipTable@@UAEKXZ": "a055afd0",
+   "?GetGZCLSID@cTSRelationshipTable@@UAEIXZ": "a055b000",
+   "?GetNextKey@cTSRelationshipTable@@UAEKK@Z": "a055b010",
+   "?GetValue@cTSRelationshipTable@@UAEKKK@Z": "a055b1b0",
+   "?Load@cTSRelationshipTable@@UAE_NAAVcIGZIStream@@K@Z": "a055b2a0",
+   "?QueryInterface@cTSRelationshipTable@@UAE_NIPAPAX@Z": "a055b310",
+   "?Release@cTSRelationshipTable@@UAEIXZ": "a055baf0",
+   "?RemoveAllEntries@cTSRelationshipTable@@UAEX_N@Z": "a055bb10",
+   "?RemoveEntry@cTSRelationshipTable@@UAEXK@Z": "a055bbc0",
+   "?Save@cTSRelationshipTable@@UAE_NAAVcIGZOStream@@K@Z": "a055bec0",
+   "?SetValue@cTSRelationshipTable@@UAE_NKKK@Z": "a055c080",
+   "?Write@cTSRelationshipTable@@UAE_NAAVcIGZOStream@@@Z": "a055c170"
+  },
+  "locals": {
+   "__ehhandler$??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBKV?$cTSRefHolder@VcITSRelationshipEntry@@@@@std@@PAX@std@@@1@PAU01@@Z": "a0d18e90",
+   "__ehhandler$?GetEntrySize@cTSRelationshipTable@@UAEKK@Z": "a0d1e5dd",
+   "__ehhandler$?GetValue@cTSRelationshipTable@@UAEKKK@Z": "a0d1cd3d",
+   "__ehhandler$?RemoveEntry@cTSRelationshipTable@@UAEXK@Z": "a0d18d70",
+   "__ehhandler$?SetValue@cTSRelationshipTable@@UAE_NKKK@Z": "a0d1cd3d",
+   "__ehhandler$?Write@cTSRelationshipTable@@UAE_NAAVcIGZOStream@@@Z": "a0d480c5"
+  },
+  "profile": "cpp"
  },
  "src/TS/cTSRoute.cpp": {
   "category": "game",
