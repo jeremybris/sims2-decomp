@@ -6063,6 +6063,25 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/TSLocation.cpp": {
+  "category": "game",
+  "functions": {
+   "?DirectionFromData@@YAHG@Z": "a07dcde0",
+   "?DirectionToRadians@@YAMG@Z": "a07dcdb0",
+   "?GetCurrent@cLocationIterator@@QAE?AUcTSTileLocation@@XZ": "a07f19e0",
+   "?GetCurrent@cTSTileIterator@@QAE?AUcTSTileLocation@@XZ": "a07f1a10",
+   "?GetSlotOffset@@YAPAUcVector3@@PAU1@PAVcITSSlot@@@Z": "a07dd0d0",
+   "?LocationToPosition@@YA?AUcVector3@@ABUcTSLocation@@@Z": "a07dddc0",
+   "?Next@cTSTileIterator@@QAEAAV1@XZ": "a07f1840",
+   "?PackedToTile@@YAPAUcTSTileLocation@@PAU1@ABUcTSPackedTile@@@Z": "a07dcb60",
+   "?PositionToLocation@@YA?AUcTSLocation@@ABUcVector3@@@Z": "a07ddd90",
+   "?SlotFacingToDirection@@YAHF@Z": "a07dcf10",
+   "?TileToLocation@@YA?AUcTSLocation@@ABUFTilePt@@H@Z": "a07dcc50",
+   "?TileToPosition@@YA?AUcVector2@@ABUFTilePt@@@Z": "a07dcc90"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TS/TSServices.cpp": {
   "category": "game",
   "functions": {
