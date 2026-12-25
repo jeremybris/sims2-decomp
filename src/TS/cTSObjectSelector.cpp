@@ -566,7 +566,8 @@ void cTSObjectSelector::SetSaveType(short type) { mSaveType = type; }
 
 const char* cTSObjectSelector::GetObjectName() { return mName.c_str(); }
 
-// Not matching yet: the game calls std::string::assign, which is inlined here.
+template std::string& std::basic_string<char>::operator=(const char*);
+
 void cTSObjectSelector::SetObjectName(const char* name) {
     mName.assign(name);
     if (mDefinition) mDefinition->SetName(mName);
