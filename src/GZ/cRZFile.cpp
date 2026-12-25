@@ -98,7 +98,8 @@ public:
     long mCreationMode;
     long mShareMode;
     uint32 mRefCount;
-    uint32 mUnknown3C[9];
+    uint32 mError;  // guess
+    uint32 mUnknown40[8];
     uint32 mLength;
     uint32 mPosition;
     uint32 mFilePosition;
@@ -112,6 +113,7 @@ public:
     uint32 mWriteBufferCount;
 };
 
+extern DWORD (WINAPI* gpGetFileAttributesW)(LPCWSTR);  // guess
 extern BOOL (WINAPI* gpDeleteFileW)(LPCWSTR);  // guess
 extern HANDLE (WINAPI* gpCreateFileW)(LPCWSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE);  // guess
 std::wstring ToWideString(const cIGZString& text);  // guess
@@ -421,4 +423,54 @@ bool cRZFile::GetOpenModes(long& accessMode, long& creationMode, long& shareMode
 void cRZFile::GetBuffering(unsigned long& readSize, unsigned long& writeSize) {
     readSize = mReadBufferSize;
     writeSize = mWriteBufferSize;
+}
+
+void cRZFile::RecordError() {
+    DWORD error = GetLastError();
+    switch (error) {
+    case ERROR_ACCESS_DENIED:
+        mError = 0x20000002;
+        break;
+    case ERROR_ALREADY_EXISTS:
+        mError = 0x20000001;
+        break;
+    default:
+        mError = error;
+        break;
+    }
+}
+
+long cRZFile::RawSeekToPosition(long offset, long mode) {
+    DWORD method;
+    switch (mode) {
+    case 0:
+        method = FILE_BEGIN;
+        break;
+    case 1:
+        method = FILE_CURRENT;
+        break;
+    case 2:
+        method = FILE_END;
+        break;
+    default:
+        return mFilePosition;
+    }
+    long position = SetFilePointer(mHandle, offset, 0, method);
+    if (position == -1) {
+        mFilePosition = SetFilePointer(mHandle, 0, 0, FILE_CURRENT);
+        RecordError();
+    } else {
+        mFilePosition = position;
+    }
+    return position;
+}
+
+bool cRZFile::FileExists(const cIGZString& path) {
+    if (gpGetFileAttributesW) {
+        return gpGetFileAttributesW(ToWideString(path).c_str()) != INVALID_FILE_ATTRIBUTES;
+    } else {
+        cRZString name;
+        ConvertToCodePage(path, name, -1);
+        return GetFileAttributesA(name.ToChar()) != INVALID_FILE_ATTRIBUTES;
+    }
 }
