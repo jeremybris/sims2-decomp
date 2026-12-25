@@ -4,7 +4,20 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 
-class cITSStateRenderer;
+class cITSStateRenderer : public cIGZUnknown {  // guess
+public:
+    virtual void R03(); virtual void R04(); virtual void R05(); virtual void R06(); virtual void R07(); virtual void R08(); virtual void R09(); virtual void R10();
+    virtual void R11(); virtual void R12(); virtual void R13(); virtual void R14(); virtual void R15(); virtual void R16(); virtual void R17(); virtual void R18();
+    virtual void R19(); virtual void R20(); virtual void R21(); virtual void R22(); virtual void R23(); virtual void R24(); virtual void R25(); virtual void R26();
+    virtual void R27(); virtual void R28(); virtual void R29(); virtual void R30(); virtual void R31(); virtual void R32(); virtual void R33(); virtual void R34();
+    virtual void R35(); virtual void R36(); virtual void R37(); virtual void R38(); virtual void R39(); virtual void R40(); virtual void R41(); virtual void R42();
+    virtual void R43(); virtual void R44(); virtual void R45(); virtual void R46(); virtual void R47(); virtual void R48(); virtual void R49(); virtual void R50();
+    virtual void R51(); virtual void R52(); virtual void R53(); virtual void R54(); virtual void R55(); virtual void R56(); virtual void R57(); virtual void R58();
+    virtual void R59(); virtual void R60(); virtual void R61(); virtual void R62(); virtual void R63(); virtual void R64(); virtual void R65(); virtual void R66();
+    virtual void R67(); virtual void R68(); virtual void R69(); virtual void R70(); virtual void R71(); virtual void R72(); virtual void R73(); virtual void R74();
+    virtual void R75(); virtual void R76(); virtual void R77(); virtual void R78(); virtual void R79(); virtual void R80(); virtual void R81(); virtual void R82();
+    virtual void SetState(uint32 a, bool b);  // guess
+};
 class cTSSimulator;
 
 struct cGZMessage {  // guess
@@ -117,6 +130,15 @@ public:
 };
 
 // Owning pointer whose out-parameter accessor drops the old reference.
+struct cGZPersistResourceKey {
+    cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mInstanceHigh(0) {}
+    bool operator==(const cGZPersistResourceKey& other) const;
+    uint32 mType;
+    uint32 mGroup;
+    uint32 mInstance;
+    uint32 mInstanceHigh;
+};
+
 template <class T>
 class cWinPtr {  // guess
 public:
@@ -224,6 +246,7 @@ public:
 
     bool HasStyle(uint32 flag, bool value);                             // guess
     void SetStyle(uint32 flag, bool value);                             // guess
+    int GetSelectedKey();                                               // guess
     void Select(uint32 index, bool select, bool keep, bool notify);     // guess
     bool IsSelected(uint32 index);                                      // guess
     int GetSelectionMode();                                             // guess
@@ -244,29 +267,19 @@ public:
     cWinPtr<cIGZWin> mViewButton1;   // guess
     char pad70[8];
     uint32 mSavedViewMode;  // guess
-    char pad7c[0xc8];
+    char pad7c[0x28];
+    uint32 mHasSelection;               // guess
+    char padA8[0x9c];
     cWinPtr<cIGZWin> mScrollbarParent;  // guess
     cWinPtr<cIGZWin> mSliderParent;     // guess
     char pad14c[0x14];
 };
 
-struct cGZPersistResourceKey {
-    cGZPersistResourceKey() : mType(0), mGroup(0), mInstance(0), mInstanceHigh(0) {}
-    bool operator==(const cGZPersistResourceKey& other) const;
-    uint32 mType;
-    uint32 mGroup;
-    uint32 mInstance;
-    uint32 mInstanceHigh;
-};
-
 class cTSWinProcGrid2 : public cTSWinProcGrid {};
 
-class cITSCollection {  // guess
+class cITSCollection : public cIGZUnknown {  // guess
 public:
-    virtual void Collection00();
-    virtual void Collection01();
-    virtual void Collection02();
-    virtual void Collection03();
+    virtual cGZPersistResourceKey GetKey();  // guess
     virtual void Collection04();
     virtual void Collection05();
     virtual void Collection06();
@@ -300,7 +313,7 @@ public:
     virtual void Manager17();
     virtual void Manager18();
     virtual void Manager19();
-    virtual bool Contains(uint32 collection, const cGZPersistResourceKey& key);  // guess
+    virtual bool Contains(cITSCollection* collection, const cGZPersistResourceKey& key);  // guess
 };
 
 class cITSDialogSource {  // guess
@@ -333,6 +346,7 @@ public:
 
 class cTerrainMessageRegistration {
 public:
+    ~cTerrainMessageRegistration();
     void Attach(cTSSimulator* target, int flags);
     void RemoveAll(cTSSimulator* target, int flags);
 
@@ -341,7 +355,12 @@ public:
 
 class cRendererHolder {  // guess
 public:
+    ~cRendererHolder() {
+        if (mPtr) mPtr->Release();
+    }
     cRendererHolder& operator=(cITSStateRenderer* renderer);
+    cITSStateRenderer* operator->() const { return mPtr; }
+    operator cITSStateRenderer*() const { return mPtr; }
     cITSStateRenderer* mPtr;
 };
 
@@ -368,13 +387,15 @@ public:
     virtual bool DoMessage(cIGZMessage2* message);
 };
 
-bool IsWindowShown(cIGZWin* window);                                // guess
+class cITSCatalogOwner;
+bool CheckOwnerTree(cITSCatalogOwner* owner);
 void SetButtonEnabled(cIGZWin* window, uint32 id, bool enabled);    // guess
 
 class cTSWinProcCollectionsCatalog : public cTSWinProcGrid2,
                                      public cITSWinProcCollectionsCatalog,
                                      public cIGZMessageTarget2 {
 public:
+    virtual ~cTSWinProcCollectionsCatalog();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -388,6 +409,7 @@ public:
     virtual cTSCollectionThumbnail* NewThumbnail();  // guess
     virtual bool DoMessage(cIGZMessage2* message);
 
+    virtual void LoadCollections();
     virtual void SetCatalogSize(uint32 columns, uint32 rows);
     virtual void SetObjectToExclude(const cGZPersistResourceKey& key);
     virtual void SelectFirstAvailableCollection(bool notify);
@@ -395,6 +417,7 @@ public:
     virtual void SetAllowIconAreaResizing(bool allow);
     virtual void SetIconMargins(long horizontal, long vertical);
     virtual uint32 GetSelCollectionType();
+    virtual cITSCollection* GetSelectedCollection();
 
     void SelectCollection(long index, bool notify);
     void UpdateButtons();           // guess
@@ -402,8 +425,10 @@ public:
     void DeleteCollection();        // guess
     void EditSelCollection();       // guess
     void ReorderCollections();      // guess
+    int FindCollection(const cGZPersistResourceKey& key);                  // guess
+    void SelectCollectionByKey(const cGZPersistResourceKey& key);          // guess
 
-    std::vector<uint32> mCollections;  // guess
+    std::vector<cITSCollection*> mCollections;  // guess
     cRendererHolder mRenderer174;  // guess
     cRendererHolder mRenderer178;  // guess
     uint32 m17C;                   // guess
@@ -451,7 +476,7 @@ bool cTSWinProcCollectionsCatalog::SetThumbnailItem(cThumbnailItem& item, uint32
     if (item.second && index < mCollections.size()) {
         cRZAutoRefCount<cTSCollectionThumbnail> thumbnail;
         if (item.second->QueryInterface(0xecacf578, (void**)thumbnail.AsPPObj())) {
-            thumbnail->SetCollection(mCollections[index], index);
+            thumbnail->SetCollection((uint32)mCollections[index], index);
             if (!(mExclude == cGZPersistResourceKey())) {
                 if (GetDialogSource() && GetDialogSource()->GetCollectionManager()) {
                     thumbnail->SetAvailable(
@@ -516,23 +541,20 @@ cTSCollectionThumbnail* cTSWinProcCollectionsCatalog::NewThumbnail() {
 
 // Not matching yet.
 bool cTSWinProcCollectionsCatalog::DoMessage(cIGZMessage2* message) {
-    if (!IsWindowShown(mOwner) || !message) return false;
     cRZAutoRefCount<cIGZMessage2Standard> standard;
-    if (message->QueryInterface(0x65297976, (void**)&standard.mPtr)) {
-        switch (standard->GetType()) {
-            case 0xed474b84:
-            case 0xed474b89:
-                if (mChangeMask & standard->GetData()) LoadCollections();
-                break;
-            case 0x9162ed11:
-                UpdateButtons();
-                break;
-            default:
-                return false;
-        }
-        return true;
+    if (!CheckOwnerTree((cITSCatalogOwner*)mOwner) || !message) return false;
+    if (!message->QueryInterface(0x65297976, (void**)standard.AsPPObj())) return false;
+    switch (standard->GetType()) {
+        case 0x9162ed11:
+            UpdateButtons();
+            return true;
+        case 0xed474b84:
+        case 0xed474b89:
+            if (mChangeMask & standard->GetData()) LoadCollections();
+            return true;
+        default:
+            return false;
     }
-    return false;
 }
 
 void cTSWinProcCollectionsCatalog::SetCatalogSize(uint32 columns, uint32 rows) {
@@ -578,4 +600,47 @@ void cTSWinProcCollectionsCatalog::SetIconMargins(long horizontal, long vertical
 uint32 cTSWinProcCollectionsCatalog::GetSelCollectionType() {
     cITSCollection* collection = GetSelectedCollection();
     return collection ? collection->GetType() : 0;
+}
+
+cTSWinProcCollectionsCatalog::~cTSWinProcCollectionsCatalog() {
+}
+
+void cTSWinProcCollectionsCatalog::SelectCollection(long index, bool notify) {
+    if (index != -1 && (uint32)index < mCollections.size()) {
+        Select((uint32)index, true, false, true);
+    } else {
+        ClearSelection();
+    }
+    EditSelCollection();
+    cIGZWin* owner = mOwner;
+    if (owner && notify) {
+        cIGZWin* desktop = owner->GetDesktop();
+        desktop->SetCapture(owner->GetRoot(3, 0x2cb0dc32, 0, 0));
+    }
+}
+
+void cTSWinProcCollectionsCatalog::EditSelCollection() {
+    bool selected = mHasSelection != 0;
+    if (mRenderer174.mPtr) mRenderer174.mPtr->SetState(2, selected);
+    if (mRenderer178.mPtr) mRenderer178.mPtr->SetState(2, selected);
+}
+
+int cTSWinProcCollectionsCatalog::FindCollection(const cGZPersistResourceKey& key) {
+    for (uint32 i = 0, count = mCollections.size(); i < count; i++) {
+        if (mCollections[i]->GetKey() == key) return i;
+    }
+    return -1;
+}
+
+void cTSWinProcCollectionsCatalog::SelectCollectionByKey(const cGZPersistResourceKey& key) {
+    int index = FindCollection(key);
+    if (index != -1) Select((uint32)index, true, false, true);
+}
+
+// Not matching yet.
+cITSCollection* cTSWinProcCollectionsCatalog::GetSelectedCollection() {
+    cRZAutoRefCount<cITSCollection> collection;
+    int key = GetSelectedKey();
+    if ((uint32)key < mCollections.size()) collection = mCollections[key];
+    return collection;
 }
