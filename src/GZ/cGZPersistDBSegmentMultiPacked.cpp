@@ -1,3 +1,4 @@
+#include <list>
 #include <unordered_map>
 #include <vector>
 
@@ -5,8 +6,15 @@
 
 struct cGZPersistResourceKey {
     bool operator==(const cGZPersistResourceKey& other) const {
-        return mInstance == other.mInstance && mType == other.mType && mGroup == other.mGroup &&
-               mInstanceHigh == other.mInstanceHigh;
+        if (mType != other.mType)
+            return false;
+        if (mGroup != other.mGroup)
+            return false;
+        if (mInstance != other.mInstance)
+            return false;
+        if (mInstanceHigh == other.mInstanceHigh)
+            return true;
+        return false;
     }
     uint32 mType;
     uint32 mGroup;
@@ -366,3 +374,234 @@ void cGZPersistDBSegmentMultiPackedFiles::RemovedResource(const cGZPersistResour
 }
 
 cGZPersistDBSegmentMultiPackedFiles::cGZPersistDBSegmentMultiPackedFiles() {}  // Not matching yet
+
+class cIGZPersistResourceKeyFilter : public cIGZUnknown {  // guess
+public:
+    virtual bool IsKeyIncluded(const cGZPersistResourceKey& key) = 0;
+};
+
+// guess: resource cache with four priority lists and a filter.
+struct cGZPersistCacheEntry {  // guess
+    cIGZUnknown* mpResource;
+    unsigned char mListIndex;
+    unsigned char mUnknown05;
+    bool mbUnknown06;
+    char mPad07;
+    uint32 mTimestamp;
+};
+
+struct cGZPersistResourceKeySumHash {  // guess
+    size_t operator()(const cGZPersistResourceKey& key) const {
+        return key.mInstanceHigh + key.mInstance + key.mGroup + key.mType;
+    }
+};
+
+struct cGZPersistCacheConfig {  // guess
+    uint32 mUnknown00;
+    uint32 mUnknown04;
+    uint32 mLimits[4];
+    char mRest[0x28 - 0x18];
+};
+
+static cGZPersistCacheConfig gCacheConfigs[3];  // guess
+
+typedef std::list<cGZPersistCacheEntry> tCacheList;  // guess
+typedef std::unordered_map<cGZPersistResourceKey, tCacheList::iterator, cGZPersistResourceKeySumHash>
+    tCacheMap;  // guess
+
+class cGZPersistCachePrimary {  // guess
+public:
+    virtual void Slot00();
+    virtual void Slot04();
+    virtual void Slot08();
+    virtual void Slot0C();
+    virtual void Slot10();
+    virtual void Slot14();
+    virtual void Slot18();
+    virtual void Slot1C();
+    virtual void Slot20();
+    virtual void Slot24();
+    virtual void Slot28();
+    virtual void Slot2C();
+    virtual void Slot30();
+    virtual void Slot34();
+    virtual void Slot38();
+    virtual void Slot3C();
+    virtual void Slot40();
+    virtual void Slot44();
+    virtual bool Slot48();
+    virtual void Slot4C();
+    virtual void Slot50();
+    virtual void Slot54();
+    virtual void Slot58(uint32 value);
+    virtual bool Slot5C(uint32 a, uint32 b, int c);
+};
+
+class cGZPersistCacheRefCounted {  // guess
+public:
+    virtual uint32 Release();
+    uint32 mRefCount;
+};
+
+class cGZPersistCacheStrategy : public cGZPersistCachePrimary, public cGZPersistCacheRefCounted {  // guess
+public:
+    uint32 ForwardRelease();
+    bool AddResource(const cGZPersistResourceKey& key, cIGZUnknown* resource);
+    bool GetResource(const cGZPersistResourceKey& key, cIGZUnknown** out);
+    bool CanCache(const cGZPersistResourceKey& key);
+    void Tick(bool force);
+    bool Finish(bool force);
+    bool EvictAll();
+    bool HasResource(const cGZPersistResourceKey& key);
+    void SetMode(uint32 mode);
+    bool RemoveResource(const cGZPersistResourceKey& key);
+    void EvictOne();
+    bool IsActive();
+    void SetUnknown74(uint32 value);
+    void SetActive(bool active);
+    void SetUnknown58(uint32 value);
+    void SetFilter(cIGZPersistResourceKeyFilter* filter);
+
+    tCacheList mLists[4];                        // 0x0c
+    tCacheMap mResources;                        // 0x2c
+    cIGZPersistResourceKeyFilter* mpFilter;      // 0x4c
+    uint32 mUnknown50;                           // 0x50
+    uint32 mUnknown54;                           // 0x54
+    uint32 mUnknown58;                           // 0x58
+    cGZPersistCacheConfig* mpConfig;             // 0x5c
+    uint32 mCounters[4];                         // 0x60
+    bool mbActive;                               // 0x70
+    char mPad71[3];
+    uint32 mUnknown74;                           // 0x74
+};
+
+uint32 cGZPersistCacheStrategy::ForwardRelease() {
+    return cGZPersistCacheRefCounted::Release();
+}
+
+// Not matching yet
+bool cGZPersistCacheStrategy::AddResource(const cGZPersistResourceKey& key, cIGZUnknown* resource) {
+    if (mResources.find(key) != mResources.end())
+        return false;
+    cGZPersistCacheEntry entry = {resource, 0, 0, false, 0, 0};
+    mLists[0].push_back(entry);
+    mResources.insert(std::make_pair(key, --mLists[0].end()));
+    return true;
+}
+
+bool cGZPersistCacheStrategy::CanCache(const cGZPersistResourceKey& key) {
+    return !mpFilter || mpFilter->IsKeyIncluded(key);
+}
+
+void cGZPersistCacheStrategy::Tick(bool force) {
+    int i = 0;
+    for (; i < 4; i++) {
+        uint32 value = ++mCounters[i];
+        if (value >= mpConfig->mLimits[i] || (i == 0 && force))
+            mCounters[i] = 0;
+        else
+            break;
+    }
+    Slot5C(i + 1, 0, mpConfig->mUnknown04);
+}
+
+bool cGZPersistCacheStrategy::Finish(bool force) {
+    if (mbActive)
+        Slot58(0);
+    return true;
+}
+
+bool cGZPersistCacheStrategy::EvictAll() {
+    mUnknown50++;
+    uint32 count = 0;
+    for (; count < 8; count++) {
+        if (!Slot5C(4, 1, -1))
+            break;
+    }
+    return count != 0;
+}
+
+// Not matching yet
+bool cGZPersistCacheStrategy::GetResource(const cGZPersistResourceKey& key, cIGZUnknown** out) {
+    tCacheMap::iterator it = mResources.find(key);
+    if (it == mResources.end())
+        return false;
+    tCacheList::iterator entry = it->second;
+    if (!entry->mpResource) {
+        mResources.erase(it);
+        mLists[entry->mListIndex].erase(entry);
+        mUnknown54--;
+        return false;
+    }
+    if (out) {
+        *out = entry->mpResource;
+        (*out)->AddRef();
+    }
+    return true;
+}
+
+bool cGZPersistCacheStrategy::HasResource(const cGZPersistResourceKey& key) {
+    return mResources.find(key) != mResources.end();
+}
+
+void cGZPersistCacheStrategy::SetMode(uint32 mode) {
+    switch (mode) {
+    case 0:
+        mpConfig = &gCacheConfigs[0];
+        break;
+    case 1:
+        mpConfig = &gCacheConfigs[1];
+        break;
+    case 2:
+        mpConfig = &gCacheConfigs[2];
+        break;
+    }
+}
+
+bool cGZPersistCacheStrategy::RemoveResource(const cGZPersistResourceKey& key) {
+    tCacheMap::iterator it = mResources.find(key);
+    if (it != mResources.end()) {
+        tCacheList::iterator entry = it->second;
+        mResources.erase(it);
+        if (entry->mpResource) {
+            entry->mpResource->Release();
+            entry->mpResource = 0;
+        }
+        mLists[entry->mListIndex].erase(entry);
+        mUnknown54--;
+        return true;
+    }
+    return false;
+}
+
+void cGZPersistCacheStrategy::EvictOne() {
+    Slot5C(4, 1, -1);
+    Slot48();
+}
+
+bool cGZPersistCacheStrategy::IsActive() {
+    return mbActive;
+}
+
+void cGZPersistCacheStrategy::SetUnknown74(uint32 value) {
+    mUnknown74 = value;
+}
+
+void cGZPersistCacheStrategy::SetActive(bool active) {
+    mbActive = active;
+}
+
+void cGZPersistCacheStrategy::SetUnknown58(uint32 value) {
+    mUnknown58 = value;
+}
+
+void cGZPersistCacheStrategy::SetFilter(cIGZPersistResourceKeyFilter* filter) {
+    if (filter != mpFilter) {
+        cIGZPersistResourceKeyFilter* old = mpFilter;
+        if (filter)
+            filter->AddRef();
+        mpFilter = filter;
+        if (old)
+            old->Release();
+    }
+}
