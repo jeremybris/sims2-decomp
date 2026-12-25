@@ -505,6 +505,7 @@ public:
     virtual void Win119(uint32 arg);
     bool IsVisible();
     bool IsOnTop();  // guess
+    cIGZWin* GetFocusWindow();  // guess
     cIGZCursorSource* GetCursorSource();  // guess
 
     cIGZWinPos* mUnknown04;  // guess
@@ -669,7 +670,8 @@ public:
     char mUnknown258[0x20];  // guess
     cRZStopwatch mUnknown278;  // guess
     uint32 mUnknown294;  // guess
-    char mUnknown298[4];  // guess
+    bool mbCaretVisible;  // guess
+    char mUnknown299[3];  // guess
     cRZTimer mCaretTimer;   // guess
     cRZTimer mScrollTimer;  // guess
     uint32 mUnknown2EC[4];  // guess
@@ -1943,4 +1945,36 @@ bool cGZWinTextEdit::SelectWordAtCaret() {
         return true;
     }
     return false;
+}
+
+void cGZWinTextEdit::AddFirstLineLength() {
+    if (mLineLengths.empty()) mLineLengths.push_back(0);
+}
+
+void cGZWinTextEdit::UpdateScrollBarsAndWindowPosition() {
+    if (IsVisible()) {
+        TestForPossibleScrollBarAdditionOrRemoval();
+        PutInsertionPositionInView();
+    }
+    Invalidate();
+}
+
+void cGZWinTextEdit::ScrollTimerCallback() {
+    if (GetFocusWindow() == this) {
+        mbCaretVisible = !mbCaretVisible;
+        Invalidate();
+    }
+}
+
+long cGZWinTextEdit::CalculateVisibleWidth() {
+    uint32 bar = 0;
+    if (mScrollbarVertical) {
+        bar = mScrollbarVertical->AsWin()->Win49();
+    } else if (mScrollbar2Vertical) {
+        bar = mScrollbar2Vertical->AsWin()->Win49();
+    }
+    uint32 border = 2 * mGutterX;
+    uint32 w = Win49();
+    if (w >= border + bar) return w - border - bar;
+    return 0;
 }
