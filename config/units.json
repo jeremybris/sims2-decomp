@@ -5957,6 +5957,12 @@
  "src/TS/cTSAudioAmbienceManager.cpp": {
   "category": "game",
   "functions": {
+   "??$_Find@I@?$_Tree@V?$_Tmap_traits@IUcFreshnessScore@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcFreshnessScore@@@std@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@1@ABI@Z": "a0144c35",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tmap_traits@IUcFreshnessScore@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcFreshnessScore@@@std@@@3@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@std@@@1@ABI@Z": "a0144c95",
+   "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@std@@@1@PAU01@@Z": "a02273fb",
+   "??$_Lower_bound_duplicate@I@?$_Tree@V?$_Tmap_traits@IUcFreshnessScore@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcFreshnessScore@@@std@@@3@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@1@ABI@Z": "a0144d39",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcFreshnessScore@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "??_G?$pair@$$CBIUcFreshnessScore@@@std@@QAEPAXI@Z": "a022762d",
    "??_GcTSAudioAmbienceManager@@UAEPAXI@Z": "a022767e",
    "?AddRef@cTSAudioAmbienceManager@@UAEIXZ": "a022769d",
    "?Init@cTSAudioAmbienceManager@@UAE_NXZ": "a0227887",
@@ -5981,9 +5987,25 @@
    "?StartSound@cTSAudioAmbienceManager@@UAE_NIPBDIII_N1M@Z": "a0228450",
    "?StopFreshnessScore@cTSAudioAmbienceManager@@UAE_NII@Z": "a0228564",
    "?StopSound@cTSAudioAmbienceManager@@UAE_NIIM@Z": "a0228633",
-   "?UnloadFreshnessScore@cTSAudioAmbienceManager@@UAE_NII@Z": "a0227900"
+   "?UnloadFreshnessScore@cTSAudioAmbienceManager@@UAE_NII@Z": "a0227900",
+   "?_Erase_unchecked@?$_Tree@V?$_Tmap_traits@IUcFreshnessScore@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUcFreshnessScore@@@std@@@3@$0A@@std@@@std@@AAEPAU?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcFreshnessScore@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a022884c",
+   "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcFreshnessScore@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcFreshnessScore@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0143b4e",
+   "?_IsFreshnessScoreLoaded@cTSAudioAmbienceManager@@QAE_NII@Z": "a02290d3",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcFreshnessScore@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@2@@Z": "a014405e",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcFreshnessScore@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@2@PAU32@@Z": "a014409f",
+   "?_PlayFreshnessScore@cTSAudioAmbienceManager@@QAE_NII_N@Z": "a0228cc0",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIUcFreshnessScore@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBIUcFreshnessScore@@@std@@PAX@2@@Z": "a014411f",
+   "?_SetFreshnessHighPassFilter@cTSAudioAmbienceManager@@QAEXIIM@Z": "a0228d3a",
+   "?_SetFreshnessLowPassFilter@cTSAudioAmbienceManager@@QAEXIIM@Z": "a0228d86",
+   "?_SetFreshnessMinMaxDistances@cTSAudioAmbienceManager@@QAEXIIMM@Z": "a0228dd2",
+   "?_SetFreshnessUnknown@cTSAudioAmbienceManager@@QAEXIIM@Z": "a0228f16",
+   "?_SetFreshnessVolume@cTSAudioAmbienceManager@@QAEXIIM@Z": "a0228f77",
+   "?_SetPitchMultiplier@cTSAudioAmbienceManager@@QAEXIIM@Z": "a0228fd8",
+   "?_StopFreshnessScore@cTSAudioAmbienceManager@@QAE_NII@Z": "a0229039",
+   "?_UnloadFreshnessScore@cTSAudioAmbienceManager@@QAE_NII@Z": "a0228bb5"
   },
   "locals": {
+   "__ehhandler$??_G?$pair@$$CBIUcFreshnessScore@@@std@@QAEPAXI@Z": "a0d18e90",
    "__ehhandler$?Init@cTSAudioAmbienceManager@@UAE_NXZ": "a0d1bd7d",
    "__ehhandler$?IsFreshnessScoreLoaded@cTSAudioAmbienceManager@@UAE_NII@Z": "a0d1ff12",
    "__ehhandler$?LoadFreshnessScore@cTSAudioAmbienceManager@@UAE_NIII@Z": "a0d1ff12",
@@ -5997,7 +6019,14 @@
    "__ehhandler$?SetPitchMultiplier@cTSAudioAmbienceManager@@UAEXIIM@Z": "a0d1ff12",
    "__ehhandler$?StartSound@cTSAudioAmbienceManager@@UAE_NIPBDIII_N1M@Z": "a0d20589",
    "__ehhandler$?StopFreshnessScore@cTSAudioAmbienceManager@@UAE_NII@Z": "a0d1ff12",
-   "__ehhandler$?UnloadFreshnessScore@cTSAudioAmbienceManager@@UAE_NII@Z": "a0d1ff12"
+   "__ehhandler$?UnloadFreshnessScore@cTSAudioAmbienceManager@@UAE_NII@Z": "a0d1ff12",
+   "__ehhandler$?_PlayFreshnessScore@cTSAudioAmbienceManager@@QAE_NII_N@Z": "a0d1f6bd",
+   "__ehhandler$?_SetFreshnessMinMaxDistances@cTSAudioAmbienceManager@@QAEXIIMM@Z": "a0d1f6bd",
+   "__ehhandler$?_SetFreshnessUnknown@cTSAudioAmbienceManager@@QAEXIIM@Z": "a0d1f6bd",
+   "__ehhandler$?_SetFreshnessVolume@cTSAudioAmbienceManager@@QAEXIIM@Z": "a0d1f6bd",
+   "__ehhandler$?_SetPitchMultiplier@cTSAudioAmbienceManager@@QAEXIIM@Z": "a0d1f6bd",
+   "__ehhandler$?_StopFreshnessScore@cTSAudioAmbienceManager@@QAE_NII@Z": "a0d1f6bd",
+   "__ehhandler$?_UnloadFreshnessScore@cTSAudioAmbienceManager@@QAE_NII@Z": "a0d1fdfd"
   },
   "profile": "cpp_size"
  },
