@@ -2,6 +2,7 @@
 #include "cRZString.h"
 #include <list>
 #include <map>
+#include <new>
 #include <string>
 #include <vector>
 
@@ -13,6 +14,7 @@ struct cRZRect {  // guess
         mBottom = bottom;
     }
     bool IsEmpty() const { return mRight <= mLeft || mBottom <= mTop; }
+    bool PtInRect(long x, long y) const;  // guess
     long mLeft;
     long mTop;
     long mRight;
@@ -68,6 +70,18 @@ public:
     virtual void Font35();
     virtual void Font36();
     virtual uint32 GetLineHeight(long first, long second);  // guess
+    virtual void Font38();
+    virtual void Font39();
+    virtual void Font40();
+    virtual void Font41();
+    virtual void Font42();
+    virtual void Font43();
+    virtual void Font44();
+    virtual void Font45();
+    virtual void Font46();
+    virtual void Font47();
+    virtual void Font48();
+    virtual uint32 GetTextWidth(const char* text, uint32 length);  // guess
 };
 
 class cIGZWin : public cIGZUnknown {
@@ -90,7 +104,7 @@ public:
     virtual void Win18();
     virtual void Win19();
     virtual void Win20();
-    virtual void Win21();
+    virtual void Win21(cIGZWin* win);  // guess
     virtual void Win22();
     virtual void Win23();
     virtual void Win24();
@@ -258,7 +272,7 @@ public:
 
 class cIGZScrollbar : public cIGZUnknown {  // guess
 public:
-    virtual void Scrollbar3();
+    virtual cIGZWin* Scrollbar3();  // guess
     virtual void Scrollbar4();
     virtual void SetPosition(long position);  // guess
 };
@@ -354,6 +368,7 @@ public:
     virtual bool Tree55(long* nodes) = 0;
     virtual bool AddSelection(long node, bool flag) = 0;
     virtual bool RemoveSelection(long node) = 0;
+    virtual bool ClearSelection() = 0;
 };
 
 struct GZWinTreeView_TreeNode {
@@ -446,13 +461,20 @@ public:
     virtual long GetSelectionSize();
     virtual long GetSelection();
     virtual bool Tree55(long* nodes);
+    virtual bool AddSelection(long node, bool flag);
     virtual bool RemoveSelection(long node);
+    virtual bool ClearSelection();
 
     void FinalRelease();
     void InternalInit();
     void RecalculateAll();
     void FlagNodeForRemovalRecursively(GZWinTreeView_TreeNode* node);  // guess
     GZWinTreeView_TreeNode* FindNode(long node);                       // guess
+    GZWinTreeView_TreeNode* GetNodeAtPoint(long x, long y);            // guess
+    void SelectNodeAtPoint(std::vector<GZWinTreeView_TreeNode*>* list, long x, long y, bool flag);  // guess
+    void ReleaseHorizontalScrollbar();  // guess
+    void ReleaseVerticalScrollbar();    // guess
+    void RecalculateNode(GZWinTreeView_TreeNode* node, uint32* row, uint32 indent, uint32* maxWidth);  // guess
 
     long mNextHandle;
     std::map<long, GZWinTreeView_TreeNode*> mNodes;
@@ -464,7 +486,9 @@ public:
     uint32 mMaxBoxSize;  // guess
     bool mbInitialized;
     bool mbDirty;
-    char mUnknown13C[4];
+    char mUnknown13A[3];
+    bool mUnknown13D;  // guess
+    char mUnknown13E[2];
     uint32 mBackgroundColor;
     uint32 mRowHeight;
     uint32 mIconWidth;  // guess
@@ -475,15 +499,17 @@ public:
     char mUnknown15C[8];
     uint32 mFlags;
     cIGZUnknown* mUnknown168;  // guess
-    cIGZUnknown* mUnknown16C;  // guess
+    cIGZScrollbar* mUnknown16C;  // guess
     cIGZScrollbar* mpVerticalScrollbar;
     uint32 mScrollPosition;  // guess
-    char mUnknown178[0xc];
+    uint32 mUnknown178;      // guess
+    char mUnknown17C[8];
     uint32 mVisibleRows;  // guess
     uint32 mLineFirst;    // guess
     uint32 mLineSecond;   // guess
     uint32 mDefaultColors[4];
-    char mUnknown1A0[0x20];
+    cRZRect mRect;  // guess
+    char mUnknown1B0[0x10];
     cRZString mEmptyText;
     std::vector<Image> mImages;
 };
@@ -598,6 +624,23 @@ void cGZWinTreeView::SetHighlightColor(uint32 color) {
 
 uint32 cGZWinTreeView::GetHighlightColor() {
     return mDefaultColors[3];
+}
+
+// Not matching yet
+bool cGZWinTreeView::AddDefaultImage(uint32 handle, cIGZBuffer* buffer, const cRZRect& rect) {
+    if (handle > 3) return false;
+    if (handle >= mImages.size()) mImages.resize(handle + 1);
+    if (buffer) buffer->AddRef();
+    if (mImages[handle].mpBuffer) mImages[handle].mpBuffer->Release();
+    mImages[handle].mpBuffer = buffer;
+    mImages[handle].mRect = rect;
+    if (buffer && mImages[handle].mRect.IsEmpty())
+        mImages[handle].mRect.Set(0, 0, buffer->Width(), buffer->Height());
+    if (mImages[handle].mRect.mRight - mImages[handle].mRect.mLeft > mIconWidth)
+        mIconWidth = mImages[handle].mRect.mRight - mImages[handle].mRect.mLeft;
+    if (mImages[handle].mRect.mBottom - mImages[handle].mRect.mTop > mRowHeight)
+        mRowHeight = mImages[handle].mRect.mBottom - mImages[handle].mRect.mTop + 2;
+    return true;
 }
 
 long cGZWinTreeView::AddImage(cIGZBuffer* buffer, const cRZRect& rect) {
@@ -1018,6 +1061,123 @@ GZWinTreeView_TreeNode* cGZWinTreeView::FindNode(long nodeHandle) {
     return 0;
 }
 
+GZWinTreeView_TreeNode* cGZWinTreeView::GetNodeAtPoint(long x, long y) {
+    long dy = y - mGutterY;
+    if (!mRect.PtInRect(x - mGutterX, dy)) return 0;
+    uint32 row = dy / mRowHeight;
+    if (row > mUnknown178 - mScrollPosition) return 0;
+    return mUnknown114[mScrollPosition + row];
+}
+
+void UpdateSelectionRecursive(cGZWinTreeView* view, long node, long start, long end, bool* flag) {  // guess
+    if (!view) return;
+    if (*flag) {
+        view->AddSelection(node, false);
+    } else if (node == start) {
+        view->AddSelection(start, false);
+        *flag = true;
+    }
+    if (node == end) {
+        view->AddSelection(start, false);
+        *flag = false;
+        return;
+    }
+    uint32 storage[0x38 / sizeof(uint32)];
+    new (storage) cRZStringHolder();  // guess
+    cIGZWinTreeView::TV_NodeInfo& info =
+        *reinterpret_cast<cIGZWinTreeView::TV_NodeInfo*>(storage);
+    view->GetNodeInfo(node, info);
+    for (long child : info.mChildren) {
+        UpdateSelectionRecursive(view, child, start, end, flag);
+    }
+    reinterpret_cast<cRZStringHolder*>(storage)->~cRZStringHolder();
+}
+
+// Not matching yet
+void cGZWinTreeView::RecalculateNode(GZWinTreeView_TreeNode* node, uint32* row, uint32 indent, uint32* maxWidth)
+{
+    if (!node) return;
+    if (!node->mbUnknown51 || GetTVFlag(2)) {
+        node->mRow = *row;
+        node->mbShown = true;
+        mUnknown114.push_back(node);
+    }
+    uint32 offset = 0;
+    uint32 extra = 0;
+    if (GetTVFlag(4)) {
+        if (mIconWidth > mMinMaxBoxSize)
+            extra = (mIconWidth - mMinMaxBoxSize) / 2;
+    }
+    if (node->mbUnknown51) {
+        if (!GetTVFlag(2)) {
+            for (GZWinTreeView_TreeNode* child : node->mChildren)
+                RecalculateNode(child, row, indent, maxWidth);
+            return;
+        }
+    } else {
+        uint32 step = mMinMaxBoxSize + mIconGutter + extra;
+        offset = step * indent + step;
+    }
+    GetTVFlag(4);
+    uint32 x = mIconWidth + offset + mIconGutter;
+    uint32 total = node->mFont->GetTextWidth(node->mText.c_str(), node->mText.size()) + x + 3;
+    if (total > *maxWidth) *maxWidth = total;
+    ++*row;
+    if (node->mbExpanded) {
+        uint32 nextIndent = node->mbUnknown51 ? indent : indent + 1;
+        for (GZWinTreeView_TreeNode* child : node->mChildren)
+            RecalculateNode(child, row, nextIndent, maxWidth);
+    }
+}
+
+void cGZWinTreeView::ReleaseHorizontalScrollbar() {
+    if (mUnknown16C) {
+        Win21(mUnknown16C->Scrollbar3());
+        mUnknown16C->Release();
+        mUnknown16C = 0;
+    }
+}
+
+void cGZWinTreeView::ReleaseVerticalScrollbar() {
+    if (mpVerticalScrollbar) {
+        Win21(mpVerticalScrollbar->Scrollbar3());
+        mpVerticalScrollbar->Release();
+        mpVerticalScrollbar = 0;
+    }
+}
+
+// Not matching yet
+void cGZWinTreeView::SelectNodeAtPoint(std::vector<GZWinTreeView_TreeNode*>* list, long x, long y, bool)
+{
+    GZWinTreeView_TreeNode* node;
+    uint32 rowHeight = mRowHeight;
+    uint32 quarter = rowHeight / 4;
+    node = GetNodeAtPoint(x, y + quarter);
+    uint32 remainder = (uint32)(y + quarter - mGutterY) % rowHeight;
+    bool upper = remainder < rowHeight / 2;
+    GZWinTreeView_TreeNode* first = mSelection.empty() ? 0 : mSelection.front();
+    if (mUnknown13D == upper && first == node) return;
+    if (node) {
+        GZWinTreeView_TreeNode* ancestor = node;
+        while (node && ancestor) {
+            for (std::vector<GZWinTreeView_TreeNode*>::iterator it = list->begin();
+                 it != list->end(); ++it) {
+                if (ancestor == *it) {
+                    node = 0;
+                    break;
+                }
+            }
+            ancestor = ancestor->mpParent;
+        }
+    }
+    mUnknown13D = upper;
+    if (node)
+        AddSelection(node->mHandle, true);
+    else
+        ClearSelection();
+    Invalidate();
+}
+
 bool cGZWinTreeView::Init() {
     cGZWin::Init();
     if (!mbInitialized) InternalInit();
@@ -1065,6 +1225,52 @@ void cGZWinTreeView::Win64(long left, long top, long right, long bottom) {
     mbDirty = true;
 }
 
+// Not matching yet
+bool cGZWinTreeView::AddSelection(long nodeHandle, bool flag)
+{
+    GZWinTreeView_TreeNode* node = FindNode(nodeHandle);
+    if (!node) return false;
+    size_t count = mSelection.size();
+    bool changed = false;
+    if ((node->mbSelected && count > 1) ||
+        (!node->mbSelected && count != 0)) {
+        if (!flag && GetTVFlag(0x10)) {
+        } else {
+            std::vector<GZWinTreeView_TreeNode*>::iterator it = mSelection.begin();
+            while (it != mSelection.end()) {
+                (*it)->mbSelected = false;
+                it = mSelection.erase(it);
+            }
+            changed = true;
+        }
+    }
+    if (!node->mbSelected) {
+        SetNodeVisible(nodeHandle);
+        node->mbSelected = true;
+        mSelection.push_back(node);
+    } else if (!changed) {
+        return true;
+    }
+    Invalidate();
+    SendNotification(mNotifyTarget, 0x1af5a13a, GetID(), 0, 0);
+    return true;
+}
+
+bool cGZWinTreeView::ClearSelection()
+{
+    if (!mSelection.empty()) {
+        std::vector<GZWinTreeView_TreeNode*>::iterator it = mSelection.begin();
+        while (it != mSelection.end()) {
+            GZWinTreeView_TreeNode* node = *it++;
+            node->mbSelected = false;
+        }
+        mSelection.clear();
+        Invalidate();
+        SendNotification(mNotifyTarget, 0x1af5a13a, GetID(), 0, 0);
+    }
+    return true;
+}
+
 bool cGZWinTreeView::RemoveSelection(long nodeHandle) {
     for (std::vector<GZWinTreeView_TreeNode*>::iterator it = mSelection.begin();
          it != mSelection.end(); ++it) {
@@ -1100,6 +1306,12 @@ void cGZWinTreeView::FlagNodeForRemovalRecursively(GZWinTreeView_TreeNode* node)
     }
     if (node->mbSelected) RemoveSelection(node->mHandle);
     if (!node->mbUnknown51) node->mbRemove = true;
+}
+
+cRZStringHolder::~cRZStringHolder() {
+    mpString->Release();
+    mpString = 0;
+    reinterpret_cast<std::list<long>*>(reinterpret_cast<char*>(this) + 0x30)->~list<long>();
 }
 
 GZWinTreeView_TreeNode::~GZWinTreeView_TreeNode() {
