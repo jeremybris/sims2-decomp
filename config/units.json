@@ -6118,6 +6118,23 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TS/TSServices_b.cpp": {
+  "category": "game",
+  "functions": {
+   "?EffectsSystem@@YAPAVcIGZEffectsSystem@@XZ": "a0b38f60",
+   "?GetCollectionManager@@YAPAVcITSCollectionManager@@XZ": "a0b38e50",
+   "?GetCursorManager@@YAPAVcTSCursorManager@@XZ": "a0b38ea0",
+   "?GetGameTipService@@YAPAVcITSGameTipService@@XZ": "a0b39020",
+   "?GetMaterialCatalog@@YAPAVcITSMaterialCatalog@@XZ": "a0b39070",
+   "?GetRegistry@cITSStateRegistryOwner@@SAPAVcITSStateRegistry@@XZ": "a0b39110",
+   "?GetResourceUser@@YAPAVcITSResourceUser@@XZ": "a0b38f10",
+   "?GetSegmentManager@@YAPAVcITSSegmentManager@@XZ": "a0b38fb0",
+   "?GetStateRegistry@@YAPAVcITSStateRegistryOwner@@XZ": "a0b390c0",
+   "?GetTradeableRewardsService@@YAPAVcITSTradeableRewardsService@@XZ": "a0b39160"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/TS/TSSoundServices.cpp": {
   "category": "game",
   "functions": {
