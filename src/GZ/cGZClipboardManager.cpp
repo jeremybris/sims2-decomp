@@ -1,6 +1,9 @@
 #include <algorithm>
 #include <map>
 
+#define NOMINMAX
+#include <windows.h>
+
 #include "IGZUnknown.h"
 #include "cRZString.h"
 
@@ -137,10 +140,15 @@ public:
     uint32 mUnknown04;
     uint32 mUnknown08;
     cRZClipboard* mClipboard;
-    uint32 mUnknown10;
-    uint32 mUnknown14;
+    HWND mUnknown10;  // guess
+    HWND mUnknown14;  // guess
     uint32 mUnknown18;
 };
+
+LRESULT CALLBACK ClipboardWndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam);  // guess
+
+void CopyCharString(const std::string& from, cIGZString* to);  // guess
+void CopyWideString(const std::wstring& from, cIGZString* to);  // guess
 
 class cIGZClipboardManager : public cIGZUnknown {
 public:
@@ -201,6 +209,25 @@ public:
 };
 
 typedef std::map<uint32, cIGZClipboard*> tClipboardMap;
+
+class cIGZServiceManager : public cIGZUnknown {  // guess
+public:
+    virtual void Manager03();  // guess
+    virtual void Manager04();  // guess
+    virtual void Manager05();  // guess
+    virtual void Manager06();  // guess
+    virtual void Manager07();  // guess
+    virtual void Manager08();  // guess
+    virtual bool AddService(cIGZSystemService* service);  // guess
+    virtual bool RemoveService(cIGZSystemService* service);  // guess
+};
+
+cIGZServiceManager* GetServiceManager();  // guess
+
+class cGZTimerService : public cIGZSystemService {  // guess
+public:
+    virtual bool Shutdown();  // guess
+};
 
 class cGZClipboardManager : public cIGZClipboardManager, public cRZSystemService {
 public:
@@ -774,7 +801,6 @@ bool cRZClipboard::SetText(const cIGZString& text, unsigned char flag) {
     return result;
 }
 
-// Not matching yet: same shape but different registers and a two-byte size difference.
 bool cRZClipboard::SetData(cIGZClipboardData* data, unsigned char flag) {
     bool changed = false;
     uint32 changedType = 0;
@@ -802,8 +828,9 @@ bool cRZClipboard::SetData(cIGZClipboardData* data, unsigned char flag) {
             if (string) {
                 cIGZString* value;
                 if (string->QueryInterface(0x89b7dc8, (void**)&value)) {
+                    cRZClipboardHelper* helper = mUnknown18;
                     mLock.Unlock();
-                    mUnknown18->Process(value);
+                    helper->Process(value);
                     mLock.Lock();
                     value->Release();
                 }
@@ -824,6 +851,60 @@ bool cRZClipboard::SetText(void* buffer, uint32 length, uint32 unknown, unsigned
     cRZCriticalSectionLock lock(mLock);
     return false;
 }
+
+void CopyCharString(const std::string& from, cIGZString* to) {  // guess
+    to->FromChar(from.c_str(), from.size());
+}
+
+void CopyWideString(const std::wstring& from, cIGZString* to) {  // guess
+    to->Resize(0);
+    int count = (int)from.size();
+    for (int i = 0; i < count; ++i) {
+        char c = (char)from[i];
+        to->Append(&c, 1);
+    }
+}
+
+cRZClipboardHelper::cRZClipboardHelper(cRZClipboard* clipboard)
+    : mUnknown00(1), mUnknown04(0), mUnknown08(0), mClipboard(clipboard),
+      mUnknown10(0), mUnknown14(0), mUnknown18(0x409) {
+    GetVersion();
+    if (mUnknown00) {
+        WNDCLASSA wc;
+        wc.style = 0;
+        wc.lpfnWndProc = ClipboardWndProc;
+        wc.cbClsExtra = 0;
+        wc.cbWndExtra = 4;
+        wc.hInstance = GetModuleHandleA(0);
+        wc.hIcon = 0;
+        wc.hCursor = 0;
+        wc.hbrBackground = 0;
+        wc.lpszMenuName = 0;
+        wc.lpszClassName = "Win32ClipboardSupportClass";
+        RegisterClassA(&wc);
+        mUnknown10 = CreateWindowExA(0, "Win32ClipboardSupportClass", "Win32ClipboardSupport", 0,
+                                     CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT, CW_USEDEFAULT,
+                                     0, 0, GetModuleHandleA(0), 0);
+        if (mUnknown10) {
+            SetWindowLongA(mUnknown10, -21, (LONG)this);
+            mUnknown14 = SetClipboardViewer(mUnknown10);
+        }
+    }
+}
+
+cRZClipboardHelper::~cRZClipboardHelper() {
+    if (mUnknown10) {
+        ChangeClipboardChain(mUnknown10, mUnknown14);
+        DestroyWindow(mUnknown10);
+    }
+}
+
+bool cGZTimerService::Shutdown() {
+    GetServiceManager()->RemoveService(this);
+    return true;
+}
+
+cRZSystemService::~cRZSystemService() {}
 
 // Not matching yet: needed to emit the cRZSystemService vtable and thunks.
 cRZSystemService::cRZSystemService(uint32 unknownA, uint32 unknownB) {
