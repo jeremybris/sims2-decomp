@@ -3,7 +3,7 @@
 #include <unordered_map>
 
 #include "cRZString.h"
-#include "cRZAutoRefCount.h"
+#include "cSndRef.h"
 
 typedef unsigned long long uint64;
 
@@ -12,23 +12,6 @@ struct cGZPersistResourceKey;
 
 uint32 HashName(const char* name, bool ignoreCase);       // guess
 uint32 HashNameHigh(const char* name, bool ignoreCase);   // guess
-
-template <class T>
-class cSndRef : public cRZAutoRefCount<T> {  // guess
-public:
-    cSndRef() {}
-    cSndRef(T* p) {
-        this->mPtr = p;
-        if (p) p->AddRef();
-    }
-    cSndRef(const cSndRef& o) : cRZAutoRefCount<T>(o) {
-        if (this->mPtr) this->mPtr->AddRef();
-    }
-    cSndRef& operator=(const cSndRef& o) {
-        if (&o != this) cRZAutoRefCount<T>::operator=(o.mPtr);
-        return *this;
-    }
-};
 
 class cIGZSnd : public cIGZUnknown {
 public:
@@ -632,4 +615,28 @@ void cGZSndMgr::DoUpdate(uint32 unknown) {
     if (!mAutoPlay.empty() && !mAutoPlay.front()->IsPlaying())
         mAutoPlay.pop_front();
     mutex->Unlock();
+}
+
+class cIGZSndCompletionFunctionObject : public cIGZUnknown {
+public:
+    virtual void Completed(cIGZSnd* sound);  // guess
+};
+
+class cCompletionObj : public cIGZSndCompletionFunctionObject {
+public:
+    ~cCompletionObj() {}  // guess
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Completed(cIGZSnd* sound);  // guess
+
+    uint32 mRefCount;
+};
+
+uint32 cCompletionObj::Release() {
+    if (--mRefCount == 0) {
+        delete this;
+        return 0;
+    }
+    return mRefCount;
 }
