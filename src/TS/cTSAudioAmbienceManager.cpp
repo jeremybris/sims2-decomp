@@ -1,3 +1,4 @@
+#include <map>
 #include "cRZAutoRefCount.h"
 
 extern "C" long AtomicAdd(long* value, long amount);
@@ -160,6 +161,8 @@ cIGZFramework* RZGetFramework();  // guess
 
 void GetCurrentThreadID(uint32& id);  // guess
 
+class cIFreshPlayer;
+
 class cITSSoundManager {  // guess
 public:
     virtual void Unknown00();
@@ -208,6 +211,10 @@ public:
     virtual void Unknown43();
     virtual void SetVolume(uint32 key, float volume);  // guess
     virtual void SetMinMaxDistance(uint32 key, float minDistance, float maxDistance);  // guess
+    virtual void Unknown46();
+    virtual void Unknown47();
+    virtual void SetLowPassFilter(cIFreshPlayer* player, float value);   // guess
+    virtual void SetHighPassFilter(cIFreshPlayer* player, float value);  // guess
 };
 cITSSoundManager* GetSoundManager();  // guess
 
@@ -216,6 +223,53 @@ public:
     cSndViewManagerRef();
     ~cSndViewManagerRef();
     cTSSound* mPtr;
+};
+
+// Same interface as in cFreshPlayer.cpp. Only the methods used here have their real parameters.
+class cIFreshPlayer : public cIGZUnknown {
+public:
+    virtual void Player03();
+    virtual void Player04();
+    virtual void Player05();
+    virtual void Player06();
+    virtual bool Shutdown();
+    virtual bool Play();
+    virtual bool IsPlaying();  // guess
+    virtual bool Stop();
+    virtual bool SetVolume(long volume);
+    virtual void Player12();
+    virtual bool SetZPos(long position);  // guess
+    virtual bool SetXPos(long position);  // guess
+    virtual void Player15();
+    virtual void Player16();
+    virtual void Player17();
+    virtual void Player18();
+    virtual void Player19();
+    virtual void Player20();
+    virtual void Player21();
+    virtual void Player22();
+    virtual void Player23();
+    virtual void Player24();
+    virtual void Player25();
+    virtual void Player26();
+    virtual void Player27();
+    virtual bool SetDivisionsEnabled(bool enabled);   // guess
+    virtual bool SetDivisionCenter(long x, long z);   // guess
+    virtual void Player30();
+    virtual void Player31();
+    virtual void Player32();
+    virtual void Player33();
+    virtual void Player34();
+    virtual void Player35();
+    virtual void SetExternalSoundSystemInterface(cIExternalSoundSystem* system, long unknown);
+};
+
+struct cFreshnessScore {  // guess
+    uint32 mGroup;
+    uint32 mInstance;
+    cRZAutoRefCount<cIFreshPlayer> mPlayer;
+    float mLowPassFilter;
+    float mHighPassFilter;
 };
 
 class cTSAudioAmbienceManager : public cITSAudioAmbienceManager,
@@ -259,8 +313,8 @@ public:
     bool _LoadFreshnessScore(uint32 group, uint32 instance, uint32 score);
     bool _UnloadFreshnessScore(uint32 group, uint32 instance);
     bool _IsFreshnessScoreLoaded(uint32 group, uint32 instance);
-    void _PlayFreshnessScore(uint32 group, uint32 instance, bool looping);
-    void _StopFreshnessScore(uint32 group, uint32 instance);
+    bool _PlayFreshnessScore(uint32 group, uint32 instance, bool looping);
+    bool _StopFreshnessScore(uint32 group, uint32 instance);
     void _SetFreshnessVolume(uint32 group, uint32 instance, float volume);
     void _SetPitchMultiplier(uint32 group, uint32 instance, float pitch);  // guess
     void _SetFreshnessUnknown(uint32 group, uint32 instance, float value);  // guess
@@ -270,6 +324,8 @@ public:
                                       float maxDistance);
     void _SetFreshnessLowPassFilter(uint32 group, uint32 instance, float value);
     void _SetFreshnessHighPassFilter(uint32 group, uint32 instance, float value);
+
+    bool _GetPlayer(uint32 group, uint32 instance, cRZAutoRefCount<cIFreshPlayer>& player);  // guess
 
     bool _HandleLoadFreshnessScore(cITSAudioEvent* event);
     bool _HandleUnloadFreshnessScore(cITSAudioEvent* event);
@@ -288,7 +344,8 @@ public:
 
     long mRefCount;                  // 0x10
     cRZAutoRefCount<cTSSound> mSound;  // 0x14
-    uint32 mPlayers[5];              // guess
+    uint32 mUnknown18[3];
+    std::map<uint32, cFreshnessScore> mScores;  // 0x24, guess
 };
 
 cTSAudioAmbienceManager::cTSAudioAmbienceManager() : mRefCount(0) {}
@@ -625,4 +682,80 @@ bool cTSAudioAmbienceManager::SetMinMaxDistance(uint32 data, uint32 key, float m
 
 bool cTSAudioAmbienceManager::IsPlaying(uint32 data, uint32 key) {
     return GetSoundManager()->IsPlaying(key);
+}
+
+// The recorded names of this function and _IsFreshnessScoreLoaded look swapped: this one only
+// reports whether the score is loaded, the other one unloads it.
+bool cTSAudioAmbienceManager::_UnloadFreshnessScore(uint32 group, uint32 instance) {
+    cRZAutoRefCount<cIFreshPlayer> player;
+    return _GetPlayer(group, instance, player);
+}
+
+bool cTSAudioAmbienceManager::_PlayFreshnessScore(uint32 group, uint32 instance, bool looping) {
+    cRZAutoRefCount<cIFreshPlayer> player;
+    if (!_GetPlayer(group, instance, player)) return false;
+    player->SetExternalSoundSystemInterface(this, (long)player.mPtr);
+    player->SetDivisionsEnabled(looping);
+    return player->Play();
+}
+
+void cTSAudioAmbienceManager::_SetFreshnessHighPassFilter(uint32 group, uint32 instance, float value) {
+    uint32 key = (uint32)((unsigned __int64)instance << 32 | group);
+    std::map<uint32, cFreshnessScore>::iterator it = mScores.find(key);
+    if (it != mScores.end()) {
+        it->second.mHighPassFilter = value;
+        GetSoundManager()->SetHighPassFilter(it->second.mPlayer, value);
+    }
+}
+
+void cTSAudioAmbienceManager::_SetFreshnessLowPassFilter(uint32 group, uint32 instance, float value) {
+    uint32 key = (uint32)((unsigned __int64)instance << 32 | group);
+    std::map<uint32, cFreshnessScore>::iterator it = mScores.find(key);
+    if (it != mScores.end()) {
+        it->second.mLowPassFilter = value;
+        GetSoundManager()->SetLowPassFilter(it->second.mPlayer, value);
+    }
+}
+
+void cTSAudioAmbienceManager::_SetFreshnessMinMaxDistances(uint32 group, uint32 instance,
+                                                           float minDistance, float maxDistance) {
+    cRZAutoRefCount<cIFreshPlayer> player;
+    if (!_GetPlayer(group, instance, player)) return;
+    player->SetDivisionCenter((uint32)minDistance, (uint32)maxDistance);
+}
+
+void cTSAudioAmbienceManager::_SetFreshnessUnknown(uint32 group, uint32 instance, float value) {
+    cRZAutoRefCount<cIFreshPlayer> player;
+    if (!_GetPlayer(group, instance, player)) return;
+    long volume = (long)(value * 255.0f);
+    player->SetVolume(volume);
+}
+
+void cTSAudioAmbienceManager::_SetFreshnessVolume(uint32 group, uint32 instance, float volume) {
+    cRZAutoRefCount<cIFreshPlayer> player;
+    if (!_GetPlayer(group, instance, player)) return;
+    player->SetXPos((long)(volume * 10.0f));
+}
+
+void cTSAudioAmbienceManager::_SetPitchMultiplier(uint32 group, uint32 instance, float pitch) {
+    cRZAutoRefCount<cIFreshPlayer> player;
+    if (!_GetPlayer(group, instance, player)) return;
+    player->SetZPos((long)(pitch * 10.0f));
+}
+
+bool cTSAudioAmbienceManager::_StopFreshnessScore(uint32 group, uint32 instance) {
+    cRZAutoRefCount<cIFreshPlayer> player;
+    if (!_GetPlayer(group, instance, player)) return false;
+    player->Stop();
+    player->SetExternalSoundSystemInterface(0, 0);
+    return true;
+}
+
+bool cTSAudioAmbienceManager::_IsFreshnessScoreLoaded(uint32 group, uint32 instance) {
+    uint32 key = (uint32)((unsigned __int64)instance << 32 | group);
+    std::map<uint32, cFreshnessScore>::iterator it = mScores.find(key);
+    if (it == mScores.end()) return false;
+    it->second.mPlayer->Shutdown();
+    mScores.erase(it);
+    return true;
 }
