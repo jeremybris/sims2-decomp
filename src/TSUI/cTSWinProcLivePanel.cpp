@@ -450,7 +450,7 @@ public:
     virtual void Influence14();
     virtual void Influence15();
     virtual void Influence16();
-    virtual void Influence17();
+    virtual bool GetAspirationLevel(uint16 person, uint32* level, uint32* unknown);  // guess
     virtual void Influence18();
     virtual void Influence19();
     virtual void Influence20();
@@ -703,6 +703,18 @@ public:
     virtual void SetSim(uint16 id);  // guess
 };
 
+class cITSPopupWindow : public cIGZUnknown {  // guess
+public:
+    virtual void Popup03();
+    virtual void Popup04();
+    virtual void Hide();  // guess
+};
+
+class cITSPopup : public cIGZUnknown {  // guess
+public:
+    virtual cITSPopupWindow* GetWindow();  // guess
+};
+
 class cITSRewardsSubPanel : public cIGZUnknown {  // guess
 public:
     virtual void Rewards3();
@@ -845,7 +857,11 @@ public:
     void HideSimPopup();                                 // guess
     void UpdateAgeState();                               // guess
 
-    uint32 mUnknownbc[79];                  // guess
+    uint32 mUnknownbc[47];                  // guess
+    cITSPopup* mInfluencePopup;             // guess
+    cITSPopup* mMoodPopup;                  // guess
+    cITSPopup* mAspirationPopup;            // guess
+    uint32 mUnknown184[29];                 // guess
     cIGZWin* mNormalBackground;             // guess
     cIGZWin* mPetBackground;                // guess
     cIGZWin* mAspirationWindow;             // guess
@@ -1228,4 +1244,30 @@ void cTSWinProcLivePanel::ShowPetBackground(bool show) {
     mbPetBackground = show;
     if (mPetBackground) mPetBackground->SetFlag(1, show);
     if (mNormalBackground) mNormalBackground->SetFlag(1, !mbPetBackground);
+}
+
+void cTSWinProcLivePanel::HideAspirationPopup() {
+    if (mAspirationPopup) mAspirationPopup->GetWindow()->Hide();
+}
+
+void cTSWinProcLivePanel::HideInfluencePopup() {
+    if (mInfluencePopup) mInfluencePopup->GetWindow()->Hide();
+}
+
+void cTSWinProcLivePanel::HideMoodPopup() {
+    if (mMoodPopup) mMoodPopup->GetWindow()->Hide();
+}
+
+uint32 cTSWinProcLivePanel::GetAspirationCount() {
+    if (GetNeighborhoodSystem()) {
+        cITSPerson* person = GetNeighborhoodSystem()->GetActiveFamily()->GetSelectedPerson();
+        if (person) {
+            cITSInfluenceSystem* influence = GetNeighborhoodSystem()->GetInfluenceSystem();
+            if (influence) {
+                uint32 level = 0;
+                return influence->GetAspirationLevel(person->GetObjectID(), &level, 0) ? level : 4;
+            }
+        }
+    }
+    return 0;
 }
