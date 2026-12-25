@@ -73,6 +73,22 @@ List them in a manifest, for example `work/cTSFoo.json` (`work/` is ignored by g
 
 The `classes` and `packet` commands of `work.py` need tables extracted from the game that aren't in this repository, and there is no tool here to make them yet. You don't need them to contribute.
 
+## Required checks for everyone
+
+Run `git fetch origin main` and `python tools/check.py --base origin/main` before submitting.
+CI compares the rebuilt addresses to the base commit. A net increase cannot offset a missing
+address. Keep old matches working when refactoring. A duplicate registration may move as long
+as its address still matches. There is no PR label or maintainer exemption for a lost address.
+
+For match PRs, maintainers and contributors must both complete the template and link active
+claims. Each reserved new address must belong to the author and be linked. Separately generated
+progress and tooling changes without new matches need no function reservations.
+
+Any PR adding at least 3,000 lines, changing more than 30 files or reaching 120,000 diff bytes
+must be split or approved by a different human collaborator, member or owner on the current
+head commit. After approval, rerun the failed check. A new commit needs fresh approval.
+Large PRs remain manual merges. Protected project files still require maintainer handling.
+
 ## How pull requests are merged
 
 A pull request that meets these rules is reviewed and merged automatically, with nobody stepping in. That works the same for people and AI agents.

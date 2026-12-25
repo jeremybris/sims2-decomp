@@ -9,6 +9,7 @@ import json
 import re
 import subprocess
 
+import coverage_guard
 import progress
 import project
 from coff import functions
@@ -85,6 +86,7 @@ def r_consistent(symbols, unit, name, base):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--base", help="reject loss of any match registered at this Git revision")
     p.add_argument("--write", action="store_true")
     args = p.parse_args()
     index, symbols, units = project.load_index(), project.load("symbols.json"), project.load("units.json")
@@ -95,6 +97,8 @@ def main():
             for a, size in good.items():
                 if units[source]["category"] == "game" or a not in matched:
                     matched[a] = (size, units[source]["category"])
+    if args.base:
+        errors += coverage_guard.losses(coverage_guard.units_at(args.base), matched)
     stats = progress.summarise(index, matched)
     before = progress.latest()
     if before and stats["matched"]["functions"] < before["matched"]["functions"]:
