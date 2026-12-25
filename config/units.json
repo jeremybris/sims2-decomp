@@ -5863,7 +5863,13 @@
  "src/TS/cEdithMTObject_c.cpp": {
   "category": "game",
   "functions": {
+   "?ApplyList@cEdithMTObject@@QAEXHH@Z": "a05491c0",
    "?BroadcastMessage@cEdithMTObject@@UAEXABVcIGZString@@_N1PAF@Z": "a0547270",
+   "?CheckType2@cEdithMTObject@@QAE_NXZ": "a0533ff0",
+   "?ClearVectors@cEdithMTObject@@QAEXXZ": "a05aec30",
+   "?FindLastOtherPart@cEdithMTObject@@QAEPAVcITSObject@@XZ": "a05485c0",
+   "?GetCount260@cEdithMTObject@@QAEHXZ": "a0533fd0",
+   "?GetField284@cEdithMTObject@@QAEHXZ": "a0534030",
    "?Method213@cEdithMTObject@@UAEXH@Z": "a0549020",
    "?Method214@cEdithMTObject@@UAE_NXZ": "a0547220",
    "?Method215@cEdithMTObject@@UAEXXZ": "a0547190",
@@ -5897,11 +5903,14 @@
    "?Method247@cEdithMTObject@@UAE_NPAVcITSObject@@HPAVcITSObjectDefinition@@HHH@Z": "a0530da0",
    "?Method248@cEdithMTObject@@UAE_NPAVcITSObject@@HHHH@Z": "a0530cb0",
    "?Method249@cEdithMTObject@@UAEHPAVcITSRoomItem@@PAVcITSRoomUser@@@Z": "a0530e80",
-   "?Method250@cEdithMTObject@@UAEHXZ": "a0533fe0"
+   "?Method250@cEdithMTObject@@UAEHXZ": "a0533fe0",
+   "?SetLeader@cEdithMTObject@@QAEXPAVcIEdithMTObject@@@Z": "a0549110",
+   "?UpdatePartOffsets@cEdithMTObject@@QAEXXZ": "a0547050"
   },
   "locals": {
    "__ehhandler$?Method231@cEdithMTObject@@UAEGPAVcITSActionItem@@@Z": "a0d1ba9d",
-   "__ehhandler$?Method241@cEdithMTObject@@UAE_NPAVcITSObjectDefinition@@HPBDPBXHH_N@Z": "a0d1967d"
+   "__ehhandler$?Method241@cEdithMTObject@@UAE_NPAVcITSObjectDefinition@@HPBDPBXHH_N@Z": "a0d1967d",
+   "__ehhandler$?UpdatePartOffsets@cEdithMTObject@@QAEXXZ": "a0d2266d"
   },
   "profile": "cpp"
  },
