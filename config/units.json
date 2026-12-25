@@ -6358,6 +6358,7 @@
    "?AggregateOnUnknownEd13@cEdithObject@@UAEXXZ": "a0579080",
    "?AggregateRemove@cEdithObject@@UAE_NI@Z": "a0579250",
    "?AggregateRemove@cEdithObject@@UAE_NPAVcIEdithObjectAggregate@@@Z": "a0579290",
+   "?BaseRoom577810@cEdithObject@@QAEHPAVcITSRoomItem@@PAVcITSRoomUser@@@Z": "a0577810",
    "?QueryInterface@cEdithObject@@UAE_NIPAPAX@Z": "a05792d0",
    "?Shutdown@cEdithObject@@UAEXXZ": "a0579340",
    "?_Xlength@?$vector@VcAggregatePtr@@V?$allocator@VcAggregatePtr@@@std@@@std@@CAXXZ": "a01443b0"
@@ -10771,6 +10772,8 @@
    "?OnClick@cTSUserToolAwning@@UAEXABUcTSLocation@@@Z": "a06989ea",
    "?OnHover@cTSUserToolAwning@@UAEXABUcTSLocation@@@Z": "a06968e9",
    "?OnRelease@cTSUserToolAwning@@UAEXABUcTSLocation@@@Z": "a0698c62",
+   "?PlaceAwning@cTSUserToolAwning@@QAEXABUcTSLocation@@@Z": "a0699787",
+   "?ResetPreview@cTSUserToolAwning@@QAEXXZ": "a0699a0d",
    "?Shutdown@cTSUserToolAwning@@UAE_NXZ": "a0699721",
    "?StateChange@cTSUserToolAwning@@UAEXI@Z": "a06997b8"
   },
@@ -11029,6 +11032,7 @@
    "?OnRelease@cTSUserToolTerrainSculpt@@UAEXABUcTSLocation@@@Z": "a068f65b",
    "?OnTimer@cTSUserToolTerrainSculpt@@UAEXABUcTSLocation@@@Z": "a068f653",
    "?RaiseBrushFn@cTSUserToolTerrainSculpt@@UAE_NJJABUcTerrainBrushContext@@@Z": "a068f74e",
+   "?SetInverted@cTSUserToolTerrainSculpt@@QAEXI@Z": "a068f9a6",
    "?Shutdown@cTSUserToolTerrainSculpt@@UAE_NXZ": "a068fa7e",
    "?StateChange@cTSUserToolTerrainSculpt@@UAEXI@Z": "a068fd17",
    "?UpdateCursorNow@cTSUserToolTerrainSculpt@@UAEXXZ": "a068f6ce"

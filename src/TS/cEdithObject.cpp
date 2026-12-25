@@ -62,6 +62,27 @@ public:
     uint32 mnRefCount;
 };
 
+class cITSRoomItem {  // guess
+public:
+    virtual void Item00(); virtual void Item01(); virtual void Item02(); virtual void Item03();
+    virtual void Item04(); virtual void Item05(); virtual void Item06(); virtual void Item07();
+    virtual void Item08(); virtual void Item09(); virtual void Item10(); virtual void Item11();
+    virtual void Item12(); virtual void Item13(); virtual void Item14(); virtual void Item15();
+    virtual void Item16(); virtual void Item17(); virtual void Item18(); virtual void Item19();
+    virtual void Item20(); virtual void Item21(); virtual void Item22();
+    virtual void Method023(bool value);  // guess
+};
+
+class cITSRoomUser {  // guess
+public:
+    virtual void User00(); virtual void User01(); virtual void User02(); virtual void User03();
+    virtual void User04(); virtual void User05(); virtual void User06(); virtual void User07();
+    virtual void User08(); virtual void User09(); virtual void User10(); virtual void User11();
+    virtual void User12(); virtual void User13(); virtual void User14(); virtual void User15();
+    virtual void User16(); virtual void User17(); virtual void User18();
+    virtual void Method019(bool value);  // guess
+};
+
 class cTSTreeSim : public cITSTreeSim, public cRZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -77,7 +98,7 @@ public:
     virtual void TreeSimUnknown10();
     virtual void TreeSimUnknown11();
     virtual void TreeSimUnknown12();
-    virtual void TreeSimUnknown13();
+    virtual int Tree13(cITSRoomItem* item, int value);  // guess
     virtual void TreeSimUnknown14();
     virtual void TreeSimUnknown15();
     virtual void TreeSimUnknown16();
@@ -165,6 +186,8 @@ public:
     virtual void AggregateOnUnknownEd11(uint32 value);  // guess
     virtual void AggregateOnUnknownEd12();  // guess
     virtual void AggregateOnUnknownEd13();  // guess
+
+    int BaseRoom577810(cITSRoomItem* a, cITSRoomUser* b);  // guess
 
     AggregateList mAggregates;
 };
@@ -333,4 +356,10 @@ void cEdithObject::AggregateOnUnknownEd13() {
     for (AggregateList::iterator it = mAggregates.begin(); it != mAggregates.end(); ++it) {
         it->second->AggUnknown28();
     }
+}
+
+int cEdithObject::BaseRoom577810(cITSRoomItem* a, cITSRoomUser* b) {
+    if (a) a->Method023(false);
+    if (b) b->Method019(false);
+    return Tree13(a, 0);
 }
