@@ -8877,6 +8877,29 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolPlopNHoodObject.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcTSUserToolPlopNeighborhoodObject@@UAEPAXI@Z": "a06b19ee",
+   "?ClampVertex@cTSNHoodUserToolBase@@UAEXAAH0@Z": "a0799b62",
+   "?ExpandCellRect@cTSNHoodUserToolBase@@UAEXAAUcCellRect@@H@Z": "a0799caf",
+   "?GetID@cTSUserToolPlopNeighborhoodObject@@UAEIXZ": "a06b1aca",
+   "?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a079a553",
+   "?IsValidCell@cTSNHoodUserToolBase@@UAE_NII@Z": "a0799f4e",
+   "?RemoveRectMessage@cTSNHoodUserToolBase@@UAEXXZ": "a079a006",
+   "?SendRectMessage@cTSNHoodUserToolBase@@UAEXIABUcCellRect@@I@Z": "a0799c28",
+   "?Shutdown@cTSUserToolPlopNeighborhoodObject@@UAE_NXZ": "a06b2ad1",
+   "?StateChange@cTSUserToolPlopNeighborhoodObject@@UAEXI@Z": "a06b2b78",
+   "?WorldToCell@cTSNHoodUserToolBase@@UAEXABUcRZ2DPointFloat32@@AAH1@Z": "a0799b91",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455"
+  },
+  "locals": {
+   "__ehhandler$?GetLotAt@cTSNHoodUserToolBase@@UAE_NABUcRZ2DPointFloat32@@AAJ@Z": "a0d1967d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolWallpaper.cpp": {
   "category": "game",
   "copies": {
