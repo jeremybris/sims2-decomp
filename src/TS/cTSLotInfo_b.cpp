@@ -82,7 +82,25 @@ public:
     virtual bool SetString(const cIGZString& value);  // guess
 };
 
-class cIGZIStream;
+class cIGZIStream {
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual bool GetSint8(char& value);  // guess
+    virtual bool GetUint8(unsigned char& value);  // guess
+    virtual bool GetSint16(short& value);  // guess
+    virtual bool GetVersion(uint16& version);  // guess
+    virtual bool GetSint32(long& value);  // guess
+    virtual bool GetUint32(uint32& value);  // guess
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual bool GetFloat32(float& value);  // guess
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual bool GetString(cIGZString& value);  // guess
+};
 
 class cIGZSerializable : public cIGZUnknown {
 public:
@@ -139,7 +157,7 @@ public:
     virtual void Lot07();
     virtual uint32 LotID();  // guess
     virtual void Lot09();
-    virtual void Lot10();
+    virtual void GetLocation(uint32& x, uint32& y);  // guess
     virtual void Lot11();
     virtual void GetBoundingRect(struct cRZRect& rect);  // guess
     virtual void Lot13();
@@ -151,13 +169,13 @@ public:
     virtual const cIGZString& LotName();  // guess
     virtual void Lot20();
     virtual void Lot21();
-    virtual void Lot22();
+    virtual int CurrentFrontEdge();  // guess
     virtual unsigned char RotationRelativeToCreation();  // guess
     virtual void Lot24();
     virtual void Lot25();
     virtual bool IsSaved();  // guess
     virtual void SetLotSkirtPaintName(const cIGZString& name);  // guess
-    virtual void Lot28();
+    virtual cRZString& LotSkirtPaintName();  // guess
     virtual bool SaveLotInfoTextData(long id, uint32 group);  // guess
     virtual bool LoadLotInfoTextData(long id, uint32 group);  // guess
     virtual bool GetLotStringset(long id, uint32 group, uint32 iid, void** out);  // guess
@@ -431,6 +449,9 @@ public:
     virtual unsigned char RotationRelativeToCreation();  // guess
     virtual bool IsSaved();  // guess
     virtual void SetLotSkirtPaintName(const cIGZString& name);  // guess
+    virtual cRZString& LotSkirtPaintName();  // guess
+    virtual int CurrentFrontEdge();  // guess
+    virtual void GetLocation(uint32& x, uint32& y);  // guess
     virtual bool SaveLotInfoTextData(long id, uint32 group);  // guess
     virtual bool LoadLotInfoTextData(long id, uint32 group);  // guess
     virtual bool GetLotStringset(long id, uint32 group, uint32 iid, void** out);  // guess
@@ -458,6 +479,7 @@ public:
     virtual cITSLotInfo* GetParentLotInfo();  // guess
 
     virtual bool Write(cIGZOStream& stream);
+    virtual bool Read(cIGZIStream& stream);  // guess
     virtual uint32 GetGZCLSID();
     virtual bool GetDescription(cIGZString& description);
 
@@ -505,6 +527,24 @@ void cTSLotInfo::GetBoundingRectForRoads(cRZRect& rect) {
 
 unsigned char cTSLotInfo::RotationRelativeToCreation() {
     return (mFrontEdge - mLot->GetRotationAtCreation()) & 3;
+}
+
+int cTSLotInfo::CurrentFrontEdge() {
+    return mFrontEdge;
+}
+
+void cTSLotInfo::GetLocation(uint32& x, uint32& y) {
+    x = mLocationX;
+    y = mLocationY;
+}
+
+cRZString& cTSLotInfo::LotSkirtPaintName() {
+    return mLotSkirtPaintName;
+}
+
+// Not matching yet
+cITSBaseLotInfo* cTSLotInfo::GetBaseLotInfo() {
+    return mLot;
 }
 
 bool cTSLotInfo::IsSaved() {
@@ -741,7 +781,6 @@ long cTSLotInfo::GetObjectValue(short objectId) {
     return value;
 }
 
-// Not matching yet: the game calls std::map::operator[] out of line.
 void cTSLotInfo::SetObjectValue(short objectId, short value) {
     mObjectValues[objectId] = value;
     cLotPtr<cTSWantMessage> message(new cTSWantMessage);
@@ -790,6 +829,83 @@ bool cTSLotInfo::Write(cIGZOStream& stream) {
 
 uint32 cTSLotInfo::GetGZCLSID() {
     return 0xbf999e7;
+}
+
+bool cTSLotInfo::Read(cIGZIStream& stream) {
+    uint16 version;
+    bool result = true;
+    stream.GetVersion(version);
+    if (version >= 7) {
+        result = mLot->AsIGZSerializable()->Read(stream);
+        if (!result) return result;
+        if (version < 0xa) {
+            cRZString name;
+            stream.GetString(name);
+            mLot->SetLotName(name);
+        }
+        stream.GetUint32(mLocationX);
+        stream.GetUint32(mLocationY);
+        stream.GetFloat32(mHeightOffset);
+        if (version < 0xc) {
+            uint32 flags;
+            stream.GetUint32(flags);
+            mLot->SetFlag(flags);
+        }
+        stream.GetSint32(mUnknown44);
+        if (version >= 8) {
+            stream.GetUint8(mFrontEdge);
+        } else {
+            mFrontEdge = mLot->GetRotationAtCreation();
+        }
+        if (version >= 0xb) {
+            stream.GetString(mLotSkirtPaintName);
+        } else {
+            mLotSkirtPaintName.clear();
+        }
+    }
+    if (version >= 0xd) {
+        unsigned char unknown;
+        stream.GetUint8(unknown);
+    }
+    if (version >= 0xe) {
+        stream.GetSint32(mUnknown4C);
+    }
+    if (version >= 0xf) {
+        mUnits.clear();
+        stream.GetSint32(mParentLotID);
+        if (version >= 0x10) {
+            stream.GetSint8(mUnknownA0);
+            stream.GetSint32(mUnknownA4);
+            stream.GetSint32(mUnknownA8);
+        }
+        long count;
+        stream.GetSint32(count);
+        for (long i = 0; i < count; i++) {
+            long unitId;
+            long objectId;
+            long ownerId;
+            long rent;
+            stream.GetSint32(unitId);
+            stream.GetSint32(objectId);
+            if (version >= 0x10) stream.GetSint32(ownerId); else ownerId = 0;
+            if (version >= 0x11) stream.GetSint32(rent); else rent = 0;
+            sLotUnit unit = {unitId, objectId, ownerId, rent};
+            mUnits.push_back(unit);
+        }
+        if (version >= 0x12) {
+            mObjectValues.clear();
+            long mapCount;
+            stream.GetSint32(mapCount);
+            for (long i = 0; i < mapCount; i++) {
+                short key;
+                short value;
+                stream.GetSint16(key);
+                stream.GetSint16(value);
+                mObjectValues[key] = value;
+            }
+        }
+    }
+    return result;
 }
 
 bool cTSLotInfo::GetDescription(cIGZString& description) {
