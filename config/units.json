@@ -7737,9 +7737,28 @@
  "src/TS/cTSGameStateController.cpp": {
   "category": "game",
   "functions": {
-   "?GetStateName@cTSGameStateController@@UAEHXZ": "a0c37538"
+   "?CreateGameStateController@@YAPAVcTSGameStateController@@XZ": "a0c373d7",
+   "?GetID@cTSGameStateController@@QAEHXZ": "a0c3740c",
+   "?GetStateInfo@cTSGameStateController@@UAEXPAUcTSGameStateInfo@@@Z": "a0c3759b",
+   "?GetStateName@cTSGameStateController@@UAEHXZ": "a0c37538",
+   "?GetUnknown1c@cTSGameStateController@@UAEPAVcTSGameState@@XZ": "a0147d00",
+   "?IsStateReady@cTSGameStateController@@UAEHXZ": "a0c37572",
+   "?Release@cTSGameStateController@@UAEIXZ": "a0c399db",
+   "?SetStateInfo@cTSGameStateController@@UAEXPBUcTSGameStateInfo@@@Z": "a0c3a68e",
+   "?Unknown14@cTSGameStateController@@UAEHXZ": "a0c31912",
+   "?Unknown16@cTSGameStateController@@UAEHXZ": "a0c31964",
+   "?Unknown18@cTSGameStateController@@UAE_NXZ": "a0c39331",
+   "?Unknown19@cTSGameStateController@@UAE_NXZ": "a0c392e1",
+   "?Unknown20@cTSGameStateController@@UAE_NXZ": "a0c393b0",
+   "?Unknown21@cTSGameStateController@@UAE_NXZ": "a0c39371",
+   "?Unknown24@cTSGameStateController@@UAE_NXZ": "a0c3c264",
+   "?Unknown25@cTSGameStateController@@UAE_NXZ": "a0c3a3cd",
+   "?Unknown33@cTSGameStateController@@UAEXXZ": "a0c3a67f",
+   "?Unknown35@cTSGameStateController@@UAEXH@Z": "a0c3757a"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$?CreateGameStateController@@YAPAVcTSGameStateController@@XZ": "a0d56e13"
+  },
   "profile": "cpp_size"
  },
  "src/TS/cTSGameTipService.cpp": {
