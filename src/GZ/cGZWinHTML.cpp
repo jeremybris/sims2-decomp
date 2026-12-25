@@ -1118,3 +1118,11 @@ bool cGZWinHTML::DoMessage(cIGZMessage2* message) {
     }
     return false;
 }
+
+void cGZWinHTML::NotifyLayoutChanged() {
+    if (mDocument) {
+        mDocument->SetLayoutValid(false);
+        Invalidate();
+        Refresh();
+    }
+}
