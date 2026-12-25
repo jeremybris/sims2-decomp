@@ -207,13 +207,14 @@ void cTSEffectsExtension::StopEffects(bool remove, uint32 type) {
     }
 }
 
-// Not matching yet.
 void cTSEffectsExtension::RemoveEffects(uint32 type) {
     for (tEffectMap::iterator it = mEffects.begin(); it != mEffects.end();) {
-        tEffectMap::iterator current = it++;
-        if ((type == 0 || current->second.mType == type) && current->second.mEffect) {
-            if (current->second.mEffect->IsRunning() && !current->second.mKeep) current->second.mEffect->Stop(1);
-            current->second.mEffect.Clear();
+        tEffectMap::iterator current = it;
+        cEffectEntry& entry = current->second;
+        ++it;
+        if ((type == 0 || entry.mType == type) && entry.mEffect && entry.mEffect->IsRunning() && !entry.mKeep) {
+            entry.mEffect->Stop(1);
+            entry.mEffect.Clear();
             mEffects.erase(current);
         }
     }
@@ -288,20 +289,18 @@ bool cTSEffectsExtension::HasActiveEffects() {
     return false;
 }
 
-// Not matching yet.
 void cTSEffectsExtension::WriteEffects(cIGZOStream& stream) {
     FlushUnusedEffects(true);
     stream.SetUint16(2);
     int count = 0;
-    tEffectMap::iterator it;
-    for (it = mEffects.begin(); it != mEffects.end(); ++it) {
+    for (tEffectMap::iterator it = mEffects.begin(); it != mEffects.end(); ++it) {
         if (it->second.mType != 1) count++;
     }
     stream.SetUint32(count);
     if (count > 0) {
-        for (it = mEffects.begin(); it != mEffects.end(); ++it) {
+        for (tEffectMap::iterator it = mEffects.begin(); it != mEffects.end(); ++it) {
+            const cEffectKey& key = it->first;
             if (it->second.mType != 1) {
-                const cEffectKey& key = it->first;
                 stream.SetGZStr(key.mName);
                 stream.SetGZStr(key.mNode);
                 stream.SetUint32(key.mId);

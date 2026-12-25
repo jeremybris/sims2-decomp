@@ -7498,20 +7498,36 @@
  "src/TS/cTSEffectsExtension.cpp": {
   "category": "game",
   "functions": {
+   "??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z": "a0baa450",
+   "??$_Allocate_at_least_helper@V?$allocator@F@std@@@std@@YAPAFAAV?$allocator@F@0@AAI@Z": "a041d690",
+   "??$_Find_last@UcEffectKey@@@?$_Hash@V?$_Umap_traits@UcEffectKey@@UcEffectEntry@@V?$_Uhash_compare@UcEffectKey@@UcEffectKeyHash@@U?$equal_to@UcEffectKey@@@std@@@std@@V?$allocator@U?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@@4@$0A@@std@@@std@@IBE?AU?$_Hash_find_last_result@PAU?$_List_node@U?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@PAX@std@@@1@ABUcEffectKey@@I@Z": "a0cc4d10",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@PAX@std@@@1@PAU01@@Z": "a0cc4db0",
+   "??1?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@QAE@XZ": "a0cc5380",
+   "??1cEffectEntry@@QAE@XZ": "a028a920",
+   "??1cEffectKey@@QAE@XZ": "a0257860",
+   "??1cEffectRef@@QAE@XZ": "a0145d50",
    "?DumpStatus@cTSEffectsExtension@@UAEXXZ": "a0cc5810",
    "?FindEffect@cTSEffectsExtension@@UAE_NPBDAAV?$vector@FV?$allocator@F@std@@@std@@@Z": "a0cc5b90",
    "?HasActiveEffects@cTSEffectsExtension@@UAE_NXZ": "a0cc5e40",
    "?RemoveEffect@cTSEffectsExtension@@UAE_NPAVcITSVisualEffect@@@Z": "a0cc65d0",
+   "?RemoveEffects@cTSEffectsExtension@@UAEXI@Z": "a0cc6760",
    "?SetEffectsHidden@cTSEffectsExtension@@UAEX_N@Z": "a0cc6820",
    "?SetEffectsPaused@cTSEffectsExtension@@UAEX_N@Z": "a0cc67e0",
    "?SetFloatParams@cTSEffectsExtension@@UAEXHPBMH@Z": "a0cc6870",
    "?SetUnknownParam@cTSEffectsExtension@@UAEXHPAVcIGZUnknown@@@Z": "a0cc68c0",
    "?StopEffects@cTSEffectsExtension@@UAEX_NI@Z": "a0cc6900",
    "?UnbindEffects@cTSEffectsExtension@@UAEXXZ": "a0cc6990",
+   "?WriteEffects@cTSEffectsExtension@@UAEXAAVcIGZOStream@@@Z": "a0cc69e0",
+   "?_Change_array@?$vector@FV?$allocator@F@std@@@std@@AAEXQAFII@Z": "a02a3950",
    "?_Xlen_string@std@@YAXXZ": "a01411c0",
-   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a01603f0"
+   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a01603f0",
+   "?deallocate@?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@@std@@@std@@@std@@@std@@QAEXQAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@@std@@@std@@@2@I@Z": "a0152c10"
   },
   "locals": {
+   "__ehhandler$??$_Free_non_head@V?$allocator@U?$_List_node@U?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@PAX@std@@@std@@@?$_List_node@U?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@PAX@std@@SAXAAV?$allocator@U?$_List_node@U?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@PAX@std@@@1@PAU01@@Z": "a0d18e90",
+   "__ehhandler$??1?$pair@$$CBUcEffectKey@@UcEffectEntry@@@std@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??1cEffectEntry@@QAE@XZ": "a0d18e90",
+   "__ehhandler$??1cEffectRef@@QAE@XZ": "a0d18a50",
    "__ehhandler$?DumpStatus@cTSEffectsExtension@@UAEXXZ": "a0d1ce65"
   },
   "profile": "cpp"
