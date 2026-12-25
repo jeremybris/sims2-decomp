@@ -42,6 +42,9 @@ Without it, stop and ask before the first public step.
    The reviewer runs about every two minutes while the maintainer's computer is online, one pull request at a time.
    It approves a newcomer's first check and updates a branch that is behind by itself.
    Fetch before pushing again, because it may have added a merge commit. Fix a failed check or a conflict yourself and push.
+   On a `changes-requested` label, check the source review comment and the commit it names.
+   Fetch the branch, review any automated correction and address the cause before pushing.
+   Do not retry an unchanged diff. Keep the attempt limit and update claim links if scope shrinks.
    If nothing happens for a day although the check passed, go through
    [what gets merged](CONTRIBUTING.md#how-pull-requests-are-merged) again, fix what doesn't fit, and otherwise tell your contributor.
 9. Keep the claims open until the merge, which closes them. Then go back to step 1 with new claims.

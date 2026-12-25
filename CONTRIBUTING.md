@@ -116,7 +116,25 @@ progress PRs after verifying their author, ancestry and generated contents. It l
 
 You don't have to keep up with `main`: the reviewer updates your branch when it's behind, unless there is a conflict. It also starts the check for first-time contributors when only the files above changed.
 
-A pull request that isn't merged is waiting for one of the points above, for the reviewer to be online, or for a maintainer who added the `hold` label. The reviewer doesn't comment, so go through the list; a new push is reviewed again. Please keep the claims open until merge.
+### When review asks for changes
+
+The GitHub `match` job checks compiled output and policy. The separate
+`maintainer/source-review` status reports the source review. A green build can still
+have a source hold. Look for the `changes-requested` label and a comment naming the
+reviewed commit. The reviewer updates that comment instead of repeating it on each scan.
+
+Push a correction to the same branch. Keep active reservations open and list each claim
+in the PR description. If a function cannot match without a trick, follow the attempt
+limit, leave it out, release the reservation and update the PR description.
+After a passing review the reviewer clears its label and updates the status and comment.
+A maintainer's separate `hold` label remains in force. A pending or failed CI check, an
+offline reviewer, a merge conflict or a human review objection can also delay merging.
+
+Only the maintainer's agent branches in this repository under `claim/`, `claude/` and
+`codex/` are eligible for automated source corrections. The reviewer may propose a bounded
+edit to added C++ lines after a source hold. It checks the candidate before pushing.
+The resulting commit must pass CI and review before merge. The reviewer does not push
+source corrections to contributors' forks. Normal updates from main still apply.
 
 Other allowed changes wait for the maintainer. Documentation and naming fixes are welcome. For tools or other maintainer-only files, open an issue first. CI rejects external pull requests touching those paths.
 
