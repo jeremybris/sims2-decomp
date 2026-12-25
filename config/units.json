@@ -6038,6 +6038,27 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/TSServices.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetCurrentLot@@YAPAVcITSLot@@XZ": "a020e0b2",
+   "?GetDialogSource@@YAPAVcITSDialogSource@@XZ": "a020e031",
+   "?GetGameMode@@YAPAVcTSGameMode@@XZ": "a020df9a",
+   "?GetGraphics@@YAPAVcITSGraphics@@XZ": "a020defb",
+   "?GetLanguageSystem@@YAPAVcITSLanguageSystem@@XZ": "a020de26",
+   "?GetNeighborhoodSystem@@YAPAVcITSNeighborhoodSystem@@XZ": "a020ddfb",
+   "?GetPathManager@@YAPAVcITSPathManager@@XZ": "a020dee0",
+   "?GetPersonGlobals@@YAPAVcTSPersonGlobals@@XZ": "a020df6f",
+   "?GetResourceManager@@YAPAVcIGZPersistResourceManager@@XZ": "a020deb5",
+   "?GetScene@@YAPAVcTSScene@@XZ": "a020df51",
+   "?GetSimulatorMode@@YAPAVcTSSimulatorMode@@XZ": "a020de51",
+   "?GetTSGlobals@@YAPAVcITSGlobals@@XZ": "a020dde0",
+   "?GetTuning@@YAPAVcITSTuning@@XZ": "a020ddbf",
+   "?GetUIRoot@@YAPAVcITSUIRoot@@XZ": "a020e087"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/TS/cEdithMTObject.cpp": {
   "category": "game",
   "functions": {
