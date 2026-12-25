@@ -4336,6 +4336,32 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZNetManager.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetAutoDialEnabled@cRZNetManager@@UAE_NXZ": "a0c65e74",
+   "?GetComputerName@cRZNetManager@@UAE_NAAVcIGZString@@@Z": "a0c65ed5",
+   "?GetManualDialupNameAndPassword@cRZNetManager@@UAE_NPBDPAD1@Z": "a0c66021",
+   "?GetManualDialupRequired@cRZNetManager@@UAE_NXZ": "a0c660f0",
+   "?GetMaxSockets@cRZNetManager@@UAEIXZ": "a0c660f7",
+   "?GetPrimaryAddress@cRZNetManager@@UAE_NAAVcIGZString@@@Z": "a0c660ff",
+   "?Init@cRZNetManager@@UAE_NXZ": "a0c6625a",
+   "?IsDialing@cRZNetManager@@UAE_NXZ": "a0c662e1",
+   "?IsNetworkConnected@cRZNetManager@@UAE_NXZ": "a0c662e8",
+   "?QueryInterface@cRZNetManager@@UAE_NIPAPAX@Z": "a0c66368",
+   "?RasDialNotify@@YGXIW4tagRASCONNSTATE@@K@Z": "a0c663c5",
+   "?SetAutoDialEnabled@cRZNetManager@@UAE_N_N@Z": "a0c6649a",
+   "?SetManualDialupRequired@cRZNetManager@@UAEX_N@Z": "a0c66535",
+   "?SetManualDialupResult@cRZNetManager@@UAE_N_N@Z": "a0c66542",
+   "?Shutdown@cRZNetManager@@UAE_NXZ": "a0c66609"
+  },
+  "locals": {
+   "?spNetManager@@3PAVcRZNetManager@@A": "a110304c",
+   "__ehhandler$?RasDialNotify@@YGXIW4tagRASCONNSTATE@@K@Z": "a0d1b65a",
+   "__ehhandler$?SetManualDialupResult@cRZNetManager@@UAE_N_N@Z": "a0d1b5b4"
+  },
+  "profile": "cpp_size"
+ },
  "src/GZ/cRZNetSocket.cpp": {
   "category": "game",
   "functions": {
@@ -4614,6 +4640,61 @@
    "__ehhandler$??_EcRZString@@UAEPAXI@Z": "a0d18a50"
   },
   "profile": "cpp_size"
+ },
+ "src/GZ/cRZThread.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??0cRZThread@@QAE@XZ": "a01b9b19",
+   "??0cRZThreadData@@QAE@XZ": "a01b9aec",
+   "??1cRZThreadData@@QAE@XZ": "a01b9b47",
+   "??_GcRZThread@@UAEPAXI@Z": "a01b9b7f",
+   "?Begin@cRZThread@@UAEHP6GIPAX@Z0@Z": "a01b9bc1",
+   "?Begin@cRZThread@@UAEHPAVcIGZThreadStartable@@@Z": "a01b9c32",
+   "?End@cRZThread@@UAEXI@Z": "a01b9c9c",
+   "?GetExitStatus@cRZThread@@UAEHAAI@Z": "a01b9cba",
+   "?GetPriority@cRZThread@@UAEHXZ": "a01b9cd2",
+   "?GetThreadHandle@cRZThread@@UAEHPAX@Z": "a01b9d30",
+   "?GetThreadId@cRZThread@@UAEHAAI@Z": "a01b9d42",
+   "?IsValid@cRZThread@@UAEHXZ": "a01b9db2",
+   "?Join@cRZThread@@UAEHI@Z": "a01b9df1",
+   "?Release@cRZThread@@UAEIXZ": "a01b9ebb",
+   "?Release@cRZThreadData@@QAEIXZ": "a01b9e7b",
+   "?Resume@cRZThread@@UAEXXZ": "a01b9ec9",
+   "?SetThreadName@cRZThread@@UAE_NPAD@Z": "a01b9f30",
+   "?Sleep@cRZThread@@UAEXI@Z": "a01b9f77",
+   "?Suspend@cRZThread@@UAEXXZ": "a01b9fb1",
+   "?ThreadExit@@YAXPAVcRZThreadData@@I@Z": "a01b9fd2",
+   "?ThreadFunctionProc@@YGIPAX@Z": "a01b9d56",
+   "?ThreadStartableProc@@YGIPAX@Z": "a01b9d82",
+   "?Wake@cRZThread@@UAEXXZ": "a01b9ff1",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?_Xran@?$_String_val@U?$_Simple_types@D@std@@@std@@SAXXZ": "a01443bb",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBD@Z": "a01adad0",
+   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
+   "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@I@Z": "a01adb3e"
+  },
+  "locals": {
+   "?ThreadWakeProc@@YGXK@Z": "a00300a0"
+  },
+  "profile": "cpp_size_noeh"
+ },
+ "src/GZ/cRZThread_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cRZThread@@UAE@XZ": "a01b9b71"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
  },
  "src/GZ/cRZVariant.cpp": {
   "category": "game",
