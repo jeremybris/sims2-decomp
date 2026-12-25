@@ -153,11 +153,11 @@ uint32 cGZDBPFIndexModifiable::GetTotalCompressedBytes() {
     return total;
 }
 
-// Not matching yet.
 uint32 cGZDBPFIndexModifiable::GetTotalDecompressedBytes() {
     uint32 total = 0;
-    for (tRecordMap::value_type& node : mRecords) {
-        const cGZDBRecordInfo& info = node.second;
+    tRecordMap::iterator it, last;
+    for (it = mRecords.begin(), last = mRecords.end(); it != last; ++it) {
+        const cGZDBRecordInfo& info = it->second;
         total += info.mSize;
     }
     return total;
@@ -166,26 +166,17 @@ uint32 cGZDBPFIndexModifiable::GetTotalDecompressedBytes() {
 // Not matching yet.
 uint32 cGZDBPFIndexModifiable::GetFarthestFileExtent() {
     uint32 extent = 0;
-    for (tRecordMap::value_type& node : mRecords) {
-        extent = std::max(extent, node.second.mOffset + node.second.mLength);
+    tRecordMap::iterator it, last;
+    for (it = mRecords.begin(), last = mRecords.end(); it != last; ++it) {
+        const cGZDBRecordInfo& info = it->second;
+        uint32 end = info.mOffset + info.mLength;
+        extent = extent >= end ? extent : end;
     }
     return extent;
 }
 
 uint32 cGZDBPFIndexModifiable::GetMemoryFootprint() {
     return sizeof(*this) + mRecords.size() * 0x20;
-}
-
-// Not matching yet.
-void cGZDBPFIndexModifiable::GetTypes(std::set<uint32>& types) {
-    for (tRecordMap::value_type& node : mRecords)
-        types.insert(node.first.mType);
-}
-
-// Not matching yet.
-void cGZDBPFIndexModifiable::GetGroups(std::set<uint32>& groups) {
-    for (tRecordMap::value_type& node : mRecords)
-        groups.insert(node.first.mGroup);
 }
 
 // Not matching yet.
@@ -250,10 +241,10 @@ void cGZDBPFIndexModifiable::SetDecompressedSize(const cGZPersistResourceKey& ke
         info->mSize = size;
 }
 
-// Not matching yet.
 bool cGZDBPFIndexModifiable::ValidateFreeSpace(uint32 start, uint32 end) {
-    for (tRecordMap::value_type& node : mRecords) {
-        const cGZDBRecordInfo& info = node.second;
+    tRecordMap::iterator it, last;
+    for (it = mRecords.begin(), last = mRecords.end(); it != last; ++it) {
+        const cGZDBRecordInfo& info = it->second;
         if (info.mLength != 0) {
             if (info.mOffset - start >= end - start || info.mLength > end - info.mOffset)
                 return false;
@@ -262,12 +253,12 @@ bool cGZDBPFIndexModifiable::ValidateFreeSpace(uint32 start, uint32 end) {
     return true;
 }
 
-// Not matching yet.
 bool cGZDBPFIndexModifiable::Validate(uint32 start, uint32 size) {
     if (size != 0) {
         uint32 end = start + size;
-        for (tRecordMap::value_type& node : mRecords) {
-            const cGZDBRecordInfo& info = node.second;
+        tRecordMap::iterator it, last;
+        for (it = mRecords.begin(), last = mRecords.end(); it != last; ++it) {
+            const cGZDBRecordInfo& info = it->second;
             if (info.mLength != 0 && info.mOffset < end && start < info.mOffset + info.mLength)
                 return false;
         }
@@ -326,15 +317,12 @@ bool cGZDBPFIndexModifiable::ReadDiskIndex(const uint32* data, uint32 count, cIG
     return true;
 }
 
-// Not matching yet.
 void cGZDBPFIndexModifiable::WriteDiskIndex(std::vector<uint32>& data, cIGZPersistDBSegmentNamespace* names,
                                             int keyType) {
-    uint32 size = keyType;
     if (keyType == 1)
-        size = mRecords.size() * 5;
+        data.resize(mRecords.size() * 5);
     else if (keyType == 2)
-        size = mRecords.size() * 6;
-    data.resize(size);
+        data.resize(mRecords.size() * 6);
 
     uint32* out = &data[0];
     for (tRecordMap::value_type& node : mRecords) {
@@ -342,13 +330,15 @@ void cGZDBPFIndexModifiable::WriteDiskIndex(std::vector<uint32>& data, cIGZPersi
         key = node.first;
         if (names)
             names->ToDiskKey(key, key);
-        *out++ = key.mType;
-        *out++ = key.mGroup;
-        *out++ = key.mInstance;
+        uint32 n = 0;
+        out[n++] = key.mType;
+        out[n++] = key.mGroup;
+        out[n++] = key.mInstance;
         if (keyType == 2)
-            *out++ = key.mInstanceHigh;
-        *out++ = node.second.mOffset;
-        *out++ = node.second.mLength;
+            out[n++] = key.mInstanceHigh;
+        out[n++] = node.second.mOffset;
+        out[n++] = node.second.mLength;
+        out += n;
     }
 }
 

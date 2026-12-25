@@ -206,6 +206,111 @@ public:
     uint32 mData[14];  // guess
 };
 
+class HTTPMessage {
+public:
+    uint32 AddRef();
+    uint32 Release();
+};
+
+class cWebAssetFlag {  // guess
+public:
+    virtual void Flag00();
+
+    bool mbSet;  // guess
+};
+
+class cWebAssetFlagList {  // guess
+public:
+    virtual void List00();
+    virtual void List01();
+    virtual void List02();
+    virtual void List03();
+    virtual void List04();
+    virtual void Clear();  // guess
+
+    std::vector<cWebAssetFlag*> mFlags;  // guess
+};
+
+struct WebTransactionInfo {
+    uint32 mType;                  // guess
+    uint32 mUnknown04[7];
+    void* mpDownload;              // guess
+    cWebAssetFlagList* mpFlags;    // guess
+};
+
+struct cWebJob {  // guess
+    uint32 mID;                    // guess
+    uint32 mUnknown04;
+    uint32 mUnknown08[4];
+    HTTPMessage* mpResponse;       // guess
+    WebTransactionInfo* mpInfo;    // guess
+};
+
+class cGZMessage : public cIGZUnknown {
+public:
+    static void* operator new(size_t size);
+    static void operator delete(void* ptr);
+    cGZMessage();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Msg03();
+    virtual void Msg04();
+    virtual void SetType(uint32 type);
+    virtual void Msg06();
+    virtual void Msg07();
+    virtual void Msg08();
+    virtual void Msg09();
+    virtual void Msg10();
+    virtual void SetData1(uint32 data);
+    virtual void SetPointer1(void* data);  // guess
+    virtual void Msg13();
+    virtual void Msg14();
+    virtual void Msg15();
+    virtual void SetData2(uint32 data);
+    virtual void Msg17();
+    virtual void Msg18();
+    virtual void Msg19();
+    virtual void Msg20();
+    virtual void Msg21();
+    virtual void Msg22();
+    virtual void Msg23();
+    virtual void Msg24();
+    virtual void Msg25();
+    virtual void Msg26();
+    virtual void Msg27();
+    virtual void Msg28();
+    virtual void Msg29();
+    virtual void SetString(cIGZString* string);  // guess
+
+    char mData[0x28];
+};
+
+class cIGZMessageServer : public cIGZUnknown {
+public:
+    virtual bool MessageSend(cGZMessage* message);
+    virtual bool MessagePost(cGZMessage* message, bool highPriority);
+};
+cIGZMessageServer* GetMessageServer();
+
+// Owning pointer that takes a reference when it is constructed.
+template <class T>
+class cRefPtr {  // guess
+public:
+    cRefPtr(T* ptr) : mPtr(ptr) {
+        if (mPtr) mPtr->AddRef();
+    }
+    ~cRefPtr() {
+        if (mPtr) mPtr->Release();
+    }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+
+    T* mPtr;
+};
+
+bool SplitString(const char* text, uint32 length, char separator, cRZString* parts, uint32* count);  // guess
+
 class cWebState {  // guess
 public:
     void SetState(int state);  // guess
@@ -261,7 +366,7 @@ public:
     virtual void Web21() = 0;
     virtual void SetAutoLogin(bool value) = 0;
     virtual void Web23() = 0;
-    virtual void Web24() = 0;
+    virtual uint32 GetLastError() = 0;
     virtual void Web25() = 0;
     virtual const cIGZString& GetScriptPath(int path) = 0;  // guess
     virtual const cIGZString& GetServerPath(bool secure) = 0;
@@ -279,6 +384,7 @@ public:
     virtual uint32 Release();
     virtual bool Shutdown();
     virtual bool DoMessage(cIGZMessage2* message);
+    virtual uint32 GetLastError();
 
     virtual bool IsSessionEstablished();
     virtual bool IsLoginRequired();
@@ -304,6 +410,9 @@ public:
     void SetLastError(tWebResult result);
     bool StateTransition(bool value);
     bool HandleMessageJobResult(cIGZMessage2Standard* message);
+    bool HandleMessageJobResultSuccess(cIGZMessage2Standard* message);  // guess
+    bool SaveHttpBody(HTTPMessage* response, WebTransactionInfo* info);
+    void BroadcastJobResult(unsigned long type, unsigned long jobID);
     void UpdateLoginInfo();  // guess
 
     cWebTransport* mpTransport;  // guess
@@ -404,6 +513,98 @@ bool cTSWebService::DoMessage(cIGZMessage2* pMessage) {
                 }
                 break;
         }
+    }
+    return handled;
+}
+
+void cTSWebService::BroadcastJobResult(unsigned long type, unsigned long jobID) {
+    cRefPtr<cGZMessage> message(new cGZMessage);
+    message->SetType(type);
+    message->SetData1(GetLastError());
+    message->SetData2(jobID);
+    GetMessageServer()->MessagePost(message, false);
+}
+
+// Not matching yet.
+bool cTSWebService::HandleMessageJobResultSuccess(cIGZMessage2Standard* pMessage) {
+    if (!pMessage) return false;
+    cWebJob* job = (cWebJob*)pMessage->GetData3();
+    if (!job) return false;
+    WebTransactionInfo* info = job->mpInfo;
+    if (!info || !info->mType) return false;
+    bool handled = false;
+    cRefPtr<HTTPMessage> response(job->mpResponse);
+    if (response) {
+        bool result = true;
+        uint32 type = info->mType;
+        if (type == 0xd462773) {
+            result = SaveHttpBody(response, info);
+            cRefPtr<cGZMessage> message(new cGZMessage);
+            message->SetType(0xd462773);
+            message->SetData1(GetLastError());
+            message->SetData2(job->mID);
+            GetMessageServer()->MessagePost(message, false);
+        } else if (type == 0xe023833) {
+            cRefPtr<cRZString> text(new cRZString(mServerPath));
+            cRefPtr<cGZMessage> message(new cGZMessage);
+            message->SetType(0xe023833);
+            message->SetData1(GetLastError());
+            message->SetData2(job->mID);
+            message->SetString(text);
+            GetMessageServer()->MessagePost(message, false);
+        } else if (type == 0xcd8935c) {
+            result = SaveHttpBody(response, info);
+            BroadcastJobResult(0x6da4e757, job->mID);
+        } else if (type == 0xc8c0b77) {
+            if (mServerPath == "") return handled;
+            cWebAssetFlagList* list = info->mpFlags;
+            if (list) {
+                uint32 count = list->mFlags.size();
+                cRZString* parts = new cRZString[count];
+                if (!SplitString(mServerPath.ToChar(), mServerPath.Strlen(), ',', parts, &count)) {
+                    SetLastError((tWebResult)0xd);
+                    delete[] parts;
+                    list->Clear();
+                    cRefPtr<cGZMessage> message(new cGZMessage);
+                    message->SetType(0x6d5dffb7);
+                    message->SetPointer1(0);
+                    message->SetData2(GetLastError());
+                    GetMessageServer()->MessagePost(message, false);
+                    mServerPath.erase();
+                    return handled;
+                }
+                for (uint32 i = 0; i < count; i++) {
+                    if (strcmp(parts[i].ToChar(), "0") == 0) list->mFlags[i]->mbSet = false;
+                    else list->mFlags[i]->mbSet = true;
+                }
+                delete[] parts;
+            }
+            cRefPtr<cGZMessage> message(new cGZMessage);
+            message->SetType(0x6d5dffb7);
+            message->SetPointer1(list);
+            message->SetData2(GetLastError());
+            GetMessageServer()->MessagePost(message, false);
+            mServerPath.erase();
+            return true;
+        } else if (type == 0xbfc574c || type == 0xc903126) {
+            if (mpMessageTarget) {
+                void* data;
+                if (type == 0xc903126) data = info->mpDownload;
+                else if (type == 0xbfc574c) data = info->mpFlags;
+                else return false;
+                if (!data) return handled;
+                GetGZMessageSink()->Post(mpMessageTarget, pMessage->GetType(), job->mUnknown04, (uint32)data, 0);
+            }
+            if (type == 0xc903126) {
+                result = SaveHttpBody(response, info);
+                BroadcastJobResult(0xad96a9a4, job->mID);
+            } else if (type == 0xbfc574c) {
+                BroadcastJobResult(0x6d7ea6c4, job->mID);
+            } else {
+                return handled;
+            }
+        }
+        handled = result;
     }
     return handled;
 }

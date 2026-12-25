@@ -18,6 +18,10 @@ struct cGZPersistResourceKey {
         if (mInstanceHigh != other.mInstanceHigh) return mInstanceHigh < other.mInstanceHigh;
         return mInstance < other.mInstance;
     }
+    bool operator==(const cGZPersistResourceKey& other) const {
+        return mInstance == other.mInstance && mType == other.mType && mGroup == other.mGroup
+            && mInstanceHigh == other.mInstanceHigh;
+    }
 
     uint32 mType;
     uint32 mGroup;
@@ -51,6 +55,28 @@ public:
     }
     bool operator==(const cRZAllocator&) const { return true; }
     bool operator!=(const cRZAllocator&) const { return false; }
+};
+
+struct cGZPersistResourceKeyHash {  // guess
+    size_t operator()(const cGZPersistResourceKey& key) const { return key.mInstance; }
+};
+
+void* FastAllocate(size_t size);  // guess
+void FastFree(void* ptr);         // guess
+
+template <class T>
+class cRZFastSTLAllocatorThreadSafe {
+public:
+    typedef T value_type;
+    cRZFastSTLAllocatorThreadSafe() {}
+    template <class U>
+    cRZFastSTLAllocatorThreadSafe(const cRZFastSTLAllocatorThreadSafe<U>&) {}
+    T* allocate(size_t count) { return static_cast<T*>(FastAllocate(count * sizeof(T))); }
+    void deallocate(T* ptr, size_t) {
+        if (ptr) FastFree(ptr);
+    }
+    bool operator==(const cRZFastSTLAllocatorThreadSafe&) const { return true; }
+    bool operator!=(const cRZFastSTLAllocatorThreadSafe&) const { return false; }
 };
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;
@@ -209,7 +235,7 @@ struct cGZDBRecordInfo {  // guess
     uint32 mOffset;
     uint32 mLength;
     uint32 mSize : 31;
-    uint32 mbCompressed : 1;
+    uint32 mbCommitted : 1;
 };
 
 class cIGZDBIndex {  // guess
@@ -236,6 +262,7 @@ public:
     ~cGZDBPFIndexCompressed();
     virtual bool IsEmpty();
     virtual uint32 GetRecordCount();
+    virtual void GetTypes(std::set<uint32>& types);
     virtual void GetGroups(std::set<uint32>& groups);
 
     tKeyList mKeys;  // guess
@@ -259,7 +286,14 @@ public:
 class cGZDBPFIndexModifiable : public cIGZDBIndex {
 public:
     ~cGZDBPFIndexModifiable();
-    std::map<cGZPersistResourceKey, cGZDBRecordInfo> mRecords;  // guess
+    virtual void GetTypes(std::set<uint32>& types);
+    virtual void GetGroups(std::set<uint32>& groups);
+
+    typedef std::unordered_map<cGZPersistResourceKey, cGZDBRecordInfo, cGZPersistResourceKeyHash,
+        std::equal_to<cGZPersistResourceKey>,
+        cRZFastSTLAllocatorThreadSafe<std::pair<const cGZPersistResourceKey, cGZDBRecordInfo> > > tRecordMap;
+
+    tRecordMap mRecords;  // guess
 };
 
 class cIGZDBFile {  // guess
@@ -470,24 +504,6 @@ struct HoleRecord {
     uint32 mLength;
 };
 
-void* FastAllocate(size_t size);  // guess
-void FastFree(void* ptr);         // guess
-
-template <class T>
-class cRZFastSTLAllocatorThreadSafe {
-public:
-    typedef T value_type;
-    cRZFastSTLAllocatorThreadSafe() {}
-    template <class U>
-    cRZFastSTLAllocatorThreadSafe(const cRZFastSTLAllocatorThreadSafe<U>&) {}
-    T* allocate(size_t count) { return static_cast<T*>(FastAllocate(count * sizeof(T))); }
-    void deallocate(T* ptr, size_t) {
-        if (ptr) FastFree(ptr);
-    }
-    bool operator==(const cRZFastSTLAllocatorThreadSafe&) const { return true; }
-    bool operator!=(const cRZFastSTLAllocatorThreadSafe&) const { return false; }
-};
-
 typedef std::set<HoleRecord, std::less<HoleRecord>, cRZFastSTLAllocatorThreadSafe<HoleRecord> > tHoleSet;
 
 struct cGZDBPendingHole {  // guess
@@ -651,6 +667,8 @@ public:
     bool AllocateSpaceInternal(uint32& offset, uint32 size);
     bool CompactDatabaseInternal();
     bool RemoveOpenRecords();  // guess
+    uint32 GetTypeCount();     // guess
+    uint32 GetGroupCount();    // guess
 
     bool mbModified;
     char mUnknown35[3];
@@ -1043,7 +1061,7 @@ bool cGZDBSegmentPackedFile::IsRecordMarked(const cGZPersistResourceKey& key) {
     cGZPersistResourceKey localKey = key;
     cGZDBRecordInfo* info = mpIndex->Find(localKey, mbFindFlagA, mbFindFlagB);
     if (info)
-        return info->mbCompressed;
+        return info->mbCommitted;
     return false;
 }
 
@@ -1174,6 +1192,32 @@ bool cGZDBSegmentPackedFile::IsOpen() {
     return (mFlags & 3) != 0;
 }
 
+// Not matching yet
+uint32 cGZDBSegmentPackedFile::GetTypeCount() {
+    cRZCriticalSectionHolder lock(mLock);
+    if (!mpTypeUseCounts) {
+        std::set<uint32> found;
+        mpIndex->GetTypes(found);
+        for (std::map<cGZPersistResourceKey, cGZDBRecordData*>::iterator it = mOpenRecords.begin(), end = mOpenRecords.end(); it != end; ++it)
+            found.insert(it->first.mType);
+        return found.size();
+    }
+    return mpTypeUseCounts->size();
+}
+
+// Not matching yet
+uint32 cGZDBSegmentPackedFile::GetGroupCount() {
+    cRZCriticalSectionHolder lock(mLock);
+    if (!mpGroupUseCounts) {
+        std::set<uint32> found;
+        mpIndex->GetGroups(found);
+        for (std::map<cGZPersistResourceKey, cGZDBRecordData*>::iterator it = mOpenRecords.begin(), end = mOpenRecords.end(); it != end; ++it)
+            found.insert(it->first.mGroup);
+        return found.size();
+    }
+    return mpGroupUseCounts->size();
+}
+
 cGZDBPFIndexCompressed::~cGZDBPFIndexCompressed() {
 }
 
@@ -1188,9 +1232,30 @@ uint32 cGZDBPFIndexCompressed::GetRecordCount() {
     return mKeys.size();
 }
 
+// Not matching yet
+void cGZDBPFIndexCompressed::GetTypes(std::set<uint32>& types) {
+    for (tKeyList::iterator it = mGroupKeys.begin(); it != mGroupKeys.end(); ++it)
+        types.insert(it->mType);
+}
+
+// Not matching yet
 void cGZDBPFIndexCompressed::GetGroups(std::set<uint32>& groups) {
     for (tKeyList::iterator it = mGroupKeys.begin(); it != mGroupKeys.end(); ++it)
         groups.insert(it->mGroup);
+}
+
+// Not matching yet
+void cGZDBPFIndexModifiable::GetTypes(std::set<uint32>& types) {
+    tRecordMap::iterator it, last;
+    for (it = mRecords.begin(), last = mRecords.end(); it != last; ++it)
+        types.insert(it->first.mType);
+}
+
+// Not matching yet
+void cGZDBPFIndexModifiable::GetGroups(std::set<uint32>& groups) {
+    tRecordMap::iterator it, last;
+    for (it = mRecords.begin(), last = mRecords.end(); it != last; ++it)
+        groups.insert(it->first.mGroup);
 }
 
 bool cGZDBPFIndexStatic::IsEmpty() {

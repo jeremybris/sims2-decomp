@@ -566,6 +566,7 @@ void cTSObjectSelector::SetSaveType(short type) { mSaveType = type; }
 
 const char* cTSObjectSelector::GetObjectName() { return mName.c_str(); }
 
+// Not matching yet: the game calls std::string::assign, which is inlined here.
 void cTSObjectSelector::SetObjectName(const char* name) {
     mName.assign(name);
     if (mDefinition) mDefinition->SetName(mName);
@@ -911,8 +912,6 @@ void cTSObjectSelector::Unknown74() {
     mUnknownA8.Clear();
 }
 
-// guess: stands in for a function not yet written that also sets a string from text.
-void SetText(cRZString& string, const char* text) { string.assign(text); }
 
 class cIEdithMTObjectStub : public cIGZUnknown {  // guess
 public:

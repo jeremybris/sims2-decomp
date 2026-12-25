@@ -1426,7 +1426,7 @@ public:
 
 class cITSPerson;
 
-typedef std::unordered_set<uint32> tRoomSet;
+typedef std::unordered_set<uint32, std::hash<uint32>, std::equal_to<uint32>, cRZAllocator<uint32> > tRoomSet;
 
 class cTSRoomFinder {  // guess
 public:
@@ -2285,16 +2285,15 @@ int cTSPerson::Method154(uint32 id) {
     return catalog->Method87(id, guid, 0, 0);
 }
 
-// Not matching yet
 int cTSPerson::CreateObjectFromPersonalInventoryItem(long id) {
     cTSObjectCatalog* catalog = mContext->GetCatalog();
     uint32 guid = GetObject()->GetSelector()->GetGUID();
-    int index = 0;
+    uint16 index = 0;
     cTSInventory* inventory = MyInventory();
     if (inventory) {
         tInventoryItems::iterator it = inventory->Begin();
         tInventoryItems::iterator end = inventory->End();
-        for (unsigned short i = 1; it != end; ++it, ++i) {
+        for (uint16 i = 1; it != end; ++it, ++i) {
             cAutoRef<cTSInventoryItem> item = *it;
             if (item && item->GetID() == id) {
                 index = i;
@@ -2311,14 +2310,14 @@ int cTSPerson::CreateObjectFromShoppingCartItem(long id) {
     cTSObjectCatalog* catalog = mContext->GetCatalog();
     cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
     if (system && system->GetCurrent() && system->GetManager()) {
-        uint16 lot = system->GetCurrent()->GetLot()->GetValue();
+        int lot = system->GetCurrent()->GetLot()->GetValue();
         cTSInventory* cart = system->GetManager()->GetCart(lot);
         if (cart) {
             uint32 guid = cart->GetGUID();
-            int index = 0;
+            uint16 index = 0;
             tInventoryItems::iterator it = cart->Begin();
             tInventoryItems::iterator end = cart->End();
-            for (unsigned short i = 1; it != end; ++it, ++i) {
+            for (uint16 i = 1; it != end; ++it, ++i) {
                 cAutoRef<cTSInventoryItem> item = *it;
                 if (item && item->GetID() == id) {
                     index = i;

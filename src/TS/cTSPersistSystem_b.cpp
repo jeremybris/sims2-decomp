@@ -497,15 +497,15 @@ public:
     virtual bool DeleteGroupSegments(uint32 group, bool onlyOwn) = 0;
     virtual bool DeleteGroupSegments(const cIGZString& name, bool onlyOwn);
     virtual void PS25();
-    virtual void PS26();
-    virtual void PS27();
+    virtual void PS26(cIGZPersistDBSegment* segment);  // guess
+    virtual void PS27(const cIGZString& path);  // guess
     virtual void PS28();
     virtual void PS29();
     virtual bool DoesDataSegmentContainGroup(cIGZPersistDBSegment& segment, uint32 group);
     virtual bool PS31(cIGZPersistDBSegment* segment, cIGZString& path);  // guess
     virtual uint32 PS32(cIGZPersistDBSegment* segment, const cGZPersistResourceKey& key);  // guess
     virtual bool PS33(const cGZPersistResourceKey& key, uint32 id, void** out);  // guess
-    virtual void PS34();
+    virtual bool PS34(const cGZPersistResourceKey& key, uint32 id, void** out);  // guess
     virtual uint32 PS35(tKeyList& keys, uint32 group);  // guess
     virtual void PS36();
     virtual void PS37();
@@ -748,6 +748,9 @@ public:
     virtual bool PS31(cIGZPersistDBSegment* segment, cIGZString& path);
     virtual uint32 PS32(cIGZPersistDBSegment* segment, const cGZPersistResourceKey& key);
     virtual bool PS33(const cGZPersistResourceKey& key, uint32 id, void** out);
+    virtual void PS26(cIGZPersistDBSegment* segment);
+    virtual void PS27(const cIGZString& path);
+    virtual bool PS34(const cGZPersistResourceKey& key, uint32 id, void** out);
     virtual uint32 PS35(tKeyList& keys, uint32 group);
     virtual void PS41();
     virtual void PS48(uint32 group, std::vector<tProductPtr<cIGZPersistDBSegment>, cRZAllocator<tProductPtr<cIGZPersistDBSegment> > >& out);
@@ -1316,6 +1319,45 @@ void cTSPersistSystem::PS48(uint32 group, std::vector<tProductPtr<cIGZPersistDBS
         tSegmentList* list = BuildGroupMap(group);
         out.insert(out.end(), list->begin(), list->end());
     }
+}
+
+bool cTSPersistSystem::PS34(const cGZPersistResourceKey& key, uint32 id, void** out) {
+    cRZAutoLock lock(mSegmentMutex);
+    uint32 group = key.mGroup;
+    tGroupMap::iterator found = mGroupSegments.find(group);
+    tSegmentList* list = found != mGroupSegments.end() ? &found->second : BuildGroupMap(group);
+    uint32 best = 0;
+    cIGZPersistDBSegment* bestSegment = 0;
+    cRZAutoRefCount<cIGZUnknown> packaged;
+    bool bestPackaged = false;
+    for (tSegmentList::iterator it = list->begin(); it != list->end(); ++it) {
+        cIGZPersistDBSegment* segment = *it;
+        uint32 score = PS32(segment, key);
+        packaged = 0;
+        bool isPackaged = segment->QueryInterface(0x286d4a6a, reinterpret_cast<void**>(packaged.AsPPObj()));
+        if (score > best) {
+            best = score;
+            bestSegment = segment;
+            bestPackaged = isPackaged;
+        } else if (!bestPackaged && score == best && isPackaged) {
+            best = score;
+            bestSegment = segment;
+            bestPackaged = isPackaged;
+        }
+    }
+    if (bestSegment) return bestSegment->QueryInterface(id, out);
+    return false;
+}
+
+void cTSPersistSystem::PS27(const cIGZString& path) {
+    cRZAutoLock lock(mSegmentMutex);
+    cRZString name;
+    SplitPath(cRZString(path), 0, 0, &name, 0);
+    uint32 group = GetGroupId(name);
+    tGroupMap::iterator found = mGroupSegments.find(group);
+    tSegmentList* list = found != mGroupSegments.end() ? &found->second : BuildGroupMap(group);
+    if (!list) return;
+    for (tSegmentList::iterator it = list->begin(), end = list->end(); it != end; ++it) PS26(*it);
 }
 
 // Not matching yet: register allocation differs.
