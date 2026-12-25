@@ -7357,6 +7357,7 @@
  "?SetBrushWidthChoice@cTSUserToolTerrainSculpt@@QAEXI@Z": "a068f853",
  "?SetButtonChecked@cTSWinProcBaseDialog@@QAEXI_N@Z": "a07b25f1",
  "?SetButtonEnabled@@YAXPAVcIGZWin@@I_N@Z": "a09351fd",
+ "?SetButtonEnabled@@YA_NPAVcIGZWin@@I_N@Z": "a09351fd",
  "?SetButtonNotification@@YAXPAVcIGZWin@@I0@Z": "a09352b0",
  "?SetButtonState@cTSWinProcBaseDialog@@QAEXI_N@Z": "a07b2535",
  "?SetCacheDirectory@cRZFTPClient@@QAEXABVcRZString@@@Z": "a099818f",

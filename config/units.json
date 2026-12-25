@@ -28,6 +28,23 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/GZWinControls.cpp": {
+  "category": "game",
+  "functions": {
+   "?CheckWindowChild@@YA_NPAVcIGZWin@@I@Z": "a0935195",
+   "?HideControl@@YAXPAVcIGZWin@@@Z": "a09351b9",
+   "?IsButtonState@@YA_NPAVcIGZWin@@I@Z": "a0935100",
+   "?RegisterNotification@@YA_NPAVcIGZWin@@IPAVcIGZString@@@Z": "a0935140",
+   "?SetButtonEnabled@@YA_NPAVcIGZWin@@I_N@Z": "a09351fd",
+   "?SetButtonNotification@@YA_NPAVcIGZWin@@I0@Z": "a09352b0",
+   "?SetRadioButtons@@YAXPAVcIGZWin@@IHI@Z": "a09350d2",
+   "?SetWindowVisible@@YA_NPAVcIGZWin@@I_N@Z": "a093526f",
+   "?ShowControl@@YAXPAVcIGZWin@@@Z": "a0935329",
+   "?UpdateThumbnailButton@@YA_NPAVcIGZWin@@I_N1@Z": "a09352d8"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/GetSystemCodePage.cpp": {
   "category": "game",
   "functions": {
