@@ -889,6 +889,7 @@
    "?CharHeight@cGZFont@@UAEJPBXK@Z": "a090b66c",
    "?CharWidth@cGZFont@@UAEJPBXK@Z": "a090b672",
    "?Clear@cGZCharCache@@QAEXXZ": "a090b6ba",
+   "?ConvertCharToUnicode@cGZFont@@QAEIPBXKPAK@Z": "a090b6e1",
    "?FinalRelease@cGZFont@@QAEXXZ": "a090c7a4",
    "?GetAdvanceScaling@cGZFont@@UBEXAAM0@Z": "a090cbb9",
    "?GetAdvanceWidth@cGZFont@@UAEJPBXK@Z": "a090cbd2",
