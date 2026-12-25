@@ -1,4 +1,6 @@
 #include "cRZAutoRefCount.h"
+#include <vector>
+#include <cmath>
 
 template <class T>
 class cRefHolder {  // guess
@@ -26,9 +28,10 @@ public:
 struct cVector3 { float x, y, z; };  // guess
 struct cPosition { float x, y, z; };  // guess
 class cIGZEffect;  // guess
+class cITSStateRenderer;  // guess
 class cITSObject;  // guess
 class cTSUserToolHost;  // guess
-struct cQuaternion;  // guess
+struct cQuaternion { float mData[4]; };  // guess
 class cIGZVariant;
 class cIClassFactory;  // guess
 
@@ -65,6 +68,92 @@ struct cKeySet {  // guess
 };
 
 class cIGZMessage2;
+class cIGZWin {  // guess
+public:
+    virtual bool Win163(cIGZUnknown* unknown);  // guess
+};
+
+class cITSStateRenderer : public cIGZUnknown {  // guess
+public:
+    virtual void Renderer03();
+    virtual void Renderer04();
+    virtual void Renderer05();
+    virtual void Renderer06();
+    virtual void Renderer07();
+    virtual void Renderer08();
+    virtual void Renderer09();
+    virtual void Renderer10();
+    virtual void Renderer11();
+    virtual void Renderer12();
+    virtual void Renderer13();
+    virtual void Renderer14();
+    virtual void Renderer15();
+    virtual void Renderer16();
+    virtual void Renderer17();
+    virtual void Renderer18();
+    virtual void Renderer19();
+    virtual void Renderer20();
+    virtual void Renderer21();
+    virtual void Renderer22();
+    virtual void Renderer23();
+    virtual void Renderer24();
+    virtual void Renderer25();
+    virtual void Renderer26();
+    virtual void Renderer27();
+    virtual void Renderer28();
+    virtual void Renderer29();
+    virtual void Renderer30();
+    virtual void Renderer31();
+    virtual void Renderer32();
+    virtual void Renderer33();
+    virtual cITSStateRenderer* View34();  // guess
+    virtual void Renderer35();
+    virtual void Renderer36();
+    virtual void Renderer37();
+    virtual void Renderer38();
+    virtual void Renderer39();
+    virtual void Renderer40();
+    virtual void Renderer41();
+    virtual void Renderer42();
+    virtual void Renderer43();
+    virtual void Renderer44();
+    virtual void Renderer45();
+    virtual void View46(cITSStateRenderer* renderer);  // guess
+    virtual void Renderer47();
+    virtual void Renderer48();
+    virtual void Renderer49();
+    virtual void Renderer50();
+    virtual void Renderer51();
+    virtual void Renderer52();
+    virtual void Renderer53();
+    virtual void Renderer54();
+    virtual void Renderer55();
+    virtual void Renderer56();
+    virtual void Renderer57();
+    virtual void Renderer58();
+    virtual void Renderer59();
+    virtual void Renderer60();
+    virtual void Renderer61();
+    virtual void Renderer62();
+    virtual void Renderer63();
+    virtual void Renderer64();
+    virtual void Renderer65();
+    virtual void Renderer66();
+    virtual void Renderer67();
+    virtual void Renderer68();
+    virtual void Renderer69();
+    virtual void Renderer70();
+    virtual void Renderer71();
+    virtual void Renderer72();
+    virtual void Renderer73();
+    virtual void Renderer74();
+    virtual void Renderer75();
+    virtual void Renderer76();
+    virtual void View77(const char* name);  // guess
+    virtual void Renderer78(); virtual void Renderer79();
+    virtual void View80(int value);  // guess
+};
+cITSStateRenderer* ConvertRenderer(void* renderer);  // guess
 
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
@@ -174,10 +263,32 @@ public:
 
     int mRooms[3];
     bool mLimitRooms;
+    bool mFlag3d;  // guess
+    bool mFlag3e;  // guess
+    char mPad3f;   // guess
     int mUnknown40[4];
 };
 
 class cITSObject;  // guess
+class cITSApplication {  // guess
+public:
+    virtual void App00(); virtual void App01(); virtual void App02(); virtual void App03();
+    virtual void App04(); virtual void App05(); virtual void App06(); virtual void App07();
+    virtual void App08(); virtual void App09();
+    virtual void App10(int a, int b, float c);
+    virtual void App11(); virtual void App12(); virtual void App13(); virtual void App14();
+    virtual void App15(); virtual void App16(); virtual void App17(); virtual void App18();
+    virtual void App19(); virtual void App20(); virtual void App21(); virtual void App22();
+    virtual void App23(const char* name, int a, int b, uint32 id, void** out, int c);  // guess
+    virtual void App24(); virtual void App25(); virtual void App26();
+    virtual void App27(); virtual void App28(); virtual void App29(); virtual void App30();
+    virtual void App31(); virtual void App32(); virtual void App33(); virtual void App34();
+    virtual void App35(); virtual void App36(); virtual void App37();
+    virtual cITSApplication* App38();
+};
+cITSApplication* GetApplication();
+void SomeGlobalUpdate();  // guess
+
 class cIObject {  // guess
 public:
     virtual void Object00();
@@ -398,6 +509,21 @@ public:
     virtual void Def141(); virtual void Def142(); virtual void Def143(); virtual void Def144();
     virtual void Def145(); virtual void Def146(); virtual void Def147();
     virtual bool Def148();  // guess
+    virtual void Def149(); virtual void Def150(); virtual void Def151(); virtual void Def152();
+    virtual void Def153(); virtual void Def154(); virtual void Def155(); virtual void Def156();
+    virtual void Def157(); virtual void Def158(); virtual void Def159(); virtual void Def160();
+    virtual void Def161(); virtual void Def162(); virtual void Def163(); virtual void Def164();
+    virtual void Def165(); virtual void Def166(); virtual void Def167(); virtual void Def168();
+    virtual void Def169(); virtual void Def170(); virtual void Def171(); virtual void Def172();
+    virtual void Def173(); virtual void Def174(); virtual void Def175(); virtual void Def176();
+    virtual void Def177(); virtual void Def178(); virtual void Def179(); virtual void Def180();
+    virtual void Def181(); virtual void Def182(); virtual void Def183(); virtual void Def184();
+    virtual void Def185(); virtual void Def186(); virtual void Def187(); virtual void Def188();
+    virtual void Def189(); virtual void Def190(); virtual void Def191(); virtual void Def192();
+    virtual void Def193(); virtual void Def194(); virtual void Def195(); virtual void Def196();
+    virtual void Def197(); virtual void Def198(); virtual void Def199(); virtual void Def200();
+    virtual void Def201(); virtual void Def202(); virtual void Def203(); virtual void Def204();
+    virtual void Def205(); virtual void Def206(); virtual void Def207(); virtual void Def208();
 };
 class cIGZCatalogResource : public cIGZUnknown {  // guess
 public:
@@ -441,7 +567,7 @@ public:
     virtual void Obj06();
     virtual void Obj07();
     virtual void Obj08();
-    virtual void Obj09();
+    virtual void Obj09(uint32 a, uint32 b, void** out);  // guess
     virtual void Obj10();
     virtual void Obj11();
     virtual void Obj12();
@@ -466,7 +592,7 @@ public:
     virtual void Obj31();
     virtual void Obj32();
     virtual void Obj33();
-    virtual void Obj34();
+    virtual cITSObject* Obj34();  // guess
     virtual void Obj35();
     virtual void Obj36();
     virtual void Obj37();
@@ -474,12 +600,12 @@ public:
     virtual void Obj39();
     virtual void Obj40();
     virtual void Obj41();
-    virtual void Obj42();
+    virtual const cVector3* Obj42(cQuaternion* out);  // guess
     virtual int GetRotation();  // guess
     virtual void Obj44();
     virtual void Obj45();
-    virtual void Obj46();
-    virtual void Obj47();
+    virtual void Obj46(cITSObject* object);  // guess
+    virtual short Obj47();  // guess
     virtual void Obj48();
     virtual void Obj49();
     virtual void Obj50();
@@ -530,7 +656,7 @@ public:
     virtual void Obj95();
     virtual void Obj96();
     virtual int GetDirection();  // guess
-    virtual void Obj98();
+    virtual int Obj98();  // guess
     virtual void Obj99();
     virtual void Obj100();
     virtual void Obj101();
@@ -540,15 +666,15 @@ public:
     virtual void Obj105(); virtual void Obj106(); virtual void Obj107(); virtual void Obj108();
     virtual void Obj109(); virtual void Obj110(); virtual void Obj111(); virtual void Obj112();
     virtual uint16 Obj113();
-    virtual void Obj114(); virtual void Obj115(); virtual void Obj116();
+    virtual void Obj114(); virtual void Obj115(); virtual bool Obj116();
     virtual void Obj117(); virtual void Obj118(); virtual void Obj119();
     virtual cITSObject* Obj120();  // guess
-    virtual void Obj121(); virtual void Obj122(); virtual void Obj123(); virtual void Obj124();
-    virtual void Obj125(); virtual void Obj126(); virtual void Obj127(); virtual void Obj128();
+    virtual void Obj121(); virtual bool Obj122(); virtual void Obj123(); virtual void Obj124();
+    virtual void Obj125(); virtual bool Obj126(); virtual void Obj127(); virtual void Obj128();
     virtual void Obj129(); virtual void Obj130(); virtual void Obj131(); virtual void Obj132();
     virtual void Obj133(); virtual void Obj134(); virtual void Obj135(); virtual void Obj136();
     virtual void Obj137(); virtual void Obj138(); virtual void Obj139(); virtual void Obj140();
-    virtual void Obj141(); virtual void Obj142(); virtual void Obj143(); virtual void Obj144();
+    virtual void Obj141(); virtual void Obj142(); virtual bool Obj143(); virtual void Obj144();
     virtual void Obj145(); virtual void Obj146(); virtual void Obj147(); virtual void Obj148();
     virtual void Obj149(); virtual void Obj150(); virtual void Obj151(); virtual void Obj152();
     virtual void Obj153(); virtual void Obj154(); virtual void Obj155(); virtual void Obj156();
@@ -562,6 +688,11 @@ public:
     virtual void Obj185(); virtual void Obj186(); virtual void Obj187();
     virtual bool Obj188();  // guess
     virtual void Obj189(); virtual void Obj190();
+    virtual void Obj191(); virtual void Obj192(); virtual void Obj193(); virtual void Obj194();
+    virtual void Obj195(); virtual void Obj196(); virtual void Obj197(); virtual void Obj198();
+    virtual void Obj199(); virtual void Obj200(); virtual void Obj201(); virtual void Obj202();
+    virtual void Obj203(); virtual void Obj204(); virtual void Obj205(); virtual void Obj206();
+    virtual void Obj207(); virtual void Obj208();
     void AddSomething(cITSObject* object);  // guess
 };class cVariantArgs {  // guess
 public:
@@ -685,18 +816,18 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual void Msg03();
-    virtual void Msg04();
+    virtual uint32 GetType();  // guess
     virtual void SetType(uint32 type);  // guess
     virtual void Msg06();
     virtual void Msg07();
-    virtual void Msg08();
-    virtual void Msg09();
-    virtual void Msg10();
+    virtual bool Msg08();  // guess
+    virtual int Msg09();  // guess
+    virtual cITSObject* Msg10();  // guess
     virtual void SetSource(uint32 id);  // guess
     virtual void Msg12();
-    virtual void Msg13();
+    virtual bool Msg13();  // guess
     virtual void Msg14();
-    virtual void Msg15();
+    virtual cITSObject* Msg15();  // guess
     virtual void SetData(int data);  // guess
     int mData[10];
 };
@@ -776,15 +907,24 @@ public:
     virtual void Type11();
     virtual void Type12();
     virtual bool IsSet13();  // guess
+    cITSObject* GetObject();  // guess
 };
 struct cTileRef { cTileRef() {} int mData[4]; };  // guess
 struct cTSLocation { int mData[3]; cTSLocation() {} };  // guess
 void GetLocationTile(cTileRef* out, const cTSLocation& location);  // guess
 bool IsTileValid(const cTileRef& tile);  // guess
 cTSLocation PositionToLocation(const cVector3& pos);  // guess
+void LocationToPosition(cVector3* out, const cTSLocation& location);  // guess
+struct cPlacementData;  // guess
 struct cPlacementTile {  // guess
     void Reset();  // guess
+    void SetPlacement(const cPlacementData& data);  // guess
     int mData[1];
+};
+struct cPlacementData {  // guess
+    cPlacementData(int a, cITSObject* object, int b);
+    ~cPlacementData();
+    int mData[6];
 };
 bool IsElevator(cITSObject* object);  // guess
 bool IsStairs(cITSObject* object);  // guess
@@ -800,6 +940,7 @@ class cTSDirectionPicker {  // guess
 public:
     bool SetDirection(const int& direction);  // guess
     void SetObject(cITSObject* object);  // guess
+    bool HasObject();  // guess
 };
 class cTSPlacementView {  // guess
 public:
@@ -860,12 +1001,12 @@ public:
     virtual void View54();
     virtual void View55();
     virtual void View56();
-    virtual void View57();
+    virtual bool View57(const cTSLocation* location);  // guess
     virtual void View58();
     virtual void View59();
     virtual void View60();
     virtual void View61();
-    virtual void View62();
+    virtual float View62(const cVector3* pos);  // guess
     virtual void View63();
     virtual void View64();
     virtual void View65();
@@ -873,6 +1014,14 @@ public:
     virtual void View67();
     virtual void View68();
     virtual bool IsVisible(const cPosition& pos);  // guess
+    virtual bool View70(const cVector3* pos);  // guess
+    virtual void View71(); virtual void View72(); virtual void View73(); virtual void View74();
+    virtual void View75(); virtual void View76(); virtual void View77(); virtual void View78();
+    virtual void View79(); virtual void View80(); virtual void View81(); virtual void View82();
+    virtual void View83(); virtual void View84(); virtual void View85(); virtual void View86();
+    virtual void View87(); virtual void View88(); virtual void View89(); virtual void View90();
+    virtual void View91(); virtual void View92(); virtual void View93(); virtual void View94();
+    virtual float View95();  // guess
 };
 
 static __forceinline bool IsTileAt(const cTSLocation& location) {
@@ -897,19 +1046,23 @@ struct cMessageRef {  // guess
     cTSWantMessage* mPtr;
 };
 
-struct cStatusEntry { int mData[2]; };  // guess
-struct cStatusVector {  // guess
-    char* mBegin;
-    char* mEnd;
-    char* mCap;
-    int Size() { return (int)(mEnd - mBegin) >> 3; }
-    void Clear();  // guess
+class cRendererHolder {  // guess
+public:
+    cRendererHolder();
+    ~cRendererHolder();
+    cRendererHolder(const cRendererHolder& other);
+    cRendererHolder& operator=(cITSStateRenderer* renderer);
+    cITSStateRenderer* mPtr;
+};
+
+struct cStatusEntry {  // guess
+    cRendererHolder mData[2];
 };
 
 struct cToolStatus {  // guess
     void Refresh();  // guess
     int mUnknown0[3];
-    cStatusVector mVector;
+    std::vector<cStatusEntry> mVector;
 };
 
 class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
@@ -925,6 +1078,152 @@ public:
     virtual void GroundUnknown62();
 };
 
+class cValueObject;  // guess
+struct cStatusHolder {  // guess
+    cValueObject* mPtr;
+    void** ReleaseAndGet();  // guess
+};
+
+class cCollectionFilter {  // guess
+public:
+    cCollectionFilter(int a, unsigned int b);
+    ~cCollectionFilter();
+    int mData[3];
+};
+
+class cStatusIter;
+class cIterItem {
+public:
+    virtual void Item00(); virtual void Item01(); virtual void Item02(); virtual void Item03();
+    virtual void Item04(); virtual void Item05(); virtual void Item06(); virtual void Item07();
+    virtual void Item08(); virtual void Item09(); virtual void Item10(); virtual void Item11();
+    virtual void Item12(); virtual void Item13(); virtual void Item14(); virtual void Item15();
+    virtual void Item16(); virtual void Item17(); virtual void Item18(); virtual void Item19();
+    virtual void Item20(); virtual void Item21(); virtual void Item22(); virtual void Item23();
+    virtual void Item24(); virtual void Item25(); virtual void Item26(); virtual void Item27();
+    virtual void Item28();
+    virtual void Item29(int a, int b);  // guess
+};
+
+class cStatusIter {  // guess
+public:
+    virtual void Iter00(); virtual void Iter01(); virtual void Iter02(); virtual void Iter03();
+    virtual bool Iter04(void* arg);  // guess
+    virtual cIterItem* Iter05();  // guess
+    virtual void Iter06();  // guess
+};
+
+struct cStatusQuery {  // guess
+    cStatusIter* mPtr0;
+    void* mPtr1;
+    void* mPtr2;
+    ~cStatusQuery();
+};
+
+class cValueObject {  // guess
+public:
+    virtual void Value00(); virtual void Value01(); virtual void Value02(); virtual void Value03();
+    virtual void Value04(); virtual void Value05(); virtual void Value06(); virtual void Value07();
+    virtual void Value08(); virtual void Value09(); virtual void Value10(); virtual void Value11();
+    virtual void Value12(); virtual void Value13(); virtual void Value14(); virtual void Value15();
+    virtual void Value16(); virtual void Value17(); virtual void Value18(); virtual void Value19();
+    virtual void Value20(); virtual void Value21(); virtual void Value22(); virtual void Value23();
+    virtual void Value24(); virtual void Value25(); virtual void Value26(); virtual void Value27();
+    virtual void Value28(); virtual void Value29(); virtual void Value30(); virtual void Value31();
+    virtual void Value32(); virtual void Value33();
+    virtual cITSObject* Obj34();  // guess
+    virtual void Value35(); virtual void Value36(); virtual void Value37(); virtual void Value38();
+    virtual void Value39(); virtual void Value40(); virtual void Value41(); virtual void Value42();
+    virtual void Value43();
+    virtual cStatusQuery Obj44(int zero, cCollectionFilter* filter);  // guess
+    virtual void Value45(); virtual void Value46(); virtual void Value47(); virtual void Value48();
+    virtual void Value49(); virtual void Value50(); virtual void Value51(); virtual void Value52();
+    virtual void Value53(); virtual void Value54(); virtual void Value55(); virtual void Value56();
+    virtual void Value57(); virtual void Value58(); virtual void Value59(); virtual void Value60();
+    virtual void Value61(); virtual void Value62(); virtual void Value63(); virtual void Value64();
+    virtual void Value65(); virtual void Value66(); virtual void Value67(); virtual void Value68();
+    virtual void Value69(); virtual void Value70(); virtual void Value71(); virtual void Value72();
+    virtual void Value73(); virtual void Value74(); virtual void Value75(); virtual void Value76();
+    virtual void Value77(); virtual void Value78(); virtual void Value79(); virtual void Value80();
+    virtual void Value81(); virtual void Value82(); virtual void Value83(); virtual void Value84();
+    virtual void Value85(); virtual void Value86(); virtual void Value87(); virtual void Value88();
+    virtual void Value89(); virtual void Value90(); virtual void Value91(); virtual void Value92();
+    virtual void Value93(); virtual void Value94(); virtual void Value95();
+    virtual void Obj96(int a, int b);  // guess
+    virtual void Value97(); virtual void Value98(); virtual void Value99(); virtual void Value100();
+    virtual void Value101(); virtual void Value102(); virtual void Value103(); virtual void Value104();
+    virtual void Value105(); virtual void Value106(); virtual void Value107(); virtual void Value108();
+    virtual void Value109(); virtual void Value110(); virtual void Value111(); virtual void Value112();
+    virtual void Value113(); virtual void Value114(); virtual void Value115();
+    virtual void Obj116(int a);  // guess
+    virtual void Value117(); virtual void Value118(); virtual void Value119(); virtual void Value120();
+    virtual void Value121(); virtual void Value122(); virtual void Value123(); virtual void Value124();
+    virtual void Value125(); virtual void Value126(); virtual void Value127();
+    virtual bool Obj128(int a);  // guess
+};
+
+class cPartOwner {  // guess
+public:
+    virtual void Part00(); virtual void Part01(); virtual void Part02(); virtual void Part03();
+    virtual void Part04(); virtual void Part05(); virtual void Part06(); virtual void Part07();
+    virtual void Part08(); virtual void Part09(); virtual void Part10(); virtual void Part11();
+    virtual void Part12(); virtual void Part13(); virtual void Part14(); virtual void Part15();
+    virtual void Part16(); virtual void Part17(); virtual void Part18(); virtual void Part19();
+    virtual void Part20(); virtual void Part21(); virtual void Part22(); virtual void Part23();
+    virtual void Part24(); virtual void Part25(); virtual void Part26(); virtual void Part27();
+    virtual void Part28(); virtual void Part29(); virtual void Part30(); virtual void Part31();
+    virtual void Part32(); virtual void Part33(); virtual void Part34(); virtual void Part35();
+    virtual void Part36(); virtual void Part37(); virtual void Part38(); virtual void Part39();
+    virtual void Part40(); virtual void Part41(); virtual void Part42(); virtual void Part43();
+    virtual void Part44(); virtual void Part45(); virtual void Part46(); virtual void Part47();
+    virtual void Part48(); virtual void Part49(); virtual void Part50(); virtual void Part51();
+    virtual void Part52(); virtual void Part53(); virtual void Part54(); virtual void Part55();
+    virtual void Part56(); virtual void Part57(); virtual void Part58(); virtual void Part59();
+    virtual void Part60(); virtual void Part61(); virtual void Part62(); virtual void Part63();
+    virtual void Part64(); virtual void Part65(); virtual void Part66(); virtual void Part67();
+    virtual void Part68();
+    virtual bool Part69(int index);  // guess
+};
+
+class cTSPersonGlobals {  // guess
+public:
+    virtual void Person00(); virtual void Person01(); virtual void Person02(); virtual void Person03();
+    virtual void Person04(); virtual void Person05(); virtual void Person06(); virtual void Person07();
+    virtual void Person08(); virtual void Person09(); virtual void Person10(); virtual void Person11();
+    virtual void Person12(); virtual void Person13(); virtual void Person14(); virtual void Person15();
+    virtual void Person16(); virtual void Person17(); virtual void Person18(); virtual void Person19();
+    virtual void Person20(); virtual void Person21(); virtual void Person22(); virtual void Person23();
+    virtual void Person24(); virtual void Person25(); virtual void Person26(); virtual void Person27();
+    virtual void Person28(); virtual void Person29(); virtual void Person30(); virtual void Person31();
+    virtual void Person32(); virtual void Person33(); virtual void Person34(); virtual void Person35();
+    virtual void Person36(); virtual void Person37(); virtual void Person38(); virtual void Person39();
+    virtual void Person40();
+    virtual bool Person41();  // guess
+};
+cTSPersonGlobals* GetPersonGlobals();
+bool CheckPlacementGeometry(cITSObject* object, const cVector3* a, const cVector3* b, void* c);  // guess
+
+class cToolPlacementHelper {  // guess
+public:
+    void MethodA(cVector3* pos, float value, int a, int b);  // guess
+    void MethodB(cVector3* pos, float value, int a, int b);  // guess
+};
+
+struct cLocationIterator {  // guess
+    cLocationIterator(const cTSLocation* location);
+    ~cLocationIterator();
+    bool IsEnd();
+    void Next();
+    void GetCurrent(cVector3* pos);
+    int mData[4];
+};
+
+bool CheckSurface(const cVector3* pos, float value, int a, int b);  // guess
+bool CheckPlacementValid(cITSObject* object, int value);  // guess
+
+extern void* gStatusRendererA;  // guess
+extern void* gStatusRendererB;  // guess
+
 class cTSUserToolObject : public cTSUserToolGroundBased {  // guess
 public:
     virtual bool Init(cIGZVariant* args);
@@ -937,7 +1236,7 @@ public:
     virtual void Deselect(int object);  // guess
     virtual void MoveTo(const cTSLocation& location);  // guess
     virtual void Tool63();
-    virtual void Tool64();
+    virtual void Tool64(const cPosition* pos, bool value);  // guess
     virtual bool Activate();  // guess
     virtual void CreateCursor();  // guess
     virtual void RefreshCursor();  // guess
@@ -961,10 +1260,10 @@ public:
     virtual bool IsBuildMode();  // guess
     virtual void SetVisibleState(bool value);  // guess
     virtual void Tool87();
-    virtual void Tool88();
+    virtual void Tool88(const cVector3& pos);  // guess
     virtual bool IsValidType();  // guess
     virtual void Tool90(cTSDirectionPicker* picker);  // guess
-    virtual void Tool91();
+    virtual cVector3* Tool91(cVector3* out, const cPosition* pos);  // guess
     virtual bool Tool92(cITSObject* object);  // guess
     virtual void Tool93();
     virtual void Tool94();
@@ -993,8 +1292,23 @@ public:
     void SetHolder(int object, bool value);  // guess
     void SetObjectValue(int value);  // guess
     void ClearFlag50();  // guess
+    void SetFlag50();    // guess
+    bool FlagB0();       // guess
     bool FlagB2();       // guess
     void ClearStatusVector();  // guess
+    cITSObject* GetStatusObject(int index, int which);  // guess
+    void UpdatePlacement();  // guess
+    void RefreshToolState();  // guess
+    void SetTargetObjects(cITSObject* first, cITSObject* second);  // guess
+    void PrepareCallHost19();  // guess
+    void SetCursor(bool value);  // guess
+    cITSStateRenderer* GetRendererFor(void* arg);  // guess
+    void AddStatusEntry();  // guess
+    bool CheckObjectState(cITSObject* object, bool a, bool b);  // guess
+    bool CheckLocationFree(cITSObject* object, const cTSLocation* location);  // guess
+    bool CheckLocationBlocked(cITSObject* object, const cTSLocation* location);  // guess
+    void ProcessValue(cPartOwner* owner, int index, cITSObject* object);  // guess
+    void UpdateDirection(const cTSLocation& location);  // guess
 
     bool mbFlag50;  // guess
     char mUnknown51[3];
@@ -1007,14 +1321,18 @@ public:
     int mUnknown80[8];
     int mDirection;
     int mUnknowna4[3];
-    char mUnknownB0;   // guess
+    bool mUnknownB0;   // guess
     char mUnknownB1;   // guess
     bool mbFlagB2;     // guess
     char mUnknownB3;   // guess
     int mCost;
     int mUnknownb8[6];
-    int mValue;
-    int mUnknownd4[9];
+    cStatusHolder mValue;  // guess
+    int mUnknownD4;  // guess
+    void* mUnknownD8;  // guess
+    int mUnknownDC[5];  // guess
+    cToolPlacementHelper* mFieldF0;  // guess
+    void* mFieldF4;  // guess
     cRefHolder<cITSObject> mFieldF8;  // guess
     bool mUseSecondType;
     cToolStatus mStatus;
@@ -1215,7 +1533,7 @@ bool cTSUserToolObject::IsBuildMode() {
 }
 
 void cTSUserToolObject::SetVisibleState(bool value) {
-    SetHolder(mValue, value);
+    SetHolder((int)mValue.mPtr, value);
     SetObjectValue(value ^ true);
 }
 
@@ -1350,9 +1668,9 @@ bool HasCatalogResource(cITSObject* object) {
     return false;
 }
 
-void cTSUserToolObject::ClearStatusVector() {  // Not matching yet
-    if (mStatus.mVector.Size() != 0)
-        mStatus.mVector.Clear();
+void cTSUserToolObject::ClearStatusVector() {
+    if ((uint32)mStatus.mVector.size() > 0)
+        mStatus.mVector.clear();
 }
 
 void cTSUserToolElevator::Tool95(cITSObject* object) {
@@ -1362,4 +1680,327 @@ void cTSUserToolElevator::Tool95(cITSObject* object) {
     mFieldF8 = 0;
     cIClassFactory* factory = GetService();
     factory->CreateInstance(0xec167825, (void**)mFieldF8.AsPPObj());
+}
+
+
+void cTSUserToolObject::SetFlag50() {
+    mbFlag50 = true;
+}
+
+bool cTSUserToolObject::FlagB0() {
+    return mUnknownB0;
+}
+
+bool cTSUserToolObject::HasObject() {
+    if (GetPicker()) {
+        if (GetPicker()->HasObject())
+            return true;
+        else
+            return false;
+    } else {
+        return false;
+    }
+}
+
+bool IsObjectType(cITSObject* object, bool allowOthers) {  // guess
+    int first;
+    int second;
+    int type;
+    if (GetObjectInfo(object, &first, &second, &type)) {
+        if (type == 1 || type == 4)
+            return true;
+        if (!allowOthers)
+            return false;
+        if ((uint32)(type - 1) <= 6)
+            return true;
+    }
+    return false;
+}
+
+
+void cTSUserToolObject::UpdatePlacement() {
+    int count = (int)mStatus.mVector.size();
+    for (int i = 0; i < count; i++) {
+        for (int j = 0; j < 2; j++) {
+            cRefHolder<cITSObject> ref(GetStatusObject(i, j));
+            cRefHolder<cITSObject> other(ref->Obj34());
+            if (other)
+                other->Obj46(ref);
+        }
+    }
+    mStatus.mVector.clear();
+}
+
+
+bool CheckCatalogState(cITSObject* object) {  // guess
+    if (!object)
+        return false;
+    if (!object->Obj143())
+        return false;
+    if (object->IsMultiTile()) {
+        cRZAutoRefCount<cIGZCatalogItem> item;
+        if (object->QueryInterface(0x5a6216f6, (void**)&item.mPtr))
+            item->GetResource()->GetDefinition()->Def208();
+    } else {
+        object->Obj208();
+    }
+    return true;
+}
+
+
+bool cTSUserToolObject::DoBaseMessage(cIGZMessage2* message) {
+    if (((cIGZWin*)this)->cIGZWin::Win163(message))
+        return true;
+    if (!message)
+        return false;
+    cRZAutoRefCount<cTSWantMessage> query;
+    if (!message->QueryInterface(0x65297976, (void**)&query.mPtr))
+        return false;
+    switch (query->GetType()) {
+    case 0x82: {
+        int value = query->Msg09();
+        if (mTypeA && mTypeA->GetObject() && value == mTypeA->GetObject()->Obj47())
+            DeselectAll(false);
+        if (mTypeB && mTypeB->GetObject() && value == mTypeB->GetObject()->Obj47())
+            DeselectAll(false);
+        break;
+    }
+    case 0x4f73c38f:
+        DeselectAll(false);
+        break;
+    case 0xcc5b52e5: {
+        cITSObject* first = 0;
+        cITSObject* second = 0;
+        if (query->Msg08())
+            first = query->Msg10();
+        if (query->Msg13())
+            second = query->Msg15();
+        SetTargetObjects(first, second);
+        break;
+    }
+    case 0xcc7ab5ae:
+        RefreshToolState();
+        break;
+    default:
+        break;
+    }
+    return false;
+}
+
+
+void cTSUserToolObject::CallHost19() {
+    PrepareCallHost19();
+    if (HasObject()) {
+        if (!mValue.mPtr) {
+            cITSObject* object = GetObject();
+            object->Obj09(0xfa1c39f7, 0xfa1c39ed, mValue.ReleaseAndGet());
+        }
+        cVector3 pos;
+        pos.x = -1.0f;
+        pos.y = -1.0f;
+        pos.z = 0.0f;
+        cPosition temp;
+        if (mbFlag13b) {
+            Tool64(&mCursor, true);
+            cPosition* p = (cPosition*)Tool91((cVector3*)&temp, &mCursor);
+            pos = *(cVector3*)p;
+        } else {
+            SomeGlobalUpdate();
+            if (mValue.mPtr) {
+                cITSObject* a = mValue.mPtr->Obj34();
+                if (a) {
+                    cITSObject* b = mValue.mPtr->Obj34();
+                    b->Obj46((cITSObject*)mValue.mPtr);
+                }
+            }
+            pos = *(cVector3*)&mCursor;
+        }
+        CallHost17(0x1a);
+        Tool87();
+        Tool88(pos);
+        SetCursor(true);
+    }
+    cITSApplication* app = GetApplication();
+    cITSApplication* sub = app->App38();
+    if (sub)
+        sub->App10(1, 1, 16.0f);
+    mStatus.Refresh();
+    mUnknown13c[2] = 0;
+}
+
+
+void cTSUserToolObject::AddStatusEntry() {
+    cStatusEntry entry;
+    entry.mData[0] = GetRendererFor(gStatusRendererA);
+    entry.mData[1] = GetRendererFor(gStatusRendererB);
+    mStatus.mVector.push_back(entry);
+}
+
+
+// Not matching yet
+bool cTSUserToolObject::Grabbable(cIObject* object) {
+    char result;
+    cITSObject* const found = object->GetObjectInterface();
+    if (!found)
+        return false;
+    cPlacementTile* tile = &mTile;
+    tile->Reset();
+    result = GetPlacementTile(found, tile);
+    if (found->GetData(0x2b) & 0x20) {
+        cPlacementData data(0x26, found, 0);
+        tile->SetPlacement(data);
+        result = false;
+    }
+    if (IsElevatorObject(found))
+        return false;
+    if (mLimitRooms) {
+        cTSPersonGlobals* globals = GetPersonGlobals();
+        if (globals->Person41() && found->Obj122()) {
+        } else {
+            cQuaternion local;
+            if (!CheckPlacementGeometry(found, found->Obj42(&local), (const cVector3*)&mRooms[0], 0)) {
+                if (found->GetData(0x71) == 0)
+                    return false;
+            }
+        }
+    }
+    if (mFlag3e) {
+        cTSPersonGlobals* globals = GetPersonGlobals();
+        if (!(globals->Person41() && found->Obj122()))
+            return CheckObjectState(found, mLimitRooms, mFlag3d) ? false : result;
+    }
+    return result;
+}
+
+
+bool cTSUserToolObject::CheckLocationFree(cITSObject* object, const cTSLocation* location) {
+    if (!object)
+        return false;
+    bool found = false;
+    cTSPlacementView* view = GetView();
+    view->View95();
+    cLocationIterator it(location);
+    while (!it.IsEnd()) {
+        cVector3 pos;
+        it.GetCurrent(&pos);
+        if (view->View70(&pos) && !view->View57(location)) {
+            view->View62(&pos);
+            if (CheckSurface(&pos, 0.0f, 0x3bf7, 0)) {
+                mFieldF0->MethodA(&pos, 0.0f, 1, 0);
+                found = true;
+            }
+        }
+        it.Next();
+    }
+    return found;
+}
+
+
+bool cTSUserToolObject::CheckLocationBlocked(cITSObject* object, const cTSLocation* location) {
+    if (!object)
+        return false;
+    bool found = false;
+    if ((object->Obj116() && !object->Obj126()) || object->Obj98() == 0xa) {
+        cTSPlacementView* view = GetView();
+        float base = view->View95();
+        cLocationIterator it(location);
+        while (!it.IsEnd()) {
+            cTSLocation pos;
+            it.GetCurrent((cVector3*)&pos);
+            if (view->View70((const cVector3*)&pos)) {
+                cTSLocation pos2;
+                pos2.mData[0] = pos.mData[0];
+                pos2.mData[1] = pos.mData[1];
+                pos2.mData[2] = pos.mData[2] + 1;
+                if (view->View70((const cVector3*)&pos2)) {
+                    float h1 = view->View62((const cVector3*)&pos);
+                    float diff = view->View62((const cVector3*)&pos2) - h1 + 0.001f;
+                    if (base > diff) {
+                        float h = h1 + base;
+                        if (CheckSurface((const cVector3*)&pos2, h, 0x2bb7, 0)) {
+                            mFieldF0->MethodB((cVector3*)&pos2, h, 1, 0);
+                            found = true;
+                        }
+                    }
+                }
+            }
+            it.Next();
+        }
+    }
+    return found;
+}
+
+
+void cTSUserToolObject::ProcessValue(cPartOwner* owner, int index, cITSObject* object) {
+    if (!mValue.mPtr) {
+        object->Obj09(0xfa1c39f7, 0xfa1c39ed, mValue.ReleaseAndGet());
+        if (!mValue.mPtr)
+            return;
+    }
+    if (!owner->Part69(index))
+        return;
+    if (!mValue.mPtr->Obj128(6)) {
+        cCollectionFilter filter(0xf, 0xa516cd10);
+        cStatusQuery query = mValue.mPtr->Obj44(0, &filter);
+        while (!query.mPtr0->Iter04(query.mPtr2)) {
+            query.mPtr0->Iter05()->Item29(0xa, 1);
+            query.mPtr0->Iter06();
+        }
+        mValue.mPtr->Obj116(1);
+    }
+    mValue.mPtr->Obj96(6, 1);
+}
+
+
+void cTSUserToolObject::UpdateDirection(const cTSLocation& location) {
+    if (!HasObject())
+        return;
+    cVector3 pos;
+    LocationToPosition(&pos, location);
+    float angle = (float)atan2(pos.y - mCursor.y, pos.x - mCursor.x);
+    union {
+        float f;
+        int i;
+    } bits;
+    bits.f = (angle - 1.5707964f) / 6.2831855f * 4.0f + 12582912.0f;
+    int dir = bits.i - 0x4b400000;
+    if (dir < 0)
+        dir += (uint32)(~dir) / 4 * 4 + 4;
+    if (dir >= 4)
+        dir -= (uint32)dir / 4 * 4;
+    mDirection = dir * 2;
+    cITSObject* object = GetObject();
+    short old;
+    if (object)
+        old = object->GetData(1);
+    TryDirection(mDirection);
+    if (object && old != object->GetData(1) && GetSound())
+        GetSound()->Play(1, kRotateSound, 0, 0, 0);
+    bool ok = CheckPlacementValid(object, 0);
+    if (ok) {
+        cVector3 temp;
+        Tool91(&temp, &mCursor);
+        Tool88(temp);
+    } else {
+        Tool88(*(cVector3*)&mCursor);
+    }
+    SetVisibleState(ok);
+}
+
+
+// Not matching yet
+bool CreateElevatorRenderer(const char* name, void** out) {
+    cRefHolder<cITSStateRenderer> query;
+    cITSApplication* app = GetApplication();
+    app->App23(name, 0, 0, 0x4512dd13, (void**)query.AsPPObj(), 0);
+    cRZAutoRefCount<cITSStateRenderer> renderer;
+    renderer = ConvertRenderer(query.mPtr);
+    if (renderer) {
+        cITSStateRenderer* r = renderer;
+        r->View34()->View46(r);
+        r->View80(-1);
+        r->View77("WhiteAmbient");
+        return r->QueryInterface(0xa516cd10, out);
+    }
+    return false;
 }
