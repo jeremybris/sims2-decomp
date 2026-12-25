@@ -88,7 +88,7 @@ class cIGZPersistDBRecord : public cIGZUnknown {
 public:
     virtual void RecordUnknown03();
     virtual void RecordUnknown04();
-    virtual uint32 IsOpen();  // guess
+    virtual uint32 GetAccessFlags();  // guess
     virtual void RecordUnknown06();
     virtual bool SeekAbsolute(uint32 position);  // guess
     virtual bool SetLength(uint32 length);  // guess
@@ -107,9 +107,9 @@ public:
     virtual bool Seek(uint32 position);  // guess
     virtual void FileUnknown09();
     virtual void FileUnknown10();
-    virtual void FileUnknown11();
-    virtual void FileUnknown12();
-    virtual void FileUnknown13();
+    virtual uint32 FileUnknown11(uint32 value);  // guess
+    virtual uint32 FileUnknown12(uint32 value);  // guess
+    virtual uint32 FileUnknown13(uint32 value, uint32 mode);  // guess
     virtual void FileUnknown14();
     virtual bool Read(void* buffer, uint32& size);  // guess
     virtual void FileUnknown16();
@@ -217,6 +217,10 @@ public:
             mpRecord->AddRef();
     }
     ~cGZDBRecordFile();
+    virtual void SetRecord(cGZDBOpenRecord* record);  // guess
+    virtual cGZDBOpenRecord* GetRecord();  // guess
+    virtual cIGZFile* GetFileInterface();  // guess
+    virtual cGZDBRecordFile* DeleteSelf(uint32 flags);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -226,8 +230,9 @@ public:
     virtual bool Read(void* buffer, uint32& size);
     virtual const cRZString& Path() const;
     virtual bool GetFileInfo(uint32* a, uint32* b, uint32* c);
+    virtual uint32 FileUnknown13(uint32 value, uint32 mode);  // guess
 
-    int mRefCount;
+    uint32 mRefCount;
     cGZDBOpenRecord* mpRecord;
 };
 
@@ -237,6 +242,13 @@ struct cGZDBRecordInfo {  // guess
     uint32 mSize : 31;
     uint32 mbCommitted : 1;
 };
+
+class cRZFile {  // guess
+public:
+    static uint32 GetLength(const cIGZString& path);  // guess
+};
+
+uint32 GetFileTime(const cIGZString& path, int field);  // guess
 
 class cIGZDBIndex {  // guess
 public:
@@ -277,6 +289,7 @@ struct cGZDBIndexStaticEntry {  // guess
 class cGZDBPFIndexStatic : public cIGZDBIndex {
 public:
     virtual bool IsEmpty();
+    virtual uint32 GetRecordCount();  // guess
     virtual uint32 GetIndexSize();
 
     std::vector<cGZDBIndexStaticEntry> mEntries;  // guess
@@ -302,7 +315,7 @@ public:
     virtual void DBFileUnknown01();
     virtual void DBFileUnknown02();
     virtual void DBFileUnknown03();
-    virtual void DBFileUnknown04();
+    virtual bool DBFileUnknown04();  // guess
     virtual void DBFileUnknown05();
     virtual uint32 DBFileUnknown06();
     virtual uint32 Length();  // guess
@@ -473,6 +486,8 @@ public:
     virtual void SegmentUnknown43();
     virtual uint32 DoGetRecordCount(cIGZPersistResourceKeyFilter* filter);  // guess
     virtual uint32 DoGetResourceKeyList(tKeyList* keys, cIGZPersistResourceKeyFilter* filter);  // guess
+    virtual uint32 GetSegmentChangeID();  // guess
+    virtual bool GetRecordChangeID(const cGZPersistResourceKey& key, uint32& changeID);  // guess
 };
 
 
@@ -653,6 +668,8 @@ public:
     virtual uint32 GetRecordSize(const cGZPersistResourceKey& key);  // guess
     virtual uint32 DoGetRecordCount(cIGZPersistResourceKeyFilter* filter);
     virtual uint32 DoGetResourceKeyList(tKeyList* keys, cIGZPersistResourceKeyFilter* filter);
+    virtual uint32 GetSegmentChangeID();  // guess
+    virtual bool GetRecordChangeID(const cGZPersistResourceKey& key, uint32& changeID);  // guess
     virtual void FinalRelease();
 
     static void InsertHole(tHoleSet& holes, uint32 offset, uint32 length);
@@ -1262,6 +1279,10 @@ bool cGZDBPFIndexStatic::IsEmpty() {
     return mEntries.empty();
 }
 
+uint32 cGZDBPFIndexStatic::GetRecordCount() {
+    return mEntries.size();
+}
+
 uint32 cGZDBPFIndexStatic::GetIndexSize() {
     return (mEntries.size() * 7 + mExtras.size()) * 4 + 0x20;
 }
@@ -1275,7 +1296,7 @@ cGZDBRecordPackedFile::cGZDBRecordPackedFile() {
 }
 
 bool cGZDBRecordPackedFile::SetPosition(uint32 position) {
-    if (IsOpen() && position < mUnknown54) {
+    if (GetAccessFlags() && position < mUnknown54) {
         mUnknown50 = position;
         return true;
     }
@@ -1283,7 +1304,7 @@ bool cGZDBRecordPackedFile::SetPosition(uint32 position) {
 }
 
 bool cGZDBWriteRecordPackedFile::SeekAbsolute(uint32 position) {
-    if (IsOpen()) {
+    if (GetAccessFlags()) {
         if (mFile)
             return mFile->SeekPosition(position) == position;
         mUnknown58 = position;
@@ -1294,7 +1315,7 @@ bool cGZDBWriteRecordPackedFile::SeekAbsolute(uint32 position) {
 
 // Not matching yet
 bool cGZDBWriteRecordPackedFile::SetLength(uint32 length) {
-    if (IsOpen()) {
+    if (GetAccessFlags()) {
         if (mFile)
             return mFile->SetLength(length);
         mBuffer.resize(length);
@@ -1304,7 +1325,7 @@ bool cGZDBWriteRecordPackedFile::SetLength(uint32 length) {
 }
 
 uint32 cGZDBWriteRecordPackedFile::GetMode() {
-    if (IsOpen()) {
+    if (GetAccessFlags()) {
         if (mFile)
             return mFile->DBFileUnknown06();
         return mUnknown58;
@@ -1313,7 +1334,7 @@ uint32 cGZDBWriteRecordPackedFile::GetMode() {
 }
 
 bool cGZDBWriteRecordPackedFile::Read(void* buffer, uint32 size) {
-    if (IsOpen()) {
+    if (GetAccessFlags()) {
         if (mFile)
             return mFile->Read(buffer, size);
         if (mUnknown58 + size <= mBuffer.size()) {
@@ -1321,6 +1342,54 @@ bool cGZDBWriteRecordPackedFile::Read(void* buffer, uint32 size) {
             mUnknown58 += size;
             return true;
         }
+    }
+    return false;
+}
+
+uint32 cGZDBRecordFile::Release() {
+    if (mRefCount > 1) {
+        --mRefCount;
+        return mRefCount;
+    }
+    SetRecord(0);
+    DeleteSelf(1);
+    return 0;
+}
+
+// Not matching yet
+uint32 cGZDBRecordFile::FileUnknown13(uint32 value, uint32 mode) {
+    if (mpRecord) {
+        switch (mode) {
+        case 0:
+            return FileUnknown12(value);
+        case 1:
+            return FileUnknown11(value);
+        case 2: {
+            uint32 size = mpRecord->GetSize();
+            if (size)
+                return FileUnknown12(value + size);
+            break;
+        }
+        }
+    }
+    return 0xffffffff;
+}
+
+bool cGZDBRecordFile::QueryInterface(uint32 id, void** out) {
+    if (id == 0xe0203645) {
+        *out = static_cast<cIGZFile*>(this);
+        static_cast<cIGZUnknown*>(this)->AddRef();
+        return true;
+    }
+    if (id == 0x8a32c0ac) {
+        *out = this;
+        static_cast<cIGZUnknown*>(this)->AddRef();
+        return true;
+    }
+    if (id == 1) {
+        *out = this;
+        static_cast<cIGZUnknown*>(this)->AddRef();
+        return true;
     }
     return false;
 }
@@ -1403,6 +1472,27 @@ void cGZDBSegmentPackedFile::FinalRelease() {
     if (mbInit)
         static_cast<cIGZDBSegmentPackedFile*>(this)->Shutdown();
     cGZPersistDBSegment::FinalRelease();
+}
+
+uint32 cGZDBSegmentPackedFile::GetSegmentChangeID() {
+    if (mbModified || mbHolesModified || mbHeaderModified)
+        return 0;
+    if (mUnknown100)
+        return mUnknown100;
+    uint32 length;
+    if (mFile.DBFileUnknown04())
+        length = mFile.Length();
+    else
+        length = cRZFile::GetLength(mPath);
+    mUnknown100 = (length << 16) + GetFileTime(mPath, 2);
+    return mUnknown100;
+}
+
+bool cGZDBSegmentPackedFile::GetRecordChangeID(const cGZPersistResourceKey& key, uint32& changeID) {
+    if (!TestForRecord(key))
+        return false;
+    changeID = GetSegmentChangeID();
+    return true;
 }
 
 void cGZDBSegmentPackedFile::SetRecordCompressed(const cGZPersistResourceKey& key, bool compressed, uint32 size) {
