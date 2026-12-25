@@ -10194,6 +10194,7 @@
    "??_GcTSWinProcJewelryGrid@@UAEPAXI@Z": "a0701429",
    "?CreateThumbnail@cTSWinProcJewelryGrid@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0701be9",
    "?GetItemCount@cTSWinProcJewelryGrid@@UAEIXZ": "a0701f5a",
+   "?GetJewelryList@cTSWinProcJewelryGrid@@UAEXAAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@II@Z": "a0701f6a",
    "?GetSelected@cTSWinProcJewelryGrid@@UAEXAAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@@Z": "a07020b5",
    "?GetSelectionName@cTSWinProcJewelryGrid@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@XZ": "a0702040",
    "?Init@cTSWinProcJewelryGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0704a40",
@@ -10214,6 +10215,7 @@
    "?piecewise_construct@std@@3Upiecewise_construct_t@1@B": "a0df1561",
    "__ehhandler$??$?0ABUpiecewise_construct_t@std@@V?$tuple@ABUcGZPersistResourceKey@@@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSJewelryThumbnail@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSJewelryThumbnail@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSJewelryThumbnail@@@std@@PAX@1@ABUpiecewise_construct_t@1@$$QAV?$tuple@ABUcGZPersistResourceKey@@@1@$$QAV?$tuple@$$V@1@@Z": "a0d4e5e8",
    "__ehhandler$?CreateThumbnail@cTSWinProcJewelryGrid@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d5b02b",
+   "__ehhandler$?GetJewelryList@cTSWinProcJewelryGrid@@UAEXAAV?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@II@Z": "a0d18d8d",
    "__ehhandler$?SetThumbnailItem@cTSWinProcJewelryGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d"
   },
   "profile": "cpp_size"
