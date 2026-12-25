@@ -1,4 +1,5 @@
 #include "IGZUnknown.h"
+#include "cRZString.h"
 
 class cITSProduct : public virtual cIGZUnknown {
 public:
@@ -99,6 +100,7 @@ class cTSProduct32BitGUID : public cTSProduct, public virtual cITSProduct32BitGU
 public:
     cTSProduct32BitGUID();
     virtual ~cTSProduct32BitGUID();
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual void GuidUnknown00();
 
     char mUnknownFC[0xc];  // guess
@@ -106,21 +108,21 @@ public:
 
 class cITSProductAwning : public virtual cITSProduct32BitGUID {
 public:
-    virtual void AwningUnknown00();
-    virtual void AwningUnknown01();
+    virtual void AwningUnknown00(long value);
+    virtual void AwningUnknown01(const char* text);
     virtual void AwningUnknown02();
     virtual void AwningUnknown03();
     virtual void AwningUnknown04();
-    virtual void AwningUnknown05();
+    virtual void AwningUnknown05(const char* text);
     virtual void AwningUnknown06();
     virtual void AwningUnknown07();
-    virtual void AwningUnknown08();
+    virtual void AwningUnknown08(const char* text);
     virtual void AwningUnknown09();
     virtual void AwningUnknown10();
     virtual void AwningUnknown11();
     virtual void AwningUnknown12();
     virtual void AwningUnknown13();
-    virtual void AwningUnknown14();
+    virtual const char* AwningUnknown14();
     virtual void AwningUnknown15();
     virtual void AwningUnknown16();
     virtual void AwningUnknown17();
@@ -130,8 +132,8 @@ public:
     virtual void AwningUnknown21();
     virtual void AwningUnknown22();
     virtual void AwningUnknown23();
-    virtual void AwningUnknown24();
-    virtual void AwningUnknown25();
+    virtual const char* AwningUnknown24();
+    virtual const char* AwningUnknown25(long index);
     virtual void AwningUnknown26();
 };
 
@@ -139,10 +141,55 @@ class cTSProductAwning : public cTSProduct32BitGUID, public virtual cITSProductA
 public:
     cTSProductAwning();
     virtual ~cTSProductAwning();
-    virtual void AwningUnknown00();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual void AwningUnknown00(long value);
+    virtual void AwningUnknown01(const char* text);
+    virtual void AwningUnknown05(const char* text);
+    virtual void AwningUnknown08(const char* text);
+    virtual const char* AwningUnknown14();
+    virtual const char* AwningUnknown24();
+    virtual const char* AwningUnknown25(long index);
 
-    char mUnknown108[0x184];  // guess
+    long mUnknown108;  // guess
+    cRZString mUnknown10C[12];  // guess
 };
 
-cTSProductAwning::cTSProductAwning() {}
+cTSProductAwning::cTSProductAwning() : mUnknown108(-1) {}
 cTSProductAwning::~cTSProductAwning() {}
+
+bool cTSProductAwning::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x5036a9c9) return cTSProduct32BitGUID::QueryInterface(id, out);
+    *out = static_cast<cITSProductAwning*>(this);
+    AddRef();
+    return true;
+}
+
+void cTSProductAwning::AwningUnknown00(long value) {
+    mUnknown108 = value;
+}
+
+void cTSProductAwning::AwningUnknown01(const char* text) {
+    mUnknown10C[2].FromChar(text);
+}
+
+void cTSProductAwning::AwningUnknown05(const char* text) {
+    mUnknown10C[1].FromChar(text);
+}
+
+void cTSProductAwning::AwningUnknown08(const char* text) {
+    mUnknown10C[9].FromChar(text);
+}
+
+const char* cTSProductAwning::AwningUnknown14() {
+    return mUnknown10C[2].ToChar();
+}
+
+const char* cTSProductAwning::AwningUnknown24() {
+    return mUnknown10C[0].ToChar();
+}
+
+const char* cTSProductAwning::AwningUnknown25(long index) {
+    if (mUnknown10C[index].Strlen()) return mUnknown10C[index].ToChar();
+    return 0;
+}
