@@ -9243,6 +9243,48 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcJewelryPurchase.cpp": {
+  "category": "game",
+  "copies": {
+   "??$insert@$0A@$0A@@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@J@std@@@std@@@std@@_N@1@ABJ@Z": "a01c029c"
+  },
+  "functions": {
+   "??$_Buyheadnode@V?$allocator@U?$_Tree_node@JPAX@std@@@std@@@?$_Tree_node@JPAX@std@@SAPAU01@AAV?$allocator@U?$_Tree_node@JPAX@std@@@1@@Z": "a01c01a2",
+   "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
+   "??$insert@$0A@$0A@@?$_Tree@V?$_Tset_traits@JU?$less@J@std@@V?$allocator@J@2@$0A@@std@@@std@@QAE?AU?$pair@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@J@std@@@std@@@std@@_N@1@ABJ@Z": "a01c029c",
+   "??_GcTSWinProcJewelryPurchaseDialog@@UAEPAXI@Z": "a070144b",
+   "?DoWinProcMessage@cTSWinProcJewelryPurchaseDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07050c8",
+   "?GetAge@cTSWinProcJewelryPurchaseDialog@@UAEHXZ": "a0701d82",
+   "?GetGender@cTSWinProcJewelryPurchaseDialog@@UAEHXZ": "a0701e71",
+   "?GetIsInCart@cTSWinProcJewelryPurchaseDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a0701e83",
+   "?GetIsWorn@cTSWinProcJewelryPurchaseDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a0701e8e",
+   "?GetTheObject@cTSWinProcJewelryPurchaseDialog@@UAEIXZ": "a022e983",
+   "?GetTotalCost@cTSWinProcJewelryPurchaseDialog@@UAEHXZ": "a0702057",
+   "?GetValidBinIndices@cTSWinProcJewelryPurchaseDialog@@UAE?AV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@XZ": "a07020fb",
+   "?OnAddToCart@cTSWinProcJewelryPurchaseDialog@@UAE_NPAVcITSJewelryGrid@@@Z": "a07027ca",
+   "?OnCancel@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a0702905",
+   "?OnOk@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a070292c",
+   "?OnRemoveSelected@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a0702968",
+   "?QueryInterface@cTSWinProcJewelryPurchaseDialog@@UAE_NIPAPAX@Z": "a0702b4f",
+   "?Show@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a070262d",
+   "?ShowGrid@cTSWinProcJewelryPurchaseDialog@@UAE_NI@Z": "a070404c",
+   "?Shutdown@cTSWinProcJewelryPurchaseDialog@@UAE_NPAX0@Z": "a0705608",
+   "?UpdateGridSettings@cTSWinProcJewelryPurchaseDialog@@UAEXXZ": "a07040ae",
+   "?UpdatePreviewWindow@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a0702a18",
+   "?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a022ea36"
+  },
+  "locals": {
+   "__ehhandler$?DoWinProcMessage@cTSWinProcJewelryPurchaseDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d5314c",
+   "__ehhandler$?GetIsWorn@cTSWinProcJewelryPurchaseDialog@@UAE_NABUcGZPersistResourceKey@@@Z": "a0d1fe37",
+   "__ehhandler$?GetValidBinIndices@cTSWinProcJewelryPurchaseDialog@@UAE?AV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@XZ": "a0d5e42e",
+   "__ehhandler$?OnAddToCart@cTSWinProcJewelryPurchaseDialog@@UAE_NPAVcITSJewelryGrid@@@Z": "a0d5e478",
+   "__ehhandler$?OnRemoveSelected@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a0d5b49d",
+   "__ehhandler$?Show@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a0d54167",
+   "__ehhandler$?UpdatePreviewWindow@cTSWinProcJewelryPurchaseDialog@@UAE_NXZ": "a0d2896d",
+   "__ehhandler$?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a0d18a50"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcLivePetPanel.cpp": {
   "category": "game",
   "functions": {
