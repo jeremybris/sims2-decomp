@@ -133,10 +133,10 @@ public:
     virtual bool ConvertNativeValueToRGBA(uint32 value, uint8& r, uint8& g, uint8& b, uint8& a);  // guess
     virtual void* GetColorSurfaceBits();                                 // guess
     virtual uint32 GetColorSurfaceStride();                              // guess
-    virtual void Buffer36();
+    virtual uint32 GetChangeCounter();                                   // guess
     virtual void Buffer37();
     virtual bool SetSurface(cIGZBufferSurface* surface);                 // guess
-    virtual void Buffer39();
+    virtual bool IsInitialized();                                        // guess
 };
 
 class cIGZBufferShader : public cIGZUnknown {  // guess
@@ -149,6 +149,7 @@ class cIGZAggregate : public cIGZUnknown {  // guess
 public:
     virtual bool QueryInterfaceAggregate(uint32 id, void** out);  // guess
     virtual void SetParent(cIGZUnknown* parent);                  // guess
+    virtual cIGZUnknown* GetParent();                             // guess
 };
 
 uint32 GetColorMask(cGZBufferColorType::eColorType type) {  // guess
@@ -194,6 +195,10 @@ public:
     virtual bool IsLocked();
     virtual uint32 GetMemoryUsage();
     virtual uint32 GetBytesPerPixel();
+    virtual void* GetColorSurfaceBits();
+    virtual uint32 GetColorSurfaceStride();
+    virtual uint32 GetChangeCounter();
+    virtual bool IsInitialized();
     virtual bool Fill(uint32 color, const cRZRect& rect, const cRZRect* clip);
     virtual bool Fill(uint32 color, long left, long top, long right, long bottom, const cRZRect* clip);
     virtual bool Fill(uint32 color, const cRZRect* clip);
@@ -221,6 +226,8 @@ public:
     virtual bool GetShadeColor(uint8& r, uint8& g, uint8& b, uint8& a);
     virtual bool QueryInterfaceAggregate(uint32 id, void** out);
     virtual void SetParent(cIGZUnknown* parent);
+    virtual cIGZUnknown* GetParent();
+    void Touch();  // guess
 
     bool mbInitialized;
     cGZBufferColorType::eColorType mColorType;
@@ -292,14 +299,15 @@ bool cGZBuffer::Uninitialize() {
     return true;
 }
 
-// Not matching yet.
 bool cGZBuffer::Lock(uint32 flags) {
-    if (!mpBits || !(flags & 0x8000))
-        return false;
-    mChangeCounter++;
-    mLockFlags |= flags;
-    mLockCount++;
-    return true;
+    if (mpBits) {
+        if (flags & 0x8000)
+            mChangeCounter++;
+        mLockFlags |= flags;
+        mLockCount++;
+        return true;
+    }
+    return false;
 }
 
 bool cGZBuffer::Unlock(uint32 flags) {
@@ -320,6 +328,30 @@ uint32 cGZBuffer::GetMemoryUsage() {
 
 uint32 cGZBuffer::GetBytesPerPixel() {
     return mBitsPerPixel >> 3;
+}
+
+void* cGZBuffer::GetColorSurfaceBits() {
+    return mpBits;
+}
+
+uint32 cGZBuffer::GetColorSurfaceStride() {
+    return mStride;
+}
+
+uint32 cGZBuffer::GetChangeCounter() {
+    return mChangeCounter;
+}
+
+bool cGZBuffer::IsInitialized() {
+    return mbInitialized;
+}
+
+void cGZBuffer::Touch() {  // guess
+    mChangeCounter++;
+}
+
+cIGZUnknown* cGZBuffer::GetParent() {
+    return mpParent;
 }
 
 bool cGZBuffer::Fill(uint32 color, const cRZRect* clip) {
