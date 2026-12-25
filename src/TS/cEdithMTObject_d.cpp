@@ -50,6 +50,7 @@ struct cPortalSlot {  // guess
 struct cObjectEventData {  // guess
     short mValue, mFirst, mSecond, mThird;
     cObjectEventData(short value) : mValue(value), mFirst(-1), mSecond(0), mThird(0) {}
+    cObjectEventData(short value, short first) : mValue(value), mFirst(first), mSecond(0), mThird(0) {}
 };
 
 cTSTileLocation LocationToTile(const cTSLocation& location);  // guess
@@ -59,6 +60,58 @@ cPortalSlot MakePortalSlot(int mask, const cTSTileLocation& tile, const int& lev
 
 extern const int kPortalMasks[];  // guess
 extern const int kStairMasks[];   // guess
+
+struct cMTOEntry {  // guess
+    char mPad0[0xc];
+    std::string mName;
+    char mPad24[0x18];
+    ~cMTOEntry();  // guess
+};
+
+struct cMTOOther {  // guess
+    char mData[0x4c];
+    ~cMTOOther();  // guess
+};
+
+class cITSPathManager {
+public:
+    virtual void PathUnknown00();
+    virtual void PathUnknown01();
+    virtual void PathUnknown02();
+    virtual void PathUnknown03();
+    virtual void PathUnknown04();
+    virtual void PathUnknown05();
+    virtual void PathUnknown06();
+    virtual void PathUnknown07();
+    virtual void PathUnknown08();
+    virtual void PathUnknown09();
+    virtual void PathUnknown10();
+    virtual void PathUnknown11();
+    virtual void PathUnknown12();
+    virtual void PathUnknown13();
+    virtual void PathUnknown14();
+    virtual void PathUnknown15();
+    virtual void PathUnknown16();
+    virtual void PathUnknown17();
+    virtual void PathUnknown18();
+    virtual void PathUnknown19();
+    virtual void PathUnknown20();
+    virtual void PathUnknown21();
+    virtual void PathUnknown22();
+    virtual void PathUnknown23();
+    virtual void PathUnknown24();
+    virtual void PathUnknown25();
+    virtual void PathUnknown26();
+    virtual void PathUnknown27();
+    virtual void PathUnknown28();
+    virtual void PathUnknown29();
+    virtual void PathUnknown30();
+    virtual void PathUnknown31();
+    virtual void PathUnknown32();
+    virtual void PathUnknown33();
+    virtual void StopRouting(int id);  // guess
+};
+cITSPathManager* GetPathManager();  // guess
 
 class cStreamVersion {  // guess
 public:
@@ -860,7 +913,7 @@ public:
     virtual bool Method226(short index);  // guess
     virtual int Method227();  // guess
     virtual bool Method228(int a, int b);  // guess
-    virtual bool Method229(int a, int b);  // guess
+    virtual bool Method229(short* a, short* b);  // guess
     virtual void Unknown230();
     virtual void Unknown231();
     virtual void Method232(int value);  // guess
@@ -955,7 +1008,7 @@ public:
     virtual void Unknown321();
     virtual void Method322();  // guess
     virtual void Unknown323();
-    virtual void Unknown324();
+    virtual cVector3 Unknown324(int a, float b);  // guess
     virtual void Unknown325();
     virtual bool Method326();  // guess
     virtual void Unknown327();
@@ -977,7 +1030,7 @@ public:
     virtual void Unknown343();
     virtual void Unknown344();
     virtual void Method345(cITSObject* object, int value);  // guess
-    virtual void Unknown346();
+    virtual bool Unknown346();  // guess
     virtual void Unknown347();
     virtual void Unknown348();
     virtual void Method349(int value, int id);  // guess
@@ -1262,7 +1315,7 @@ public:
     virtual void ObjectTableUnknown18();
     virtual void ObjectTableUnknown19();
     virtual void ObjectTableUnknown20();
-    virtual void ObjectTableUnknown21();
+    virtual void ObjectTableUnknown21(int id);  // guess
     virtual void ObjectTableUnknown22();
     virtual void ObjectTableUnknown23();
     virtual void ObjectTableUnknown24();
@@ -1446,7 +1499,7 @@ public:
     virtual void HostUnknown15();
     virtual void HostUnknown16();
     virtual void HostUnknown17();
-    virtual void HostUnknown18();
+    virtual cITSObjectTable* HostUnknown18();  // guess
     virtual void HostUnknown19();
     virtual void HostUnknown20();
     virtual void HostUnknown21();
@@ -1504,6 +1557,7 @@ class cITSRoomUser;
 class cEdithObject : public cTSTreeSim, public cIEdithObject {
 public:
     int BaseRoom577810(cITSRoomItem* a, cITSRoomUser* b);  // guess
+    void Reset577e10(cITSObjectDefinition* definition, int value, int id);  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -1547,7 +1601,11 @@ public:
     bool Part5aacf0();  // guess
     bool Part5aacd0();  // guess
     bool Part5ae8d0(int a, int b);  // guess
-    bool Part5aea00(int a, int b);  // guess
+    bool Part5aea00(short* a, short* b);  // guess
+    bool Part5ac4d0(short* a, short* b);  // guess
+    void ClearVectors();  // guess
+    cVector3 Part5f60(int a, float b);  // guess
+    void Part5aead0();  // guess
     void Part52df60(int a, int b, int c, int d);  // guess
     short GetTemp(short index) { return (uint16)index <= 7 ? mTemp[index] : 0; }  // guess
     void SetTemp(short index, short value) {  // guess
@@ -1596,7 +1654,9 @@ public:
     short mAge106;  // guess (+0x106)
     char mPad108[0x16];
     short m11E;  // guess (+0x11e)
-    char mPad120[0x10];
+    char mPad120[0x2];
+    short m122;  // guess (+0x122)
+    char mPad124[0xc];
     uint16 m130;  // guess (+0x130)
     char mPad132[0x18];
     short m14A;  // guess (+0x14a)
@@ -1638,10 +1698,17 @@ public:
     char mPad26C[0x24];
     bool m290;  // guess (+0x290)
     bool m291;  // guess (+0x291)
-    char mPad292[0x2];
+    bool m292;  // guess (+0x292)
+    char mPad293[0x1];
     int m294;  // guess (+0x294)
     int m298;  // guess (+0x298)
-    char mPad29C[0x28];
+    char mPad29C[0xa];
+    bool m2A6;  // guess (+0x2a6)
+    char mPad2A7[0x1];
+    std::vector<cMTOEntry> m2A8;  // guess (+0x2a8)
+    std::vector<cMTOOther> m2B4;  // guess (+0x2b4)
+    short m2C0;  // guess (+0x2c0)
+    short m2C2;  // guess (+0x2c2)
     cRZAutoRefCount<cITSState> m2C4;  // guess (+0x2c4)
     char mPad2C8[0x10];
     std::priority_queue<cTimedEntry> m2D8;  // guess (+0x2d8)
@@ -1747,7 +1814,7 @@ public:
     virtual bool Method226(short index);
     virtual int Method227();
     virtual bool Method228(int a, int b);
-    virtual bool Method229(int a, int b);
+    virtual bool Method229(short* a, short* b);
     virtual void Method232(int value);
     virtual void Method233();
     virtual void Method234(bool value);
@@ -2477,4 +2544,80 @@ bool cEdithMTObject::Method264(cITSObject* object) {
     }
     Sim49(object);
     return true;
+}
+
+bool cTSObject::Method531250() {
+    return Method091()->GetOtherValue(27) != 0;
+}
+
+bool cTSObject::Part5aacd0() {
+    return Method093(15) != 0;
+}
+
+bool cTSObject::Part5aacf0() {
+    if (Unknown346() && mPlaced) {
+        if (m2A6) ClearVectors();
+        return m2B4.size() != 0;
+    }
+    return false;
+}
+
+cVector3 cTSObject::Part5f60(int a, float b) {
+    return Unknown324(a, b);
+}
+
+void cTSObject::SetPartValue(int value) {
+    Method170(value, 1);
+    if (!Method104()) Method208();
+}
+
+void cTSObject::ResetPart() {
+    FTilePt tile;
+    tile.x = tile.y = -0x10000;
+    m122 = 0;
+    mE0 = -1;
+    mFlagsB6 &= ~0x120;
+    Method197(tile, 1, false);
+    Reset577e10(GetDefinition(), (uint16)Method093(1), (uint16)m1CC);
+}
+
+void cTSObject::Part546620() {
+    if (!Method219() && !m292) {
+        m292 = true;
+        m2A6 = true;
+        if (!Method071()) {
+            Method331();
+            Method330();
+        }
+        m291 = false;
+        cITSObjectTable* table = mHost->HostUnknown18();
+        if (table) table->ObjectTableUnknown21(GetID());
+        m292 = false;
+    }
+}
+
+bool cTSObject::Part5aea00(short* a, short* b) {
+    if (Part5ac4d0(a, b) && (*a != m2C0 || *b != m2C2)) {
+        m2C0 = *a;
+        m2C2 = *b;
+        return true;
+    }
+    return false;
+}
+
+void cTSObject::UpdateLight() {
+    if (Method093(7)) {
+        short a, b;
+        if (Method229(&a, &b)) {
+            cObjectEventData data(a, b);
+            Method238(7, GetID(), &data, 0, 0);
+        }
+    }
+}
+
+void cTSObject::Part5aead0() {
+    if (!Method219()) {
+        GetPathManager()->StopRouting((short)GetID());
+        if (GetType() == 8 && Method188()) mHost->HostUnknown18()->GetObject((short)GetID());
+    }
 }
