@@ -2091,6 +2091,29 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZVideoDecoderDshow.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cGZVideoDecoderDshow@@UAE@XZ": "a0c5dbf0",
+   "??_GcGZVideoDecoderDshow@@UAEPAXI@Z": "a0c5ddb0",
+   "?AddRef@cGZVideoDecoderDshow@@UAEIXZ": "a099f310",
+   "?QueryInterface@cGZVideoDecoderDshow@@UAE_NIPAPAX@Z": "a0c5ca20",
+   "?QueueMovie@cGZVideoDecoderDshow@@UAEXPAVcIGZFile@@I@Z": "a0c5f120",
+   "?Release@cGZVideoDecoderDshow@@UAEIXZ": "a0c5f300",
+   "?SetMaxFrameRate@cGZVideoDecoderDshow@@UAE_NI@Z": "a0c5f330",
+   "?SetMaxSize@cGZVideoDecoderDshow@@UAEXJJ@Z": "a0ac6300",
+   "?SetSnd@cGZVideoDecoderDshow@@UAE_NPAVcIGZSnd@@@Z": "a0c5f380",
+   "?Shutdown@cGZVideoDecoderDshow@@UAE_NXZ": "a0c5f6e0",
+   "?Start@cGZVideoDecoderDshow@@UAE_NXZ": "a0c5f8f0",
+   "?Stop@cGZVideoDecoderDshow@@UAE_NXZ": "a0c60300",
+   "?StopReadAhead@cGZVideoDecoderDshow@@UAEX_N@Z": "a0c5a370",
+   "?_Growmap@?$deque@UcQueuedMovie@@V?$allocator@UcQueuedMovie@@@std@@@std@@AAEXI@Z": "a047d7b0",
+   "?_Tidy@?$deque@UcQueuedMovie@@V?$allocator@UcQueuedMovie@@@std@@@std@@AAEXXZ": "a0c5d970",
+   "?_Xlen@?$deque@UcQueuedMovie@@V?$allocator@UcQueuedMovie@@@std@@@std@@CAXXZ": "a01ac030"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZWWWSystem.cpp": {
   "category": "game",
   "functions": {
