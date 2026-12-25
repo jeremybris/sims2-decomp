@@ -190,6 +190,7 @@ public:
 
 class cTSFloatConstants : public cITSFloatConstants {
 public:
+    cTSFloatConstants();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -223,8 +224,12 @@ public:
     std::vector<cTSFloatConstant> mConstants;  // guess
 };
 
-// Not matching yet
-cTSFloatConstants::~cTSFloatConstants() {
+cTSFloatConstants::cTSFloatConstants() : mRefCount(0), mbDirty(false) {}
+
+cTSFloatConstants::~cTSFloatConstants() {}
+
+cITSFloatConstants* CreateTSFloatConstants() {  // guess
+    return new cTSFloatConstants;
 }
 
 bool cTSFloatConstants::QueryInterface(uint32 id, void** out) {
