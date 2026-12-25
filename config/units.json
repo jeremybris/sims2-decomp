@@ -9132,6 +9132,33 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinCalloutBox.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cTSWinCalloutBox@@UAE_NAAUcGZMessage@@@Z": "a0b6b590",
+   "?GetAvoidanceRect@cTSWinCalloutBox@@UAEPAUcRZRect@@XZ": "a0b6b8c0",
+   "?GetIconHeight@cTSWinCalloutBox@@UAEIXZ": "a0b6b8d0",
+   "?GetIconWidth@cTSWinCalloutBox@@UAEIXZ": "a0b6b8f0",
+   "?GetPointOfInterest@cTSWinCalloutBox@@UAEPAUcRZPoint@@XZ": "a0b6b910",
+   "?GetText@cTSWinCalloutBox@@UAEPAVcIGZString@@XZ": "a0b6b930",
+   "?GetTitle@cTSWinCalloutBox@@UAEPAVcIGZString@@XZ": "a0b6b920",
+   "?Init@cTSWinCalloutBox@@UAE_NXZ": "a0b6b940",
+   "?QueryInterface@cTSWinCalloutBox@@UAE_NIPAPAX@Z": "a0b6ba40",
+   "?SetAvoidanceRect@cTSWinCalloutBox@@UAEXABUcRZRect@@@Z": "a0b6cd50",
+   "?SetBackgroundImage@cTSWinCalloutBox@@UAEXPAVcIGZBuffer@@JJ@Z": "a0b6cda0",
+   "?SetConstraintRect@cTSWinCalloutBox@@UAEXABUcRZRect@@@Z": "a0b6ce40",
+   "?SetIcon@cTSWinCalloutBox@@UAEXPAVcIGZBuffer@@@Z": "a0b6cea0",
+   "?SetIconMeter@cTSWinCalloutBox@@UAEXPAVcIGZBuffer@@IM@Z": "a0b6cf10",
+   "?SetPointOfInterest@cTSWinCalloutBox@@UAEXABUcRZPoint@@@Z": "a0b6cfe0",
+   "?SetText@cTSWinCalloutBox@@UAEXABVcIGZString@@@Z": "a0b6d0c0",
+   "?SetTextFontStyle@cTSWinCalloutBox@@UAEXI@Z": "a0b6d060",
+   "?SetTitle@cTSWinCalloutBox@@UAEXABVcIGZString@@@Z": "a0b6d020",
+   "?SetTitleFontStyle@cTSWinCalloutBox@@UAEXI@Z": "a0b6d100",
+   "?Shutdown@cTSWinCalloutBox@@UAE_NXZ": "a0b6d190"
+  },
+  "locals": {},
+  "profile": "cpp"
+ },
  "src/TSUI/cTSWinProcCatalog.cpp": {
   "category": "game",
   "functions": {
