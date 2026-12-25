@@ -27,6 +27,7 @@ public:
 
 class cRZSystemService : public cIGZSystemService, public cRZUnknownMT {
 public:
+    cRZSystemService(uint32 id, uint32 version);
     virtual bool QueryInterface(uint32 id, void** out);
 };
 
@@ -46,6 +47,7 @@ cIGZServiceManager* GetServiceManager();
 
 class cRZCriticalSection {
 public:
+    cRZCriticalSection();
     virtual void Unknown00();
     virtual void Lock();  // guess
     virtual void Unlock();  // guess
@@ -130,6 +132,7 @@ public:
 
 class cRZWaitEvent {  // guess
 public:
+    cRZWaitEvent(int unknown);
     virtual void Event00();
     virtual void Signal();
     virtual void Event02();
@@ -165,11 +168,15 @@ public:
     virtual uint32 GetCount();
     virtual ~cRZMessage2Queue();
     virtual bool RemoveMessage(uint32 data, cIGZMessage2*& message);
+    cRZMessage2Queue();
     std::list<cRZAutoPtr<cIGZMessage2>> mQueue;  // guess
     cRZCriticalSection mQueueLock;  // guess
     cRZWaitEvent mEvent;  // guess
     uint32 mUnknown1c;
 };
+
+cRZMessage2Queue::cRZMessage2Queue() : mEvent(0), mUnknown1c(0) {
+}
 
 cRZMessage2Queue::~cRZMessage2Queue() {
 }
@@ -267,23 +274,17 @@ uint32 cRZMessage2Queue::Clear() {
 }
 
 uint32 cRZMessage2Queue::FrontType() {
-    // Not matching yet
-    mQueueLock.Lock();
-    uint32 type = 0;
+    cRZCriticalSectionLock lock(mQueueLock);
     if (!mQueue.empty())
-        type = mQueue.front()->GetType();
-    mQueueLock.Unlock();
-    return type;
+        return mQueue.front()->GetType();
+    return 0;
 }
 
 uint32 cRZMessage2Queue::BackType() {
-    // Not matching yet
-    mQueueLock.Lock();
-    uint32 type = 0;
+    cRZCriticalSectionLock lock(mQueueLock);
     if (!mQueue.empty())
-        type = mQueue.back()->GetType();
-    mQueueLock.Unlock();
-    return type;
+        return mQueue.back()->GetType();
+    return 0;
 }
 
 bool cRZMessage2Queue::HasType(uint32 id) {
@@ -367,16 +368,17 @@ bool cRZMessage2Queue::RemoveByFlag(uint32 data) {
 }
 
 bool cRZMessage2Queue::RemoveByFlagBack(uint32 data) {
-    // Not matching yet
     cRZCriticalSectionLock lock(mQueueLock);
     std::list<cRZAutoPtr<cIGZMessage2>>::iterator it = mQueue.end();
-    while (it != mQueue.begin()) {
+    if (it == mQueue.begin())
+        return false;
+    do {
         --it;
         if ((*it)->Message06(data)) {
             mQueue.erase(it);
             return true;
         }
-    }
+    } while (it != mQueue.begin());
     return false;
 }
 
@@ -409,18 +411,17 @@ uint32 cRZMessage2Queue::RemoveAllByFlag(uint32 data) {
 }
 
 bool cRZMessage2Queue::Queue07(uint32 id) {
-    // Not matching yet
     cRZCriticalSectionLock lock(mQueueLock);
     std::list<cRZAutoPtr<cIGZMessage2>>::iterator it = mQueue.end();
-    if (it != mQueue.begin()) {
-        do {
-            --it;
-            if ((*it)->GetType() == id) {
-                mQueue.erase(it);
-                return true;
-            }
-        } while (it != mQueue.begin());
-    }
+    if (it == mQueue.begin())
+        return false;
+    do {
+        --it;
+        if ((*it)->GetType() == id) {
+            mQueue.erase(it);
+            return true;
+        }
+    } while (it != mQueue.begin());
     return false;
 }
 
@@ -479,12 +480,25 @@ bool cGZMessageServer2::QueryInterface(uint32 id, void** out) {
     return cRZSystemService::QueryInterface(id, out);
 }
 
-cGZMessageServer2::cGZMessageServer2() {
+cGZMessageServer2::cGZMessageServer2()
+    : cRZSystemService(0x04fa845b, 0x4c4b40), mTick(0), mbAlwaysClearQueueOnTick(true), mDepth(0), mUnknown90(0) {
     // Not matching yet
 }
 
 cGZMessageServer2::~cGZMessageServer2() {
     // Not matching yet
+    cRZCriticalSectionLock lock(mNotificationLock);
+    mDepth = 0;
+    while (!mNotifications.empty()) {
+        tNotificationMap::iterator it = mNotifications.begin();
+        tTargetList* list = it->second;
+        mNotifications.erase(it);
+        if (list) {
+            while (!list->empty())
+                list->pop_front();
+            delete list;
+        }
+    }
 }
 
 bool cGZMessageServer2::Init() {
@@ -617,31 +631,32 @@ bool cGZMessageServer2::CreateMessage(uint32 clsid, uint32 id, void** out) {
 
 static bool sDoingDelayedNotificationChanges;  // guess
 
+// Not matching yet
+void cGZMessageServer2::GeneralMessagePostToTarget(cIGZMessage2* message, cIGZMessageTarget2* target) {
+    // Not matching yet
+    cRZCriticalSectionLock lock(mGeneralLock);
+    tGeneralMessage generalMessage = {target, message};
+    mGeneralMessages.push_back(generalMessage);
+}
+
 void cGZMessageServer2::SendGeneralMessages() {
     // Not matching yet
-    tGeneralMessage generalMessage = {};
+    tGeneralMessage generalMessage;
     mGeneralLock.Lock();
     if (mUnknown90 <= 0)
         mUnknown90 = mGeneralMessages.size();
     while (mUnknown90 > 0) {
         --mUnknown90;
         if (!mGeneralMessages.empty()) {
-            generalMessage = mGeneralMessages.front();
+            generalMessage = std::move(mGeneralMessages.front());
             mGeneralMessages.pop_front();
             mGeneralLock.Unlock();
             generalMessage.first->DoMessage(generalMessage.second);
             mGeneralLock.Lock();
         }
     }
-    mUnknown90 = -1;
+    --mUnknown90;
     mGeneralLock.Unlock();
-}
-
-void cGZMessageServer2::GeneralMessagePostToTarget(cIGZMessage2* message, cIGZMessageTarget2* target) {
-    // Not matching yet
-    cRZCriticalSectionLock lock(mGeneralLock);
-    tGeneralMessage generalMessage = {target, message};
-    mGeneralMessages.push_back(generalMessage);
 }
 
 bool cGZMessageServer2::MessageSend(cIGZMessage2* message) {
