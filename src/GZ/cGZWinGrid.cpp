@@ -3,6 +3,18 @@
 #include <map>
 
 struct cGZMessage;
+void* FastAllocate(uint32 size);  // guess
+
+class cGZWinGridCellPool {  // guess
+public:
+    void Init(uint32 size);          // guess
+    void AllocateBlock();          // guess
+    uint32 mElementSize;           // guess
+    uint32 mBlockSize;             // guess
+    void* mBlocks;                 // guess
+    void* mFreeList;               // guess
+};
+
 class cIGZString;
 
 template <class T>
@@ -40,6 +52,7 @@ struct cRZRect {  // guess
         mRight = right;
         mBottom = bottom;
     }
+    void Normalize();  // guess
     long mLeft;
     long mTop;
     long mRight;
@@ -133,7 +146,7 @@ public:
     virtual void Win61();
     virtual void SetSize(long width, long height);  // guess
     virtual void Win63();
-    virtual void Win64();
+    virtual void SetArea(long left, long top, long right, long bottom);  // guess
     virtual void Win65();
     virtual void Win66();
     virtual void Win67();
@@ -419,7 +432,26 @@ public:
     }
     bool SetElement(long x, long y, const T& value, bool flag);  // guess
     bool SetElement(long x, long y, const T& value, T* oldValue);  // guess
-    bool RemoveElement(long x, long y, T* oldValue);           // guess
+    bool RemoveElement(long x, long y, T* oldValue) {          // guess
+        Rows::iterator rowIt = mRows.find(y);
+        if (rowIt == mRows.end()) return false;
+        Row& row = rowIt->second;
+        std::map<long, Entry>::iterator it = row.cols.find(x);
+        if (it == row.cols.end()) return false;
+        if (oldValue) *oldValue = it->second.value;
+        row.cols.erase(it);
+        mCount--;
+        if (row.cols.empty()) mRows.erase(rowIt);
+        return true;
+    }
+    bool Clear() {  // guess
+        if (mUnknown1C) {
+            mRows.clear();
+            mCount = 0;
+            mUnknown1C = false;
+        }
+        return true;
+    }
     long GetMinX(long& y);                                     // guess
     long GetMinY(long& x);                                     // guess
     long GetMaxX(long& y);                                     // guess
@@ -714,7 +746,7 @@ bool cGZWinGrid::Refresh() {
 }
 
 void cGZWinGrid::SetArea(long left, long top, long right, long bottom) {
-    cGZWin::SetArea(left, top, right, bottom);
+    cIGZWin::SetArea(left, top, right, bottom);
     if (IsVisible()) {
         cRZRect grid;
         cRZRect cells;
@@ -1167,4 +1199,134 @@ long cGZWinGrid::GetRowHeightInternal(long row) {
 }
 
 cGZWinGrid::~cGZWinGrid() {
+}
+
+void cRZRect::Normalize() {  // guess
+    if (mLeft > mRight) {
+        long temp = mLeft;
+        mLeft = mRight;
+        mRight = temp;
+    }
+    if (mTop > mBottom) {
+        long temp = mTop;
+        mTop = mBottom;
+        mBottom = temp;
+    }
+}
+
+// Not matching yet: SetDefaultFontColorByColumns.
+bool cGZWinGrid::SetDefaultFontColorByColumns(uint32 color, long index, long first, long count) {
+    if ((uint32)index < 6) {
+        cRZSparseMatrix<CellFormatExtra>& formats = mColumnFormats;
+        for (long column = first, end = first + count; column < end; column++) {
+            CellFormatExtra* format;
+            if (!formats.GetElement(column, 0, format)) {
+                CellFormatExtra newFormat;
+                formats.SetElement(column, 0, newFormat, false);
+                if (!formats.GetElement(column, 0, format)) continue;
+            }
+            format->mColors[index] = color;
+        }
+        return true;
+    }
+    return false;
+}
+
+// Not matching yet: SetDefaultFontColorByRows.
+bool cGZWinGrid::SetDefaultFontColorByRows(uint32 color, long index, long first, long count) {
+    if ((uint32)index < 6) {
+        cRZSparseMatrix<CellFormatExtra>& formats = mRowFormats;
+        for (long row = first, end = first + count; row < end; row++) {
+            CellFormatExtra* format;
+            if (!formats.GetElement(0, row, format)) {
+                CellFormatExtra newFormat;
+                formats.SetElement(0, row, newFormat, false);
+                if (!formats.GetElement(0, row, format)) continue;
+            }
+            format->mColors[index] = color;
+        }
+        return true;
+    }
+    return false;
+}
+
+template bool cRZSparseMatrix<cIGZWinGrid::CellData*>::RemoveElement(long, long, cIGZWinGrid::CellData**);
+template bool cRZSparseMatrix<cIGZWinGrid::CellFormatExtra>::Clear();
+template bool cRZSparseMatrix<cIGZWinGrid::CellData*>::Clear();
+
+void cGZWinGridCellPool::Init(uint32 size) {  // guess
+    uint32 value = 4u;
+    if (size >= value) value = size;
+    mElementSize = value;
+    uint32 count;
+    if (value < 0x200)
+        count = 0x80;
+    else if (value < 0x800)
+        count = 0x20;
+    else
+        count = 0x10;
+    mBlockSize = value * count;
+}
+
+void cGZWinGridCellPool::AllocateBlock() {  // guess
+    char* block = static_cast<char*>(FastAllocate(mBlockSize + 8));
+    *reinterpret_cast<void**>(block) = mBlocks;
+    char* first = block + 4;
+    mBlocks = block;
+    char* current = first;
+    char* last = first + (mBlockSize / mElementSize - 1) * mElementSize;
+    if (current < last) {
+        do {
+            *reinterpret_cast<void**>(current) = current + mElementSize;
+            current += mElementSize;
+        } while (current < last);
+    }
+    *reinterpret_cast<void**>(last) = 0;
+    mFreeList = first;
+}
+
+bool cGZWinGrid::AddCellToSelection(long column, long row, bool select) {
+    bool changed = false;
+    if (GetCellIsSelected(column, row) != select) {
+        CellCoordinates cell;
+        cell.mColumn = column;
+        cell.mRow = row;
+        if (select) {
+            if ((long)mSelection.size() < mSelectionRuleSecond) {
+                mSelection.push_back(cell);
+                changed = true;
+            }
+        } else if (mSelectionRuleFirst == 0) {
+            for (std::list<CellCoordinates>::iterator it = mSelection.begin(); it != mSelection.end(); ) {
+                if (column == it->mColumn) {
+                    mSelection.erase(it++);
+                    changed = true;
+                } else {
+                    ++it;
+                }
+            }
+        } else if (mSelectionRuleFirst == 1) {
+            for (std::list<CellCoordinates>::iterator it = mSelection.begin(); it != mSelection.end(); ) {
+                if (row == it->mRow) {
+                    mSelection.erase(it++);
+                    changed = true;
+                } else {
+                    ++it;
+                }
+            }
+        } else {
+            for (std::list<CellCoordinates>::iterator it = mSelection.begin(); it != mSelection.end(); ) {
+                if (column == it->mColumn && row == it->mRow) {
+                    std::list<CellCoordinates>::iterator old = it;
+                    ++it;
+                    mSelection.erase(old);
+                    changed = true;
+                } else {
+                    ++it;
+                }
+            }
+        }
+    }
+    SetScrollBarValues();
+    return changed;
 }

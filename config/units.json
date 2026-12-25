@@ -3054,8 +3054,11 @@
    "??$_Lower_bound_duplicate@J@?$_Tree@V?$_Tmap_traits@JURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@@std@@@4@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBJURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@@std@@PAX@1@ABJ@Z": "a05b7da4",
    "??$_Lower_bound_duplicate@J@?$_Tree@V?$_Tmap_traits@JURow@?$cRZSparseMatrix@UCellFormatExtra@cIGZWinGrid@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJURow@?$cRZSparseMatrix@UCellFormatExtra@cIGZWinGrid@@@@@std@@@4@$0A@@std@@@std@@IBE_NQAU?$_Tree_node@U?$pair@$$CBJURow@?$cRZSparseMatrix@UCellFormatExtra@cIGZWinGrid@@@@@std@@PAX@1@ABJ@Z": "a05b7da4",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "??_EcGZWinGrid@@W3AEPAXI@Z": "a0940fea",
    "??_G?$pair@$$CBJURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@@std@@QAEPAXI@Z": "a0940ff2",
    "?ActLikeAListbox@cGZWinGrid@@UAE_NJJ_N@Z": "a094105a",
+   "?AddCellToSelection@cGZWinGrid@@UAE_NJJ_N@Z": "a09410f5",
+   "?AllocateBlock@cGZWinGridCellPool@@QAEXXZ": "a0945b09",
    "?ClearFlag@cGZWinGrid@@UAEXJ@Z": "a09417fb",
    "?Find@Row@?$cRZSparseMatrix@UCellFormatExtra@cIGZWinGrid@@@@QAE_NJPAPAUEntry@2@@Z": "a09454f9",
    "?FindRow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@QAE_NJPAPAURow@1@@Z": "a0945531",
@@ -3081,7 +3084,9 @@
    "?GetSelectionRules@cGZWinGrid@@UAE_NAAJ0@Z": "a0945acf",
    "?Init@cGZWinGrid@@UAE_NXZ": "a0945b54",
    "?Init@cGZWinGrid@@W3AE_NXZ": "a0945bce",
+   "?Init@cGZWinGridCellPool@@QAEXI@Z": "a0945bd6",
    "?IsFlagSet@cGZWinGrid@@UAE_NJ@Z": "a0936a5c",
+   "?Normalize@cRZRect@@QAEXXZ": "a0946583",
    "?PauseRecalculations@cGZWinGrid@@UAEJ_N@Z": "a09465a2",
    "?QueryInterface@cGZWinGrid@@UAE_NIPAPAX@Z": "a09467ee",
    "?QueryInterface@cGZWinGrid@@W3AE_NIPAPAX@Z": "a0946810",
@@ -3096,6 +3101,7 @@
    "?ScrollToColumn@cGZWinGrid@@UAE_NJ@Z": "a09470c2",
    "?ScrollToRow@cGZWinGrid@@UAE_NJ@Z": "a094713a",
    "?SetArea@cGZWinGrid@@UAEXJJJJ@Z": "a09471b2",
+   "?SetArea@cGZWinGrid@@W3AEXJJJJ@Z": "a0947236",
    "?SetCellGutters@cGZWinGrid@@UAE_NJJJJ@Z": "a0947b35",
    "?SetDefaultFont@cGZWinGrid@@UAEXPAVcIGZFont@@@Z": "a09481b9",
    "?SetDefaultFontColor@cGZWinGrid@@UAE_NIJ@Z": "a094822a",
@@ -3112,9 +3118,12 @@
    "?SetSelectionRules@cGZWinGrid@@UAE_NJJ@Z": "a0948fe2",
    "?Shutdown@cGZWinGrid@@UAE_NXZ": "a0949287",
    "?Shutdown@cGZWinGrid@@W3AE_NXZ": "a0949344",
-   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBJURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@@std@@PAX@2@PAU32@@Z": "a014409f"
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBJURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBJURow@?$cRZSparseMatrix@PAUCellData@cIGZWinGrid@@@@@std@@PAX@2@PAU32@@Z": "a014409f",
+   "?erase@?$list@UCellCoordinates@cIGZWinGrid@@V?$allocator@UCellCoordinates@cIGZWinGrid@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@UCellCoordinates@cIGZWinGrid@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@UCellCoordinates@cIGZWinGrid@@@std@@@std@@@2@@Z": "a0234441"
   },
-  "locals": {},
+  "locals": {
+   "??_EcGZWinGrid@@UAEPAXI@Z": "a0941038"
+  },
   "profile": "cpp_size_noeh"
  },
  "src/GZ/cGZWinGrid_b.cpp": {
