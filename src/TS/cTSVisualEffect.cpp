@@ -149,6 +149,7 @@ public:
     virtual bool SetFloatParams(int type, const float* data, int count) = 0;
     virtual bool SetUnknownParam(int type, cIGZUnknown* param) = 0;
     virtual void SetIsVisible(bool visible) = 0;  // guess
+    virtual bool IsActive() = 0;  // guess
 };
 
 class cRZRefCount {
@@ -198,6 +199,7 @@ public:
     virtual bool IsHidden() = 0;
     virtual bool IsStarted() = 0;  // guess
     virtual void SetStarted(bool started) = 0;  // guess
+    virtual bool IsActive() = 0;  // guess
 };
 
 struct cTSEffectComponent {  // guess
@@ -208,7 +210,7 @@ struct cTSEffectComponent {  // guess
     uint32 mbUnknownBits : 5;  // guess
     uint32 mbIgnoreParams : 1;  // guess
     bool IgnoresParams() const { return mbIgnoreParams; }  // guess
-    char mUnknown48[0xc];
+    std::vector<float> mParams;  // guess
 };
 
 struct cTSParamInfo {  // guess
@@ -245,6 +247,7 @@ public:
     virtual bool IsHidden();
     virtual bool IsStarted();  // guess
     virtual void SetStarted(bool started);
+    virtual bool IsActive();  // guess
 
     virtual void Init(cITSEffectsManager* manager);
     virtual void Shutdown();
@@ -286,7 +289,7 @@ public:
     float mBounds[6];  // guess
     float mUnknown180;  // guess
     float mUnknown184;  // guess
-    int mUnknown188;  // guess
+    float mUnknown188;  // guess
     cAutoPtr<cITSEffectsManager> mManager;  // guess
 };
 
@@ -410,6 +413,10 @@ void cTSVisualEffect::SetStarted(bool started) {
     SetFloatParams(0x10, &value, 1);
 }
 
+bool cTSVisualEffect::IsActive() {
+    return mbStarted;
+}
+
 void cTSVisualEffect::SetIsVisible(bool visible) {
     if (!visible)
         mbHidden = 1;
@@ -417,4 +424,97 @@ void cTSVisualEffect::SetIsVisible(bool visible) {
         mbHidden = 0;
     for (std::vector<cTSEffectComponent>::iterator it = mComponents.begin(), end = mComponents.end(); it != end; ++it)
         it->mEffect->SetIsVisible(visible);
+}
+
+// Not matching yet
+float* cTSVisualEffect::GetFloatParams(int type, float* data, int* count) {
+    if (type <= 0x11u && !mParamInfo.empty()) {
+        uint16 n = mParamInfo[type].mCount;
+        if (n) {
+            if (count) *count = n;
+            uint16 start = (mParamInfo.begin() + type)->mStart;
+            return &mFloatParams[start];
+        }
+    }
+    return 0;
+}
+
+float* cTSVisualEffect::GetVectorParams(int type, float* data, int* count) {
+    if (type <= 0x11u && !mParamInfo.empty()) {
+        uint16 n = mParamInfo[type].mCount;
+        if (n && n % 3 == 0) {
+            if (count) *count = n / 3;
+            return &mFloatParams[mParamInfo[type].mStart];
+        }
+    }
+    return 0;
+}
+
+// Not matching yet
+void cTSVisualEffect::Init(cITSEffectsManager* manager) {
+    mbUnknown38 = false;
+    mbUnknown39 = false;
+    mbStarted = false;
+    mbStopping = false;
+    mFlags = 0;
+    mNotifyMessage = 0;
+    mSourceTransform.Reset();
+    mEffectTransform.Reset();
+    mUnknownC0.Reset();
+    mUnknownF8.Reset();
+    for (int i = 0; i < 6; i++) mBounds[i] = 0.0f;
+    mUnknown180 = 1.0f;
+    mUnknown184 = -1.0f;
+    mManager = manager;
+    int detail = mManager->GetDetail();
+    mbPaused = detail == 2 || detail == 3;
+    mbHidden = detail == 3;
+}
+
+// Not matching yet
+bool cTSVisualEffect::SetFloatParams(int type, const float* data, int count) {
+    if (mDescription && mDescription->IgnoresParams()) return false;
+    if (count <= 0) return false;
+    if (type > 0x11u) {
+        if (type == 0x101) SetUserParams(data, count);
+        return false;
+    }
+    if (mParamInfo.empty()) mParamInfo.resize(0x11);
+    if (mParamInfo[type].mCount == 0) {
+        mParamInfo[type].mStart = (uint16)mFloatParams.size();
+        mParamInfo[type].mCount = (uint16)count;
+        mFloatParams.resize(mParamInfo[type].mStart + count);
+    } else if (mParamInfo[type].mCount != count) {
+        return false;
+    }
+    std::copy(data, data + count, mFloatParams.begin() + mParamInfo[type].mStart);
+    if (type == 0xf) SetRandomSeed((int)data[0]);
+    bool result = false;
+    for (std::vector<cTSEffectComponent>::iterator it = mComponents.begin(), end = mComponents.end(); it != end; ++it) {
+        if (!it->IgnoresParams()) result |= it->mEffect->SetFloatParams(type, data, count);
+    }
+    return result;
+}
+
+void cTSVisualEffect::SetUserParams(const float* data, int count) {
+    mUnknown184 = data[1];
+    mUnknown188 = data[4];
+}
+
+void cTSVisualEffect::Shutdown() {
+    if (mbStarted) Stop(1);
+    mManager = 0;
+    mDescription = 0;
+    mParamInfo.clear();
+    mFloatParams.clear();
+    mUnknownParams.clear();
+    mUnknown164 = 0;
+    mUnknown2c = 0;
+    mUnknown30 = 0;
+    mUnknown34 = -1;
+    mName.clear();
+    for (int i = 0; i < mComponents.size(); i++) {
+        if (mComponents[i].mEffect) mComponents[i].mEffect->Shutdown();
+    }
+    mComponents.clear();
 }

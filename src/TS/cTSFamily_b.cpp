@@ -92,10 +92,15 @@ class cITSFamily;
 
 class cIGZPersistResource : public cIGZUnknown {
 public:
-    virtual const cGZPersistResourceKey& GetKey();
-    virtual void SetKey(const cGZPersistResourceKey& key);
-    virtual uint32 GetType();
-    virtual uint32 GetGroup();
+    virtual void GetKey(cGZPersistResourceKey& key) const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual uint32 GetType() const;
+    virtual uint32 GetGroup() const;
+    virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
+    virtual uint32 GetRefCount() const;
 };
 
 // Data attached to a stream while an object is read or written.
@@ -131,7 +136,7 @@ class cIGZOStream : public cIGZUnknown {
 public:
     virtual void Unknown03();
     virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Unknown05(uint32 value);
     virtual void Unknown06();
     virtual void Unknown07();
     virtual bool WriteSint32(int value);      // guess
@@ -175,6 +180,29 @@ public:
 class cITSResourceCollection : public cIGZUnknown {  // guess
 public:
     virtual cGZPersistResourceKey GetKey();  // guess
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual uint32 GetCollectionType();      // guess
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual void Unknown18();
+    virtual void Unknown19();
+    virtual void Unknown20();
+    virtual void Unknown21();
+    virtual void Unknown22();
+    virtual void Unknown23();
+    virtual void Unknown24();
+    virtual void Unknown25();
+    virtual void Unknown26(uint32 value);    // guess
 };
 
 // Clothing or jewelry owned by a family, id 0xc560f33.
@@ -719,7 +747,7 @@ public:
     virtual bool RemoveFamilyData();
     virtual void Unknown37();
     virtual void Unknown38();
-    virtual void Unknown39();
+    virtual cRZString* GetBio();               // guess
     virtual void SetBio(const cIGZString& bio);
     virtual int GetInstance();  // guess
     virtual int LotID();        // guess
@@ -763,7 +791,11 @@ public:
 
 class cTSFamily : public cITSFamily, public cIGZPersistResource {
 public:
+    cTSFamily();
     virtual ~cTSFamily();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual void AddClothing(cIGZUnknown* object);
@@ -801,6 +833,13 @@ public:
     virtual bool HasComputer();
     virtual bool Unload();
     virtual void FindMemberLot(uint16 instance, int* lot);
+    virtual bool IsFriendCountDirty();
+    virtual bool LoadFamilyClothing();
+    virtual bool LoadFamilyJewelry();
+    virtual cRZString* GetBio();               // guess
+    virtual void GetKey(cGZPersistResourceKey& key) const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual bool SetType(uint32 type);
     bool IsValid() const { return mInstance > 0 && mInstance < 0x7d00; }  // guess
     void AddClothingFromOutfitData(nTSCASCore::cITSSimOutfitData* outfit);
     bool AddJewelryFromOutfitData(nTSCASCore::cITSSimOutfitData* outfit);
@@ -833,6 +872,34 @@ public:
     tItemMap mRemovedClothing;  // guess
     tItemMap mJewelry;
     tItemMap mRemovedJewelry;   // guess
+};
+
+class cTSFamilyHistoryItem {  // guess
+public:
+    void Write(cIGZOStream& stream);
+    uint32 mUnknown[21];
+};
+
+class cTSFamilyHistory : public cITSFamilyHistory, public cIGZPersistResource {  // guess
+public:
+    cTSFamilyHistory() : mRefCount(0) {
+        mKey.mType = 0;
+        mKey.mGroup = 0;
+        mKey.mInstance = 0;
+        mKey.mInstanceHigh = 0;
+    }
+    virtual ~cTSFamilyHistory();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual bool Write(cIGZOStream& stream);
+    virtual uint32 Release();
+    virtual uint32 GetGZCLSID();
+    virtual void GetKey(cGZPersistResourceKey& key) const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+
+    std::vector<cTSFamilyHistoryItem> mItems;
+    uint32 mRefCount;
+    cGZPersistResourceKey mKey;
 };
 
 bool cTSFamily::Write(cIGZOStream& stream) {
@@ -1253,7 +1320,7 @@ int cTSFamily::Funds() {
     cITSLot* lot = system->GetCurrentLot();
     if (lot) {
         cITSFamily* family = lot->GetFamily();
-        if (family && lot->GetGZCLSID() == 0xbea28c2 && family->GetInstance() == GetInstance())
+        if (family && lot->GetGZCLSID() == 0xbea28c2 && family->GetInstance() == static_cast<cITSFamily*>(this)->GetInstance())
             return system->GetEconomy()->GetFunds();
     }
     return mFunds;
@@ -1264,7 +1331,7 @@ void cTSFamily::SetFunds(int funds) {
     cITSLot* lot = system->GetCurrentLot();
     if (lot) {
         cITSFamily* family = lot->GetFamily();
-        if (family && lot->GetGZCLSID() == 0xbea28c2 && family->GetInstance() == GetInstance()) {
+        if (family && lot->GetGZCLSID() == 0xbea28c2 && family->GetInstance() == static_cast<cITSFamily*>(this)->GetInstance()) {
             cITSLotEconomy* economy = system->GetEconomy();
             if (economy) economy->SetFunds(funds);
         }
@@ -1386,4 +1453,145 @@ void cTSFamily::FindMemberLot(uint16 instance, int* lot) {
             }
         }
     }
+}
+
+bool cTSFamily::IsFriendCountDirty() {
+    return mFriendCountDirty;
+}
+
+// Not matching yet
+bool cTSFamily::LoadFamilyClothing() {
+    if (!mClothingLoaded && IsValid()) {
+        mClothingLoaded = true;
+        cITSCollectionManager* manager = GetCollectionManager();
+        tFamilyPtr<cITSResourceCollection> collection;
+        if (GetCollection(0x6c4f3599, collection.AsPPVoid(), 0x80)) {
+            mClothing.clear();
+            mRemovedClothing.clear();
+            tItemList items;
+            manager->GetItems(items, collection, 0, 0);
+            for (tItemList::iterator it = items.begin(), end = items.end(); it != end; ++it) {
+                tFamilyPtr<cITSFamilyItem>& item = *it;
+                mClothing[item->GetItemKey()] = item.mPtr;
+            }
+        }
+    }
+    return true;
+}
+
+// Not matching yet
+bool cTSFamily::LoadFamilyJewelry() {
+    if (!mJewelryLoaded && IsValid()) {
+        mJewelryLoaded = true;
+        cITSCollectionManager* manager = GetCollectionManager();
+        tFamilyPtr<cITSResourceCollection> collection;
+        if (GetCollection(0x6c4f3599, collection.AsPPVoid(), 0x80)) {
+            mJewelry.clear();
+            mRemovedJewelry.clear();
+            tItemList items;
+            manager->GetItems(items, collection, 0, 0);
+            for (tItemList::iterator it = items.begin(), end = items.end(); it != end; ++it) {
+                tFamilyPtr<cITSFamilyItem>& item = *it;
+                mJewelry[item->GetItemKey()] = item.mPtr;
+            }
+        }
+    }
+    return true;
+}
+
+cRZString* cTSFamily::GetBio() {
+    return &mBio;
+}
+
+void cTSFamily::GetKey(cGZPersistResourceKey& key) const {
+    key = mKey;
+}
+
+bool cTSFamily::SetKey(const cGZPersistResourceKey& key) {
+    mKey = key;
+    return true;
+}
+
+bool cTSFamily::SetType(uint32 type) {
+    mKey.mType = type;
+    return true;
+}
+
+bool cTSFamily::GetCollection(uint32 id, void** out, uint32 kind) {
+    if (out) {
+        cITSStateRegistry* registry = GetStateRegistry();
+        if (registry) {
+            tFamilyPtr<cITSResourceCollection> collection;
+            cGZPersistResourceKey key(0x6c4f359d, mKey.mGroup, mInstance);
+            registry->GetResource(key, 0x6c4f3599, collection.AsPPVoid(), 0, 0);
+            if (collection) {
+                if (collection->GetCollectionType() == kind) {
+                    collection->Unknown26(0x1d);
+                    return collection->QueryInterface(id, out);
+                }
+            }
+        }
+    }
+    return false;
+}
+
+bool cTSFamilyHistory::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+        case 0x456b8f1d:
+            *out = static_cast<cIGZPersistResource*>(this);
+            AddRef();
+            return true;
+        case 1:
+        case 0x7ab5bcbc:
+        case 0xe4fda3d4:
+            *out = this;
+            AddRef();
+            return true;
+        default:
+            return false;
+    }
+}
+
+uint32 cTSFamilyHistory::Release() {
+    if (mRefCount <= 1) {
+        delete this;
+        return 0;
+    }
+    return --mRefCount;
+}
+
+uint32 cTSFamilyHistory::GetGZCLSID() {
+    return 0x46414d68;
+}
+
+void cTSFamilyHistory::GetKey(cGZPersistResourceKey& key) const {
+    key = mKey;
+}
+
+bool cTSFamilyHistory::SetKey(const cGZPersistResourceKey& key) {
+    mKey = key;
+    return true;
+}
+
+bool cTSFamilyHistory::Write(cIGZOStream& stream) {
+    stream.SetVersion(new cStreamVersion(0x55));
+    uint32 classId = GetGZCLSID();
+    stream.WriteUint32(classId);
+    stream.WriteUint32(0x55);
+    stream.WriteUint32(0);
+    stream.Unknown05(0);
+    uint32 count = mItems.size();
+    stream.WriteUint32(count);
+    for (uint32 i = 0; i < count; ++i) {
+        mItems[i].Write(stream);
+    }
+    return !stream.GetError();
+}
+
+cTSFamilyHistory* CreateFamilyHistory() {  // guess
+    return new cTSFamilyHistory();
+}
+
+cTSFamily* CreateFamily() {  // guess
+    return new cTSFamily();
 }
