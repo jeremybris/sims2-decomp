@@ -10,6 +10,12 @@
  "src/GZ/GZServices.cpp": {
   "category": "game",
   "functions": {
+   "??0cGraphicSystemRef@@QAE@XZ": "a07ae7f4",
+   "??0cHitManRef@@QAE@XZ": "a022b0b2",
+   "??0cMessageServerPtr@@QAE@XZ": "a01c02bf",
+   "??0cMessageServerRef@@QAE@XZ": "a0762db4",
+   "??0cSndViewManagerRef@@QAE@XZ": "a020db8e",
+   "??0cWinFactoryRef@@QAE@XZ": "a020dbb3",
    "?GZFontSys@@YAPAVcIGZFontSys@@XZ": "a09c5baa",
    "?GZLanguageManager@@YAPAVcIGZLanguageManager@@XZ": "a09c5a5d",
    "?GetGZMessageSink@@YAPAVcIGZMessageSink@@XZ": "a09c5bd6",
@@ -6115,6 +6121,10 @@
  "src/TS/TSSoundServices.cpp": {
   "category": "game",
   "functions": {
+   "??0cMusicPlayerRef@@QAE@XZ": "a02365e3",
+   "??0cSongListsRef@@QAE@XZ": "a02365be",
+   "??0cSoundDataCacheRef@@QAE@XZ": "a0213f5c",
+   "??0cSoundLookupRef@@QAE@XZ": "a0236574",
    "?GetSoundDataCache@@YAPAVISoundDataCache@@XZ": "a023668c",
    "?GetSoundLookup@@YAPAVITSSoundLookup@@XZ": "a0236634",
    "?GetSoundManager@@YAPAVcITSSoundManager@@XZ": "a02366b8"
