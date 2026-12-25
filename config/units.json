@@ -5719,6 +5719,41 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSAudioListener.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cTSAudioListener@@UAEIXZ": "a0210e34",
+   "?DoMessage@cTSAudioListener@@UAE_NPAVcIGZMessage2@@@Z": "a0210e60",
+   "?Execute@cTSAudioListener@@UAEXPAVcIArguments@@@Z": "a0210e9f",
+   "?GetCameraPosition@cTSAudioListener@@UAE_NAAUcVector3@@@Z": "a02110a0",
+   "?GetCameraPositionAndDirection@cTSAudioListener@@UAE_NAAUcVector3@@0@Z": "a02110e5",
+   "?GetListenerPosition@cTSAudioListener@@UAE_NAAUcVector3@@@Z": "a0211132",
+   "?GetListenerPositionAndDirection@cTSAudioListener@@UAE_NAAUcVector3@@0@Z": "a0211183",
+   "?GetLookPoint@cTSAudioListener@@UAEXAAUcVector3@@@Z": "a02111dc",
+   "?GetPrimaryAndSecondaryListenerPositions@cTSAudioListener@@UAE_NAAUcVector3@@0@Z": "a021121f",
+   "?GetSecondaryListenerPosition@cTSAudioListener@@UAE_NAAUcVector3@@@Z": "a0211284",
+   "?Init@cTSAudioListener@@UAE_NXZ": "a02112ee",
+   "?LookAtLevel@cTSAudioListener@@UAEJXZ": "a02113e7",
+   "?LookAtRoomId@cTSAudioListener@@UAEJXZ": "a0211425",
+   "?Name@cTSAudioListener@@UAEPBDXZ": "a0211463",
+   "?QueryInterface@cTSAudioListener@@UAE_NIPAPAX@Z": "a0211865",
+   "?Release@cTSAudioListener@@UAEIXZ": "a0211c9d",
+   "?Shutdown@cTSAudioListener@@UAE_NXZ": "a0211d4d"
+  },
+  "locals": {
+   "__ehhandler$?GetCameraPosition@cTSAudioListener@@UAE_NAAUcVector3@@@Z": "a0d18d70",
+   "__ehhandler$?GetCameraPositionAndDirection@cTSAudioListener@@UAE_NAAUcVector3@@0@Z": "a0d18d70",
+   "__ehhandler$?GetListenerPosition@cTSAudioListener@@UAE_NAAUcVector3@@@Z": "a0d18d70",
+   "__ehhandler$?GetListenerPositionAndDirection@cTSAudioListener@@UAE_NAAUcVector3@@0@Z": "a0d18d70",
+   "__ehhandler$?GetLookPoint@cTSAudioListener@@UAEXAAUcVector3@@@Z": "a0d18d70",
+   "__ehhandler$?GetPrimaryAndSecondaryListenerPositions@cTSAudioListener@@UAE_NAAUcVector3@@0@Z": "a0d18d70",
+   "__ehhandler$?GetSecondaryListenerPosition@cTSAudioListener@@UAE_NAAUcVector3@@@Z": "a0d18d70",
+   "__ehhandler$?Init@cTSAudioListener@@UAE_NXZ": "a0d1f976",
+   "__ehhandler$?LookAtLevel@cTSAudioListener@@UAEJXZ": "a0d18d70",
+   "__ehhandler$?LookAtRoomId@cTSAudioListener@@UAEJXZ": "a0d18d70"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSAudioMusicManager.cpp": {
   "category": "game",
   "functions": {
