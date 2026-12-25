@@ -188,7 +188,7 @@ public:
     virtual void Win165();
     virtual void Win166(uint32 id, uint32 message, cIGZWin* sender, long data1, long data2);  // guess
     virtual void Win167();
-    virtual void Win168();
+    virtual void PostMessageToWindow(cIGZWin* target, uint32 type, long data1, long data2, long data3);  // guess
     virtual void Win169();
     virtual void Win170();
     virtual void Win171();
@@ -213,7 +213,7 @@ public:
     virtual void Timer0();
     virtual void Timer1();
     virtual void Timer2();
-    virtual void Timer3();
+    virtual void SetInterval(uint32 interval);  // guess
     virtual void Timer4();
     virtual void Timer5();
     virtual void Timer6();
@@ -470,4 +470,10 @@ bool cGZWinScrollbar2::GetMinimumSize(cRZSize& size) {
     if (mDirtyFlags & 1) CalcImageSizes();
     size = mMinimumSize;
     return true;
+}
+
+void cGZWinScrollbar2::TimerCallback(void* data) {
+    cGZWinScrollbar2* bar = static_cast<cGZWinScrollbar2*>(data);
+    bar->Timer().SetInterval(70);
+    bar->PostMessageToWindow(bar, 0x8b443261, 0, 0, 0);
 }

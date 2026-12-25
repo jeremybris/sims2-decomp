@@ -84,7 +84,7 @@ public:
     virtual void Win34();
     virtual void Win35();
     virtual void Win36();
-    virtual void Win37();
+    virtual bool EnumChildren(uint32 iid, bool (*callback)(cIGZWin*, unsigned long, void*, void*), void* data);  // guess
     virtual cIGZWin* GetChildFromID(uint32 id);
     virtual void Win39();
     virtual void Win40();
@@ -129,7 +129,7 @@ public:
     virtual void SetID(uint32 id);  // guess
     virtual void Win80();
     virtual void Win81();
-    virtual void Win82();
+    virtual bool GetFlag(uint32 flag);  // guess
     virtual void SetFlag(uint32 flag, bool value);  // guess
     virtual void Win84();
     virtual void HideWindow();  // guess
@@ -215,7 +215,7 @@ public:
     virtual bool Win165(uint32 id, uint32 value);  // guess
     virtual void Win166();
     virtual void Win167();
-    virtual void Win168();
+    virtual void PostMessageToWindow(cIGZWin* target, uint32 type, long data1, long data2, long data3);  // guess
     virtual void Win169();
     virtual void Win170();
 };
@@ -246,6 +246,15 @@ public:
     T* operator->() const { return mPtr; }
 
     T* mPtr;  // guess
+};
+
+class cIGZWinField04 : public cIGZUnknown {  // guess
+public:
+    virtual void Field3();
+    virtual void Field4();
+    virtual void Field5();
+    virtual void Field6();
+    virtual void SendWinEvent(long event, cIGZWin* window, uint32 flag);  // guess
 };
 
 class cIGZWinMgr : public cIGZUnknown {  // guess
@@ -386,12 +395,15 @@ public:
     bool DispatchChildMessage(cGZMessage& message);  // guess
     bool DefaultDoMessage(cGZMessage& message);      // guess
 
-    char mUnknown04[0xc];
+    cIGZWinField04* mUnknown04;  // guess
+    char mUnknown08[8];
     uint32 mSerial;  // guess
     char mUnknown14[0x20];  // guess
     long mField34;  // guess
     long mField38;  // guess
-    char mUnknown3C[0x48];  // guess
+    char mUnknown3C[0x1c];  // guess
+    cIGZWin* mUnknown58;  // guess
+    char mUnknown5C[0x28];  // guess
     uint32 mField84;  // guess
     char mUnknown88[0x70];  // guess
 };
@@ -457,7 +469,7 @@ public:
 class cIGZWinGen : public cIGZUnknown {
 public:
     enum BGBltType { kBGBltType0 };  // guess
-    virtual void Gen3();
+    virtual cIGZWin* AsIGZWin();  // guess
     virtual uint32 GetCLSID() = 0;
     virtual bool GetWinGenFlag(long flag) = 0;
     virtual bool SetWinGenFlag(long flag, bool value) = 0;
@@ -537,7 +549,8 @@ public:
     void destroy_title_bar();                                  // guess
     void create_side_bar();                                    // guess
     void destroy_side_bar();                                   // guess
-    void create_controls();                                    // guess
+    bool create_controls();                                    // guess
+    static bool enumfunc_gutters(cIGZWin* win, unsigned long id, void* object, void* data);  // guess
     void place_controls();                                     // guess
     void calc_user_area(long width, long height, cRZRect& area);
 
@@ -1137,4 +1150,17 @@ bool cGZWinGenTitleBar::Win101() {
 
 bool cGZWinGenTitleBar::IsButtonFlagSet(uint32 flag) {
     return (mFlags2 & flag) != 0;
+}
+
+bool cGZWinGen::create_controls() {
+    uint32 gutters = (mGutterX << 16) | mGutterY;
+    return EnumChildren(0xc2afa76f, enumfunc_gutters, &gutters) ? true : false;
+}
+
+bool cGZWinGen::ApplyStyleFlag(uint32 flag) {
+    if (GetFlag(0x1000))
+        mUnknown04->SendWinEvent(0xf, AsIGZWin(), flag);
+    else
+        PostMessageToWindow(mUnknown58, 1, reinterpret_cast<long>(AsIGZWin()), 0, 0);
+    return true;
 }

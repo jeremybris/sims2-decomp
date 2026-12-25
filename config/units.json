@@ -2688,7 +2688,9 @@
    "?Win92@cGZWinBtn@@UAEXJ@Z": "a0936452",
    "?_Xran@?$_String_val@U?$_Simple_types@D@std@@@std@@SAXXZ": "a01443bb",
    "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@I@Z": "a01adb3e",
-   "?get_btn_flag@cGZWinBtn@@UAE_NJ@Z": "a0935b92"
+   "?flash_callback@cGZWinBtn@@SAXPAX@Z": "a0936a35",
+   "?get_btn_flag@cGZWinBtn@@UAE_NJ@Z": "a0935b92",
+   "?hide_tip@cGZWinBtn@@QAE_NXZ": "a0936a6c"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -3110,6 +3112,7 @@
    "?AddDividerH@cGZWinGen@@UAE_NJJ@Z": "a0937ea5",
    "?AddRef@cGZWinGenTitleBar@@UAEIXZ": "a05c51b2",
    "?AddRef@cGZWinGenTitleBar@@WBBA@AEIXZ": "a0937f02",
+   "?ApplyStyleFlag@cGZWinGen@@QAE_NI@Z": "a0939fd8",
    "?CreateWinGen@@YAPAVcIGZWinGen@@XZ": "a0937f90",
    "?DoMessage@cGZWinGen@@UAE_NAAUcGZMessage@@@Z": "a0937fb7",
    "?GetBackgroundBitmap@cGZWinGen@@UAE_NAAW4BGBltType@cIGZWinGen@@AAPAVcIGZBuffer@@@Z": "a0938690",
@@ -3159,7 +3162,8 @@
    "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@PAX@2@PAU32@@Z": "a014409f",
    "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@PAX@2@@Z": "a014411f",
    "?_Throw_tree_length_error@std@@YAXXZ": "a0144162",
-   "?clear@?$_Tree@V?$_Tmap_traits@IV?$cRZWinGenRef@VcIGZUnknown@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a09399d4"
+   "?clear@?$_Tree@V?$_Tmap_traits@IV?$cRZWinGenRef@VcIGZUnknown@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a09399d4",
+   "?create_controls@cGZWinGen@@QAE_NXZ": "a093a1b2"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -3552,6 +3556,7 @@
    "?_Xlen_string@std@@YAXXZ": "a01411c0",
    "?_Xran@?$_String_val@U?$_Simple_types@D@std@@@std@@SAXXZ": "a01443bb",
    "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z": "a01ad999",
+   "?delete_selection@cGZWinLineInput@@QAEXXZ": "a095f099",
    "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@I@Z": "a01adb3e",
    "?resize@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXID@Z": "a01ade46"
   },
@@ -3969,7 +3974,8 @@
    "?SetThumbImage@cGZWinScrollbar2@@UAE_NPAVcIGZBuffer@@@Z": "a095afee",
    "?SetValue@cGZWinScrollbar2@@UAE_NJ_N@Z": "a095b015",
    "?SetVisibleRange@cGZWinScrollbar2@@UAE_NJ_N@Z": "a095b089",
-   "?Shutdown@cGZWinScrollbar2@@UAE_NXZ": "a095b0c3"
+   "?Shutdown@cGZWinScrollbar2@@UAE_NXZ": "a095b0c3",
+   "?TimerCallback@cGZWinScrollbar2@@SAXPAX@Z": "a095b10e"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -4005,7 +4011,9 @@
    "?SetSpinnerType@cGZWinSpinner@@UAE_NW4tSpinnerType@cIGZWinSpinner@@@Z": "a095d3f4",
    "?SetTextAlignment@cGZWinSpinner@@UAE_NJ@Z": "a095d434",
    "?SetValue@cGZWinSpinner@@UAE_NJ@Z": "a095d46e",
-   "?Shutdown@cGZWinSpinner@@UAE_NXZ": "a095d4c8"
+   "?Shutdown@cGZWinSpinner@@UAE_NXZ": "a095d4c8",
+   "?calc_image_area@cGZWinSpinner@@QAEXXZ": "a095d4f5",
+   "?requery_area@cGZWinSpinner@@QAEXXZ": "a095d869"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
