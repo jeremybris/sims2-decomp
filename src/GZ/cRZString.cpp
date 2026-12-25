@@ -51,6 +51,28 @@ uint32 cRZString::Strlen() const {
     return size();
 }
 
+// Not matching yet
+bool cRZString::Split(const char* separators, std::vector<cRZString>& parts) {
+    if (!separators) return false;
+    uint32 length = size();
+    if (length == 0) return false;
+    parts.clear();
+    cRZString token;
+    cRZString separator(separators);
+    for (uint32 i = 0; i < length; i++) {
+        char c = at(i);
+        if (separator.find(c) == npos) {
+            token.push_back(c);
+        } else {
+            parts.push_back(std::move(token));
+            token.clear();
+        }
+    }
+    if (!token.IsEmpty()) parts.push_back(std::move(token));
+    token.clear();
+    return true;
+}
+
 bool cRZString::IsEmpty() const {
     return empty();
 }
