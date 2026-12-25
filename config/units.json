@@ -3225,6 +3225,31 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZWinScrollbar2.cpp": {
+  "category": "game",
+  "functions": {
+   "?DoMessage@cGZWinScrollbar2@@UAE_NAAUcGZMessage@@@Z": "a0959b69",
+   "?GetMaximumValue@cGZWinScrollbar2@@UAE_NAAJ@Z": "a095ac9f",
+   "?GetMinimumSize@cGZWinScrollbar2@@UAE_NAAUcRZSize@@@Z": "a095acad",
+   "?GetOrientation@cGZWinScrollbar2@@UAE_NAAJ@Z": "a095ace4",
+   "?GetValue@cGZWinScrollbar2@@UAE_NAAJ@Z": "a095ad01",
+   "?Init@cGZWinScrollbar2@@UAE_NXZ": "a095ad1d",
+   "?QueryInterface@cGZWinScrollbar2@@UAE_NIPAPAX@Z": "a095ae54",
+   "?SetArrowsImage@cGZWinScrollbar2@@UAE_NPAVcIGZBuffer@@@Z": "a095af16",
+   "?SetContainerImage@cGZWinScrollbar2@@UAE_NPAVcIGZBuffer@@@Z": "a095aeef",
+   "?SetIncrementDelta@cGZWinScrollbar2@@UAE_NJ@Z": "a095af3d",
+   "?SetMaximumValue@cGZWinScrollbar2@@UAE_NJ_N@Z": "a095af50",
+   "?SetMinimumValue@cGZWinScrollbar2@@UAE_NJ_N@Z": "a095af83",
+   "?SetOrientation@cGZWinScrollbar2@@UAE_NJ@Z": "a095afb6",
+   "?SetPageOverlapRange@cGZWinScrollbar2@@UAE_NJ@Z": "a095afdb",
+   "?SetThumbImage@cGZWinScrollbar2@@UAE_NPAVcIGZBuffer@@@Z": "a095afee",
+   "?SetValue@cGZWinScrollbar2@@UAE_NJ_N@Z": "a095b015",
+   "?SetVisibleRange@cGZWinScrollbar2@@UAE_NJ_N@Z": "a095b089",
+   "?Shutdown@cGZWinScrollbar2@@UAE_NXZ": "a095b0c3"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWinSpinner.cpp": {
   "category": "game",
   "functions": {
