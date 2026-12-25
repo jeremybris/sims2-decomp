@@ -10926,25 +10926,40 @@
  "src/TS/cTSVisualEffect.cpp": {
   "category": "game",
   "functions": {
+   "??$_Uninitialized_value_construct_n@V?$allocator@UcTSParamInfo@@@std@@@std@@YAPAUcTSParamInfo@@PAU1@IAAV?$allocator@UcTSParamInfo@@@0@@Z": "a0be8680",
+   "??1?$vector@UcTSEffectComponent@@V?$allocator@UcTSEffectComponent@@@std@@@std@@QAE@XZ": "a0be89c0",
+   "??_EcTSVisualEffect@@W7AEPAXI@Z": "a0be8bcf",
+   "??_GcTSVisualEffect@@UAEPAXI@Z": "a0be8be0",
    "?GetEffectTransform@cTSVisualEffect@@UAEXAAUcTSEffectsTransform@@@Z": "a0be9070",
    "?GetSourceTransform@cTSVisualEffect@@UAEXAAUcTSEffectsTransform@@@Z": "a0be8fe0",
    "?GetUnknownParam@cTSVisualEffect@@UAEPAVcIGZUnknown@@H@Z": "a0be90b0",
+   "?GetVectorParams@cTSVisualEffect@@UAEPAMHPAMPAH@Z": "a0be90e0",
+   "?IsActive@cTSVisualEffect@@UAE_NXZ": "a0be92c0",
+   "?IsActive@cTSVisualEffect@@W3AE_NXZ": "a0be92c4",
    "?IsHidden@cTSVisualEffect@@UAE_NXZ": "a0be92a0",
    "?IsPaused@cTSVisualEffect@@UAE_NXZ": "a0be92b0",
    "?IsStarted@cTSVisualEffect@@UAE_NXZ": "a0be9260",
    "?QueryInterface@cTSVisualEffect@@UAE_NIPAPAX@Z": "a0be9530",
    "?Release@cTSVisualEffect@@UAEIXZ": "a0be9560",
    "?SetEffectTransform@cTSVisualEffect@@UAEXABUcTSEffectsTransform@@@Z": "a0be99a0",
+   "?SetFloatParams@cTSVisualEffect@@W3AE_NHPBMH@Z": "a0be98cb",
    "?SetIsHidden@cTSVisualEffect@@UAEX_N@Z": "a0be98e0",
    "?SetIsPaused@cTSVisualEffect@@UAEX_N@Z": "a0be9910",
    "?SetIsVisible@cTSVisualEffect@@UAEX_N@Z": "a0be9930",
    "?SetSourceTransform@cTSVisualEffect@@UAEXABUcTSEffectsTransform@@@Z": "a0be96e0",
    "?SetStarted@cTSVisualEffect@@UAEX_N@Z": "a0be9640",
+   "?SetUnknownParam@cTSVisualEffect@@W3AE_NHPAVcIGZUnknown@@@Z": "a0bea9d8",
+   "?SetUserParams@cTSVisualEffect@@QAEXPBMH@Z": "a0be9980",
    "?SetVectorParams@cTSVisualEffect@@UAE_NHPBMH@Z": "a0bea9e0",
+   "?Shutdown@cTSVisualEffect@@UAEXXZ": "a0beaa00",
    "?Start@cTSVisualEffect@@UAEXH@Z": "a0beab90",
-   "?Stop@cTSVisualEffect@@UAEXH@Z": "a0beacd0"
+   "?Start@cTSVisualEffect@@W3AEXH@Z": "a0beacc5",
+   "?Stop@cTSVisualEffect@@UAEXH@Z": "a0beacd0",
+   "?Stop@cTSVisualEffect@@W3AEXH@Z": "a0bead2d"
   },
   "locals": {
+   "??_EcTSVisualEffect@@UAEPAXI@Z": "a0be8be0",
+   "__ehhandler$?Shutdown@cTSVisualEffect@@UAEXXZ": "a0d18d70",
    "__ehhandler$?Start@cTSVisualEffect@@UAEXH@Z": "a0d39178"
   },
   "profile": "cpp"
