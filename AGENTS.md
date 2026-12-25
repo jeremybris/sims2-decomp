@@ -26,7 +26,7 @@ Without it, stop and ask before the first public step.
    Write natural C++ in src/. Use the guide's try, add and check commands. Do not script variants.
    Stop after about five unsuccessful attempts on a function, leave it out and release its claim.
    Report findings without disassembly.
-6. Before submission, merge upstream main, recheck each claim's status, then run `python tools/check.py` and
+6. Before submission, merge upstream main, recheck each claim's status, then run `python tools/check.py --base origin/main` and
    `python tools/check_rules.py`. Verify that every claimed address was added and no match was lost.
    Recording can also add identical or library functions beside yours. That's fine unless someone else reserved them.
    Every function you wrote must be recorded or have `// Not matching yet` right before it; the review holds a pull request otherwise.
