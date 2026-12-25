@@ -33,6 +33,8 @@ struct cTSWantSubject {  // guess
         }
     }
 
+    bool IsEquivalent(const cTSWantSubject& other) const;  // guess
+
     long mType;  // guess
     union {
         uint32 mGuid;     // guess
@@ -40,6 +42,24 @@ struct cTSWantSubject {  // guess
     };
     short mExtra;  // guess
 };
+
+bool cTSWantSubject::IsEquivalent(const cTSWantSubject& other) const {
+    if (mType != other.mType) return false;
+    switch (mType) {
+    case 0:
+        return mExtra == other.mExtra;
+    case 1:
+    case 4:
+        return mNeighbor == other.mNeighbor && mExtra == other.mExtra;
+    case 2:
+    case 3:
+    case 5:
+    case 6:
+        return mGuid == other.mGuid && mExtra == other.mExtra;
+    default:
+        return false;
+    }
+}
 
 class cITSWantDefinition {  // guess
 public:
@@ -354,7 +374,10 @@ public:
     virtual cGZPersistResourceKey GetPrimaryIcon();
     virtual cGZPersistResourceKey GetSecondaryIcon();
     virtual int GetSubjectObjectIconIndex();
+    virtual short GetOwner() const;
     virtual cITSWantDefinition* GetWantDefinition();
+    virtual uint32 GetWantID() const;
+    virtual const cTSWantSubject* GetSubject() const;
     virtual short GetNeighborIDForSubject();
     virtual uint32 GetObjectGUIDForSubject();
     virtual cITSObjectSelector* GetObjectSelectorForSubject();
@@ -370,7 +393,13 @@ public:
     virtual void SetPurgeable(bool purgeable);
     virtual ~cTSWantInstance();
     virtual bool Write(cIGZOStream& stream);
+    virtual bool HasScore();                   // guess
+    virtual float GetPriority();               // guess
+    virtual void SetPriority(float priority);  // guess
+    virtual void SetTimeWhenAchieved(long time);  // guess
 
+    bool Compare(int comparison, long left, long right);  // guess
+    uint32 GetVersion();  // guess
 
     int mRefCount;           // +0x08 // guess
     short mOwner;            // +0x0c // guess
@@ -381,12 +410,16 @@ public:
     long mScore;                         // +0x28 // guess
     long mInfluenceScore;                // +0x2c // guess
     long mTimeWhenAchieved;              // +0x30 // guess
-    uint32 mUnknown34;                   // +0x34 // guess
+    float mPriority;                     // +0x34 // guess
     unsigned char mFlags;                // +0x38 // guess
 };
 
 cTSWantInstance::cTSWantInstance() {}  // guess
 cTSWantInstance::~cTSWantInstance() {}
+
+uint32 cTSWantInstance::AddRef() {
+    return ++mRefCount;
+}
 
 bool cTSWantInstance::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -471,6 +504,18 @@ cITSWantDefinition* cTSWantInstance::GetWantDefinition() {
         if (manager) return manager->GetWantDefinition(mWantID);
     }
     return 0;
+}
+
+short cTSWantInstance::GetOwner() const {
+    return mOwner;
+}
+
+uint32 cTSWantInstance::GetWantID() const {
+    return mWantID;
+}
+
+const cTSWantSubject* cTSWantInstance::GetSubject() const {
+    return &mSubject;
 }
 
 short cTSWantInstance::GetNeighborIDForSubject() {
@@ -592,3 +637,42 @@ bool cTSWantInstance::Write(cIGZOStream& stream) {
     stream.SetUint8(mFlags);
     return !stream.GetError();
 }
+
+bool cTSWantInstance::HasScore() {  // guess
+    return mScore != 0;
+}
+
+float cTSWantInstance::GetPriority() {  // guess
+    return mPriority;
+}
+
+void cTSWantInstance::SetPriority(float priority) {  // guess
+    mPriority = priority;
+}
+
+void cTSWantInstance::SetTimeWhenAchieved(long time) {  // guess
+    mTimeWhenAchieved = time;
+}
+
+uint32 cTSWantInstance::GetVersion() {  // guess
+    return 0xd806ec7;
+}
+
+bool cTSWantInstance::Compare(int comparison, long left, long right) {  // guess
+    switch (comparison) {
+    case 1:
+        return left == right;
+    case 2:
+        return left < right;
+    case 3:
+        return left > right;
+    case 4:
+        return left <= right;
+    case 5:
+        return left >= right;
+    default:
+        return true;
+    }
+}
+
+
