@@ -192,6 +192,13 @@ public:
     virtual void Unknown26(const cGZPersistResourceKey& key);  // guess
 };
 
+template <class T>
+inline cRZAutoRefCount<T> QuerySegment(cIGZPersistDBSegment* segment, uint32 id) {  // guess
+    cRZAutoRefCount<T> result;
+    segment->QueryInterface(id, reinterpret_cast<void**>(result.AsPPObj()));
+    return result;
+}
+
 class cITSDataSegment : public cIGZUnknown {  // guess
 public:
     virtual void Unknown03();
@@ -507,7 +514,7 @@ public:
     virtual bool PS33(const cGZPersistResourceKey& key, uint32 id, void** out);  // guess
     virtual bool PS34(const cGZPersistResourceKey& key, uint32 id, void** out);  // guess
     virtual uint32 PS35(tKeyList& keys, uint32 group);  // guess
-    virtual void PS36();
+    virtual uint32 PS36(tKeyList& keys, uint32 group, uint32 type);  // guess
     virtual void PS37();
     virtual void PS38();
     virtual void PS39();
@@ -579,6 +586,19 @@ public:
     virtual bool GetResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* owner, bool* preloaded);  // guess
     virtual void Update();  // guess
     virtual void Flush();   // guess
+};
+
+class cITSSegmentLoader : public cIGZUnknown {  // guess
+public:
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Init(uint32 a, const char* b, const char* c, uint32 d, uint32 e);  // guess
 };
 
 class cITSResourceCache : public cIGZUnknown {  // guess
@@ -752,6 +772,7 @@ public:
     virtual void PS27(const cIGZString& path);
     virtual bool PS34(const cGZPersistResourceKey& key, uint32 id, void** out);
     virtual uint32 PS35(tKeyList& keys, uint32 group);
+    virtual uint32 PS36(tKeyList& keys, uint32 group, uint32 type);
     virtual void PS41();
     virtual void PS48(uint32 group, std::vector<tProductPtr<cIGZPersistDBSegment>, cRZAllocator<tProductPtr<cIGZPersistDBSegment> > >& out);
     virtual void PS57(cIGZPersistDBSegment& segment, const cGZPersistResourceKey& key, bool flag);
@@ -1430,3 +1451,23 @@ bool cTSPersistKeyFilter::IsKeyIncluded(const cGZPersistResourceKey& key) {
     }
     return included;
 }
+
+uint32 cTSPersistSystem::PS36(tKeyList& keys, uint32 group, uint32 type) {
+    cRZAutoLock lock(mSegmentMutex);
+    uint32 lookup = group == 0x1c0532fa ? type : group;
+    tGroupMap::iterator found = mGroupSegments.find(lookup);
+    tSegmentList* list = found != mGroupSegments.end() ? &found->second : BuildGroupMap(lookup);
+    if (!list || list->empty()) return 0;
+    tProductPtr<cTSPersistKeyFilter> filter(new cTSPersistKeyFilter);
+    filter->mType = type;
+    filter->mUseType = true;
+    filter->mUseGroup = true;
+    filter->mGroup = group;
+    for (tSegmentList::iterator it = list->begin(), end = list->end(); it != end; ++it) {
+        (*it)->Unknown19(keys, filter);
+    }
+    return keys.size();
+}
+
+template cRZAutoRefCount<cITSPackagedSegment> QuerySegment<cITSPackagedSegment>(cIGZPersistDBSegment*, uint32);
+template void** tProductPtr<cITSSegmentLoader>::AsPPVoid();
