@@ -77,7 +77,7 @@ class cITSDataImportExportContext : public cIGZPersistResource {
 public:
     virtual bool GetDataSegment(uint32 id, void** out);
     virtual void SetDataSegment(cIGZPersistDBSegment* segment);
-    virtual void Unknown14();
+    virtual uint32 Unknown14();  // guess
     virtual void SetDataSegmentDefaultGroupId(uint32 group);
     virtual void AddDataContainer(cITSDataContainer* container);
     virtual void RemoveDataContainer(cITSDataContainer* container);
@@ -160,6 +160,7 @@ public:
     virtual uint32 GetRefCount();
     virtual bool GetDataSegment(uint32 id, void** out);
     virtual void SetDataSegment(cIGZPersistDBSegment* segment);
+    virtual uint32 Unknown14();  // guess
     virtual void SetDataSegmentDefaultGroupId(uint32 group);
     virtual void AddDataContainer(cITSDataContainer* container);
     virtual void RemoveDataContainer(cITSDataContainer* container);
@@ -289,6 +290,8 @@ void cTSNeighborhoodDataImportExportContext::GetDataContainers(std::vector<cITSD
     }
 }
 
+uint32 cTSNeighborhoodDataImportExportContext::Unknown14() { return mDefaultGroupId; }
+
 uint32 cTSNeighborhoodDataImportExportContext::GetContextType() { return 0x6e9c59cf; }
 
 cITSNeighborhoodDataImportExportContext* cTSNeighborhoodDataImportExportContext::AsContext() {
@@ -364,6 +367,13 @@ public:
 };
 
 uint32 cTSNHDCConstB::GetValue() { return 0xf05f6b60; }
+
+class cTSNHDCConstC {  // guess
+public:
+    uint32 GetValue();
+};
+
+uint32 cTSNHDCConstC::GetValue() { return 0xcd9e27e2; }
 
 struct cTSNHDCFieldB8 {  // guess
     char mPad[0xb8];
@@ -571,6 +581,54 @@ bool cTSNHDCSetHolder::CheckAndSet(long id, long value) {
     return false;
 }
 
+struct cTSNHDCNeighbor34 {  // guess
+    char mPad[0x70];
+    std::set<long> mSet70;
+    std::set<long> mSet78;
+    char mPad80[0x40];
+    std::unordered_map<long, long> mMapC0;
+    bool Method(long id, long value);
+};
+
+struct cTSNHDCNeighbor35 {  // guess
+    char mPad[0xa0];
+    std::unordered_map<long, long> mMapA0;
+    std::unordered_map<long, long> mMapC0;
+    bool Method(long id, long value);
+};
+
+struct cTSNHDCNeighbor36 {  // guess
+    char mPad[0xa0];
+    std::unordered_map<long, long> mMapA0;
+    bool GetRemapped(long id, long& out);
+};
+
+bool cTSNHDCNeighbor34::Method(long id, long value) {
+    if (mSet78.find(id) == mSet78.end() && mSet70.find(id) == mSet70.end()) return false;
+    if (mMapC0.find(id) != mMapC0.end()) return false;
+    mMapC0[id] = value;
+    return true;
+}
+
+bool cTSNHDCNeighbor35::Method(long id, long value) {
+    for (std::unordered_map<long, long>::iterator it = mMapC0.begin(); it != mMapC0.end(); ++it) {
+        if (it->second == id) {
+            mMapA0[id] = value;
+            return true;
+        }
+    }
+    return false;
+}
+
+bool cTSNHDCNeighbor36::GetRemapped(long id, long& out) {
+    std::unordered_map<long, long>::iterator it = mMapA0.find(id);
+    if (it != mMapA0.end()) {
+        out = it->second;
+        return true;
+    }
+    return false;
+}
+
 struct cTSNHDCMap54 {  // guess
     char mPad[0x54];
     std::unordered_map<long, long> mMap;
@@ -607,10 +665,14 @@ class cTSNHDCOtherBase : public cIGZUnknown {  // guess
 
 class cTSNHDCQueryable : public cTSNHDCOtherBase, public cRZUnknown {  // guess
 public:
+    cTSNHDCQueryable();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
 };
+
+// Not matching yet
+cTSNHDCQueryable::cTSNHDCQueryable() {}
 
 bool cTSNHDCQueryable::QueryInterface(uint32 id, void** out) {
     if (id != 0xf05f6b5a) return cRZUnknown::QueryInterface(id, out);

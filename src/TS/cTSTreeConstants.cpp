@@ -480,8 +480,9 @@ public:
 };
 
 struct cTSConstantsHeader {  // guess
-    unsigned short mCount : 15;
-    unsigned short mIsTuning : 1;
+    short mCount : 15;
+    short mIsTuning : 1;
+    unsigned short mValues[1];
 };
 
 cTSTreeConstants::cTSTreeConstants() : mRefCount(0) {}
@@ -617,7 +618,6 @@ int cTSTreeConstants::Save() {
     return Save(mFile, mInstance);
 }
 
-// Not matching yet.
 int cTSTreeConstants::Save(cITSObjectFileRefs* refs, short instance) {
     cIGZPersistResourceManager* manager = GetResourceManager();
     cITSStateRegistry* factory = GetStateRegistry();
@@ -636,16 +636,16 @@ int cTSTreeConstants::Save(cITSObjectFileRefs* refs, short instance) {
                 old->Release();
             }
             factory->CreateResource(0x3b2271c0, reinterpret_cast<void**>(&resource.mPtr));
-            if (resource) resource->SetSize(mConstants.size() * 2 + 2);
         }
+        if (resource) resource->SetSize(mConstants.size() * 2 + 2);
         if (resource) {
             cTSConstantsHeader* header = reinterpret_cast<cTSConstantsHeader*>(resource->GetData());
             short count = mConstants.size();
             header->mCount = count;
+            bool isTuning = mIsTuning;
             header->mIsTuning = 0;
-            if (mIsTuning) header->mIsTuning = 1;
-            unsigned short* values = reinterpret_cast<unsigned short*>(header) + 1;
-            for (uint32 i = 0; i < mConstants.size(); i++) *values++ = mConstants[i]->mValue;
+            if (isTuning) header->mIsTuning = 1;
+            for (uint32 i = 0; i < mConstants.size(); i++) header->mValues[i] = mConstants[i]->mValue;
             result = refs->AddResource(resource, 0x42434f4e, instance, mName, true);
             if (result == 0) result = refs->WriteResource(resource);
         }
@@ -706,11 +706,9 @@ void cTSTreeConstants::Remove(long index) {
         constant->mUsed = 0;
         static_cast<std::string&>(constant->mName) = "unused";
         static_cast<std::string&>(constant->mDescription) = "";
-        if (index == mConstants.size() - 1) {
-            mConstants.pop_back();
-            mUIMap.clear();
-        }
+        if (index == mConstants.size() - 1) mConstants.pop_back();
     }
+    mUIMap.clear();
 }
 
 cTSTreeConstant* cTSTreeConstants::GetNthConstant(long index) const {
@@ -718,15 +716,14 @@ cTSTreeConstant* cTSTreeConstants::GetNthConstant(long index) const {
     return 0;
 }
 
-// Not matching yet.
 void cTSTreeConstants::SwapUIOrder(long first, long second) {
     if (first >= 0 && first < mConstants.size() && second >= 0 && second < mConstants.size()) {
         long order = mConstants[first]->mOrder;
         long other = mConstants[second]->mOrder;
         mConstants[first]->mOrder = other;
         mConstants[second]->mOrder = order;
-        mUIMap.clear();
     }
+    mUIMap.clear();
 }
 
 std::vector<cObjectRef<cIGZUnknown> >& cTSTreeConstants::GetUIMap() {
