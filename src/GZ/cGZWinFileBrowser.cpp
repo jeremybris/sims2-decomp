@@ -432,6 +432,8 @@ public:
 class cGZWin : public cIGZWin {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual void SetFlag(uint32 flag, bool value);
+    virtual ~cGZWin();
     bool IsVisible();
 
     cIGZWinMgr* mWinMgr;  // guess
@@ -439,9 +441,7 @@ public:
     uint32 mRefCount;
     char mUnknown10[0x48];
     uint32 mID;  // guess
-    char mUnknown5C[0xac];
-    cIGZString* mpUnknown10C;  // guess
-    char mUnknown110[4];
+    char mUnknown5C[0x9c];
 };
 
 class cIGZWinFileBrowser : public cIGZUnknown {
@@ -530,6 +530,8 @@ public:
     uint32 mUnknown28;
 };
 
+struct sUnknownFileItem;  // guess
+
 class cGZWinFileBrowser : public cIGZWinFileBrowser, public cGZWin {
 public:
     typedef std::vector<cGZFileFilter*> FilterList;
@@ -539,8 +541,10 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual ~cGZWinFileBrowser();
     virtual void EndDialog(uint32 result);
     virtual void SetFlag(long flag);
+    virtual void SetFlag(uint32 flag, bool value);
     virtual void SetFlags(long flags);
     virtual void ClearFlag(long flag);
     virtual bool IsFlagSet(long flag);
@@ -664,7 +668,16 @@ public:
     cGZWin& Window() { return *this; }
 
     uint32 FindGridRow(const cRZString* text) const;  // guess
+    cIGZBuffer* GetUnknown37C();  // guess
+    bool SetUnknown37C(cIGZBuffer* buffer);  // guess
+    uint32 GetUnknownValue();  // guess
+    bool ClearUnknownItems();  // guess
+    bool ActivateUnknownItem(uint32 index);  // guess
 
+    std::vector<sUnknownFileItem*> mUnknownFC;  // 0xfc  // guess
+    uint32 mUnknown108;        // 0x108  // guess
+    cIGZString* mpUnknown10C;  // 0x10c  // guess
+    char mUnknown110[4];       // 0x110  // guess
     cIGZWinButton* mpButton114;  // guess
     cIGZWinButton* mpButton118;  // guess
     cIGZWinGrid* mpGrid;         // guess
@@ -717,7 +730,9 @@ public:
     bool mbLineGrid;            // guess
     bool mbColumnGrid;          // guess
     bool mbOutlineUse;          // guess
-    char mUnknown377[0x11];
+    char mUnknown377[5];        // 0x377
+    cIGZBuffer* mpUnknown37C;   // 0x37c // guess
+    char mUnknown380[8];        // 0x380
     bool mbDirty;
     long mSelectionType;
     long mSelectionData;
@@ -726,6 +741,7 @@ public:
     cRZString mSelectionName;
     bool mbFilterChanged;  // guess
     bool mbLiveFilter;     // guess
+    cRZString mUnknown3F8; // guess
 };
 
 bool cGZWinFileBrowser::QueryInterface(uint32 id, void** out) {
@@ -1337,7 +1353,37 @@ bool cGZWinFileBrowser::ClearFilterList() {
     return true;
 }
 
-// Not matching yet: register allocation differs.
+cIGZBuffer* cGZWinFileBrowser::GetUnknown37C() {
+    return mpUnknown37C;
+}
+
+// Not matching yet
+bool cGZWinFileBrowser::SetUnknown37C(cIGZBuffer* buffer) {
+    if (buffer != mpUnknown37C) {
+        if (buffer) {
+            buffer->AddRef();
+        }
+        if (mpUnknown37C) {
+            mpUnknown37C->Release();
+        }
+        cGZWin* window = &Window();
+        mpUnknown37C = buffer;
+        mUnknown377[0] = 1;
+        window->Invalidate();
+    }
+    return true;
+}
+
+uint32 cGZWinFileBrowser::GetUnknownValue() {
+    return 0xced66f4;
+}
+
+void cGZWinFileBrowser::SetFlag(uint32 flag, bool value) {
+    cGZWin::SetFlag(flag, value);
+}
+
+cGZWinFileBrowser::~cGZWinFileBrowser() {}
+
 bool cGZWinFileBrowser::RemoveFilters(uint32 start, uint32 count, uint32 set) {
     if (set == -1) {
         set = mCurrentFilterSet;
@@ -1352,16 +1398,17 @@ bool cGZWinFileBrowser::RemoveFilters(uint32 start, uint32 count, uint32 set) {
     if (count > filters.size() - start) {
         count = filters.size() - start;
     }
-    uint32 end = start + count;
-    if (start != end) {
-        for (FilterList::iterator it = filters.begin() + start; it != filters.begin() + end; ++it) {
+    FilterList::iterator first = filters.begin() + start;
+    FilterList::iterator last = first + count;
+    if (first != last) {
+        for (FilterList::iterator it = first; it != last; ++it) {
             cGZFileFilter* filter = *it;
             if (filter->mBuffer) {
                 filter->mBuffer->Release();
             }
             delete filter;
         }
-        filters.erase(filters.begin() + start, filters.begin() + end);
+        filters.erase(first, last);
         mbDirty = true;
         Window().Invalidate();
     }
@@ -1370,14 +1417,14 @@ bool cGZWinFileBrowser::RemoveFilters(uint32 start, uint32 count, uint32 set) {
 
 // Not matching yet: register allocation differs.
 bool cGZWinFileBrowser::SetFileListLayout(const uint32* columns, uint32 count) {
-    uint32 i;
-    for (i = 0; i < 6; i++) {
-        mColumns[i].mColumn = -1;
+    const uint32* p = columns;
+    for (uint32 i = 0; i < 6; i++) {
         mColumns[i].mbShown = false;
+        mColumns[i].mColumn = -1;
     }
     bool ok = true;
-    for (i = 0; i < count; i++) {
-        uint32 column = columns[i];
+    for (uint32 i = 0; i < count; i++, ++p) {
+        uint32 column = *p;
         switch (column) {
             case 0:
             case 1:
@@ -1406,13 +1453,14 @@ bool cGZWinFileBrowser::SetFileListLayout(const uint32* columns, uint32 count) {
 
 // Not matching yet: register allocation differs.
 uint32 cGZWinFileBrowser::FindGridRow(const cRZString* text) const {
-    if (!mpGrid || !mColumns[1].mbShown) {
+    cIGZWinGrid* grid = mpGrid;
+    if (!grid || !mColumns[1].mbShown) {
         return 0;
     }
     uint32 column = mColumns[1].mColumn;
     cRZString cell;
     cIGZWinGrid::GridInfo info;
-    mpGrid->Grid56(info);
+    grid->Grid56(info);
     int maxRows = info.mUnknown[3] + 1;
     if (maxRows == 0 || maxRows == -1) {
         maxRows = 0x400;
@@ -1420,9 +1468,130 @@ uint32 cGZWinFileBrowser::FindGridRow(const cRZString* text) const {
         return 0;
     }
     for (int row = 0; row < maxRows; row++) {
-        if (mpGrid->GetCellText(column, row, cell) && cell == *text) {
+        if (grid->GetCellText(column, row, cell) && cell == *text) {
             return row;
         }
     }
     return 0;
+}
+
+struct sUnknownFileItem {  // guess
+    uint32 mType;
+    uint32 mUnknown04;
+    uint32 mUnknown08;
+    cRZString mUnknown0C;
+    cRZString mUnknown2C;
+    cRZString mUnknown4C;
+    ~sUnknownFileItem();
+};
+
+bool cGZWinFileBrowser::ClearUnknownItems() {
+    for (std::vector<sUnknownFileItem*>::iterator it = mUnknownFC.begin(); it != mUnknownFC.end(); ++it) {
+        sUnknownFileItem* item = *it;
+        if (item) {
+            delete item;
+        }
+    }
+    mUnknownFC.clear();
+    return true;
+}
+
+bool cGZWinFileBrowser::ActivateUnknownItem(uint32 index) {
+    if (index < mUnknownFC.size()) {
+        sUnknownFileItem* item = mUnknownFC[index];
+        if (item->mType != 0xbaa88501) {
+            if (item->mType == 0xbaa88502) {
+                cRZString path(mDirectory);
+                path.append(item->mUnknown0C);
+                path.push_back('\\');
+                SetCurrentDirectoryLocation(path);
+            }
+        } else {
+            GoToParentDirectory();
+        }
+        return true;
+    }
+    return false;
+}
+
+cRZString* CopyUnknownStrings(const cRZString* first, uint32 count, cRZString* dest) {  // guess
+    while (count) {
+        *dest = *first;
+        ++dest;
+        ++first;
+        --count;
+    }
+    return dest;
+}
+
+struct sUnknownStringVec {  // guess
+    cRZString mName;
+    std::vector<cRZString> mStrings;
+    sUnknownStringVec(const sUnknownStringVec& other);
+    ~sUnknownStringVec();
+};
+
+struct sUnknownOuter {  // guess
+    char mUnknown00[0x10];
+    sUnknownStringVec mValue;
+};
+
+void DestroyUnknownOuter(void* unused, sUnknownOuter* p) {  // guess
+    p->mValue.~sUnknownStringVec();
+    operator delete(p, 0x3c);
+}
+
+struct sUnknownListString {  // guess
+    std::list<int> mValues;
+    cRZString mName;
+    uint32 mUnknown28;
+    uint32 mUnknown2C;
+    uint32 mUnknown30;
+    sUnknownListString(sUnknownListString&& other);
+};
+
+sUnknownStringVec::sUnknownStringVec(const sUnknownStringVec& other)
+    : mName(other.mName, 0, -1), mStrings(other.mStrings) {}
+
+sUnknownListString::sUnknownListString(sUnknownListString&& other)
+    : mValues(static_cast<std::list<int>&&>(other.mValues)),
+      mName(other.mName),
+      mUnknown28(other.mUnknown28),
+      mUnknown2C(other.mUnknown2C),
+      mUnknown30(other.mUnknown30) {}
+
+void SortUnknownHelper(void* first, void* last, long count, void** comp);  // guess
+
+void SortUnknown(void* first, void* last, void* comp) {  // guess
+    SortUnknownHelper(first, last, ((char*)last - (char*)first) >> 2, &comp);
+}
+
+struct sUnknownSortContext {  // guess
+    long m0;
+    long m4;
+    long m8;
+    long (*mFn)(long, long, long, long, long);
+};
+
+struct sUnknownSortAdapter {  // guess
+    sUnknownSortContext* mCtx;
+    long Compare(const long* a, const long* b);
+};
+
+long sUnknownSortAdapter::Compare(const long* a, const long* b) {
+    long vb = *b;
+    long va = *a;
+    return mCtx->mFn(va, vb, mCtx->m0, mCtx->m4, mCtx->m8);
+}
+
+void HeapInsertUnknown(long* first, long hole, long top, long* value, sUnknownSortAdapter comp) {  // guess
+    while (top < hole) {
+        long parent = (hole - 1) >> 1;
+        if (!comp.Compare(&first[parent], value)) {
+            break;
+        }
+        first[hole] = first[parent];
+        hole = parent;
+    }
+    first[hole] = *value;
 }
