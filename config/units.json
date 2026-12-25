@@ -13278,6 +13278,18 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cUIParams.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetBool@cUIParams@@QAE_NPBD@Z": "a0744b68",
+   "?GetFloat@cUIParams@@QAEMPBD@Z": "a0744c97",
+   "?GetInt@cUIParams@@QAEHPBD_N@Z": "a0744e3c",
+   "?Load@cUIParams@@QAE_NPAVcIGZWin@@@Z": "a0744e65",
+   "?Load@cUIParams@@QAE_NPAVcIGZWin@@I@Z": "a0744e87"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "third_party/lua-5.0/src/lapi.c": {
   "category": "library",
   "functions": {
