@@ -9702,6 +9702,36 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcCollectionDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcTSWinProcCollectionDialog@@UAEPAXI@Z": "a07b9d13",
+   "?ApplySelection@cTSWinProcCollectionDialog@@UAE_NI@Z": "a07b9ef7",
+   "?CreateThumbnail@cTSWinProcCollectionDialog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a07b9d54",
+   "?DoModal@cTSWinProcCollectionDialog@@UAE_NXZ": "a07ba3e3",
+   "?Init@cTSWinProcCollectionDialog@@UAEXPAVcIGZWin@@@Z": "a07b9fb4",
+   "?QueryInterface@cTSWinProcCollectionDialog@@UAE_NIPAPAX@Z": "a07ba11e",
+   "?SetFlags@cTSWinProcCollectionDialog@@UAEXI@Z": "a07ba301",
+   "?SetName@cTSWinProcCollectionDialog@@UAE_NPAVcIGZWin@@@Z": "a07b9f5d",
+   "?SetThumbnailItem@cTSWinProcCollectionDialog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a07ba34d",
+   "?Show@cTSWinProcCollectionDialog@@UAE_NPAPAVcIGZDialogWindow@@_N@Z": "a07ba048",
+   "?Shutdown@cTSWinProcCollectionDialog@@UAE_NPAX0@Z": "a07ba9aa",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onCommand@cTSWinProcCollectionDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07ba88f"
+  },
+  "locals": {
+   "__ehhandler$?ApplySelection@cTSWinProcCollectionDialog@@UAE_NI@Z": "a0d1bd7d",
+   "__ehhandler$?CreateThumbnail@cTSWinProcCollectionDialog@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d5c1b0",
+   "__ehhandler$?DoModal@cTSWinProcCollectionDialog@@UAE_NXZ": "a0d1bd7d",
+   "__ehhandler$?Init@cTSWinProcCollectionDialog@@UAEXPAVcIGZWin@@@Z": "a0d1ba9d",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcCollectionDialog@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d",
+   "__ehhandler$?Show@cTSWinProcCollectionDialog@@UAE_NPAPAVcIGZDialogWindow@@_N@Z": "a0d2528d",
+   "__ehhandler$?onCommand@cTSWinProcCollectionDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d4bd6d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcCollectionsCatalog.cpp": {
   "category": "game",
   "functions": {
