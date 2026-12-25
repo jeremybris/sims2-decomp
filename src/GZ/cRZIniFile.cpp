@@ -98,8 +98,12 @@ public:
     bool mbOpenForWrite;              // 0x3c  guess
 };
 
-// guess: stands in for the constructor, so the vtable is emitted here
-cRZIniFile::cRZIniFile() {}
+cRZIniFile::cRZIniFile()
+    : mbLeaveOpen(true), mbSectionsLoaded(false), mpFile(0), mbOpenForWrite(false) {
+    mpFile = new cRZFile;
+    mpFile->AddRef();
+    mpFile->SetBuffering(0x1000, 0);
+}
 
 void cRZIniFile::SetPath(const cRZString& path) {
     if (mbSectionsLoaded)
@@ -134,7 +138,6 @@ bool cRZIniFile::Close() {
     return true;
 }
 
-// Not matching yet.
 bool cRZIniFile::ReadEntry(const cRZString& section, const cRZString& key, cRZString& value) {
     if (!mbSectionsLoaded && !LoadSectionNames(false)) {
         if (!mbLeaveOpen)
@@ -148,12 +151,16 @@ bool cRZIniFile::ReadEntry(const cRZString& section, const cRZString& key, cRZSt
     keyName.MakeLower();
 
     tSectionMap::iterator it = mSections.find(sectionName);
-    if (it == mSections.end() || mpFile->SeekToPosition(it->second) >= mpFile->Length()) {
+    if (it == mSections.end()) {
         if (!mbLeaveOpen)
             Close();
         return false;
     }
-
+    if (mpFile->SeekToPosition(it->second) >= mpFile->Length()) {
+        if (!mbLeaveOpen)
+            Close();
+        return false;
+    }
     cRZString name;
     cRZString line;
     if (GetFileLine(line)) {
@@ -248,7 +255,12 @@ bool cRZIniFile::EnumEntries(const cRZString& section, tIniEntryCallback callbac
     sectionName.MakeLower();
 
     tSectionMap::iterator it = mSections.find(sectionName);
-    if (it == mSections.end() || mpFile->SeekToPosition(it->second) >= mpFile->Length()) {
+    if (it == mSections.end()) {
+        if (!mbLeaveOpen)
+            Close();
+        return false;
+    }
+    if (mpFile->SeekToPosition(it->second) >= mpFile->Length()) {
         if (!mbLeaveOpen)
             Close();
         return false;
