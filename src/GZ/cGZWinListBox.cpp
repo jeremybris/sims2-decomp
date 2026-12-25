@@ -201,8 +201,8 @@ public:
     virtual bool DoMessage(void* message);  // guess
     virtual bool Init();
     virtual bool Shutdown();
-    virtual void Win6();
-    virtual void Win7();
+    virtual cIGZWin* Win6();  // guess
+    virtual void Win7(uint32 message, void* data);  // guess
     virtual void Win8();
     virtual void Win9();
     virtual void Win10();
@@ -314,7 +314,7 @@ public:
     virtual void Win116();
     virtual void Win117();
     virtual void Win118();
-    virtual void Win119();
+    virtual void Win119(uint32 color);  // guess
     virtual void Win120();
     virtual void Win121();
     virtual void Win122();
@@ -347,7 +347,7 @@ public:
     virtual void Win149();
     virtual void Win150();
     virtual void Win151();
-    virtual void Win152();
+    virtual bool Win152(long a, long b);  // guess
     virtual void Win153();
     virtual void Win154();
     virtual void Win155();
@@ -361,7 +361,7 @@ public:
     virtual void Win163();
     virtual void Win164();
     virtual void Win165();
-    virtual void Win166(uint32 a, long b, uint32 c, long d, long e);  // guess
+    virtual bool Win166(uint32 a, long b, uint32 c, long d, long e);  // guess
     virtual void Win167();
     virtual void Win168(uint32 a, long b, uint32 c, long d, long e);  // guess
     virtual void Win169();
@@ -372,9 +372,12 @@ public:
 
 class cGZWin : public cIGZWin {
 public:
+    cGZWin();  // guess
+    ~cGZWin();  // guess
     virtual bool QueryInterface(uint32 id, void** out);
     virtual bool Init();
     virtual bool Shutdown();
+    virtual void Win119(uint32 color);  // guess
     virtual void SetFlag(uint32 flag, bool value);  // guess
     bool IsVisible();
     bool IsOnTop();  // guess
@@ -408,7 +411,7 @@ public:
 // Adjacent overloads get their vtable slots in reverse declaration order.
 class cIGZWinListBox : public cIGZUnknown {
 public:
-    virtual void List3();
+    virtual void* List3(long arg);  // guess
     virtual bool RemoveString(const cIGZString& text) = 0;
     virtual bool RemoveString(long index, unsigned long count) = 0;
     virtual void RemoveAllStrings() = 0;
@@ -480,8 +483,16 @@ public:
     virtual bool GetHighlightColor(uint32& foreground, uint32& background) = 0;  // guess
 };
 
+class cRZStopwatch {  // guess
+public:
+    cRZStopwatch(uint32 unknown);  // guess
+    ~cRZStopwatch();  // guess
+    char mData[0x18];
+};
+
 class cGZWinListBox : public cGZWin, public cIGZWinListBox {
 public:
+    cGZWinListBox(bool drop);  // guess
     struct cListEntry {
         cListEntry() : mID(0) {}
         cListEntry(const cIGZString& text, uint32 id) : mText(text), mID(id) {}
@@ -495,7 +506,6 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
-    ~cGZWinListBox();  // guess
 
     virtual bool RemoveString(const cIGZString& text);
     virtual bool RemoveString(long index, unsigned long count);
@@ -574,6 +584,11 @@ public:
     virtual void RemoveScrollBar(bool vertical, bool horizontal);
     virtual bool emit_selection_changed_msg();  // guess
     virtual bool Own175();  // guess
+    virtual bool Win152(long a, long b);  // guess
+    virtual bool Own176(long arg);  // guess
+    virtual bool Own177();  // guess
+    virtual bool Own178();  // guess
+    virtual ~cGZWinListBox();  // guess
 
     cIGZWinScrollbar* get_scrollbar_v();
     cIGZWinScrollbar* get_scrollbar_h();  // guess
@@ -597,7 +612,9 @@ public:
     bool mbFitHorizontal;  // guess
     cIGZBuffer* mpPopupBackground;
     cIGZBuffer* mpLineItemBackground;
-    char mUnknown54[8];
+    bool mbUnknown4C;  // guess
+    char mPad4D[3];  // guess
+    long mUnknown50;  // guess
     signed char mScrollbarGutterX;
     signed char mScrollbarGutterY;
     signed char mTextGutterX;
@@ -608,8 +625,10 @@ public:
     cIGZBuffer* mpScrollBarImageVertical;
     cIGZBuffer* mpScrollBarImageHorizontal;
     cRZRect mScrollBarRectVertical;
-    char mUnknown7c[0x14];
+    char mUnknown74[0x10];  // guess
+    cRZStopwatch* mpStopwatch;  // guess
     bool mbUsePostMsg;  // guess
+    bool mbUnknown189;  // guess
     uint32 mCount;
 };
 
@@ -649,8 +668,51 @@ bool cGZWinListBox::Init() {
     return cGZWin::Init();
 }
 
-// Not matching yet.
-cGZWinListBox::~cGZWinListBox() {}  // guess
+cGZWinListBox::cGZWinListBox(bool drop)  // guess
+    : mEntries() {
+    mHighlightFillAlpha = 1.0f;
+    mFontStyle = 0;
+    for (int i = 0; i < 6; ++i) mColors[i] = 0xff000000;
+    mSelection = -1;
+    mUnknown50 = -1;
+    mVisibleLines = 0;
+    mTopLine = 0;
+    mLineHeight = 10;
+    mMinimumLineHeight = 0;
+    mbShouldSort = false;
+    mbOutlineDrawing = false;
+    mbDrawSunkenRect = false;
+    mbDrop = drop;
+    mbFitVertical = true;
+    mbFitHorizontal = false;
+    mpPopupBackground = 0;
+    mpLineItemBackground = 0;
+    mbUnknown4C = false;
+    mScrollbarGutterX = 3;
+    mScrollbarGutterY = 0;
+    mTextGutterX = 3;
+    mTextGutterY = 1;
+    mbScrollBarVertical = true;
+    mbScrollBarHorizontal = false;
+    mbHighlightDrawFlag = true;
+    mpScrollBarImageVertical = 0;
+    mpScrollBarImageHorizontal = 0;
+    mpStopwatch = new cRZStopwatch(4);
+    mbUsePostMsg = false;
+    mbUnknown189 = false;
+    mCount = 0;
+    Win119(GZFontSys()->GetColor(0x28963fa8));
+    for (int i = 0; i < 6; ++i) mColors[i] = 0xdeadbeef;
+    if (mbDrop)
+        SetOutlineDrawing(true);
+    else
+        SetDrawSunkenRect(true);
+}
+
+cGZWinListBox::~cGZWinListBox() {  // guess
+    delete mpStopwatch;
+    Shutdown();
+}
 
 bool cGZWinListBox::Shutdown() {
     HideWindow();
@@ -1389,19 +1451,15 @@ void cGZWinListBox::CalculateAllMetrics() {
     }
 }
 
-// Not matching yet.
 void cGZWinListBox::SetScrollBarValue() {
     cIGZWinScrollbar* scrollbar = get_scrollbar_v();
-    if (scrollbar) {
-        if (mVisibleLines) {
-            long max = GetLineCount() - mVisibleLines;
-            if (max < 0) max = 0;
-            scrollbar->Bar7(0, max);
-            long page = GetLineCount() / mVisibleLines + 1;
-            scrollbar->Bar15(max, page);
-            scrollbar->Bar5(List34());  // guess
-        }
-    }
+    if (!scrollbar || !mVisibleLines)
+        return;
+    long max = GetLineCount() - mVisibleLines;
+    if (max < 0) max = 0;
+    scrollbar->Bar7(0, max);
+    scrollbar->Bar15(max, GetLineCount() / mVisibleLines + 1);
+    scrollbar->Bar5(List34());  // guess
 }
 
 bool cGZWinListBox::emit_selection_changed_msg() {  // guess
@@ -1446,14 +1504,14 @@ void cGZWinListBox::SetScrollBarSizes() {
     scrollbar->AsIGZWin()->Win64(left, 0, right, bottom);
 }
 
-// Not matching yet.
+// Not matching yet
 void cGZWinListBox::Sort() {
     cRZString selection;
     cIGZUnitProvider* provider = GZUnitProvider();
     cIGZStringCollator* collator = provider->GetCollator(0);
     if (mSelection >= 0) GetEntryString(mSelection, selection);
     std::vector<cListEntry> entries(mCount);
-    std::copy(mEntries.begin(), mEntries.end(), entries.begin());
+    std::copy(mEntries.begin(), mEntries.end(), entries.data());
     std::sort(entries.begin(), entries.end(), [collator](const cListEntry& a, const cListEntry& b) {
         return collator->Compare(a.mText, b.mText, true) < 0;
     });
@@ -1467,4 +1525,24 @@ void cGZWinListBox::Sort() {
         FindEntryString(index, selection);
         SetSelection(index, true);
     }
+}
+
+bool cGZWinListBox::Win152(long a, long b) {
+    if (mbDrop) return true;
+    return Win166(mUnknown5C, 6, a, b, 0);
+}
+
+bool cGZWinListBox::Own176(long arg) {
+    if (!mbDrop) return false;
+    cIGZWin* w = Win6();
+    w->Win7(0xf, List3(arg));
+    return true;
+}
+
+bool cGZWinListBox::Own177() {
+    return emit_selection_changed_msg();
+}
+
+bool cGZWinListBox::Own178() {
+    return Own175();
 }
