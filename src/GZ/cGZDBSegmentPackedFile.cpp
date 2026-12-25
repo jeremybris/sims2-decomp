@@ -505,7 +505,8 @@ public:
     bool mbInit;
     char mUnknown1C[7];
     uint32 mFlags;
-    char mUnknown24[2];
+    bool mbAutoOpenRead;   // guess
+    bool mbAutoOpenWrite;  // guess
     bool mbAutoClear;  // guess
     char mUnknown27[5];
     cIGZDBIndex* mpIndex;
@@ -673,7 +674,7 @@ public:
     virtual void FinalRelease();
 
     static void InsertHole(tHoleSet& holes, uint32 offset, uint32 length);
-    void TryAutoOpen();
+    bool TryAutoOpen();
     bool ReadCachedHeaders();                                    // guess
     uint32 GetUncompressedSize(const cGZPersistResourceKey& key);  // guess
     bool CloseInternal(bool discard);  // guess
@@ -1584,3 +1585,13 @@ bool cGZDBSegmentPackedFile::AllocateSpaceInternal(uint32& offset, uint32 size) 
 
 // Ordered record index specialization, distinct from the modifiable hash index.
 template class std::map<cGZPersistResourceKey, cGZDBRecordInfo>;
+
+bool cGZDBSegmentPackedFile::TryAutoOpen() {
+    if (mFlags & 3) return true;
+    if (mbAutoOpenRead || mbAutoOpenWrite) {
+        if (Open(mbAutoOpenRead, mbAutoOpenWrite)) return false;
+        if (mbAutoOpenWrite && mbAutoOpenRead) return Open(mbAutoOpenRead, false);
+        return false;
+    }
+    return true;
+}
