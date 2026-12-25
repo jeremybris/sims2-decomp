@@ -10223,6 +10223,31 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcLivePanelBase.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Destroy_range@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcITSWinProcUCPSubPanel@@@@@std@@@std@@@std@@YAXPAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcITSWinProcUCPSubPanel@@@@@0@QAU10@AAV?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcITSWinProcUCPSubPanel@@@@@std@@@0@@Z": "a063de7a",
+   "??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcITSWinProcUCPSubPanel@@@@@std@@QAE@XZ": "a06069a8",
+   "??_GcTSWinProcLivePanelBase@@UAEPAXI@Z": "a0778665",
+   "?Init@cTSWinProcLivePanelBase@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a077920c",
+   "?OnSeasonChanged@cTSWinProcLivePanelBase@@UAE_NXZ": "a0778ca6",
+   "?OnSeasonDaysChanged@cTSWinProcLivePanelBase@@UAE_NXZ": "a0778b77",
+   "?OnSeasonQuadrantChanged@cTSWinProcLivePanelBase@@UAE_NXZ": "a0778bf7",
+   "?OnVisibilityChanged@cTSWinProcLivePanelBase@@UAEX_N@Z": "a0778d1e",
+   "?QueryInterface@cTSWinProcLivePanelBase@@UAE_NIPAPAX@Z": "a0778d46",
+   "?Shutdown@cTSWinProcLivePanelBase@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0779525",
+   "?clear@?$vector@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcITSWinProcUCPSubPanel@@@@@std@@V?$allocator@U?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcITSWinProcUCPSubPanel@@@@@std@@@2@@std@@QAEXXZ": "a06cf329",
+   "?onSpeedChanged@cTSWinProcLivePanelBase@@UAE_NXZ": "a0779676"
+  },
+  "locals": {
+   "__ehhandler$??1?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cRZAutoRefCount@VcITSWinProcUCPSubPanel@@@@@std@@QAE@XZ": "a0d18b50",
+   "__ehhandler$?Init@cTSWinProcLivePanelBase@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d4f3c3",
+   "__ehhandler$?OnSeasonChanged@cTSWinProcLivePanelBase@@UAE_NXZ": "a0d190bd",
+   "__ehhandler$?OnSeasonDaysChanged@cTSWinProcLivePanelBase@@UAE_NXZ": "a0d190bd",
+   "__ehhandler$?OnSeasonQuadrantChanged@cTSWinProcLivePanelBase@@UAE_NXZ": "a0d65edd"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcLivePetPanel.cpp": {
   "category": "game",
   "functions": {
