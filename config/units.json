@@ -2050,6 +2050,33 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZUIScriptService.cpp": {
+  "category": "game",
+  "functions": {
+   "?AddRef@cGZUIScriptService@@UAEIXZ": "a085b4a9",
+   "?CreateWindowFromScript@cGZUIScriptService@@UAEPAVcIGZWin@@ABUcGZPersistResourceKey@@PAV2@K@Z": "a085b581",
+   "?CreateWindowFromScript@cGZUIScriptService@@UAE_NABUcGZPersistResourceKey@@PAVcIGZWin@@KKPAPAX@Z": "a085b6ab",
+   "?EndExecuteTag@cGZUIScriptService@@UAE_NPAVcIGZScriptTerp@@K@Z": "a085b6e8",
+   "?ExecuteScriptFile@cGZUIScriptService@@UAEPAVcIGZScriptableControlSet@@ABVcIGZString@@@Z": "a085b704",
+   "?ExecuteScriptResource@cGZUIScriptService@@UAEPAVcIGZScriptableControlSet@@ABUcGZPersistResourceKey@@@Z": "a085b73d",
+   "?ExecuteScriptString@cGZUIScriptService@@UAEPAVcIGZScriptableControlSet@@ABVcIGZString@@@Z": "a085b776",
+   "?GetScriptInterpreter@cGZUIScriptService@@UAEPAVcIGZScriptTerp@@XZ": "a085b7af",
+   "?Init@cGZUIScriptService@@UAE_NXZ": "a085b7bc",
+   "?QueryInterface@cGZUIScriptService@@UAE_NIPAPAX@Z": "a085b818",
+   "?Release@cGZUIScriptService@@UAEIXZ": "a085b8c7",
+   "?ScriptBegin@cGZUIScriptService@@UAE_NPAVcIGZScriptTerp@@@Z": "a085b8ff",
+   "?ScriptEnd@cGZUIScriptService@@UAE_NPAVcIGZScriptTerp@@_N@Z": "a085b956",
+   "?SetLegacyParent@cGZUIScriptService@@UAE_NPAVcIGZWin@@@Z": "a085bb0c",
+   "?SetLegacyWinProc@cGZUIScriptService@@UAE_NPAVcIGZWinProc@@@Z": "a085bb82",
+   "?SetResourceFactory@cGZUIScriptService@@UAEXPAVcIGZUIScriptServiceResourceFactory@@@Z": "a085bbaf",
+   "?Shutdown@cGZUIScriptService@@UAE_NXZ": "a085bbdb",
+   "___local_stdio_printf_options": "a0144845",
+   "__vsnprintf_l": "a014484b",
+   "_sprintf": "a014487d"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZWWWSystem.cpp": {
   "category": "game",
   "functions": {
