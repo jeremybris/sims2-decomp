@@ -857,6 +857,7 @@ public:
 };
 cTSSound* GetSound();  // guess
 extern const uint32 kRotateSound;  // guess
+extern const int kDirectionCursors[];  // guess
 class cTSSimulator;
 class cTerrainMessageRegistration {
 public:
@@ -941,6 +942,7 @@ public:
     bool SetDirection(const int& direction);  // guess
     void SetObject(cITSObject* object);  // guess
     bool HasObject();  // guess
+    cITSObject* GetObject();  // guess
 };
 class cTSPlacementView {  // guess
 public:
@@ -1280,6 +1282,7 @@ public:
     cITSObject* GetObject();  // guess
     bool ShutdownObject();  // guess
     void SetCurrentObject(cITSObject* object);  // guess
+    void RefreshObject();  // guess
     void SetSelected(int object, bool value);  // guess
     void DeselectAll(bool value);  // guess
     void FinishRefresh();  // guess
@@ -1320,13 +1323,17 @@ public:
     cPosition mCursor;
     int mUnknown80[8];
     int mDirection;
-    int mUnknowna4[3];
+    cITSObject* mCurrentObject;  // guess
+    cITSObject* mLinkedObject;   // guess
+    int mCursorDirection;        // guess
     bool mUnknownB0;   // guess
     char mUnknownB1;   // guess
     bool mbFlagB2;     // guess
     char mUnknownB3;   // guess
     int mCost;
-    int mUnknownb8[6];
+    int mUnknownb8[2];
+    int mDefaultCursor;  // guess
+    int mUnknownc4[3];
     cStatusHolder mValue;  // guess
     int mUnknownD4;  // guess
     void* mUnknownD8;  // guess
@@ -1335,6 +1342,8 @@ public:
     void* mFieldF4;  // guess
     cRefHolder<cITSObject> mFieldF8;  // guess
     bool mUseSecondType;
+    bool mbIsDoor;        // guess
+    bool mbLinkedIsDoor;  // guess
     cToolStatus mStatus;
     cPlacementTile mTile;
     int mUnknown11c[7];
@@ -2008,4 +2017,36 @@ bool CreateElevatorRenderer(const char* name, void** out) {
         return r->QueryInterface(0xa516cd10, out);
     }
     return false;
+}
+
+cITSObject* cTSUserToolObject::GetObject() {
+    if (GetPicker()) return GetPicker()->GetObject();
+    return 0;
+}
+
+cITSObject* cTSUserToolObject::GetStatusObject(int index, int which) {
+    if (index < mStatus.mVector.size() && which >= 0 && which < 2)
+        return (cITSObject*)mStatus.mVector[index].mData[which].mPtr;
+    return 0;
+}
+
+cITSObject* GetLinkedObject(cITSObject* object) {  // guess
+    cDoorObject* found = AsDoorObject(object);
+    if (found) return (cITSObject*)found->HasAttribute(0xce);
+    return 0;
+}
+
+void cTSUserToolObject::SetCurrentObject(cITSObject* object) {
+    mCurrentObject = object;
+    mbIsDoor = AsDoorObject(object) != 0;
+    mLinkedObject = GetLinkedObject(mCurrentObject);
+    mbLinkedIsDoor = AsDoorObject(mLinkedObject) != 0;
+}
+
+void cTSUserToolObject::RefreshObject() {
+    if (mHost) {
+        int cursor = mDefaultCursor;
+        if (HasObject()) cursor = mCursorDirection >= 0 ? kDirectionCursors[mCursorDirection] : 0x1a;
+        CallHost17(cursor);
+    }
 }
