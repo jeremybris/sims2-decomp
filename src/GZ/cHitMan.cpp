@@ -831,6 +831,8 @@ int cHitMan::Random(int high, int low) {
     return mRandom.Next(high - low) + low;
 }
 
+cHitDataSegment::cHitDataSegment() : mRefCount(0), mData(0), mSize(0) {}
+
 bool cHitDataSegment::QueryInterface(uint32 id, void** out) {
     switch (id) {
     case 1:
@@ -907,12 +909,12 @@ uint32 cHitControlGroup::AddRef() {
 }
 
 uint32 cHitControlGroup::Release() {
-    if (mRefCount > 1) {
-        --mRefCount;
-        return mRefCount;
+    if (mRefCount <= 1) {
+        delete this;
+        return 0;
     }
-    delete this;
-    return 0;
+    --mRefCount;
+    return mRefCount;
 }
 
 int cHitControlGroup::HitControlGroup16(uint32 unknown) {
