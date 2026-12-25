@@ -7450,14 +7450,32 @@
  "src/TS/cTSCustomContentSupport.cpp": {
   "category": "game",
   "functions": {
+   "??1?$cRZAutoRefCount@VcIGZString@@@@QAE@XZ": "a0145d50",
+   "??1?$vector@V?$cRZAutoRefCount@VcIGZString@@@@V?$cRZAllocator@V?$cRZAutoRefCount@VcIGZString@@@@@@@std@@QAE@XZ": "a038f140",
+   "??_EcTSCustomContentSupport@@W3AEPAXI@Z": "a038f95b",
+   "?CheckResourceFile@cTSCustomContentSupport@@QAE_NI@Z": "a0397490",
+   "?CreateCustomContentSupport@@YAPAVcITSCustomContentSupport@@XZ": "a03989c0",
    "?DoMessage@cTSCustomContentSupport@@UAE_NPAVcIGZMessage2@@@Z": "a0398210",
+   "?GetCustomContentSupportServiceID@@YAIXZ": "a0398a20",
    "?GetNameForContentType@cTSCustomContentSupport@@UAEXKAAVcIGZString@@@Z": "a039bf00",
    "?GetNameForPartType@cTSCustomContentSupport@@UAEXKAAVcIGZString@@@Z": "a039bed0",
+   "?GetStatus@cTSCustomContentSupport@@QAEIXZ": "a039cb80",
+   "?Init@cTSCustomContentSupport@@UAE_NXZ": "a039cbb0",
+   "?LoadTypeName@cTSCustomContentSupport@@QAEXKAAVcIGZString@@@Z": "a039be90",
    "?PackageLot@cTSCustomContentSupport@@UAE_NABVcIGZString@@0@Z": "a039eaa0",
    "?QueryInterface@cTSCustomContentSupport@@UAE_NIPAPAX@Z": "a039f030",
+   "?QueryInterface@cTSCustomContentSupport@@W3AE_NIPAPAX@Z": "a039f061",
+   "?QueryInterface@cTSCustomContentSupport@@WBM@AE_NIPAPAX@Z": "a039f069",
+   "?QueryInterface@cTSCustomContentSupport@@WCA@AE_NIPAPAX@Z": "a039f071",
    "?Shutdown@cTSCustomContentSupport@@UAE_NXZ": "a039fac0"
   },
   "locals": {
+   "??_EcTSCustomContentSupport@@UAEPAXI@Z": "a038f970",
+   "__ehhandler$??1?$cRZAutoRefCount@VcIGZString@@@@QAE@XZ": "a0d18a50",
+   "__ehhandler$??1?$vector@V?$cRZAutoRefCount@VcIGZString@@@@V?$cRZAllocator@V?$cRZAutoRefCount@VcIGZString@@@@@@@std@@QAE@XZ": "a0d1e040",
+   "__ehhandler$?CheckResourceFile@cTSCustomContentSupport@@QAE_NI@Z": "a0d34505",
+   "__ehhandler$?CreateCustomContentSupport@@YAPAVcITSCustomContentSupport@@XZ": "a0d34717",
+   "__ehhandler$?Init@cTSCustomContentSupport@@UAE_NXZ": "a0d34c55",
    "__ehhandler$?PackageLot@cTSCustomContentSupport@@UAE_NABVcIGZString@@0@Z": "a0d34e8d"
   },
   "profile": "cpp"
