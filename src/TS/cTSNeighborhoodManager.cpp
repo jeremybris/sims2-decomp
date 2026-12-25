@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <map>
 #include <vector>
 #include "cRZString.h"
@@ -35,7 +36,11 @@ public:
         return &mPtr;
     }
     void** AsPPVoid() {
-        *this = (T*)0;
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
         return reinterpret_cast<void**>(&mPtr);
     }
 
@@ -71,6 +76,10 @@ public:
 
 
 struct cGZPersistResourceKey {
+    cGZPersistResourceKey() {}
+    cGZPersistResourceKey(uint32 type, uint32 group, uint32 instance, uint32 extra)
+        : mType(type), mGroup(group), mInstance(instance), mExtra(extra) {}
+
     uint32 mType;  // guess
     uint32 mGroup;  // guess
     uint32 mInstance;  // guess
@@ -123,9 +132,12 @@ public:
 
 uint32 GetNeighborhoodCount();  // guess
 
-class cITSNeighborhoodInfoSub {  // guess
+class cIGZPersistResource : public cIGZUnknown {
 public:
-    virtual void Sub00();
+    virtual void GetKey(cGZPersistResourceKey& key) const;
+    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual unsigned long GetType() const;
+    virtual unsigned long GetGroup() const;
 };
 
 class cITSNeighborhoodInfo : public cIGZUnknown {
@@ -135,11 +147,11 @@ public:
     virtual void Info05();
     virtual void Info06();
     virtual void Info07();
-    virtual void Info08();
+    virtual const cIGZString& Prefix();  // guess
     virtual void Info09();
     virtual void Info10();
-    virtual void Info11();
-    virtual void Info12();
+    virtual void SetID(unsigned long id);  // guess
+    virtual unsigned long GetID();  // guess
     virtual void Info13();
     virtual bool IsFlag(uint32 mask);  // guess
     virtual void Info15();
@@ -151,9 +163,10 @@ public:
     virtual void Info21();
     virtual long GetCreatedFromProductIndex();  // guess
     virtual void Info23();
-    virtual void Info24();
+    virtual cIGZPersistResource* AsIGZPersistResource();  // guess
     virtual void Info25();
     virtual void Unload();  // guess
+    virtual bool Save();  // guess
 };
 
 class cITSNeighborhoodInfoFilter {  // guess
@@ -161,7 +174,11 @@ public:
     virtual bool Accept(cITSNeighborhoodInfo* info);  // guess
 };
 
-class cITSObject;
+class cIGZPersistDBSegment;
+typedef std::vector<cRefHolder<cIGZPersistDBSegment>, cRZAllocator<cRefHolder<cIGZPersistDBSegment> > >
+    tSegmentList;  // guess
+
+class cIGZPersistDBSegment : public cIGZUnknown {};
 
 class cITSStateRegistry {  // guess
 public:
@@ -181,19 +198,115 @@ public:
     virtual void Registry13();
     virtual void Registry14();
     virtual void Registry15();
-    virtual void Registry16();
+    virtual bool SaveResource(cIGZPersistResource* resource, int arg);  // guess
     virtual void Registry17();
     virtual void Registry18();
     virtual void Registry19();
     virtual void Registry20();
     virtual bool CreateNeighborhood(uint32 type, cIGZUnknown** out, int a, const char* name, long b, int c,
                                     int d);  // guess
+    virtual void Registry22();
+    virtual void Registry23();
+    virtual void Registry24();
+    virtual void Registry25();
+    virtual void Registry26();
+    virtual void Registry27();
+    virtual void Registry28();
+    virtual void Registry29();
+    virtual void Registry30();
+    virtual void Registry31();
+    virtual void Registry32();
+    virtual void Registry33();
+    virtual void Registry34();
+    virtual void Registry35();
+    virtual void Registry36();
+    virtual void Registry37();
+    virtual void Registry38();
+    virtual void Registry39();
+    virtual void Registry40();
+    virtual void Registry41();
+    virtual void Registry42();
+    virtual void Registry43();
+    virtual void Registry44();
+    virtual void Registry45();
+    virtual void Registry46();
+    virtual void Registry47();
+    virtual void OpenSegments(unsigned long group, tSegmentList& segments);  // guess
+    virtual void BeginSave(tSegmentList& segments);  // guess
+    virtual bool EndSave(tSegmentList& segments, bool flush);  // guess
 };
 cITSStateRegistry* GetStateRegistry();  // guess
 
+class cIGZCOM : public cIGZUnknown {
+public:
+    virtual bool GetClassObject(uint32 clsid, uint32 iid, void** out);  // guess
+};
+cIGZCOM* GetCOM();
+
+class cITSGroupListener : public cIGZUnknown {  // guess
+public:
+    virtual void Reset();  // guess
+    virtual void Listener04();
+    virtual void Listener05();
+    virtual void Listener06();
+    virtual void Listener07();
+    virtual void Listener08();
+    virtual void Listener09();
+    virtual void AddGroup(unsigned long group, int arg);  // guess
+};
+
+class cGZMessage : public cIGZUnknown {  // guess
+public:
+    static void* operator new(size_t size);
+    static void operator delete(void* ptr);
+    cGZMessage();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void Message03();
+    virtual void Message04();
+    virtual void SetType(uint32 type);  // guess
+    virtual void Message06();
+    virtual void Message07();
+    virtual void Message08();
+    virtual void Message09();
+    virtual void Message10();
+    virtual void SetData1(long value);  // guess
+    virtual void Message12();
+    virtual void Message13();
+    virtual void Message14();
+    virtual void Message15();
+    virtual void Message16();
+    virtual void Message17();
+    virtual void Message18();
+    virtual void Message19();
+    virtual void Message20();
+    virtual void Message21();
+    virtual void Message22();
+    virtual void Message23();
+    virtual void Message24();
+    virtual void Message25();
+    virtual void Message26();
+    virtual void Message27();
+    virtual void Message28();
+    virtual void Message29();
+    virtual void SetString(cIGZString* string);  // guess
+
+    char mPad04[0x28];
+};
+
+class cIGZMessageServer : public cIGZUnknown {
+public:
+    virtual void Send(cGZMessage* message);  // guess
+};
+cIGZMessageServer* GetMessageServer();  // guess
+
 void LoadResourceString(uint32 id, cIGZString& out, int a, int b, int c);  // guess
 void GetNeighborhoodPath(const char* prefix, cIGZString& path, int a, int b);  // guess
+void GetNeighborhoodDirectory(const cIGZString& prefix, cIGZString& path, int a, int b);  // guess
+void GetNeighborhoodStorageDirectory(const cIGZString& prefix, cIGZString& path, int a, int b);  // guess
 bool DirectoryExists(const cIGZString& path);
+bool EnsureDirectory(const cIGZString& path);  // guess
 
 class cITSNeighborhoodManager : public cIGZUnknown {
 public:
@@ -217,14 +330,8 @@ public:
                                          cITSNeighborhoodInfoFilter* filter) = 0;
     virtual void AddSpecialTutorialNeighborhood(const cGZPersistResourceKey& key, long arg) = 0;  // guess
     virtual void FindNextGroupPrefix(cIGZString* out) = 0;
-    virtual void Manager18() = 0;
-    virtual void Manager19() = 0;
-};
-
-class cIGZPersistResource : public cIGZUnknown {
-public:
-    virtual void GetKey(cGZPersistResourceKey& key) const;
-    virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual bool AddNewNeighborhood(cITSNeighborhoodInfo* info) = 0;
+    virtual bool RemoveNeighborhood(cITSNeighborhoodInfo* info) = 0;
 };
 
 class cIGZSerializable : public cIGZUnknown {
@@ -242,6 +349,7 @@ public:
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual void Unload();
+    virtual bool Save();
     virtual cITSNeighborhoodInfo* FirstNeighborhoodInfo();
     virtual cITSNeighborhoodInfo* NextNeighborhoodInfo();
     virtual cITSNeighborhoodInfo* NeighborhoodInfo(unsigned long id);
@@ -258,11 +366,15 @@ public:
                                          cITSNeighborhoodInfoFilter* filter);
     virtual void AddSpecialTutorialNeighborhood(const cGZPersistResourceKey& key, long arg);
     virtual void FindNextGroupPrefix(cIGZString* out);
+    virtual bool AddNewNeighborhood(cITSNeighborhoodInfo* info);
+    virtual bool RemoveNeighborhood(cITSNeighborhoodInfo* info);
     virtual ~cTSNeighborhoodManager();
     virtual bool SetKey(const cGZPersistResourceKey& key);
     virtual bool Write(cIGZOStream& stream);
     virtual bool Read(cIGZIStream& stream);
     virtual uint32 GetGZCLSID();
+
+    void CleanupNeighborhoodResources(cITSNeighborhoodInfo* info);
 
     typedef std::vector<cRefHolder<cITSNeighborhoodInfo>, cRZAllocator<cRefHolder<cITSNeighborhoodInfo> > >
         tInfoList;  // guess
@@ -310,15 +422,51 @@ uint32 cTSNeighborhoodManager::Release() {
     return --mRefCount;
 }
 
-// Not matching yet
 void cTSNeighborhoodManager::Unload() {
     for (tIDMap::iterator it = mIDMap.begin(); it != mIDMap.end(); ++it) it->second->Unload();
     mIDMap.clear();
     mNameMap.clear();
     mNextID = 1;
-    mIterator = mIDMap.begin();
+    mIterator = mIDMap.end();
     for (tInfoList::iterator i = mTemplates.begin(); i != mTemplates.end(); ++i) (*i)->Unload();
     mTemplates.clear();
+}
+
+// Not matching yet
+bool cTSNeighborhoodManager::Save() {
+    cITSStateRegistry* registry = GetStateRegistry();
+    tSegmentList segments;
+    registry->OpenSegments(GetGroup(), segments);
+    for (tIDMap::iterator it = mIDMap.begin(); it != mIDMap.end(); ++it) {
+        cITSNeighborhoodInfo* info = it->second;
+        if (info && !info->IsFlag(1)) {
+            unsigned long group = info->AsIGZPersistResource()->GetGroup();
+            registry->OpenSegments(group, segments);
+        }
+    }
+    registry->BeginSave(segments);
+    bool result = registry->SaveResource(this, 0);
+    cRefHolder<cITSGroupListener> listener;
+    cIGZCOM* com = GetCOM();
+    com->GetClassObject(0xcdcbe0e3, 0xcdcbe0dd, listener.AsPPVoid());
+    if (listener) {
+        listener->Reset();
+        listener->AddGroup(GetGroup(), 1);
+    }
+    if (result) {
+        for (tIDMap::iterator it = mIDMap.begin(); it != mIDMap.end(); ++it) {
+            cITSNeighborhoodInfo* info = it->second;
+            if (info && !info->IsFlag(1)) {
+                unsigned long group = info->AsIGZPersistResource()->GetGroup();
+                cGZPersistResourceKey key(0xac8a7a2e, group, 1, 0);
+                info->AsIGZPersistResource()->SetKey(key);
+                result &= info->Save();
+                if (listener) listener->AddGroup(group, 1);
+            }
+        }
+        result &= registry->EndSave(segments, true);
+    }
+    return result;
 }
 
 cITSNeighborhoodInfo* cTSNeighborhoodManager::FirstNeighborhoodInfo() {
@@ -337,21 +485,18 @@ cITSNeighborhoodInfo* cTSNeighborhoodManager::NextNeighborhoodInfo() {
     return 0;
 }
 
-// Not matching yet
 cITSNeighborhoodInfo* cTSNeighborhoodManager::NeighborhoodInfo(unsigned long id) {
     tIDMap::iterator it = mIDMap.find(id);
     if (it != mIDMap.end()) return it->second;
     return 0;
 }
 
-// Not matching yet
 cITSNeighborhoodInfo* cTSNeighborhoodManager::NeighborhoodInfo(const char* name) {
     tNameMap::iterator it = mNameMap.find(name);
     if (it != mNameMap.end()) return it->second.mInfo;
     return 0;
 }
 
-// Not matching yet
 cITSNeighborhoodInfo* cTSNeighborhoodManager::NeighborhoodInfoByName(const char* name) {
     for (tIDMap::iterator it = mIDMap.begin(); it != mIDMap.end(); ++it) {
         if (it->second->Name().IsEqual(name, false)) return it->second;
@@ -359,7 +504,6 @@ cITSNeighborhoodInfo* cTSNeighborhoodManager::NeighborhoodInfoByName(const char*
     return 0;
 }
 
-// Not matching yet
 bool cTSNeighborhoodManager::DependentNeighborhoods(const char* name, tInfoList& out) {
     tNameMap::iterator it = mNameMap.find(name);
     if (it != mNameMap.end()) {
@@ -369,16 +513,17 @@ bool cTSNeighborhoodManager::DependentNeighborhoods(const char* name, tInfoList&
     return false;
 }
 
-// Not matching yet
 int cTSNeighborhoodManager::NumDependentNeighborhoodsOfType(const char* name, unsigned long type,
                                                            unsigned long product) {
     int count = 0;
     tNameMap::iterator it = mNameMap.find(name);
     if (it != mNameMap.end()) {
-        for (cITSNeighborhoodInfo* info : it->second.mDependents) {
-            if ((type == 0 || info->GetNeighborhoodType() == type) &&
-                (product == -1 || info->GetCreatedFromProductIndex() == product))
-                count++;
+        tInfoList::iterator end = it->second.mDependents.end();
+        for (tInfoList::iterator i = it->second.mDependents.begin(); i != end; ++i) {
+            cITSNeighborhoodInfo* info = *i;
+            if (type != 0 && info->GetNeighborhoodType() != type) continue;
+            if (product != -1 && info->GetCreatedFromProductIndex() != product) continue;
+            count++;
         }
     }
     return count;
@@ -421,7 +566,6 @@ void cTSNeighborhoodManager::AddSpecialTutorialNeighborhood(const cGZPersistReso
     Manager03();
 }
 
-// Not matching yet
 void cTSNeighborhoodManager::FindNextGroupPrefix(cIGZString* out) {
     int index = 1;
     do {
@@ -433,6 +577,85 @@ void cTSNeighborhoodManager::FindNextGroupPrefix(cIGZString* out) {
         out->Sprintf("N%03d", index++);
         GetNeighborhoodPath(out->ToChar(), path, 1, -1);
     }
+}
+
+// Not matching yet
+bool cTSNeighborhoodManager::AddNewNeighborhood(cITSNeighborhoodInfo* info) {
+    tNameMap::iterator it = mNameMap.find(info->Prefix());
+    if (it != mNameMap.end()) {
+        if (info == it->second.mInfo) return false;
+        for (tInfoList::iterator i = it->second.mDependents.begin(); i != it->second.mDependents.end(); ++i) {
+            if (*i == info) return false;
+        }
+    }
+    if (info->GetID() == -1 || (info->GetID() == 0 && !info->Prefix().IsEqual("Tutorial", -1, true)))
+        info->SetID(mNextID++);
+    while (mIDMap.find(info->GetID()) != mIDMap.end()) info->SetID(mNextID++);
+    mIDMap.insert(tIDMap::value_type(info->GetID(), info));
+    if (it != mNameMap.end()) {
+        tEntry& entry = it->second;
+        tInfoList& dependents = entry.mDependents;
+        if (info->GetNeighborhoodType() == 1) {
+            dependents.push_back(entry.mInfo);
+            entry.mInfo = info;
+        } else {
+            dependents.push_back(info);
+        }
+    } else {
+        tEntry entry;
+        entry.mInfo = info;
+        tNameMap::value_type value(info->Prefix(), entry);
+        mNameMap.insert(value);
+    }
+    GetStateRegistry();
+    cRZString directory;
+    GetNeighborhoodDirectory(info->Prefix(), directory, 1, -1);
+    EnsureDirectory(directory);
+    cRZString storage;
+    GetNeighborhoodStorageDirectory(info->Prefix(), storage, 1, -1);
+    EnsureDirectory(storage);
+    cRefHolder<cGZMessage> message(new cGZMessage);
+    message->SetType(0xc3);
+    message->SetString(new cRZString(info->Prefix()));
+    GetMessageServer()->Send(message);
+    return true;
+}
+
+bool cTSNeighborhoodManager::RemoveNeighborhood(cITSNeighborhoodInfo* info) {
+    if (info) {
+        unsigned long id = info->GetID();
+        long type = info->GetNeighborhoodType();
+        if (type == 1) {
+            cRefHolder<cGZMessage> message(new cGZMessage);
+            message->SetType(0xc4);
+            message->SetString(new cRZString(info->Prefix()));
+            GetMessageServer()->Send(message);
+        } else {
+            cRefHolder<cGZMessage> message(new cGZMessage);
+            message->SetType(0xc6);
+            message->SetData1(info->GetID());
+            GetMessageServer()->Send(message);
+        }
+        CleanupNeighborhoodResources(info);
+        mIDMap.erase(id);
+        if (type == 1) {
+            tNameMap::iterator it = mNameMap.find(info->Prefix());
+            if (it != mNameMap.end()) {
+                tInfoList::iterator i = it->second.mDependents.begin(), end = it->second.mDependents.end();
+                for (; i != end; ++i) mIDMap.erase((*i)->GetID());
+                mNameMap.erase(it);
+            }
+        } else {
+            tNameMap::iterator it = mNameMap.find(info->Prefix());
+            if (it != mNameMap.end()) {
+                tInfoList& dependents = it->second.mDependents;
+                tInfoList::iterator i = std::find(dependents.begin(), dependents.end(), info);
+                if (i != dependents.end()) dependents.erase(i);
+            }
+        }
+        return true;
+    }
+    return false;
 }
 
 cTSNeighborhoodManager::~cTSNeighborhoodManager() {}

@@ -418,35 +418,59 @@ public:
         }
         return count;
     }
-    long GetElements(long minX, long maxX, long minY, long maxY, CellInfo* out);  // guess
+    long GetElements(long minX, long maxX, long minY, long maxY, CellInfo* out) {  // guess
+        long count = 0;
+        for (Rows::iterator it = mRows.begin(); it != mRows.end(); ++it) {
+            Row& row = it->second;
+            if (row.y < minY) continue;
+            if (row.y > maxY) break;
+            for (std::map<long, Entry>::iterator col = row.cols.begin(); col != row.cols.end(); ++col) {
+                Entry& entry = col->second;
+                if (entry.x < minX) continue;
+                if (entry.x > maxX) break;
+                if (out) {
+                    out[count].x = entry.x;
+                    out[count].y = row.y;
+                    out[count].value = entry.value;
+                }
+                count++;
+            }
+        }
+        return count;
+    }
     bool GetRowMinMaxX(long y, long& minX, long& maxX) {  // guess
         minX = 0x7fffffff;
         maxX = (long)0x80000000;
         bool result = false;
         Rows::iterator it = mRows.find(y);
         if (it != mRows.end()) {
-            minX = it->second.cols.begin()->second.x;
-            maxX = it->second.cols.rbegin()->second.x;
+            Row& row = it->second;
+            Entry& first = row.cols.begin()->second;
+            Entry& last = row.cols.rbegin()->second;
+            minX = first.x;
+            maxX = last.x;
             result = true;
         }
         return result;
     }
     bool GetColumnMinMaxY(long x, long& minY, long& maxY) {  // guess
+        bool found = false;
         minY = 0x7fffffff;
         maxY = (long)0x80000000;
-        bool found = false;
         for (Rows::iterator it = mRows.begin(); it != mRows.end(); ++it) {
-            if (it->second.cols.find(x) != it->second.cols.end()) {
-                minY = it->second.y;
-                maxY = it->second.y;
+            Row& row = it->second;
+            if (row.cols.find(x) != row.cols.end()) {
+                minY = row.y;
+                maxY = row.y;
                 found = true;
                 break;
             }
         }
         if (found) {
             for (Rows::reverse_iterator it = mRows.rbegin(); it != mRows.rend(); ++it) {
-                if (it->second.cols.find(x) != it->second.cols.end()) {
-                    maxY = it->second.y;
+                Row& row = it->second;
+                if (row.cols.find(x) != row.cols.end()) {
+                    maxY = row.y;
                     break;
                 }
             }
