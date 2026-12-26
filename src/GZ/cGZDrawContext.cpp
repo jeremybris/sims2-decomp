@@ -64,6 +64,11 @@ public:
     virtual bool SetBlt(cIGZUnknown* buffer, float x, float y, float w, float h, float* transform);  // guess
     virtual void ClearTiling();                                         // guess
     virtual void SetTilingRect(const cRZRect& rect);                    // guess
+    virtual void BeginScene();                                          // guess
+    virtual void SetUpScene();                                          // guess
+    virtual void EndScene();                                            // guess
+    virtual bool Flush();                                               // guess
+    virtual void Finish();                                              // guess
 };
 
 class cIGZDrawSystem : public cIGZUnknown {
@@ -164,11 +169,16 @@ public:
     virtual void Blt(cIGZBuffer* buffer, const cRZRect& source, const cRZRect& dest);
     virtual void BltTiled(cIGZBuffer* buffer, const cRZRect& source, const cRZRect& dest, long x, long y);
     virtual void Context41();  // guess
-    virtual void Context42();  // guess
-    virtual void Context43();  // guess
-    virtual void Context44();  // guess
+    virtual bool IsSuspended();  // guess
+    virtual void Suspend();      // guess
+    virtual void Resume();       // guess
     virtual void Draw(eDrawingOp op, const float* points, long count);
     virtual void DrawNoTransform(eDrawingOp op, const float* points, long count);
+    virtual bool Context47();  // guess
+    virtual void Context48();  // guess
+
+    void CommitRenderState();                                                        // guess
+    void DrawNoTransformInternal(eDrawingOp op, const float* points, long count);    // guess
 
     ~cGZDrawContext();
 
@@ -185,10 +195,11 @@ public:
     float mBltTransform[4];                     // 0x78
     bool mbBlt;                                 // 0x88
     bool mbTiling;                              // 0x89
-    uint32 mUnknown8c;                          // 0x8c
+    long mSuspendCount;                         // 0x8c  guess
     std::vector<cTransform> mTransformStack;    // 0x90
     std::vector<cDrawState> mStateStack;        // 0x9c
-    uint32 mUnknownA8[12];                      // 0xa8
+    std::vector<float> mPoints;                 // 0xa8  guess
+    uint32 mUnknownB4[9];                       // 0xb4
     uint32 mRefCount;                           // 0xd8
 };
 
@@ -323,7 +334,7 @@ void cGZDrawContext::SetTarget(cIGZBuffer* target) {
             mbClipDirty = false;
             mbBlt = false;
             mbTiling = false;
-            mUnknown8c = 0;
+            mSuspendCount = 0;
         }
     }
 }
@@ -465,4 +476,49 @@ void cGZDrawContext::BltTiled(cIGZBuffer* buffer, const cRZRect& source, const c
         ClearBltTiling();
         ClearBlt();
     }
+}
+
+void cGZDrawContext::Context41() {
+    mEngine->BeginScene();
+}
+
+bool cGZDrawContext::IsSuspended() {
+    return mSuspendCount > 0;
+}
+
+void cGZDrawContext::Suspend() {
+    ++mSuspendCount;
+    mEngine->BeginScene();
+    mEngine->SetUpScene();
+}
+
+void cGZDrawContext::Resume() {
+    if (mSuspendCount != 0) {
+        if (--mSuspendCount == 0)
+            mEngine->EndScene();
+    }
+}
+
+// Not matching yet
+void cGZDrawContext::Draw(eDrawingOp op, const float* points, long count) {
+    mPoints.resize(count * 2);
+    for (long i = 0; i < count; i++) {
+        mPoints[i * 2] = points[i * 2] + mTransform.x;
+        mPoints[i * 2 + 1] = points[i * 2 + 1] + mTransform.y;
+    }
+    CommitRenderState();
+    DrawNoTransformInternal(op, &mPoints[0], count);
+}
+
+void cGZDrawContext::DrawNoTransform(eDrawingOp op, const float* points, long count) {
+    CommitRenderState();
+    DrawNoTransformInternal(op, points, count);
+}
+
+bool cGZDrawContext::Context47() {
+    return mEngine->Flush();
+}
+
+void cGZDrawContext::Context48() {
+    mEngine->Finish();
 }

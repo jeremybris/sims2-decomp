@@ -169,6 +169,22 @@ bool cGZMessageQueue::RemoveFirstFound(unsigned long type) {
     return false;
 }
 
+// Not matching yet
+uint32 cGZMessageQueue::RemoveAllFound(const cGZMessage& message) {
+    cRZCriticalSectionLock lock(mLock);
+    uint32 count = 0;
+    std::list<cGZMessage>::iterator it = mMessages.begin();
+    while (it != mMessages.end()) {
+        std::list<cGZMessage>::iterator current = it;
+        ++it;
+        if (*current == message) {
+            ++count;
+            mMessages.erase(current);
+        }
+    }
+    return count;
+}
+
 uint32 cGZMessageQueue::RemoveAllFound(unsigned long type) {
     cRZCriticalSectionLock lock(mLock);
     uint32 count = 0;
@@ -262,6 +278,28 @@ bool cGZMessageQueue::GetBackMessage(cGZMessage& message) {
         result = true;
     }
     return result;
+}
+
+// Not matching yet
+uint32 cGZMessageQueue::GetFrontType() {
+    cRZCriticalSectionLock lock(mLock);
+    uint32 type = 0;
+    if (!mMessages.empty()) {
+        type = mMessages.begin()->mType;
+        mMessages.pop_front();
+    }
+    return type;
+}
+
+// Not matching yet
+uint32 cGZMessageQueue::GetBackType() {
+    cRZCriticalSectionLock lock(mLock);
+    uint32 type = 0;
+    if (!mMessages.empty()) {
+        type = (--mMessages.end())->mType;
+        mMessages.pop_back();
+    }
+    return type;
 }
 
 uint32 cGZMessageQueue::GetFrontTypeBlock() {

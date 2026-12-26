@@ -123,7 +123,7 @@ public:
     virtual TypeInfo ReadTypeInfo();
     virtual void Reader27();  // guess
     virtual void Reader28();  // guess
-    virtual ~cGZPersistBinaryReader();
+    virtual ~cGZPersistBinaryReader() {}
 
     long mRefCount;                              // 0x04  guess
     std::deque<cReadObject> mReadStack;          // 0x08  guess
@@ -135,22 +135,18 @@ public:
 // guess: stands in for the constructor, so the vtable is emitted here
 cGZPersistBinaryReader::cGZPersistBinaryReader() {}
 
-// Not matching yet.
-cGZPersistBinaryReader::~cGZPersistBinaryReader() {}
-
-// Not matching yet.
+// Not matching yet (out and id in the other registers)
 bool cGZPersistBinaryReader::QueryInterface(uint32 id, void** out) {
-    if (!out) return false;
+    if (!out)
+        return false;
     switch (id) {
     case 1:
     case 0xfb0c4344:
-        break;
-    default:
-        return false;
+        *out = this;
+        AddRef();
+        return true;
     }
-    *out = this;
-    AddRef();
-    return true;
+    return false;
 }
 
 bool cGZPersistBinaryReader::SReadBool() {

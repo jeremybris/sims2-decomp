@@ -144,14 +144,12 @@ public:
 
 // Not matching yet
 bool cGZPersistDirectoryWatcher::QueryInterface(uint32 id, void** out) {
-    if (!out)
-        return false;
-    switch (id) {
-    case 1:
-    case 0xe953da64:
-        *out = this;
-        AddRef();
-        return true;
+    if (out) {
+        if (id == 1 || id == 0xe953da64) {  // guess: cIGZPersistDirectoryWatcher
+            *out = this;
+            AddRef();
+            return true;
+        }
     }
     return false;
 }

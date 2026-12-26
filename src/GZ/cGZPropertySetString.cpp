@@ -78,6 +78,25 @@ public:
     std::vector<char> mKeys;         // 0x18  guess
 };
 
+bool cGZPropertySetString::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+    case 1:
+    case 0x4bb0d269:  // guess: cIGZPropertySetString id
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
+uint32 cGZPropertySetString::Release() {
+    if (mRefCount <= 1) {
+        delete this;
+        return 0;
+    }
+    return --mRefCount;
+}
+
 bool cGZPropertySetString::SetValue(const tPropertyKey& key, const cIGZAny& value) {
     uint32 id = CreateInternalKey(key);
     return SetValueByID(id, value);
