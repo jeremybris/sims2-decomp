@@ -5291,6 +5291,7 @@
  "?Release@cTSWinSceneDBShape@@UAEIXZ": "a05cce00",
  "?ReleaseAndGet@cStatusHolder@@QAEPAPAXXZ": "a02296b4",
  "?ReleaseManageExtra@@YAXPAVcIGZUnknown@@H@Z": "a0b41750",
+ "?ReleaseMouse@cTSUserToolBase@@QAEXXZ": "a078db5c",
  "?ReleaseRedoList@cTSUserToolUndoManager@@QAEXXZ": "a0774914",
  "?ReleaseSubOperations@cTSUserToolUndoable@@QAEXXZ": "a078f250",
  "?ReleaseUndoList@cTSUserToolUndoManager@@QAEXXZ": "a0774954",

@@ -13544,6 +13544,17 @@
   },
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolOneButton.cpp": {
+  "category": "game",
+  "functions": {
+   "?CaptureMouse@cTSUserToolBase@@QAEXXZ": "a078db29",
+   "?ToolUnknown07@cTSUserToolBase@@UAE_N_N@Z": "a078d5f3",
+   "?ToolUnknown07@cTSUserToolOneButton@@UAE_N_N@Z": "a078dc46",
+   "?ToolUnknown09@cTSUserToolOneButton@@UAE_NHHPBUcRZPoint@@_N@Z": "a078dc62"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolPlaceFromInv.cpp": {
   "category": "game",
   "functions": {
