@@ -20550,6 +20550,23 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcWriteNovelDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcWriteNovelDialog@@UAE@XZ": "a071679b",
+   "??_GcTSWinProcWriteNovelDialog@@UAEPAXI@Z": "a07167fa",
+   "?DoMessage@cTSWinProcWriteNovelDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0716ef3",
+   "?GetUIScriptID@cTSWinProcWriteNovelDialog@@UAEIXZ": "a0716ff2",
+   "?OnOk@cTSWinProcWriteNovelDialog@@UAE_NXZ": "a07170d6",
+   "?OnShow@cTSWinProcWriteNovelDialog@@UAEXXZ": "a071711e",
+   "?QueryInterface@cTSWinProcWriteNovelDialog@@UAE_NIPAPAX@Z": "a0717135",
+   "?onAttach@cTSWinProcWriteNovelDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0717911"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcWriteNovelDialog@@UAE@XZ": "a0d18e90"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcZodiacCtrl.cpp": {
   "category": "game",
   "functions": {
@@ -20560,6 +20577,39 @@
   },
   "locals": {
    "__ehhandler$??1cTSWinProcZodiacCtrl@@UAE@XZ": "a0d18e90"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinReiaPlayer.cpp": {
+  "category": "game",
+  "functions": {
+   "?GetSize@cTSWinReiaPlayer@@UAE_NAAUcRZPoint@@@Z": "a07412be",
+   "?Init@cTSWinReiaPlayer@@UAE_NXZ": "a07412d2",
+   "?IsPlaying@cTSWinReiaPlayer@@UAE_NXZ": "a07412f5",
+   "?QueryInterface@cTSWinReiaPlayer@@UAE_NIPAPAX@Z": "a0741357",
+   "?SetFrame@cTSWinReiaPlayer@@UAEXI@Z": "a0741390",
+   "?SetSource@cTSWinReiaPlayer@@UAEXPBXK@Z": "a07413af",
+   "?Shutdown@cTSWinReiaPlayer@@UAE_NXZ": "a0741597"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinSimView.cpp": {
+  "category": "game",
+  "functions": {
+   "?AsITSWinSceneDBShape@cTSWinSimView@@UAEPAVcITSWinSceneDBShape@@XZ": "a05c2503",
+   "?IncrementUpAxisRotation@cTSWinSimView@@UAEXM@Z": "a0627a07",
+   "?Init@cTSWinSimView@@UAE_NXZ": "a0627a26",
+   "?QueryInterface@cTSWinSimView@@UAE_NIPAPAX@Z": "a0627d2b",
+   "?SetCameraTranslationFactor@cTSWinSimView@@UAE_NM@Z": "a0627dcc",
+   "?SetCameraZoom@cTSWinSimView@@UAE_NMM_N@Z": "a0627ddc",
+   "?SetPerson@cTSWinSimView@@UAEXPAVcIGZUnknown@@II@Z": "a062866b",
+   "?Shutdown@cTSWinSimView@@UAE_NXZ": "a062877e",
+   "?UpdateCursor@cTSWinSimView@@UAEXXZ": "a06287a3",
+   "?UpdateSkeleton@cTSWinSimView@@UAEXXZ": "a0627958"
+  },
+  "locals": {
+   "__ehhandler$?SetPerson@cTSWinSimView@@UAEXPAVcIGZUnknown@@II@Z": "a0d1e5dd"
   },
   "profile": "cpp_size"
  },
