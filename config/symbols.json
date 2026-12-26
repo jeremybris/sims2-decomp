@@ -3684,6 +3684,7 @@
  "?ParseHeader@cTSArchiveReader@@QAE_NXZ": "a0ccb300",
  "?ParseIfNeeded@cTSPatternCatalog@@QAEXXZ": "a0ca0d40",
  "?ParseSGMLDocument@cHTMLDocument@@QAE_NXZ": "a0984cc5",
+ "?ParseURL@cRZURL@@QAEXABVcRZString@@@Z": "a0993f88",
  "?ParseUnlockCode@@YA_NPB_WPAFPA_W@Z": "a0d09af0",
  "?Part214@cTSObject@@QAE_NXZ": "a052df50",
  "?Part53a290@cTSObject@@QAE_NH_NHH00@Z": "a053a290",
