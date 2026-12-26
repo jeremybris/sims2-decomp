@@ -894,14 +894,14 @@ void cTSAudioSoundInstance::Unknown87(uint32) {
     mUnknown64 = value;
 }
 
-// Not matching yet
 void cTSAudioSoundInstance::FadeVolumeEffect(float from, float to, uint32 time) {
     mFadeTarget = to;
     float duration = (float)time;
-    if (duration) {
+    if (duration != 0.0f) {
         mFadeRate = (to - from) / duration;
-        mFadeStart = from;
+        to = from;
     }
+    mFadeStart = to;
 }
 
 // Not matching yet

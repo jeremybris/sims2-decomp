@@ -1,4 +1,4 @@
-#include "IGZUnknown.h"
+#include "cRZAutoRefCount.h"
 
 class cRZUnknown : public cIGZUnknown {
 public:
@@ -19,10 +19,20 @@ public:
 
 class cTSBadge : public cRZUnknown, public cITSBadge {
 public:
+    cTSBadge();
+    virtual ~cTSBadge();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+
+    uint32 mUnknown0c[2];                 // guess
+    cRZAutoRefCount<cIGZUnknown> mOwner;  // guess
 };
+
+// guess: a stub that only makes the compiler emit the vtables.
+cTSBadge::cTSBadge() {}
+
+cTSBadge::~cTSBadge() {}
 
 bool cTSBadge::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

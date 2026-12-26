@@ -72,27 +72,6 @@ cTSAudioEventModManager::cTSAudioEventModManager() : mRefCount(0) {}
 
 cTSAudioEventModManager::~cTSAudioEventModManager() {}
 
-// Not matching yet
-bool cTSAudioEventModManager::QueryInterface(uint32 id, void** out) {
-    switch (id) {
-    case 0xec0d3755:
-        *out = static_cast<cITSAudioEventModManager*>(this);
-        AddRef();
-        break;
-    case 0x452294aa:
-        *out = static_cast<cIGZMessageTarget2*>(this);
-        AddRef();
-        break;
-    case 1:
-        *out = static_cast<cIGZUnknown*>(static_cast<cITSAudioEventModManager*>(this));
-        AddRef();
-        break;
-    default:
-        return false;
-    }
-    return true;
-}
-
 uint32 cTSAudioEventModManager::Release() {
     if (mRefCount == 1) {
         mRefCount = 0;

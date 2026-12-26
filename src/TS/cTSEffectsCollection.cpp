@@ -63,10 +63,14 @@ cTSEffectsCollection::cTSEffectsCollection() {}
 // Not matching yet
 bool cTSEffectsCollection::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
-    if (id != 1 && id != 0xc97cf5ce) return false;
-    *out = this;
-    AddRef();
-    return true;
+    switch (id) {
+    case 1:
+    case 0xc97cf5ce:
+        *out = this;
+        AddRef();
+        return true;
+    }
+    return false;
 }
 
 // Not matching yet
