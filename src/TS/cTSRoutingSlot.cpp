@@ -63,7 +63,7 @@ public:
     virtual void SlotUnknown09();
     virtual void SetX(float value);  // guess
     virtual void SetY(float value);  // guess
-    virtual void SlotUnknown12();
+    virtual void SetZ(float value);  // guess
     virtual void SlotUnknown13();
     virtual void SlotUnknown14();
     virtual void SlotUnknown15();
@@ -79,6 +79,7 @@ public:
     virtual float GetX();  // guess
     virtual void SetX(float value);  // guess
     virtual void SetY(float value);  // guess
+    virtual void SetZ(float value);  // guess
     virtual ~cTSSlot() {}
 
     uint32 mRefCount;  // +0x04 // guess
@@ -447,6 +448,7 @@ public:
 class cTSObjectSlot : public cTSSlot, public cITSObjectSlot {
 public:
     cTSObjectSlot() : mValue24(0), mValue28(0) { mValue2c = 0x32; }  // guess
+    virtual ~cTSObjectSlot() {}
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -933,4 +935,16 @@ bool cTSObjectSlot::GetFlag18() {
 long cTSObjectSlot::GetDirectionMask(long direction) {
     if (direction != 0xd) return 1 << (direction - 1);
     return -1;
+}
+
+uint32 cTSSlot::Release() {
+    if (mRefCount <= 1) {
+        delete this;
+        return 0;
+    }
+    return --mRefCount;
+}
+
+void cTSSlot::SetZ(float value) {
+    mZ = value;
 }

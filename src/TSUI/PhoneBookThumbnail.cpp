@@ -86,7 +86,7 @@ public:
     virtual void Win40();
     virtual void Win41();
     virtual void Win42();
-    virtual void Win43();
+    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win44();
     virtual void Win45();
     virtual void Win46();
@@ -127,6 +127,23 @@ public:
     virtual void Win81();
     virtual void Win82();
     virtual void SetFlag(uint32 flag, bool value);  // slot 83 (0x14c) // guess
+    virtual void Win84();
+    virtual void Win85();
+    virtual void Win86();
+    virtual void Win87();
+    virtual void Win88();
+    virtual void Win89();
+    virtual void Win90();
+    virtual void Win91();
+    virtual void Win92();
+    virtual void Win93();
+    virtual void Win94();
+    virtual void Win95();
+    virtual void Win96();
+    virtual void Win97();
+    virtual void Win98();
+    virtual void Win99();
+    virtual int GetSound();  // guess
 };
 
 class cITSPerson : public cIGZUnknown {  // guess
@@ -354,24 +371,64 @@ public:
     char mPad[0x168];
 };
 
+void PlayCatalogSound(int sound, int a, uint32 id, int b, int c);  // guess
+
+class cIGZWinThumbnailPicture : public cIGZUnknown {  // guess
+public:
+    virtual void Picture03();
+    virtual void Picture04();
+    virtual bool GetData(uint32 iid, void** out);  // guess
+};
+
+class cIGZWinThumbnailSound : public cIGZUnknown {  // guess
+public:
+    virtual void Sound03();
+    virtual void Sound04();
+    virtual void Sound05();
+    virtual void Sound06();
+    virtual void Sound07();
+    virtual void Sound08();
+    virtual void Play(int value);  // guess
+};
+
+template <class T>
+class cWindowPtr : public cRZAutoRefCount<T> {  // guess
+public:
+    using cRZAutoRefCount<T>::operator=;
+    void** AsPPVoid() {
+        if (this->mPtr) {
+            T* old = this->mPtr;
+            this->mPtr = 0;
+            old->Release();
+        }
+        return reinterpret_cast<void**>(&this->mPtr);
+    }
+};
+
 class cITSWinProcNeighborsPhoneBookGridThumbnail : public cIGZUnknown {
 public:
     virtual void ThumbUnknown03();
-    virtual void ThumbUnknown04();
+    virtual void PlayThumbnail(int value);  // guess
     virtual void ThumbUnknown05();
 };
 
 class cTSWinProcNeighborsPhoneBookGridThumbnail : public cRZWinProc4,
                                                   public cITSWinProcNeighborsPhoneBookGridThumbnail {
 public:
+    cTSWinProcNeighborsPhoneBookGridThumbnail();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual ~cTSWinProcNeighborsPhoneBookGridThumbnail();
+    virtual bool onAttach(cIGZWin* window, const cGZMessage& message);  // guess
     virtual bool Shutdown(int a, int b);  // guess
+    virtual bool onCommand(cIGZWin* window, cGZMessage& message);
+    virtual void PlayThumbnail(int value);  // guess
 
     int mUnknown0c;
-    cRZAutoRefCount<cIGZUnknown> mWindow10;
-    cRZAutoRefCount<cIGZUnknown> mWindow14;
-    cRZAutoRefCount<cIGZUnknown> mWindow18;
-    cRZAutoRefCount<cIGZUnknown> mWindow1c;
-    cRZAutoRefCount<cIGZUnknown> mWindow20;
+    cWindowPtr<cIGZWin> mButton;                // guess
+    cWindowPtr<cIGZWinThumbnailPicture> mPicture;    // guess
+    cWindowPtr<cIGZUnknown> mData;                   // guess
+    cWindowPtr<cIGZWinThumbnailSound> mSound;        // guess
+    cWindowPtr<cIGZUnknown> mWindow20;               // guess
 };
 
 class cITSWinProcSetAspirationDialog : public cIGZUnknown {
@@ -559,10 +616,44 @@ bool cTSWinProcSetAspirationDialog::UpdateState() {
 }
 
 bool cTSWinProcNeighborsPhoneBookGridThumbnail::Shutdown(int a, int b) {
-    mWindow10 = 0;
-    mWindow14 = 0;
-    mWindow1c = 0;
-    mWindow18 = 0;
+    mButton = 0;
+    mPicture = 0;
+    mSound = 0;
+    mData = 0;
     mWindow20 = 0;
     return true;
+}
+
+// guess: stands in for the constructor, so the vtable is emitted here
+cTSWinProcNeighborsPhoneBookGridThumbnail::cTSWinProcNeighborsPhoneBookGridThumbnail() {}
+
+bool cTSWinProcNeighborsPhoneBookGridThumbnail::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0xad2111fd) return cRZWinProc4::QueryInterface(id, out);
+    *out = static_cast<cITSWinProcNeighborsPhoneBookGridThumbnail*>(this);
+    static_cast<cRZWinProc4*>(this)->AddRef();
+    return true;
+}
+
+bool cTSWinProcNeighborsPhoneBookGridThumbnail::onAttach(cIGZWin* window, const cGZMessage& message) {
+    mButton = window;
+    if (mButton) {
+        mButton->GetChildAs(1, 0xc12cea13, mPicture.AsPPVoid());
+        mButton->GetChildAs(2, 0x8810, mSound.AsPPVoid());
+        mPicture->GetData(0x20732180, mData.AsPPVoid());
+        return true;
+    }
+    return false;
+}
+
+bool cTSWinProcNeighborsPhoneBookGridThumbnail::onCommand(cIGZWin* window, cGZMessage& message) {
+    if (message.type == 0x287259f6 && message.data == 2) {
+        if (mButton && mButton->GetSound()) PlayCatalogSound(mButton->GetSound(), 3, 0xcd21120b, mUnknown0c, 0);
+        return true;
+    }
+    return false;
+}
+
+void cTSWinProcNeighborsPhoneBookGridThumbnail::PlayThumbnail(int value) {
+    if (mButton && mSound) mSound->Play(value);
 }

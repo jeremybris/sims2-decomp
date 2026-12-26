@@ -296,11 +296,10 @@ bool cTSShoppingCartBase::IsInFamilyBin(const cGZPersistResourceKey& key) {
     return !mFamily || mFamily->IsInFamilyBin(key);
 }
 
-// Not matching yet
 bool cTSShoppingCartBase::CanBeAdded(const cGZPersistResourceKey& key) {
     if (!Contains(key) && !IsInFamilyBin(key)) {
-        if (mFlags & 1) return true;
-        if (GetTotal() + mPricePerItem <= mFunds) return true;
+        if (!(mFlags & 1) && GetTotal() + mPricePerItem > mFunds) return false;
+        return true;
     }
     return false;
 }

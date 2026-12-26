@@ -372,9 +372,8 @@ cITSTreeStackElem* cTSTreeSim::GetMainSimElem() {
     return GetNthElem(0);
 }
 
-// Not matching yet
 cITSTreeStackElem* cTSTreeSim::GetCurElem() {
-    return Stack().GetTop();
+    return mStack.GetElem(mStack.GetCount() - 1);
 }
 
 cITSTreeStackElem* cTSTreeSim::GetHighLevelAction() {
