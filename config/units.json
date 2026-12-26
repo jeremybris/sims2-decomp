@@ -16415,6 +16415,21 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/TSUI/cTSKissingPointsCodesDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSKissingPointsCodesDialog@@UAEPAXI@Z": "a06c96e1",
+   "?GetUIScriptID@cTSKissingPointsCodesDialog@@UAEIXZ": "a06ca3a6",
+   "?OnButtonPressed@cTSKissingPointsCodesDialog@@UAE_NI@Z": "a07bff11",
+   "?QueryInterface@cTSKissingPointsCodesDialog@@UAE_NIPAPAX@Z": "a07bffbf",
+   "?Show@cTSKissingPointsCodesDialog@@UAE_NXZ": "a07bfff5",
+   "?onAttach@cTSKissingPointsCodesDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c001b"
+  },
+  "locals": {
+   "__ehhandler$?onAttach@cTSKissingPointsCodesDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d69dd3"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSKissingPointsCodesGrid.cpp": {
   "category": "game",
   "functions": {
