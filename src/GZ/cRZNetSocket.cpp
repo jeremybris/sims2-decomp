@@ -432,36 +432,6 @@ bool cRZNetStreamSocket::SetConnectionInfo(unsigned long socket, const cRZSocket
     return true;
 }
 
-// Not matching yet: register allocation differs slightly.
-bool cRZNetStreamSocket::Receive(void* buffer, long* length) {
-    int result;
-    int errorCode;
-    if (*length > 0) {
-        result = recv(mSocket, (char*)buffer, *length, 0);
-        if (result == SOCKET_ERROR) {
-            *length = 0;
-            errorCode = WSAGetLastError();
-            cRZSocketError error(errorCode);
-            mLastError = error;
-            if (errorCode == 0x2733)
-                return true;
-            if (errorCode == 0x2734)
-                return true;
-            return false;
-        }
-        if (result == 0) {
-            *length = 0;
-            cRZSocketError error(0x2749);
-            mLastError = error;
-            CloseSocket();
-            return false;
-        }
-        *length = result >= 0 ? result : 0;
-        return true;
-    }
-    return *length == 0;
-}
-
 bool cRZNetDatagramSocket::QueryInterface(uint32 id, void** out) {
     if (id != 0xec7ccc9c)
         return cRZNetSocket::QueryInterface(id, out);
