@@ -40,6 +40,7 @@ public:
 
 class cRZFile : public cIGZFile {
 public:
+    cRZFile();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -258,6 +259,23 @@ uint32 cRZFile::Length() {
         length = GetLength(mPath);
     }
     return length;
+}
+
+// Not matching yet
+bool cRZFile::SetLength(unsigned long length) {
+    bool result = false;
+    if (mbOpen) {
+        ResetReadBuffer();
+        FlushWriteBuffer();
+        if (SetFilePointer(mHandle, length, 0, FILE_BEGIN) == INVALID_SET_FILE_POINTER || !SetEndOfFile(mHandle)) {
+            RecordError();
+            result = false;
+        } else {
+            result = true;
+        }
+        mPosition = mFilePosition = SetFilePointer(mHandle, 0, 0, FILE_CURRENT);
+    }
+    return result;
 }
 
 long cRZFile::SeekToBegin() {
@@ -523,3 +541,6 @@ uint32 cRZFile::GetLength(const cIGZString& path) {
     }
     return length;
 }
+
+// guess: stands in for the constructor, so the deleting destructor is emitted here
+cRZFile::cRZFile() {}

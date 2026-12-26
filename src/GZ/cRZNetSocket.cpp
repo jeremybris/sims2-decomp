@@ -2,7 +2,7 @@
 #define WINSOCK_API_LINKAGE
 #include <winsock2.h>
 
-#include "IGZUnknown.h"
+#include "cRZString.h"
 #include "cRZAutoRefCount.h"
 
 class cTSWantMessage;  // guess
@@ -38,6 +38,7 @@ public:
     virtual int Set(int code);  // guess
     virtual int Get();  // guess
     virtual void Report(void* target);  // guess
+    const char* Describe();             // guess
 
     int mCode;  // guess
     int mRaw;  // guess
@@ -1077,4 +1078,9 @@ bool cRZNetSocket::ShutdownAsyncSystem() {
         mpWindow = 0;
     }
     return true;
+}
+
+void cRZSocketError::Report(void* target) {
+    const char* description = Describe();
+    static_cast<cIGZString*>(target)->Sprintf("Winsock error %d %s", mRaw, description);
 }

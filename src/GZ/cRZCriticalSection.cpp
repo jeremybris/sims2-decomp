@@ -4,13 +4,14 @@
 
 class cRZCriticalSection {
 public:
-    virtual void CriticalSection00();
+    virtual DWORD CriticalSection00();
 
     virtual void Lock();  // guess
     virtual DWORD Unlock();  // guess
     virtual void CriticalSection03();
     virtual DWORD CriticalSection04();
     virtual void CriticalSection05();
+    virtual ~cRZCriticalSection();
 
 private:
     struct State {  // guess
@@ -35,4 +36,9 @@ DWORD cRZCriticalSection::Unlock() {
     state->mLockCount.store(depth, std::memory_order_relaxed);
     LeaveCriticalSection(&state->mSection);
     return depth;
+}
+
+DWORD cRZCriticalSection::CriticalSection00() {
+    delete this;
+    return 0;
 }

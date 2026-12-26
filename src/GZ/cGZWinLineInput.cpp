@@ -331,6 +331,8 @@ public:
     virtual bool SetGutters(signed char left, signed char top, signed char right, signed char bottom) = 0;
     virtual bool GetGutters(signed char& left, signed char& top, signed char& right, signed char& bottom) = 0;
     virtual bool GetMinMaxInfo(cRZRect& info) = 0;
+    virtual bool SetSoundID(long index, unsigned long id) = 0;  // guess
+    virtual bool PlaySoundByIndex(long index) = 0;              // guess
 };
 
 class cGZWinLineInput : public cGZWin, public cIGZWinLineInput {
@@ -368,6 +370,8 @@ public:
     virtual bool SetGutters(signed char left, signed char top, signed char right, signed char bottom);
     virtual bool GetGutters(signed char& left, signed char& top, signed char& right, signed char& bottom);
     virtual bool GetMinMaxInfo(cRZRect& info);
+    virtual bool SetSoundID(long index, unsigned long id);  // guess
+    virtual bool PlaySoundByIndex(long index);              // guess
 
     void delete_selection();      // guess
     void update_view_location();
@@ -393,7 +397,40 @@ public:
     signed char mGutterTop;
     signed char mGutterRight;
     signed char mGutterBottom;
+    uint32 mSoundIDs[3];  // guess
 };
+
+class cVoiceRef : public cRZAutoRefCount<cIGZUnknown> {  // guess
+public:
+    void** AsPPVoid() {
+        if (mPtr) {
+            cIGZUnknown* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return reinterpret_cast<void**>(&mPtr);
+    }
+};
+
+class cTSSound {  // guess
+public:
+    virtual void Sound00();
+    virtual void Sound01();
+    virtual void Sound02();
+    virtual void Sound03();
+    virtual void Sound04();
+    virtual void Sound05();
+    virtual void Sound06();
+    virtual void Sound07();
+    virtual void Sound08();
+    virtual void Sound09();
+    virtual void Sound10();
+    virtual void Sound11();
+    virtual bool Play(cIGZUnknown* voice);  // guess
+    virtual bool CreateVoice(int type, uint32 group, void** out, uint32 id, int a, int b, int c);  // guess
+};
+
+cTSSound* GetSound();
 
 bool cGZWinLineInput::QueryInterface(uint32 id, void** out) {
     if (id != 0x21335c59) return cGZWin::QueryInterface(id, out);
@@ -643,4 +680,27 @@ bool cGZWinLineInput::GetMinMaxInfo(cRZRect& info) {
 
 void cGZWinLineInput::delete_selection() {
     NotifyParent(mID, 3, 0xa871112f, GetNotifyTarget(), 0);
+}
+
+bool cGZWinLineInput::SetSoundID(long index, unsigned long id) {
+    if (index < 3) {
+        mSoundIDs[index] = id;
+        return true;
+    }
+    return false;
+}
+
+// Not matching yet
+bool cGZWinLineInput::PlaySoundByIndex(long index) {
+    if (mSoundIDs[index]) {
+        cTSSound* sound = GetSound();
+        if (sound) {
+            cVoiceRef voice;
+            bool result = false;
+            if (sound->CreateVoice(5, 0x5b523ba4, voice.AsPPVoid(), mSoundIDs[index], 0, 0, 0) && voice)
+                result = sound->Play(voice);
+            return result;
+        }
+    }
+    return false;
 }

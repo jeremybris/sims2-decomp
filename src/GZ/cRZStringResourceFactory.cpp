@@ -58,6 +58,14 @@ public:
     virtual uint32 Release();
 };
 
+uint32 cRZStringResource::AddRef() {
+    return cGZPersistResource::AddRef();
+}
+
+uint32 cRZStringResource::Release() {
+    return cGZPersistResource::Release();
+}
+
 class cRZStringResourceFactory {
 public:
     virtual bool CreateInstance(uint32 type, uint32 riid, void** out);

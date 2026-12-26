@@ -128,11 +128,11 @@ public:
     virtual void Unknown1E0() = 0;
     virtual void RefRZUnicodeChar(const uint16* val, unsigned long count) = 0;
     virtual void Unknown1E8() = 0;
-    virtual void Unknown1EC() = 0;
+    virtual void RefRZChar(const char* val, unsigned long count) = 0;
     virtual void Unknown1F0() = 0;
-    virtual void Unknown1F4() = 0;
+    virtual void RefVoidPtr(void* const* val, unsigned long count) = 0;
     virtual void Unknown1F8() = 0;
-    virtual void Unknown1FC() = 0;
+    virtual void RefVoid(const void* val, unsigned long count) = 0;
     virtual void Unknown200() = 0;
     virtual void Unknown204() = 0;
     virtual void Unknown208() = 0;
@@ -297,11 +297,11 @@ public:
     virtual void Unknown1E0();
     virtual void RefRZUnicodeChar(const uint16* val, unsigned long count);
     virtual void Unknown1E8();
-    virtual void Unknown1EC();
+    virtual void RefRZChar(const char* val, unsigned long count);
     virtual void Unknown1F0();
-    virtual void Unknown1F4();
+    virtual void RefVoidPtr(void* const* val, unsigned long count);
     virtual void Unknown1F8();
-    virtual void Unknown1FC();
+    virtual void RefVoid(const void* val, unsigned long count);
     virtual void Unknown200();
     virtual void Unknown204();
     virtual void Unknown208();
@@ -1053,5 +1053,47 @@ void cRZVariant::RefRZUnicodeChar(const uint16* val, unsigned long count) {
         }
         mCount = count;
         mType = 0x800d;
+    }
+}
+
+void cRZVariant::RefRZChar(const char* val, unsigned long count) {
+    if (mType == 0x800e && mCount == count && mValue.p && val) {
+        memmove(mValue.p, val, count);
+    } else {
+        Destroy();
+        mValue.p = new uint8[count];
+        if (val) {
+            memmove(mValue.p, val, count);
+        }
+        mCount = count;
+        mType = 0x800e;
+    }
+}
+
+void cRZVariant::RefVoidPtr(void* const* val, unsigned long count) {
+    if (mType == 0x800f && mCount == count && mValue.p && val) {
+        memmove(mValue.p, val, count * sizeof(void*));
+    } else {
+        Destroy();
+        mValue.p = new uint8[count * sizeof(void*)];
+        if (val) {
+            memmove(mValue.p, val, count * sizeof(void*));
+        }
+        mCount = count;
+        mType = 0x800f;
+    }
+}
+
+void cRZVariant::RefVoid(const void* val, unsigned long count) {
+    if (mType == 0x8000 && mCount == count && mValue.p && val) {
+        memmove(mValue.p, val, count);
+    } else {
+        Destroy();
+        mValue.p = new uint8[count];
+        if (val) {
+            memmove(mValue.p, val, count);
+        }
+        mCount = count;
+        mType = 0x8000;
     }
 }
