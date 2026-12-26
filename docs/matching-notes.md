@@ -60,6 +60,7 @@ What we have learned about turning this game's machine code back into C++ that c
 
 - `fs:[0]` means a local or member has a destructor and the file was built with exceptions.
 - Engine classes (`cGZ*`, `cRZ*`) were nearly all built without exceptions. Never add `noexcept` to remove a frame; use a `_noeh` profile.
+- Destructors that call `__EH_prolog`: in the `cpp_size` profile a plain destructor sets up its exception frame inline. If the game's destructor calls `__EH_prolog` instead, declare and define it with `throw()`. It is allowed on destructors only, and only where the game has that call.
 - Returning from inside a smart pointer's scope adds an exception state compared with using a result variable.
 - Engine locks match with a guard that has an `mbLocked` flag, plus early returns.
 - `mov [local], eax` right after `operator new`, with no exception frame: the class has a user-written constructor.

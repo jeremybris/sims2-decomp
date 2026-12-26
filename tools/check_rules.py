@@ -19,6 +19,8 @@ CODE = {
     "inline assembly": r"\b_{1,2}asm\b|\b_emit\b",
     "pragma": r"#\s*pragma\b(?!\s+once\b)|\b__pragma\b",
 }
+# The game has destructors that only this reproduces (see docs/matching-notes.md); destructors never throw anyway.
+DESTRUCTOR = re.compile(r"(~\s*\w+\s*\(\s*(?:void)?\s*\)\s*)throw\s*\(\s*\)")
 # An empty constructor that only makes the compiler emit a class's tables is allowed.
 HELPER = r"stands? in for(?![^\n]*constructor)|stand-in"
 TOKEN = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
@@ -27,7 +29,7 @@ TOKEN = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*
 def count(text):
     text = text.replace("\\\r\n", "").replace("\\\n", "")
     comments = "\n".join(t for t in TOKEN.findall(text) if t[0] == "/")
-    code = TOKEN.sub(" ", text)
+    code = DESTRUCTOR.sub(r"\1", TOKEN.sub(" ", text))
     found = {name: len(re.findall(rule, code)) for name, rule in CODE.items()}
     found["invented helper"] = len(re.findall(HELPER, comments, re.I))
     return {name: n for name, n in found.items() if n}
