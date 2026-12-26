@@ -233,7 +233,7 @@ public:
     virtual bool KeyCommand(cIGZMessage2* message, bool handled);
     virtual void StateChange(uint32 state);
     virtual uint32 GetID();
-    virtual ~cTSUserToolCurvedPool();
+    virtual ~cTSUserToolCurvedPool() throw();
     virtual void CallHost19();
     virtual void Activate();
     virtual void Deactivate();
@@ -403,3 +403,5 @@ void cTSUserToolCurvedPool::OnDrag(const cTSLocation& location) {
     }
     UpdateCursor();
 }
+
+cTSUserToolCurvedPool::~cTSUserToolCurvedPool() throw() {}  // guess

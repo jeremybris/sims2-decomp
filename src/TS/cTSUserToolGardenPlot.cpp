@@ -247,7 +247,7 @@ public:
     virtual bool Shutdown();
     virtual void StateChange(uint32 state);
     virtual uint32 GetID();
-    virtual ~cTSUserToolGardenPlot();
+    virtual ~cTSUserToolGardenPlot() throw();
     virtual void Activate();
     virtual void Deactivate();
     virtual void OnClick(const cTSLocation& location);
@@ -398,3 +398,5 @@ void cTSUserToolGardenPlot::OnDrag(const cTSLocation& location) {
         MoveToLocation(snapped);
     }
 }
+
+cTSUserToolGardenPlot::~cTSUserToolGardenPlot() throw() {}  // guess

@@ -332,7 +332,7 @@ public:
 class cTSWinProcAlbumBlogBinThumbnail : public cRZWinProc4, public cITSWinProcAlbumBlogBinThumbnail {
 public:
     cTSWinProcAlbumBlogBinThumbnail();
-    virtual ~cTSWinProcAlbumBlogBinThumbnail();
+    virtual ~cTSWinProcAlbumBlogBinThumbnail() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -468,3 +468,5 @@ bool cTSWinProcAlbumBlogBinThumbnail::onCommand(cIGZWin* window, const cGZMessag
     if (message.mData1 != 0x287259f6) return false;
     return onBtnClickedID(window, message);
 }
+
+cTSWinProcAlbumBlogBinThumbnail::~cTSWinProcAlbumBlogBinThumbnail() throw() {}  // guess

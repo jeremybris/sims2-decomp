@@ -232,7 +232,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cTSWinProcFillDialog();
+    virtual ~cTSWinProcFillDialog() throw();
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
@@ -266,7 +266,7 @@ public:
 
 cTSWinProcFillDialog::cTSWinProcFillDialog() {}  // guess
 
-cTSWinProcFillDialog::~cTSWinProcFillDialog() {}
+cTSWinProcFillDialog::~cTSWinProcFillDialog() throw() {}
 
 bool cTSWinProcFillDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

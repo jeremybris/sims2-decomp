@@ -115,7 +115,7 @@ public:
 class cTSUIThumbnailFactoryCAS : public cTSUIThumbnailFactorySceneBased {
 public:
     cTSUIThumbnailFactoryCAS();
-    virtual ~cTSUIThumbnailFactoryCAS();
+    virtual ~cTSUIThumbnailFactoryCAS() throw();
     virtual bool Init();
     virtual bool Shutdown();
 
@@ -149,3 +149,5 @@ bool cTSUIThumbnailFactoryCAS::Shutdown() {
     mAnimator = 0;
     return cTSUIThumbnailFactory::Shutdown();
 }
+
+cTSUIThumbnailFactoryCAS::~cTSUIThumbnailFactoryCAS() throw() {}  // guess

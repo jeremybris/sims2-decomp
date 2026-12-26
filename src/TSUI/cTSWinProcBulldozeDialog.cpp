@@ -242,7 +242,7 @@ public:
 
 class cTSWinProcBulldozeDialog : public cRZWinProc4, public cITSWinProcBulldozeDialog {
 public:
-    virtual ~cTSWinProcBulldozeDialog();
+    virtual ~cTSWinProcBulldozeDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -265,7 +265,7 @@ public:
     cWinPtr<cIGZWin> mBottom;    // guess
 };
 
-cTSWinProcBulldozeDialog::~cTSWinProcBulldozeDialog() {}
+cTSWinProcBulldozeDialog::~cTSWinProcBulldozeDialog() throw() {}
 
 bool cTSWinProcBulldozeDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

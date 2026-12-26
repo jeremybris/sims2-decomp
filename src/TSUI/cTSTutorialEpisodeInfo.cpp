@@ -42,7 +42,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cTSTutorialEpisodeInfo();
+    virtual ~cTSTutorialEpisodeInfo() throw();
     virtual void SetString04(const cIGZString& text);
     virtual void SetString05(const cIGZString& text);
     virtual void SetString06(const cIGZString& text);
@@ -99,3 +99,5 @@ void cTSTutorialEpisodeInfo::SetAutoMoveInFamily(bool value) {
 bool cTSTutorialEpisodeInfo::GetAutoMoveInFamily() {
     return mbAutoMoveInFamily;
 }
+
+cTSTutorialEpisodeInfo::~cTSTutorialEpisodeInfo() throw() {}  // guess

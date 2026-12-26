@@ -223,7 +223,7 @@ class cTSWinProcOptionsSubPanel : public cRZWinProc4,
                                   public cITSWinProcOptionsSubPanel,
                                   public cIGZMessageTarget2 {
 public:
-    virtual ~cTSWinProcOptionsSubPanel();
+    virtual ~cTSWinProcOptionsSubPanel() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -348,3 +348,5 @@ bool cTSWinProcOptionsPanelCamera::DoMessage(cIGZWin* window, cGZMessage& messag
     }
     return false;
 }
+
+cTSWinProcOptionsSubPanel::~cTSWinProcOptionsSubPanel() throw() {}  // guess

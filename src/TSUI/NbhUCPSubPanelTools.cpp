@@ -427,7 +427,7 @@ class cTSWinProcNeighborhoodUCPSubPanelTools : public cTSWinProcNeighborhoodSubP
                                                public cIGZMessageTarget2 {
 public:
     cTSWinProcNeighborhoodUCPSubPanelTools();
-    virtual ~cTSWinProcNeighborhoodUCPSubPanelTools();
+    virtual ~cTSWinProcNeighborhoodUCPSubPanelTools() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -452,7 +452,7 @@ public:
 
 cTSWinProcNeighborhoodUCPSubPanelTools::cTSWinProcNeighborhoodUCPSubPanelTools() {}  // guess
 
-cTSWinProcNeighborhoodUCPSubPanelTools::~cTSWinProcNeighborhoodUCPSubPanelTools() {}  // guess
+cTSWinProcNeighborhoodUCPSubPanelTools::~cTSWinProcNeighborhoodUCPSubPanelTools() throw() {}  // guess
 
 bool cTSWinProcNeighborhoodUCPSubPanelTools::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

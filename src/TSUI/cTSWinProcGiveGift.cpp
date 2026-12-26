@@ -646,7 +646,7 @@ class cITSObjectDialog : public cIGZUnknown {};     // guess
 class cTSWinProcGiveGift : public cRZWinProc4, public cITSWinProcGiveGift, public cITSObjectDialog {
 public:
     cTSWinProcGiveGift();
-    virtual ~cTSWinProcGiveGift();
+    virtual ~cTSWinProcGiveGift() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -842,3 +842,5 @@ bool cTSWinProcGiveGift::Show() {
     }
     return mWindow != 0;
 }
+
+cTSWinProcGiveGift::~cTSWinProcGiveGift() throw() {}  // guess

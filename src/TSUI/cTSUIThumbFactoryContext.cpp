@@ -70,7 +70,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cTSUIThumbnailFactoryContext();
+    virtual ~cTSUIThumbnailFactoryContext() throw();
     virtual uint32 GetMaterialOverrideCount();
     virtual cITSModelMaterialEntry* GetMaterialOverride(unsigned long index);
     virtual bool AddMaterialOverride(cITSModelMaterialEntry* entry);
@@ -92,7 +92,7 @@ public:
 
 cTSUIThumbnailFactoryContext::cTSUIThumbnailFactoryContext() {}  // guess
 
-cTSUIThumbnailFactoryContext::~cTSUIThumbnailFactoryContext() {}
+cTSUIThumbnailFactoryContext::~cTSUIThumbnailFactoryContext() throw() {}
 
 bool cTSUIThumbnailFactoryContext::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

@@ -468,7 +468,7 @@ public:
     virtual void StateChange(uint32 state);
     virtual void Update();
     virtual uint32 GetID();
-    virtual ~cTSUserToolWallpaper();
+    virtual ~cTSUserToolWallpaper() throw();
     virtual void CallHost19();
     virtual void OnMove(uint32 flags, const cRZPoint& point);
     virtual void ButtonUnknown44(uint32 flags);  // guess
@@ -542,7 +542,7 @@ uint32 cTSUserToolWallpaper::GetID() {
     return 0x49876dc3;
 }
 
-cTSUserToolWallpaper::~cTSUserToolWallpaper() {}
+cTSUserToolWallpaper::~cTSUserToolWallpaper() throw() {}
 
 void cTSUserToolWallpaper::OnMove(uint32 flags, const cRZPoint& point) {
     HideCursorA();

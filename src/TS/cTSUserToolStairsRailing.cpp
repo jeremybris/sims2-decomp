@@ -221,7 +221,7 @@ public:
     virtual bool Shutdown();
     virtual void StateChange(uint32 state);
     virtual uint32 GetID();
-    virtual ~cTSUserToolStairsRailing();
+    virtual ~cTSUserToolStairsRailing() throw();
     virtual void OnAnyMouseEvent(uint32 flags, const cRZPoint& point);
     virtual void OnButtonDown(const cRZPoint& point);
     virtual void OnButtonUp(const cRZPoint& point);
@@ -246,7 +246,7 @@ cTSUserToolStairsRailing::cTSUserToolStairsRailing() : mMode(0), mbSide(true), m
 }
 
 // Not matching yet
-cTSUserToolStairsRailing::~cTSUserToolStairsRailing() {}
+cTSUserToolStairsRailing::~cTSUserToolStairsRailing() throw() {}
 
 uint32 cTSUserToolStairsRailing::GetID() {
     return 0x2c7bf690;

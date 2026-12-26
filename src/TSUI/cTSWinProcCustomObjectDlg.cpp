@@ -347,7 +347,7 @@ public:
 
 class cTSWinProcCustomObjectDialog : public cRZWinProc4 {
 public:
-    virtual ~cTSWinProcCustomObjectDialog();
+    virtual ~cTSWinProcCustomObjectDialog() throw();
     virtual bool Shutdown(void* a, void* b);
     virtual bool onCommand(cIGZWin* window, const cGZMessage& message);
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);
@@ -373,7 +373,7 @@ public:
 };
 
 // Not matching yet
-cTSWinProcCustomObjectDialog::~cTSWinProcCustomObjectDialog() {}
+cTSWinProcCustomObjectDialog::~cTSWinProcCustomObjectDialog() throw() {}
 
 bool cTSWinProcCustomObjectDialog::Shutdown(void* a, void* b) {
     mWindow = 0;

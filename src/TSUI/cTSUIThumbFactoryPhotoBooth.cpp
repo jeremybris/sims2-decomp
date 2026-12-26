@@ -82,7 +82,7 @@ public:
 class cTSUIThumbnailFactoryPhotoBooth : public cTSUIThumbnailFactorySceneBased {
 public:
     cTSUIThumbnailFactoryPhotoBooth();
-    virtual ~cTSUIThumbnailFactoryPhotoBooth();
+    virtual ~cTSUIThumbnailFactoryPhotoBooth() throw();
     virtual bool SetupScene(unsigned long long id);
     virtual bool Shutdown();
     virtual bool Cleanup();                                          // guess
@@ -146,3 +146,5 @@ bool cTSUIThumbnailFactoryPhotoBooth::Shutdown() {
     mPoses.clear();
     return cTSUIThumbnailFactory::Shutdown();
 }
+
+cTSUIThumbnailFactoryPhotoBooth::~cTSUIThumbnailFactoryPhotoBooth() throw() {}  // guess

@@ -79,7 +79,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cTSUICommandTargetWindow();
+    virtual ~cTSUICommandTargetWindow() throw();
     virtual cITSUICommand* CreateLeftBtnClickCommand(uint32 id, long data, void* context, const cIGZString& name,
                                                      const cIGZString& description);
     virtual cITSUICommandTarget* AsITSUICommandTarget();
@@ -121,3 +121,5 @@ bool cTSUICommandTargetWindow::AttachWindow(cIGZWin* window, bool flag) {
     mFlag = flag;
     return true;
 }
+
+cTSUICommandTargetWindow::~cTSUICommandTargetWindow() throw() {}  // guess

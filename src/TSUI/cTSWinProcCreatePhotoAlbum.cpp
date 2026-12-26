@@ -232,7 +232,7 @@ class cTSWinProcCreatePhotoAlbum : public cRZWinProc4,
                                    public cITSWinProcCreatePhotoAlbum {
 public:
     cTSWinProcCreatePhotoAlbum();
-    virtual ~cTSWinProcCreatePhotoAlbum();
+    virtual ~cTSWinProcCreatePhotoAlbum() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -287,7 +287,7 @@ cTSWinProcCreatePhotoAlbum::cTSWinProcCreatePhotoAlbum()
 }
 
 // Not matching yet
-cTSWinProcCreatePhotoAlbum::~cTSWinProcCreatePhotoAlbum() {
+cTSWinProcCreatePhotoAlbum::~cTSWinProcCreatePhotoAlbum() throw() {
     mPreview = 0;
     mCover = 0;
     mWindow = 0;

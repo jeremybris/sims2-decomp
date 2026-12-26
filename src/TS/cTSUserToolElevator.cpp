@@ -1358,7 +1358,7 @@ public:
     virtual bool DoMessage(cIGZMessage2* message);  // guess
     virtual bool Shutdown();
     virtual uint32 GetID();
-    virtual ~cTSUserToolElevator();
+    virtual ~cTSUserToolElevator() throw();
     virtual void CallHost19();
     virtual void Cancel();
     virtual bool Grabbable(cIObject* object);  // guess
@@ -1410,7 +1410,7 @@ uint32 cTSUserToolElevator::GetID() {
     return 0xf02c1336;
 }
 
-cTSUserToolElevator::~cTSUserToolElevator() {}
+cTSUserToolElevator::~cTSUserToolElevator() throw() {}
 
 bool cTSUserToolObject::Pick25(int a, int b, int c, int d) {
     bool result = cTSUserToolBase::Pick25(a, b, c, d);

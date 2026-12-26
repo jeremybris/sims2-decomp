@@ -169,7 +169,7 @@ class cITSWinProcAspirationDescription : public cIGZUnknown {};  // guess
 class cTSWinProcAspirationDescription : public cTSWinProcPopup, public cITSWinProcAspirationDescription {
 public:
     cTSWinProcAspirationDescription();
-    virtual ~cTSWinProcAspirationDescription();
+    virtual ~cTSWinProcAspirationDescription() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -212,3 +212,5 @@ bool cTSWinProcAspirationDescription::onAttach(cIGZWin* window, const cGZMessage
 uint32 cTSWinProcAspirationDescription::GetWindowID() {
     return mScriptID ? mScriptID : 0x4906502a;
 }
+
+cTSWinProcAspirationDescription::~cTSWinProcAspirationDescription() throw() {}  // guess

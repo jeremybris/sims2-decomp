@@ -427,7 +427,7 @@ public:
 
 class cTSWinProcUCPSubPanel : public cRZWinProc4, public cITSWinProcUCPSubPanel {
 public:
-    virtual ~cTSWinProcUCPSubPanel();
+    virtual ~cTSWinProcUCPSubPanel() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -627,3 +627,5 @@ void cTSWinProcBuildPanel::RefreshPanel() {
         }
     }
 }
+
+cTSWinProcUCPSubPanel::~cTSWinProcUCPSubPanel() throw() {}  // guess
