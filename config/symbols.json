@@ -4914,6 +4914,7 @@
  "?IsInstalled@cPackageInfo@@QBE_NXZ": "a0ccb2b0",
  "?IsLocked@cRZCriticalSection@@QAEJXZ": "a01af6c7",
  "?IsMantleType@@YA_NPAVcITSObject@@@Z": "a069bab2",
+ "?IsMouseCaptured@cTSUserToolBase@@QAE_NXZ": "a02279f0",
  "?IsNameValid@cTSWinProcNameSongDialog@@QAE_NPAVcIGZWinTextEdit@@@Z": "a0716590",
  "?IsOnTop@cGZWin@@QAE_NXZ": "a0930f07",
  "?IsPaused@cGZSndEa@@QAE_NXZ": "a0b14379",

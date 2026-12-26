@@ -13188,6 +13188,21 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolBuyBuild.cpp": {
+  "category": "game",
+  "functions": {
+   "?CheckToolState@cTSUserToolBase@@QAE_NH@Z": "a078e121",
+   "?GetCursorData@cTSUserToolBuyBuild@@QAE_NHPAPAVcIGZUnknown@@@Z": "a078e74e",
+   "?HideCursorA@cTSUserToolBase@@QAEXXZ": "a078e149",
+   "?HideCursorB@cTSUserToolBase@@QAEXXZ": "a078e154",
+   "?KeyCommand@cTSUserToolBuyBuild@@UAE_NPAVcIGZMessage2@@_N@Z": "a078e56c",
+   "?OnButtonUp@cTSUserToolBuyBuild@@UAEXABUcRZPoint@@@Z": "a078e747",
+   "?SetToolFloat@cTSUserToolBase@@QAEXM@Z": "a078e7fd",
+   "?SetToolState@cTSUserToolBase@@QAEXH@Z": "a078e7c8"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolCurvedPool.cpp": {
   "category": "game",
   "functions": {

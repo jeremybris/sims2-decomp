@@ -178,3 +178,21 @@ public:
 
     int mUnknown1c[5];
 };
+
+class cTSUserToolBuyBuild : public cTSUserToolOneButton {
+public:
+    virtual bool Init(cIGZVariant* args);
+    virtual bool KeyCommand(cIGZMessage2* message, bool handled);  // guess
+    virtual ~cTSUserToolBuyBuild();
+    virtual void OnButtonUp(const cRZPoint& point);  // guess
+    virtual void Cancel();  // guess
+    virtual bool IsFreeBuild();  // guess
+    virtual void BuildUnknown52();
+    virtual void BuildUnknown53();
+    virtual void BuildUnknown54();
+
+    bool GetCursorData(int which, cIGZUnknown** out);  // guess
+
+    int mUnknown30[7];
+    bool mCancelled;  // guess
+};
