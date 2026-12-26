@@ -4537,6 +4537,7 @@
    "??$_Try_emplace@H$$V@?$map@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBHPAX@std@@PAX@std@@_N@1@$$QAH@Z": "a09405ec",
    "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QAVcIGZWin@@UcGZWinGridCellWindow@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
    "?ClearAllCells@cGZWinGrid@@UAE_NXZ": "a09415bc",
+   "?DisposeOfCellData@cGZWinGrid@@QAE_NJJPAUCellData@cIGZWinGrid@@_N@Z": "a0942184",
    "?GetBufferToDrawTo@cGZWinGrid@@UAE_NAAPAVcIGZBuffer@@AAUcRZRect@@@Z": "a094494b",
    "?GetCellBitmap@cGZWinGrid@@UAE_NJJAAPAVcIGZBuffer@@@Z": "a0944a24",
    "?GetCellExtraDataObject@cGZWinGrid@@UAE_NJJIPAPAX@Z": "a0944b0f",

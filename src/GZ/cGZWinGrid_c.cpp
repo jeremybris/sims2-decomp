@@ -401,6 +401,7 @@ public:
     struct CellData {
         CellData(long a, long b, long c, long d, long e, long f);  // guess
         static void* operator new(size_t size);
+        static void operator delete(void* p);
 
         void* mExtraData;      // guess
         long mUnknown04[2];
@@ -679,7 +680,8 @@ public:
     void UpdateScrollBars(bool vertical, bool horizontal);  // guess
     long GetColumnWidthInternal(long column);
     long GetRowHeightInternal(long row);
-    void DisposeOfCellData(long column, long row, CellData* data, bool destroy);
+    bool DisposeOfCellData(long column, long row, CellData* data, bool destroy);
+    void RemoveCellWindow(long column, long row, cIGZWin* window);  // guess
     CellData** FindCell(long column, long row);  // guess
     long GetColumnWidth(long column);    // guess
     long GetRowHeight(long row);         // guess
@@ -1063,3 +1065,49 @@ bool cGZWinGrid::GetMatrixData(cRZSparseMatrix<CellData*>*& matrix) {
 
 // Not matching yet: PlayEventSound.
 
+
+bool cGZWinGrid::DisposeOfCellData(long column, long row, CellData* data, bool destroy) {
+    if (data == nullptr) {
+        CellData** cell;
+        if (!mCells.GetElement(column, row, cell)) {
+            return false;
+        }
+        data = *cell;
+        if (data == nullptr) {
+            return false;
+        }
+    }
+
+    switch (reinterpret_cast<long>(data->mExtraData)) {
+    case 1:
+        RemoveCellWindow(column, row, reinterpret_cast<cIGZWin*>(data->mWindow));
+        data->mWindow = 0;
+        break;
+    case 2:
+        delete reinterpret_cast<cRZString*>(data->mWindow);
+        data->mWindow = 0;
+        break;
+    case 4:
+        reinterpret_cast<cIGZBuffer*>(data->mWindow)->Release();
+        data->mWindow = 0;
+        break;
+    }
+
+    if (data->mFormat != nullptr) {
+        if (data->mFormat->mFont != nullptr) {
+            data->mFormat->mFont->Release();
+        }
+        delete data->mFormat;
+        data->mFormat = nullptr;
+    }
+    if (data->mUserData != nullptr) {
+        if (mExtraDataType == 2) {
+            static_cast<cIGZUnknown*>(data->mUserData)->Release();
+        }
+        data->mUserData = nullptr;
+    }
+    if (destroy) {
+        delete data;
+    }
+    return true;
+}
