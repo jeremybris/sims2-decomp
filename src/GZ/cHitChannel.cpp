@@ -341,7 +341,7 @@ bool cHitChannel::SetRegisterValue(uint32 id, long value, bool notify) {
         if (mapped)
             key = mapped;
     }
-    mSets.front()->SetProperty(key, cPropertyUint32(value));
+    mSets.front()->SetProperty(static_cast<uint32>(key), cPropertyUint32(value));
     bool result = true;
     if (!notify)
         result = HandleNotifySetPropertyValue(key);
@@ -378,7 +378,7 @@ void cHitChannel::ClearRegisterValue(uint32 id, bool notify) {
         if (mapped)
             id = mapped;
     }
-    mSets.front()->RemoveProperty(key);
+    mSets.front()->RemoveProperty(static_cast<uint32>(key));
 }
 
 bool cHitChannel::HasRegisterValue(uint32 id) {
@@ -399,7 +399,7 @@ bool cHitChannel::SetRegisterFloat(uint32 id, float value, bool notify) {
         if (mapped)
             key = mapped;
     }
-    mSets.front()->SetProperty(key, cPropertyFloat32(value));
+    mSets.front()->SetProperty(static_cast<uint32>(key), cPropertyFloat32(value));
     bool result = true;
     if (!notify)
         result = HandleNotifySetPropertyValue(key);

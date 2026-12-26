@@ -172,9 +172,10 @@ uint32 cHitList::GetCount() {
     return mUsed.size() + mAvailable.size();
 }
 
-// Not matching yet
 bool cHitList::GetValueByIndex(uint32 index, uint32& low, uint32& high) {
-    return index < mAvailable.size() || index < GetCount();
+    if (index >= mAvailable.size())
+        return index < GetCount();
+    return true;
 }
 
 bool cHitList::SetValueByIndex(uint32 index, uint32 low, uint32 high) {

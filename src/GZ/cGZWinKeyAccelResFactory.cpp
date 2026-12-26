@@ -1,5 +1,5 @@
 // cGZWinKeyAcceleratorResFactory: factory for key accelerator resources.
-#include "IGZUnknown.h"
+#include "cRZWinKeyAcceleratorRes.h"
 
 class cRZCriticalSection {
 public:
@@ -28,12 +28,6 @@ public:
     virtual bool GetFieldVoid(void* data, uint32 size);        // guess
     virtual bool SetFieldVoid(const void* data, uint32 size);  // guess
     virtual uint32 GetSize();                                  // guess
-};
-
-class cIGZPersistResource : public cIGZUnknown {
-public:
-    virtual void Resource03();  // guess
-    virtual void Resource04();  // guess
 };
 
 class cIGZPersistResourceFactory : public cIGZUnknown {
@@ -88,6 +82,15 @@ public:
 
 // guess: stands in for the constructor, so the vtable is emitted here
 cGZWinKeyAcceleratorResFactory::cGZWinKeyAcceleratorResFactory() {}
+
+bool cGZWinKeyAcceleratorResFactory::CreateInstance(uint32 type, uint32 riid, void** out) {
+    if (type == 0xa2e3d533) {  // guess: key accelerator resource type
+        cRZWinKeyAcceleratorRes* resource = new cRZWinKeyAcceleratorRes;
+        return resource->QueryInterface(riid, out);
+    }
+    *out = 0;
+    return false;
+}
 
 bool cGZWinKeyAcceleratorResFactory::SerialRead(cIGZPersistResource& resource, cIGZPersistDBSerialRecord& record) {
     return static_cast<cGZWinKeyAcceleratorResource&>(resource).Read(record);

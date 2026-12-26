@@ -225,8 +225,7 @@ bool cGZTransientBuffer::QueryInterface(uint32 id, void** out) {
 uint32 cGZTransientBuffer::AddRef() {
     if (mpParent)
         return mpParent->AddRef();
-    mRefCount += 1;
-    return mRefCount;
+    return ++mRefCount;
 }
 
 uint32 cGZTransientBuffer::Release() {
@@ -240,20 +239,21 @@ uint32 cGZTransientBuffer::Release() {
     return --mRefCount;
 }
 
-// Not matching yet
 bool cGZTransientBuffer::Lock(uint32 flags) {
-    if (!mbInitialized && mHook)
+    if (!mbInitialized && mHook) {
         RestoreBuffer();
-    if (!mbInitialized)
-        return false;
+        if (!mbInitialized)
+            return false;
+    }
     mLockAttempts++;
-    if (!mpBits)
-        return false;
-    if (flags & 0x8000)
-        mChangeCounter++;
-    mLockFlags |= flags;
-    mLockCount++;
-    return true;
+    if (mpBits) {
+        if (flags & 0x8000)
+            mChangeCounter++;
+        mLockFlags |= flags;
+        mLockCount++;
+        return true;
+    }
+    return false;
 }
 
 cGZTransientBuffer::~cGZTransientBuffer() {
