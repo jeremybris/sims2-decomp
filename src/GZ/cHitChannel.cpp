@@ -399,7 +399,7 @@ bool cHitChannel::SetRegisterFloat(uint32 id, float value, bool notify) {
         if (mapped)
             key = mapped;
     }
-    mSets.front()->SetProperty((uint32)key, cPropertyFloat32(value));
+    mSets.front()->SetProperty(key, cPropertyFloat32(value));
     bool result = true;
     if (!notify)
         result = HandleNotifySetPropertyValue(key);

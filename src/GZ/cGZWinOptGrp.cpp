@@ -385,6 +385,8 @@ public:
     virtual void OptGrp33();
     virtual void OptGrp34();
     virtual bool GetMinMaxInfo(cRZRect& info) = 0;
+    virtual void SetAutoFillType(long type, long count) = 0;    // guess
+    virtual bool GetAutoFillType(long& type, long& count) = 0;  // guess
 };
 
 class cGZWinOptGrp : public cGZWin, public cIGZWinOptGrp {
@@ -423,7 +425,12 @@ public:
     virtual bool GetOutlineColors(unsigned long& a, unsigned long& b, unsigned long& c, unsigned long& d);
     virtual bool SetAutoFill(long type);
     virtual bool AutoSize();
+    virtual bool GetMinMaxInfo(cRZRect& info);
+    virtual void SetAutoFillType(long type, long count);
+    virtual bool GetAutoFillType(long& type, long& count);
 
+    bool get_min_max_info_manual(cRZRect& info);
+    bool get_min_max_info_auto(cRZRect& info);
     bool set_opt_grp_flag(long flag, bool value);
     bool check_btn_font();
     bool check_label_font();
@@ -759,6 +766,23 @@ bool cGZWinOptGrp::update_font_flags_button() {
 void cGZWinOptGrp::update_button_colors() {
     Invalidate();
     EnumChildren(0x8810, enumfunc_btncolors, mColors);
+}
+
+bool cGZWinOptGrp::GetMinMaxInfo(cRZRect& info) {
+    if (mCreated == 0)
+        return get_min_max_info_manual(info);
+    return get_min_max_info_auto(info);
+}
+
+void cGZWinOptGrp::SetAutoFillType(long type, long count) {
+    mCreated = type;
+    mUnknown108 = count > 0 ? count : 1;
+}
+
+bool cGZWinOptGrp::GetAutoFillType(long& type, long& count) {
+    type = mCreated;
+    count = mUnknown108;
+    return true;
 }
 
 bool cGZWinOptGrp::update_label_color() {

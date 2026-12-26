@@ -1,7 +1,41 @@
-#include "IGZUnknown.h"
+#include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include <vector>
 
-class cIGZFont : public cIGZUnknown {};  // guess
+struct cGZMessage {  // guess
+    uint32 mType;
+    long mData1;
+    long mData2;
+    uint32 mData3;
+};
+
+struct cGZIMECompositionStringData {
+    const wchar_t* mText;       // guess
+    const unsigned char* mAttributes;  // guess
+    uint32 mLength;             // guess
+    uint32 mCursor;             // guess
+    uint32 mLanguage;           // guess
+};
+
+class cIGZFont : public cIGZUnknown {  // guess
+public:
+    virtual void Font3(); virtual void Font4(); virtual void Font5(); virtual void Font6();
+    virtual void Font7(); virtual void Font8(); virtual void Font9(); virtual void Font10();
+    virtual void Font11(); virtual void Font12(); virtual void Font13(); virtual void Font14();
+    virtual void Font15(); virtual void Font16(); virtual void Font17(); virtual void Font18();
+    virtual void Font19(); virtual void Font20(); virtual void Font21(); virtual void Font22();
+    virtual void Font23(); virtual void Font24(); virtual void Font25(); virtual void Font26();
+    virtual void Font27(); virtual void Font28(); virtual void Font29(); virtual void Font30();
+    virtual void Font31(); virtual void Font32(); virtual void Font33(); virtual void Font34();
+    virtual void Font35(); virtual void Font36(); virtual void Font37(); virtual void Font38();
+    virtual void Font39(); virtual void Font40(); virtual void Font41(); virtual void Font42();
+    virtual void Font43(); virtual void Font44(); virtual void Font45(); virtual void Font46();
+    virtual void Font47(); virtual void Font48();
+    virtual long GetStringWidth(const void* text, unsigned long length);  // guess
+};
+
+int ConvertStringEncoding(const void* text, uint32 length, int encoding, cIGZString& out);  // guess
+uint32 GetNextCharacterLength(const char* text, uint32 length, int inputType);             // guess
 
 class cIGZWinMgr : public cIGZUnknown {  // guess
 public:
@@ -45,7 +79,7 @@ public:
 
 class cIGZWin : public cIGZUnknown {
 public:
-    virtual bool DoMessage();  // guess
+    virtual bool DoMessage(cGZMessage& message);  // guess
     virtual bool Init();
     virtual bool Shutdown();
     virtual void Win6();
@@ -91,8 +125,8 @@ public:
     virtual void Win46();
     virtual void Win47();
     virtual void Win48();
-    virtual void Win49();
-    virtual void Win50();
+    virtual long GetW();  // guess
+    virtual long GetH();  // guess
     virtual void Win51();
     virtual void Win52();
     virtual void Win53();
@@ -102,13 +136,13 @@ public:
     virtual void Win57();
     virtual void Win58();
     virtual void Win59();
-    virtual void Win60();
-    virtual void Win61();
+    virtual void SetW(long width);  // guess
+    virtual void SetH(long height);  // guess
     virtual void Win62();
     virtual void Win63();
     virtual void Win64();
     virtual void Win65();
-    virtual void Win66();
+    virtual void SetPosition(long x, long y);  // guess
     virtual void Win67();
     virtual void Win68();
     virtual void Win69();
@@ -118,7 +152,7 @@ public:
     virtual void Win73();
     virtual void Win74();
     virtual void Win75();
-    virtual void Win76();
+    virtual void ConvertCoordinates(cIGZWin* from, long& x, long& y);  // guess
     virtual void Win77();
     virtual void Win78();
     virtual void SetID(uint32 id);                  // guess
@@ -158,12 +192,12 @@ public:
     virtual void Win113();
     virtual void Win114();
     virtual void Win115();
-    virtual void Win116();
+    virtual uint32 GetFillColor();  // guess
     virtual void Win117();
     virtual void Win118();
-    virtual void Win119();
+    virtual void SetFillColor(uint32 color);  // guess
     virtual void Win120();
-    virtual void Win121();
+    virtual uint32 MakeColor(uint32 red, uint32 green, uint32 blue);  // guess
     virtual void Win122();
     virtual void Win123();
     virtual void Win124();
@@ -225,23 +259,29 @@ public:
     void SendToBottom();
 
     cIGZWinMgr* mpWinMgr;  // 0x04  guess
-    char mUnknown08[0xf0];  // guess
+    char mUnknown08[0x50];  // guess
+    cIGZWin* mParent;       // 0x58  guess
+    char mUnknown5C[0x9c];  // guess
 };
 
-class cIGZWinTextEdit : public cIGZUnknown {
+class cIGZWinTextEditBase : public cIGZUnknown {  // guess
 public:
     virtual void Edit3();
     virtual void Edit4();
     virtual void Edit5();
     virtual void Edit6();
-    virtual void Edit7();
-    virtual void Edit8();
-    virtual void Edit9();
+    virtual void GetText();                                        // guess
+    virtual cIGZFont* GetFont();                                   // guess
+};
+
+class cIGZWinTextEdit : public cIGZWinTextEditBase {
+public:
+    virtual void SetFont(cIGZFont* font);
     virtual void Edit10();
     virtual void Edit11();
-    virtual void Edit12();
+    virtual void SetFontColorEntry(long which, uint32 color);  // guess
     virtual void Edit13();
-    virtual void Edit14();
+    virtual bool GetCompositionFontColor(long which, uint32& color);
     virtual void Edit15();
     virtual void Edit16();
     virtual void Edit17();
@@ -249,7 +289,7 @@ public:
     virtual void Edit19();
     virtual void Edit20();
     virtual void Edit21();
-    virtual void Edit22();
+    virtual uint32 GetHighlightFillColor();  // guess
     virtual void Edit23();
     virtual void Edit24();
     virtual void Edit25();
@@ -273,11 +313,11 @@ public:
     virtual void Edit43();
     virtual void Edit44();
     virtual void Edit45();
-    virtual void Edit46();
-    virtual void Edit47();
+    virtual void GetText(cIGZString& text);                       // guess
+    virtual void GetText(char* buffer, uint32& length);           // guess
     virtual void Edit48();
     virtual void Edit49();
-    virtual void Edit50();
+    virtual bool SetText(const cIGZString& text, bool notify);  // guess
     virtual void Edit51();
     virtual void Edit52();
     virtual void Edit53();
@@ -293,29 +333,25 @@ public:
     virtual void Edit63();
     virtual void Edit64();
     virtual void Edit65();
-    virtual void Edit66();
+    virtual void Edit66(uint32 line, uint32 column, long& x, long& y);  // guess
     virtual void Edit67();
     virtual void Edit68();
     virtual void Edit69();
     virtual void Edit70();
     virtual void Edit71();
-    virtual void Edit72();
+    virtual bool Edit72(uint32 index);  // guess
     virtual void Edit73();
     virtual void Edit74();
-    virtual void Edit75();
+    virtual void Edit75(uint32& line, uint32& column);  // guess
     virtual void Edit76();
     virtual void Edit77();
     virtual void Edit78();
     virtual void Edit79();
     virtual void Edit80();
     virtual void Edit81();
-    virtual void SetFlag82(long flag);  // guess
-    virtual void Edit83();
-    virtual void SetFlag84(long flag);  // guess
-    virtual void GetText();                                        // guess
-    virtual void SetFont(cIGZFont* font);
-    virtual bool GetCompositionFontColor(long which, uint32& color);
-    virtual void SetFontColorEntry(long which, uint32 color);             // guess
+    virtual void Edit82(long flag);  // guess
+    virtual void Edit83(uint32 flags);  // guess
+    virtual void ClearFlag(long flag);  // guess
     virtual void SetCaretColor(const uint32& color);               // guess
     virtual void Edit90();                                         // guess
     virtual void Edit91();                                         // guess
@@ -333,10 +369,15 @@ public:
     virtual uint32 Release();
     virtual bool Init();
     virtual bool Shutdown();
+    virtual bool DoMessage(cGZMessage& message);
     virtual void GetText();
+    virtual void GetText(char* buffer, uint32& length);
+    virtual void GetText(cIGZString& text);
     virtual void SetFont(cIGZFont* font);
     virtual bool GetCompositionFontColor(long which, uint32& color);
     virtual void SetFontColorEntry(long which, uint32 color);             // guess
+    virtual void Edit82(long flag);
+    virtual void ClearFlag(long flag);
     virtual void SetCaretColor(const uint32& color);
     virtual void Edit90();
     virtual void Edit91();
@@ -346,14 +387,15 @@ public:
     virtual void Edit96(uint32 value);
     virtual void Edit97();
 
-    char mUnknownFC[0xcc];   // guess
+    cRZString mText;         // 0x0fc  guess
+    char mUnknown11C[0xac];  // guess
     uint32 mTextGutterX;     // 0x1c8  guess
     uint32 mTextGutterY;     // 0x1cc  guess
     char mUnknown1D0[0x40];  // guess
     cIGZFont* mpFont;        // 0x210  guess
     char mUnknown214[0x84];  // guess
     bool mbUnknown298;       // guess
-    char mUnknown299[0x7b];  // guess
+    char mUnknown299[0x77];  // guess
 };
 
 class cServiceRef {
@@ -393,6 +435,15 @@ public:
     cIGZMessageServer2* operator->() const { return static_cast<cIGZMessageServer2*>(mPtr); }
 };
 
+class cRZColor {  // guess
+public:
+    cRZColor& operator=(uint32 color) {
+        mColor = color;
+        return *this;
+    }
+    uint32 mColor;
+};
+
 class cRendererHolder {  // guess
 public:
     cRendererHolder& operator=(cIGZUnknown* other);
@@ -429,17 +480,19 @@ public:
     virtual uint32 GetTextGutterY();
     virtual void SetTextGutterY(uint32 gutter);
     virtual void Composition20();                                        // guess
-    virtual void Composition21();
-    virtual void Composition22();
-    virtual void Composition23();
-    virtual void Composition24();
-    virtual void Composition25();
-    virtual void Composition26();
-    virtual void Composition27();
-    virtual void Composition28();
-    virtual void Composition29();
+    virtual void GetTextBuffer(char* buffer, uint32& length);            // guess
+    virtual void GetTextString(cIGZString& text);                        // guess
+    virtual const char* GetTextPointer();                                // guess
+    virtual uint32 GetTextLength();                                      // guess
+    virtual void SetCompositionFlag(long flag);
+    virtual void SetCompositionFlags(long flags);
+    virtual void ClearCompositionFlag(long flag);
+    virtual bool IsCompositionFlagSet(long flag);
+    virtual long GetCompositionFlags();
     virtual void SetWindowPosition();                                    // guess
     virtual void SetWindowColors();
+    virtual void SetCompositionString(cGZIMECompositionStringData* data);
+    virtual void SetCompositionCaretPosition(cGZIMECompositionStringData* data);
 
     uint32 mUnknown04;  // guess
 };
@@ -468,10 +521,37 @@ public:
     virtual uint32 GetTextGutterY();
     virtual void SetTextGutterY(uint32 gutter);
     virtual void Composition20();
+    virtual void GetTextBuffer(char* buffer, uint32& length);
+    virtual void GetTextString(cIGZString& text);
+    virtual const char* GetTextPointer();
+    virtual void SetCompositionFlag(long flag);
+    virtual void SetCompositionFlags(long flags);
+    virtual void ClearCompositionFlag(long flag);
+    virtual bool IsCompositionFlagSet(long flag);
+    virtual long GetCompositionFlags();
+    virtual void SetWindowPosition();
+    virtual void SetWindowColors();
+    virtual void SetCompositionString(cGZIMECompositionStringData* data);
+    virtual void SetCompositionCaretPosition(cGZIMECompositionStringData* data);
+    virtual bool DoMessage(cGZMessage& message);
 
+    cIGZWin* Renderer() const { return static_cast<cIGZWin*>(mRenderer.mPtr); }  // guess
+    cIGZWinTextEdit* TextEdit() const {  // guess
+        return static_cast<cIGZWinTextEdit*>(mRendererService.mPtr);
+    }
+    cGZWin& Window() { return *this; }  // guess
+    cIGZWinTextEdit& Edit() { return *this; }  // guess
+
+    long mCompositionFlags;             // 0x318  guess
     uint32 mCompositionColors[8];       // 0x31c  guess
     cRendererHolder mRenderer;          // 0x33c  guess
     cRendererHolder mRendererService;   // 0x340  guess
+    uint32 mLanguage;                   // 0x344  guess
+    std::vector<unsigned char> mAttributes;  // 0x348  guess
+    cRZColor mBackgroundColor;           // 0x354  guess
+    cRZColor mTextColor;                 // 0x358  guess
+    cRZColor mSelectedTextColor;         // 0x35c  guess
+    cRZColor mConvertedColor;            // 0x360  guess
 };
 
 // guess: stands in for the constructor, so the vtables are emitted here
@@ -498,11 +578,11 @@ bool cGZWinIMEComposition::Init() {
     if (!IsVisible()) {
         SetWinFlag(0x10000, 1);
         SetID(0xac57ece);
-        SetFlag82(0x200);
-        SetFlag84(0x10);
-        SetFlag84(1);
+        Edit82(0x200);
+        ClearFlag(0x10);
+        ClearFlag(1);
         mbUnknown298 = true;
-        SetFlag84(0x1000);
+        ClearFlag(0x1000);
         SetTextGutterX(0);
         SetTextGutterY(0);
         if (!mpFont) {
@@ -607,4 +687,167 @@ void cGZWinIMEComposition::SetTextGutterY(uint32 gutter) {
 
 void cGZWinIMEComposition::Composition20() {
     cGZWinTextEdit::Edit97();
+}
+
+void cGZWinIMEComposition::GetTextBuffer(char* buffer, uint32& length) {
+    cGZWinTextEdit::GetText(buffer, length);
+}
+
+void cGZWinIMEComposition::GetTextString(cIGZString& text) {
+    cGZWinTextEdit::GetText(text);
+}
+
+const char* cGZWinIMEComposition::GetTextPointer() {
+    return mText.c_str();
+}
+
+void cGZWinIMEComposition::SetCompositionFlag(long flag) {
+    if (!(mCompositionFlags & flag)) Edit83(mCompositionFlags | flag);
+}
+
+void cGZWinIMEComposition::SetCompositionFlags(long flags) {
+    long oldFlags = mCompositionFlags;
+    if (flags != oldFlags) {
+        mCompositionFlags = flags;
+        if (IsVisible() && ((oldFlags ^ flags) & 1)) {
+            if (mCompositionFlags & 1) cGZWinTextEdit::Edit82(0x10);
+            else cGZWinTextEdit::ClearFlag(0x10);
+        }
+    }
+}
+
+void cGZWinIMEComposition::ClearCompositionFlag(long flag) {
+    if (mCompositionFlags & flag) Edit83(mCompositionFlags & ~flag);
+}
+
+bool cGZWinIMEComposition::IsCompositionFlagSet(long flag) {
+    return (mCompositionFlags & flag) != 0;
+}
+
+long cGZWinIMEComposition::GetCompositionFlags() {
+    return mCompositionFlags;
+}
+
+// Not matching yet
+void cGZWinIMEComposition::SetWindowPosition() {
+    if (mRenderer) {
+        if (mRendererService) {
+            cIGZFont* font = TextEdit()->GetFont();
+            if (font) SetFont(font);
+            uint32 line, column;
+            TextEdit()->Edit75(line, column);
+            long x, y;
+            TextEdit()->Edit66(line, column, x, y);
+            if (x > Renderer()->GetW()) x = Renderer()->GetW();
+            if (y > Renderer()->GetH()) y = Renderer()->GetH();
+            Renderer()->ConvertCoordinates(mParent, x, y);
+            Window().SetPosition(x, y);
+        } else {
+            long left = 2, top = 2;
+            Renderer()->ConvertCoordinates(mParent, left, top);
+            Window().SetPosition(left, top);
+        }
+    } else {
+        Window().SetPosition(2, 2);
+    }
+    Composition20();
+    if (mLanguage != 0x14) Window().SetH(Window().GetH() + 2);
+}
+
+void cGZWinIMEComposition::SetWindowColors() {
+    SetCompositionFontColor(0, Window().MakeColor(0, 0, 0));
+    SetCompositionFontColor(1, Window().MakeColor(255, 255, 255));
+    SetCompositionFontColor(2, Window().MakeColor(0, 0, 0));
+    SetCompositionFontColor(3, Window().MakeColor(255, 255, 255));
+    SetCompositionFontColor(4, Window().MakeColor(0, 0, 0));
+    SetCompositionFontColor(5, Window().MakeColor(255, 255, 255));
+    SetCompositionFontColor(6, Window().MakeColor(255, 0, 0));
+    SetCompositionFontColor(7, Window().MakeColor(128, 128, 128));
+    mBackgroundColor = Window().MakeColor(255, 255, 255);
+    mTextColor = Window().MakeColor(0, 0, 0);
+    mSelectedTextColor = Window().MakeColor(0, 0, 0);
+    mConvertedColor = Window().MakeColor(192, 0, 0);
+    Window().SetFillColor(Window().MakeColor(255, 255, 255));
+    if (mRendererService) {
+        uint32 color;
+        static_cast<cIGZWinTextEdit*>(mRendererService.mPtr)->GetCompositionFontColor(0, color);
+        SetFontColorEntry(0, color);
+        mTextColor = color;
+        mSelectedTextColor = color;
+        static_cast<cIGZWinTextEdit*>(mRendererService.mPtr)->GetCompositionFontColor(1, color);
+        SetFontColorEntry(1, color);
+        mBackgroundColor = color;
+        static_cast<cIGZWinTextEdit*>(mRendererService.mPtr)->GetCompositionFontColor(2, color);
+        SetFontColorEntry(2, color);
+        static_cast<cIGZWinTextEdit*>(mRendererService.mPtr)->GetCompositionFontColor(3, color);
+        SetFontColorEntry(3, color);
+        static_cast<cIGZWinTextEdit*>(mRendererService.mPtr)->GetCompositionFontColor(4, color);
+        SetFontColorEntry(4, color);
+        static_cast<cIGZWinTextEdit*>(mRendererService.mPtr)->GetCompositionFontColor(5, color);
+        SetFontColorEntry(5, color);
+        Window().SetFillColor(Renderer()->GetFillColor());
+    }
+    if (mLanguage == 0x14) {
+        uint32 color;
+        Edit().GetCompositionFontColor(4, color);
+        SetFontColorEntry(0, color);
+        color = GetHighlightFillColor();
+        SetFontColorEntry(1, color);
+        Window().SetFillColor(color);
+    }
+}
+
+void cGZWinIMEComposition::SetCompositionString(cGZIMECompositionStringData* data) {
+    if (data) {
+        if (data->mText) {
+            std::wstring wideText(data->mText, data->mLength);
+            cRZString text;
+            ConvertStringEncoding(wideText.data(), wideText.size(), 16, text);
+            long width = mpFont->GetStringWidth(text.data(), text.size()) + mTextGutterX * 2 + 4;
+            Window().SetW(width);
+            Edit().SetText(text, false);
+        }
+        if (data->mAttributes) {
+            mAttributes.resize(data->mLength);
+            for (uint32 i = 0; i < data->mLength; i++) {
+                mAttributes[i] = data->mAttributes[i];
+                if (mAttributes[i] >= 4) mAttributes[i] = 0;
+            }
+        }
+        SetCompositionCaretPosition(data);
+    }
+}
+
+void cGZWinIMEComposition::SetCompositionCaretPosition(cGZIMECompositionStringData* data) {
+    if (data) {
+        uint32 index = 0;
+        for (uint32 i = 0; i < data->mCursor; i++)
+            index += GetNextCharacterLength(mText.data() + index, mText.size() - index, -2);
+        Edit72(index);
+    }
+}
+
+// Not matching yet
+bool cGZWinIMEComposition::DoMessage(cGZMessage& message) {
+    switch (message.mType) {
+    case 4:
+        if (mRenderer) return Renderer()->DoMessage(message);
+        break;
+    case 0x2ac44c14:
+        SetCompositionCaretPosition((cGZIMECompositionStringData*)message.mData1);
+        break;
+    case 0x2ac44c1a: {
+        cGZIMECompositionStringData* data = (cGZIMECompositionStringData*)message.mData1;
+        SetCompositionString(data);
+        if (mLanguage != data->mLanguage) {
+            mLanguage = data->mLanguage;
+            SetWindowColors();
+        }
+        break;
+    }
+    case 0x2ac44c1b:
+        SetWindowPosition();
+        break;
+    }
+    return cGZWin::DoMessage(message);
 }
