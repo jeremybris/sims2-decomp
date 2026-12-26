@@ -59,6 +59,8 @@ class cBasePolygon {
 public:
     virtual void Polygon00() = 0;  // guess
     virtual void AddTexCoordIndicesToPolygon() = 0;
+
+    long TexCoordIndex(long corner, bool flip);  // guess
 };
 
 class cBaseEvenTriangleFirst : public cBasePolygon {};
@@ -74,8 +76,6 @@ public:
     virtual void TexCoordIndicesForNormalPositiveY();
     virtual int UpdatePeakInfo();
     virtual float GetMaxElevation();
-
-    long TexCoordIndex(long corner, bool flip);  // guess
 
     uint32 mUnknown04;                  // guess
     cTSPolygon* mPolygon;               // guess
@@ -97,7 +97,41 @@ public:
     cVector3 mNormal;                   // guess
 };
 
-long cEvenTriangleFirstGable::TexCoordIndex(long corner, bool flip) {
+class cBaseOddTriangleFirst : public cBasePolygon {};
+
+class cOddTriangleFirstGable : public cBaseOddTriangleFirst {
+public:
+    virtual void AddTexCoordIndicesToPolygon();
+    virtual void SetTextureSelectionNormal(cVector3 normal);
+    virtual void ComputeBaseTextureIndex();
+    virtual void TexCoordIndicesForNormalNegativeX();
+    virtual void TexCoordIndicesForNormalPositiveX();
+    virtual void TexCoordIndicesForNormalNegativeY();
+    virtual void TexCoordIndicesForNormalPositiveY();
+    virtual int UpdatePeakInfo();
+    virtual float GetMaxElevation();
+
+    uint32 mUnknown04;                  // guess
+    cTSPolygon* mPolygon;               // guess
+    uint32 mUnknown0c;                  // guess
+    uint32 mWidth;                      // guess
+    uint32 mHeight;                     // guess
+    uint32 mColumn;                     // guess
+    uint32 mRow;                        // guess
+    uint32 mUnknown20;                  // guess
+    std::vector<float>* mElevations;    // guess
+    uint32 mUnknown28[3];               // guess
+    long mBaseTextureIndex;             // guess
+    bool mbFlip;                        // guess
+    uint32 mTextureSet;                 // guess
+    bool mbUsesMaximum;                 // guess
+    cFlagSet mPeakCorner0;              // guess
+    cFlagSet mPeakCorner1;              // guess
+    cFlagSet mPeakCorner2;              // guess
+    cVector3 mNormal;                   // guess
+};
+
+long cBasePolygon::TexCoordIndex(long corner, bool flip) {
     if (flip) {
         switch (corner) {
             case 10:
@@ -194,4 +228,50 @@ float cEvenTriangleFirstGable::GetMaxElevation() {
     float height = (float)(mHeight / 2);
     float width = (float)(mWidth / 2);
     return !mbUsesMaximum ? (std::min)(width, height) : (std::max)(width, height);
+}
+
+void cOddTriangleFirstGable::TexCoordIndicesForNormalNegativeX() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cOddTriangleFirstGable::TexCoordIndicesForNormalPositiveX() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cOddTriangleFirstGable::TexCoordIndicesForNormalNegativeY() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(10, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+}
+
+void cOddTriangleFirstGable::TexCoordIndicesForNormalPositiveY() {
+    mPolygon->AddTexCoordIndex(TexCoordIndex(1, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(0, mbFlip) + mBaseTextureIndex, 0);
+    mPolygon->AddTexCoordIndex(TexCoordIndex(11, mbFlip) + mBaseTextureIndex, 0);
+}
+
+int cOddTriangleFirstGable::UpdatePeakInfo() {
+    float peak = GetMaxElevation();
+    const std::vector<float>& elevations = *mElevations;
+    float corner1 = elevations[mRow * mWidth + mColumn + 1];
+    float corner2 = elevations[(mRow + 1) * mWidth + mColumn];
+    float corner0 = elevations[mRow * mWidth + mColumn];
+    int count = 0;
+    if (corner0 >= peak) {
+        mPeakCorner0.Set(0, true);
+        count++;
+    }
+    if (corner1 >= peak) {
+        mPeakCorner1.Set(0, true);
+        count++;
+    }
+    if (corner2 >= peak) {
+        mPeakCorner2.Set(0, true);
+        count++;
+    }
+    return count;
 }
