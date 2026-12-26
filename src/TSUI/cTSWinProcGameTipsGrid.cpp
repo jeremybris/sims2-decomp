@@ -324,15 +324,14 @@ bool cTSWinProcGameTipsGrid::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-// Not matching yet
 bool cTSWinProcGameTipsGrid::SetThumbnailItem(cThumbnailItem& item, uint32 index) {
     if (item.second && index < GetItemCount()) {
+        bool result = false;
         cRefLocal<cTSWinProcGameTipThumbnail> thumbnail;
-        if (item.second->QueryInterface(0x718aca58, thumbnail.AsPPVoid())) {
-            thumbnail->SetGameTip(mGameTips->at(index), true);
-            return true;
-        }
-        return false;
+        if (!item.second->QueryInterface(0x718aca58, thumbnail.AsPPVoid())) return result;
+        thumbnail.mPtr->SetGameTip(mGameTips->at(index), true);
+        result = true;
+        return result;
     }
     return false;
 }

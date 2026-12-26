@@ -298,6 +298,7 @@ public:
     virtual void SetSelectedTrack(long index) = 0;  // guess
     virtual void SongTrack_8() = 0;
     virtual sTrack GetSelectedTrack() = 0;  // guess
+    virtual void SetUnknownFlag(bool value) = 0;  // guess
 };
 
 class cIGZMessageTarget : public cIGZUnknown {};
@@ -357,6 +358,7 @@ public:
     virtual void SetSelectedTrack(long index);
     virtual void SongTrack_8();
     virtual sTrack GetSelectedTrack();
+    virtual void SetUnknownFlag(bool value);  // guess
 
     void ConfigureSlider(cIGZWin* window, uint32 id, uint32 iid, void** out);  // guess
 
@@ -613,4 +615,8 @@ sTrack cTSWinProcSongTrack::GetSelectedTrack() {
     sTrack track;
     if (mSelected == -1) return track;
     return GetTrack(mSelected);
+}
+
+void cTSWinProcSongTrack::SetUnknownFlag(bool value) {
+    mFlag70 = value;
 }

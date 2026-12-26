@@ -193,6 +193,23 @@ bool cTSWinProcBaseDialog::onAttach(cIGZWin* window, const cGZMessage& message) 
     return mDialog != 0;
 }
 
+void ReleaseManageExtra(cIGZUnknown* window, int value);  // guess
+
+bool cTSWinProcBaseDialog::onDetach(cIGZWin* window, const cGZMessage& message) {
+    mDialog = 0;
+    return true;
+}
+
+bool cTSWinProcBaseDialog::OnOk() {
+    ReleaseManageExtra(mDialog, 1);
+    return true;
+}
+
+bool cTSWinProcBaseDialog::OnCancel() {
+    ReleaseManageExtra(mDialog, 0);
+    return true;
+}
+
 bool cTSWinProcBaseDialog::onCommand(cIGZWin* window, const cGZMessage& message) {
     if (message.mData1 != 0x287259f6) return false;
     return OnButtonPressed(message.mData2);

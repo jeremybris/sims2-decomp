@@ -694,7 +694,6 @@ bool cTSWinProcOptionsPanelPerformance::onCommand(cIGZWin* window, const cGZMess
     return false;
 }
 
-// Not matching yet
 bool cTSWinProcOptionsPanelPerformance::onBtnClickedID(cIGZWin* window, const cGZMessage& message) {
     if (message.mData2 == 0xaabbccdd) {
         RefreshPanel();
@@ -702,9 +701,8 @@ bool cTSWinProcOptionsPanelPerformance::onBtnClickedID(cIGZWin* window, const cG
         RestoreDefaultsWithoutApplying();
     } else {
         ToggleButton(message.mData2);
-        return false;
     }
-    return true;
+    return false;
 }
 
 // Not matching yet

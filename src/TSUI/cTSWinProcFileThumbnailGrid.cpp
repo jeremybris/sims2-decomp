@@ -1,3 +1,5 @@
+#include <string>
+#include <vector>
 #include "IGZUnknown.h"
 
 class cIGZWinProc : public cIGZUnknown {
@@ -10,7 +12,7 @@ class cRZWinProc4 : public cIGZWinProc {
 public:
     virtual ~cRZWinProc4();
     virtual void ProcUnknown06();
-    virtual bool Shutdown(int a, int b);  // guess
+    virtual void ProcUnknown07();
     virtual void ProcUnknown08();
     virtual void ProcUnknown09();
     virtual void ProcUnknown10();
@@ -44,17 +46,29 @@ public:
     virtual bool DoMessage(cGZMessage& message);
 };
 
+class cTSWinProcThumbnail : public cRZWinProc4 {  // guess
+public:
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    virtual void ProcUnknown03();
+    virtual void ProcUnknown04();
+public:
+    char mUnknown08[0x1c];  // guess
+};
+
+class cTSWinProcFileThumbnail : public cTSWinProcThumbnail {  // guess
+public:
+    cTSWinProcFileThumbnail();
+};
+
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual ~cTSWinProcGrid();
-    virtual void TableUnknown25();
-    virtual void TableUnknown26();
-    virtual void TableUnknown27();
-    virtual void TableUnknown28();
-    virtual void TableUnknown29();
-    virtual void TableUnknown30();
-    virtual void TableUnknown31();
-    virtual void TableUnknown32();
+    virtual uint32 GetItemCount();                 // guess
+    virtual void Reset(bool value);                // guess
+    virtual cTSWinProcThumbnail* NewThumbnail();   // guess
 };
 
 class cTSWinProcGrid2 : public cTSWinProcGrid {
@@ -63,12 +77,46 @@ public:
     int mUnknown10[84];
 };
 
+struct sFileEntry {  // guess
+    ~sFileEntry();
+    char mData[0x30];
+};
+
 class cTSWinProcFileThumbnailGrid : public cTSWinProcGrid2 {
 public:
     cTSWinProcFileThumbnailGrid();
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual ~cTSWinProcFileThumbnailGrid();
+    virtual uint32 GetItemCount();                 // guess
+    virtual void Reset(bool value);                // guess
+    virtual cTSWinProcThumbnail* NewThumbnail();   // guess
 
-    int mUnknown160[16];
+    std::vector<sFileEntry> mFiles;  // guess
+    int mUnknown16c;                 // guess
+    std::string mUnknown170;         // guess
+    int mUnknown188[6];
 };
 
 cTSWinProcFileThumbnailGrid::cTSWinProcFileThumbnailGrid() {}
+
+bool cTSWinProcFileThumbnailGrid::QueryInterface(uint32 id, void** out) {
+    if (!out) return false;
+    if (id != 0x70ecc699) return cTSWinProcGrid::QueryInterface(id, out);
+    *out = static_cast<cRZWinProc4*>(this);
+    static_cast<cRZWinProc4*>(this)->AddRef();
+    return true;
+}
+
+uint32 cTSWinProcFileThumbnailGrid::GetItemCount() {
+    return mFiles.size();
+}
+
+void cTSWinProcFileThumbnailGrid::Reset(bool value) {
+    mFiles.clear();
+    mUnknown170.clear();
+    cTSWinProcGrid::Reset(value);
+}
+
+cTSWinProcThumbnail* cTSWinProcFileThumbnailGrid::NewThumbnail() {
+    return new cTSWinProcFileThumbnail;
+}
