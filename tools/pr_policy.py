@@ -63,14 +63,35 @@ def check_empty_submission(pr):
                 "merged branch. Verify the pushed commit and the PR files, then push the intended work.")
 
 
-def claims(pr, added, issues, template, now):
+def checklist(pr, template):
     body = (pr["body"] or "").replace("\r", "")
-    numbers = claim_links(pr)
-    require(1 <= len(numbers) <= 20 and len(numbers) == len(set(numbers)),
-            "Include 1 to 20 distinct Closes #NUMBER lines for new matches.")
     expected = [s[6:].strip() for s in template.splitlines() if s.startswith("- [ ] ")]
     checked = [s[6:].strip() for s in body.splitlines() if s.startswith(("- [x] ", "- [X] "))]
     require(len(expected) >= 5 and sorted(expected) == sorted(checked), "Complete the PR checklist.")
+
+
+def maintainer_round(pr):
+    """The owner's claude/round-* branches in this repository, never a fork's branch of that name."""
+    base, head = pr["base"]["repo"], pr["head"]["repo"]
+    return (head is not None and head["id"] == base["id"] and pr["user"]["id"] == base["owner"]["id"]
+            and pr["head"]["ref"].startswith("claude/round-"))
+
+
+def round_claims(pr, added, issues, template, now):
+    """Rounds need no reservations, but must leave out every function somebody has reserved."""
+    require(not claim_links(pr), "Maintainer rounds don't link claims.")
+    checklist(pr, template)
+    for issue in issues:
+        m = re.fullmatch(r"Claim: (a[0-9a-f]{7})", issue["title"], re.I)
+        require(not (m and active(issue, now) and int(m[1], 16) in added),
+                f"Leave out the reserved match {m and m[1]}: #{issue['number']}")
+
+
+def claims(pr, added, issues, template, now):
+    numbers = claim_links(pr)
+    require(1 <= len(numbers) <= 20 and len(numbers) == len(set(numbers)),
+            "Include 1 to 20 distinct Closes #NUMBER lines for new matches.")
+    checklist(pr, template)
     owned = set()
     for issue in issues:
         m = re.fullmatch(r"Claim: (a[0-9a-f]{7})", issue["title"], re.I)
@@ -99,7 +120,8 @@ def main():
     if new - old:
         issues = api("issues?state=open&labels=claim&per_page=100", True)
         template = git("show", base + ":.github/pull_request_template.md").decode()
-        claims(pr, new-old, issues, template, dt.datetime.now(dt.timezone.utc))
+        rule = round_claims if maintainer_round(pr) else claims
+        rule(pr, new-old, issues, template, dt.datetime.now(dt.timezone.utc))
     else:
         check_empty_submission(pr)
     print(f"Preserved {len(old)} addresses, added {len(new-old)}.")

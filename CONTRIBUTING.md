@@ -148,6 +148,10 @@ For match PRs, maintainers and contributors must both complete the template and 
 claims. Each reserved new address must belong to the author and be linked. Separately generated
 progress and tooling changes without new matches need no function reservations.
 
+The owner's AI agents also match large rounds in `claude/round-*` branches of this repository.
+Those need no reservations, but CI rejects a round that includes a function anyone has reserved.
+Every other check, the checklist and the size limits apply to rounds too.
+
 Any PR adding at least 3,000 lines, changing more than 30 files or reaching 120,000 diff bytes
 must be split or approved by a different human collaborator, member or owner on the current
 head commit. After approval, rerun the failed check. A new commit needs fresh approval.
