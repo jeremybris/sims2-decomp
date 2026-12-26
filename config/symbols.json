@@ -8336,6 +8336,7 @@
  "?calc_image_area@cGZWinSpinner@@QAEXXZ": "a095d4f5",
  "?calc_text_pos@cGZWinText@@QAEXXZ": "a094a7a9",
  "?calc_user_area@cGZWinGen@@QAEXJJAAUcRZRect@@@Z": "a09398c1",
+ "?calc_user_area@cGZWinGen@@QAE_NJJAAUcRZRect@@@Z": "a09398c1",
  "?check_btn_font@cGZWinOptGrp@@QAE_NXZ": "a095bd09",
  "?check_label_font@cGZWinOptGrp@@QAE_NXZ": "a095bdcf",
  "?clear@?$_Hash@V?$_Umap_traits@FV?$cRZAutoRefCount@VcITSWinNotification@@@@V?$_Uhash_compare@FU?$hash@F@std@@U?$equal_to@F@2@@std@@V?$allocator@U?$pair@$$CBFV?$cRZAutoRefCount@VcITSWinNotification@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a06c711e",

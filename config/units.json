@@ -4297,8 +4297,10 @@
    "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@PAX@2@PAU32@@Z": "a014409f",
    "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@PAX@2@@Z": "a014411f",
    "?_Throw_tree_length_error@std@@YAXXZ": "a0144162",
+   "?calc_user_area@cGZWinGen@@QAE_NJJAAUcRZRect@@@Z": "a09398c1",
    "?clear@?$_Tree@V?$_Tmap_traits@IV?$cRZWinGenRef@VcIGZUnknown@@@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIV?$cRZWinGenRef@VcIGZUnknown@@@@@std@@@3@$0A@@std@@@std@@QAEXXZ": "a09399d4",
-   "?create_controls@cGZWinGen@@QAE_NXZ": "a093a1b2"
+   "?create_controls@cGZWinGen@@QAE_NXZ": "a093a1b2",
+   "?enumfunc_gutters@cGZWinGen@@SA_NPAVcIGZWin@@KPAX1@Z": "a0939f7f"
   },
   "locals": {},
   "profile": "cpp_size_noeh"

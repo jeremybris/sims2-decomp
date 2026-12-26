@@ -101,7 +101,7 @@ public:
     virtual void Win51();
     virtual void Win52(uint32 a1, uint32 a2, uint32 a3, const char* a4, uint32 a5, uint32 a6, uint32 a7, uint32 a8, uint32 a9);  // guess
     virtual void Win53();
-    virtual void Win54();
+    virtual long GetTitleHeight();  // guess
     virtual void Win55();
     virtual void Win56();
     virtual void Win57();
@@ -302,7 +302,7 @@ public:
     virtual void Rect14();
     virtual void Rect15();
     virtual void Rect16();
-    virtual void Rect17();
+    virtual bool AutoSize(const cRZRect& parent);
     virtual void SetStyle(long style);  // guess
 };
 
@@ -552,7 +552,7 @@ public:
     bool create_controls();                                    // guess
     static bool enumfunc_gutters(cIGZWin* win, unsigned long id, void* object, void* data);  // guess
     void place_controls();                                     // guess
-    void calc_user_area(long width, long height, cRZRect& area);
+    bool calc_user_area(long width, long height, cRZRect& area);
 
     uint32 mFlags;  // guess
     uint32 mUnknown100;  // guess
@@ -1150,6 +1150,28 @@ bool cGZWinGenTitleBar::Win101() {
 
 bool cGZWinGenTitleBar::IsButtonFlagSet(uint32 flag) {
     return (mFlags2 & flag) != 0;
+}
+
+bool cGZWinGen::enumfunc_gutters(cIGZWin* win, unsigned long, void* object, void* data) {
+    uint32 gutters = *static_cast<const uint32*>(data);
+    long left = gutters >> 16;
+    long top = static_cast<uint16>(gutters);
+    cRZRect area(left, top, win->GetW() - left, win->GetH() - top);
+    return static_cast<cIGZWinFlatRect*>(object)->AutoSize(area);
+}
+
+bool cGZWinGen::calc_user_area(long width, long height, cRZRect& area) {
+    area.mLeft = mGutterX;
+    if (mFlags & 0x10000)
+        area.mLeft += mGutterX + 8;
+    area.mRight = width - mGutterX;
+    area.mTop = mTitleBar ? mTitleBar->GetTitleHeight() + mGutterY : mGutterY;
+    area.mBottom = height - mGutterY;
+    if (area.mRight < area.mLeft)
+        area.mRight = area.mLeft;
+    if (area.mBottom < area.mTop)
+        area.mBottom = area.mTop;
+    return true;
 }
 
 bool cGZWinGen::create_controls() {
