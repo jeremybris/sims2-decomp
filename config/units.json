@@ -15125,6 +15125,73 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSProductWallCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?Execute@cArchPostModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1ac6a",
+   "?Execute@cCenterModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1acdf",
+   "?Execute@cDFFloorPatternNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1b212",
+   "?Execute@cDefaultPatternNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c19d2d",
+   "?Execute@cDiagRailModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1a59d",
+   "?Execute@cEastModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1ad53",
+   "?Execute@cModularStairsObjectIDCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1bfbb",
+   "?Execute@cPostModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1a735",
+   "?Execute@cRailModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1a7aa",
+   "?Execute@cSupportObjectNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1b86d",
+   "?Execute@cSupportObjectUpperLevelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1b90e",
+   "?Execute@cWallStyleIDCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1b9af",
+   "?Execute@cWallThicknessCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c19ec4",
+   "?Execute@cWallTypeInvisibleCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c19f7c",
+   "?Execute@cWallTypeStageCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1a004",
+   "?Execute@cWestModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0c1aeeb",
+   "?GetName@cArchPostModelNameCommand@@UAEPBDXZ": "a0c1b0e1",
+   "?GetName@cCenterModelNameCommand@@UAEPBDXZ": "a0c1b0e7",
+   "?GetName@cDFFloorPatternNameCommand@@UAEPBDXZ": "a0c1919d",
+   "?GetName@cDefaultPatternNameCommand@@UAEPBDXZ": "a0c1a251",
+   "?GetName@cDiagRailModelNameCommand@@UAEPBDXZ": "a0c1a987",
+   "?GetName@cEastModelNameCommand@@UAEPBDXZ": "a0c1b0ed",
+   "?GetName@cModularStairsObjectIDCommand@@UAEPBDXZ": "a0c1c186",
+   "?GetName@cPostModelNameCommand@@UAEPBDXZ": "a0c1a993",
+   "?GetName@cRailModelNameCommand@@UAEPBDXZ": "a0c1a999",
+   "?GetName@cSupportObjectNameCommand@@UAEPBDXZ": "a0c1bcfa",
+   "?GetName@cSupportObjectUpperLevelNameCommand@@UAEPBDXZ": "a0c1bd00",
+   "?GetName@cWallStyleIDCommand@@UAEPBDXZ": "a0c1bd06",
+   "?GetName@cWallThicknessCommand@@UAEPBDXZ": "a0c1a25d",
+   "?GetName@cWallTypeInvisibleCommand@@UAEPBDXZ": "a0c1a263",
+   "?GetName@cWallTypeStageCommand@@UAEPBDXZ": "a0c1a269",
+   "?GetName@cWestModelNameCommand@@UAEPBDXZ": "a0c1b0f9",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cArchPostModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cCenterModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cDFFloorPatternNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cDefaultPatternNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cDiagRailModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cEastModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cModularStairsObjectIDCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d83e7c",
+   "__ehhandler$?Execute@cPostModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cRailModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d2551d",
+   "__ehhandler$?Execute@cSupportObjectNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cSupportObjectUpperLevelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cWallStyleIDCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d",
+   "__ehhandler$?Execute@cWallThicknessCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d83ca6",
+   "__ehhandler$?Execute@cWallTypeInvisibleCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d248dd",
+   "__ehhandler$?Execute@cWallTypeStageCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d248dd",
+   "__ehhandler$?Execute@cWestModelNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d24b7d"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cTSRelationshipEntry.cpp": {
   "category": "game",
   "functions": {
@@ -15672,6 +15739,27 @@
   },
   "locals": {
    "__ehhandler$??_GcTSShoppingCartBase@@UAEPAXI@Z": "a0d18e90"
+  },
+  "profile": "cpp"
+ },
+ "src/TS/cTSSimCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cAllMenusCheat@@UAEXPAVcICommandArguments@@@Z": "a0417630",
+   "?Execute@cFBACheat@@UAEXPAVcICommandArguments@@@Z": "a0515090",
+   "?Execute@cMaxMotivesCheat@@UAEXPAVcICommandArguments@@@Z": "a0418440",
+   "?Execute@cSetHourCheat@@UAEXPAVcICommandArguments@@@Z": "a0418950",
+   "?Execute@cSimCheckTreeLoggingFullCheat@@UAEXPAVcICommandArguments@@@Z": "a04189c0",
+   "?Execute@cTerrainTypeChangeCheat@@UAEXPAVcICommandArguments@@@Z": "a04aed70",
+   "?GetName@cAllMenusCheat@@UAEPBDXZ": "a0419ea0",
+   "?GetName@cDebugSocialCheat@@UAEPBDXZ": "a0419eb0",
+   "?GetName@cDumpObjectInstancesCheat@@UAEPBDXZ": "a0419ee0",
+   "?GetName@cFBACheat@@UAEPBDXZ": "a051c520",
+   "?GetName@cMaxMotivesCheat@@UAEPBDXZ": "a0419f20",
+   "?GetName@cSetHourCheat@@UAEPBDXZ": "a0419f70"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cTerrainTypeChangeCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1967d"
   },
   "profile": "cpp"
  },
@@ -16261,6 +16349,47 @@
    "__ehhandler$?Write@cTSTreeTableEntry@@UAE_NAAVcIGZOStream@@@Z": "a0d3a770"
   },
   "profile": "cpp"
+ },
+ "src/TS/cTSTutorialCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?Execute@cAutoMoveInFamilyCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c965d",
+   "?Execute@cEpisodeDescriptionCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9675",
+   "?Execute@cEpisodeGroupCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9720",
+   "?Execute@cEpisodeTitleCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9867",
+   "?Execute@cLotNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9912",
+   "?Execute@cNeighborhoodPrefixCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9979",
+   "?Execute@cNewEpisodeCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c99e0",
+   "?Execute@cRewardObjectCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9a53",
+   "?Execute@cTextResourceCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a07c9a83",
+   "?GetName@cAutoMoveInFamilyCommand@@UAEPBDXZ": "a07c9e64",
+   "?GetName@cEpisodeDescriptionCommand@@UAEPBDXZ": "a07c9e6a",
+   "?GetName@cEpisodeGroupCommand@@UAEPBDXZ": "a07c9e70",
+   "?GetName@cEpisodeTitleCommand@@UAEPBDXZ": "a07c9e7c",
+   "?GetName@cLotNameCommand@@UAEPBDXZ": "a07c9e82",
+   "?GetName@cNeighborhoodPrefixCommand@@UAEPBDXZ": "a07c9e88",
+   "?GetName@cNewEpisodeCommand@@UAEPBDXZ": "a07c9e8e",
+   "?GetName@cRewardObjectCommand@@UAEPBDXZ": "a07c9e94",
+   "?GetName@cTextResourceCommand@@UAEPBDXZ": "a07c9e9a",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cEpisodeDescriptionCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d28efd",
+   "__ehhandler$?Execute@cEpisodeTitleCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d28efd",
+   "__ehhandler$?Execute@cLotNameCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d1967d",
+   "__ehhandler$?Execute@cNeighborhoodPrefixCommand@@UAEXPAVcICommandArguments@nGZCommandParser@@@Z": "a0d1967d"
+  },
+  "profile": "cpp_size"
  },
  "src/TS/cTSTutorialManager.cpp": {
   "category": "game",
