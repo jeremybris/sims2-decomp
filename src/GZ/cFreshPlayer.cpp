@@ -662,9 +662,9 @@ bool cFreshPlayer::Play(long volume) {
 void cFreshPlayer::StopFade() {
     if (mbFading) {
         mpFadeTimer->Stop();
-        gFreshCriticalSection.Unlock();
-        mbFading = false;
         gFreshCriticalSection.Lock();
+        mbFading = false;
+        gFreshCriticalSection.Unlock();
         mpFadeTimer->Stop();
         delete mpFadeTimer;
         mpFadeTimer = 0;

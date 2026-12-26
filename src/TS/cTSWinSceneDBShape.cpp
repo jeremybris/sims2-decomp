@@ -1240,11 +1240,11 @@ bool cTSWinSceneDBShape::SetOrientation(const cQuaternion& rotation) {
 
 bool cTSWinSceneDBShape::AddLightSphericalCoords(float intensity, const cColorRGB& color, float theta,
                                                  float phi, uint32 iid, void** out) {
-    float radius = sinf(phi);
+    float radius = cosf(phi);
     cVector3 direction;
-    direction.x = sinf(theta) * radius;
-    direction.y = cosf(theta) * radius;
-    direction.z = cosf(phi);
+    direction.x = cosf(theta) * radius;
+    direction.y = sinf(theta) * radius;
+    direction.z = sinf(phi);
     return AddLight(intensity, color, direction, iid, out);
 }
 
