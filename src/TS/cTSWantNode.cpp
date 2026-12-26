@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <map>
 #include <vector>
 #include "IGZUnknown.h"
@@ -100,6 +101,45 @@ public:
     virtual cITSWantDefinition* GetWantDefinition(uint32 id);  // guess
 };
 
+class cITSPersonData {  // guess
+public:
+    virtual void Data00();
+    virtual void Data01();
+    virtual void Data02();
+    virtual long GetValue(int index);  // guess
+};
+
+class cITSPersonInfo {  // guess
+public:
+    virtual void Info00();
+    virtual void Info01();
+    virtual void Info02();
+    virtual void Info03();
+    virtual cITSPersonData* GetData();  // guess
+};
+
+class cITSNeighbor {  // guess
+public:
+    virtual void Neighbor00(); virtual void Neighbor01(); virtual void Neighbor02(); virtual void Neighbor03();
+    virtual cITSPersonInfo* GetInfo();  // guess
+    virtual void Neighbor05(); virtual void Neighbor06(); virtual void Neighbor07(); virtual void Neighbor08();
+    virtual void Neighbor09(); virtual void Neighbor10(); virtual void Neighbor11(); virtual void Neighbor12();
+    virtual void Neighbor13(); virtual void Neighbor14(); virtual void Neighbor15(); virtual void Neighbor16();
+    virtual void Neighbor17(); virtual void Neighbor18(); virtual void Neighbor19(); virtual void Neighbor20();
+    virtual void Neighbor21(); virtual void Neighbor22(); virtual void Neighbor23(); virtual void Neighbor24();
+    virtual void Neighbor25(); virtual void Neighbor26();
+    virtual cITSNeighbor* GetOriginal();  // guess
+};
+
+class cITSNeighborTable {  // guess
+public:
+    virtual void Table00(); virtual void Table01(); virtual void Table02(); virtual void Table03();
+    virtual void Table04(); virtual void Table05(); virtual void Table06(); virtual void Table07();
+    virtual void Table08(); virtual void Table09(); virtual void Table10(); virtual void Table11();
+    virtual void Table12(); virtual void Table13();
+    virtual cITSNeighbor* GetNeighbor(uint32 id);  // guess
+};
+
 class cITSNeighborhoodSystem {  // guess
 public:
     virtual void System00();
@@ -107,6 +147,12 @@ public:
     virtual void System02();
     virtual void System03();
     virtual cITSWantManager* GetWantManager();  // guess
+    virtual void System05(); virtual void System06(); virtual void System07(); virtual void System08();
+    virtual void System09(); virtual void System10(); virtual void System11(); virtual void System12();
+    virtual void System13(); virtual void System14(); virtual void System15(); virtual void System16();
+    virtual void System17(); virtual void System18(); virtual void System19(); virtual void System20();
+    virtual void System21(); virtual void System22(); virtual void System23();
+    virtual cITSNeighborTable* GetNeighborTable();  // guess
 };
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
@@ -195,6 +241,7 @@ public:
     virtual bool GetRelationshipRange(long& low, long& high);      // guess
     virtual bool IsSatisfiedBy(const cITSWantInstance* want);      // guess
 
+    bool MeetsGoal(int comparison, long value, long goal);  // guess
 
     int mRefCount;           // +0x04 // guess
     uint32 mUnknown08[5];    // +0x08 // guess
@@ -264,7 +311,12 @@ void cTSWantNode::AddSuccessor(cITSWantNode* node) {
     mSuccessors.push_back(cObjectRef<cIGZUnknown>(node));
 }
 
-// Not matching yet: RemoveSuccessor
+// Not matching yet
+void cTSWantNode::RemoveSuccessor(cITSWantNode* node) {
+    std::vector<cObjectRef<cIGZUnknown> >::iterator it =
+        std::find(mSuccessors.begin(), mSuccessors.end(), static_cast<cIGZUnknown*>(node));
+    if (it != mSuccessors.end()) mSuccessors.erase(it);
+}
 
 cITSWantDefinition* cTSWantNode::GetWantDefinition() {
     cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
@@ -294,7 +346,9 @@ void cTSWantNode::GetBaseRange(long& low, long& high) {
     high = mBaseHigh;
 }
 
-// Not matching yet: UseFactor
+bool cTSWantNode::UseFactor(tFactorType type) {
+    return mWeight[type] > 0 || mExclusionary[type];
+}
 
 bool cTSWantNode::IsExclusionary(tFactorType type) {
     return mExclusionary[type];
@@ -358,12 +412,76 @@ bool cTSWantNode::IsAspirationRelevant(long aspiration) {
     return false;
 }
 
-// Not matching yet: GetAspirationScoreRange
+bool cTSWantNode::GetAspirationScoreRange(long& low, long& high) {
+    low = mAspirationScoreLow;
+    high = mAspirationScoreHigh;
+    return low || high;
+}
 
-// Not matching yet: GetPersonDataFieldRange
+bool cTSWantNode::GetPersonDataFieldRange(long& low, long& high) {
+    low = mPersonDataLow;
+    high = mPersonDataHigh;
+    return low || high;
+}
 
-// Not matching yet: GetMoodRange
+bool cTSWantNode::GetMoodRange(long& low, long& high) {
+    low = mMoodLow;
+    high = mMoodHigh;
+    return low || high;
+}
 
-// Not matching yet: GetRelationshipRange
+bool cTSWantNode::GetRelationshipRange(long& low, long& high) {
+    low = mRelationshipLow;
+    high = mRelationshipHigh;
+    return low || high;
+}
 
-// Not matching yet: IsSatisfiedBy
+// Not matching yet
+bool cTSWantNode::IsSatisfiedBy(const cITSWantInstance* want) {
+    if (mDefinitionID == want->GetWantID()) {
+        cITSWantDefinition* definition = GetWantDefinition();
+        switch (mSubjectType) {
+        case 0:
+        case 1:
+            return MeetsGoal(definition->GetComparison(), want->GetSubject()->mExtra, mSubjectValue);
+        case 2:
+            if (mSubjectID && want->GetSubject()->mGuid && want->GetSubject()->mGuid != mSubjectID) return false;
+            if (MeetsGoal(definition->GetComparison(), want->GetSubject()->mExtra, mSubjectValue)) return true;
+            return false;
+        case 3:
+            if (mSubjectID) {
+                switch (want->GetSubject()->mType) {
+                case 2: {
+                    cITSNeighbor* neighbor = GetNeighborhoodSystem()->GetNeighborTable()->GetNeighbor(want->GetSubject()->mGuid);
+                    if (!neighbor) return false;
+                    if (neighbor->GetOriginal()) neighbor = neighbor->GetOriginal();
+                    if (neighbor->GetInfo()->GetData()->GetValue(0x2f) != mSubjectID) return false;
+                    break;
+                }
+                case 3:
+                    return want->GetSubject()->mGuid == mSubjectID;
+                }
+            }
+            if (MeetsGoal(definition->GetComparison(), want->GetSubject()->mExtra, mSubjectValue)) return true;
+            return false;
+        case 4: {
+            bool result = true;
+            if (mSubjectID) result = want->GetSubject()->mNeighbor == mSubjectID;
+            if (mSubjectValue) return result && want->GetSubject()->mExtra == mSubjectValue;
+            return result;
+        }
+        case 5: {
+            bool result = true;
+            if (mSubjectID) result = want->GetSubject()->mGuid == mSubjectID;
+            if (mSubjectValue) return result && want->GetSubject()->mExtra == mSubjectValue;
+            return result;
+        }
+        case 6: {
+            bool result = true;
+            if (mSubjectID) result = want->GetSubject()->mGuid == mSubjectID;
+            return result;
+        }
+        }
+    }
+    return false;
+}
