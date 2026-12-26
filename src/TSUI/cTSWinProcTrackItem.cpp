@@ -289,7 +289,7 @@ public:
 class cTSWinProcTrackItem : public cRZWinProc4, public cITSWinProcTrackItem {
 public:
     cTSWinProcTrackItem();
-    virtual ~cTSWinProcTrackItem();
+    virtual ~cTSWinProcTrackItem() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -445,3 +445,5 @@ void cTSWinProcTrackItem::HideSoundButtons() {
 bool cTSWinProcTrackItem::IsSelected() {
     return mSelected;
 }
+
+cTSWinProcTrackItem::~cTSWinProcTrackItem() throw() {}  // guess

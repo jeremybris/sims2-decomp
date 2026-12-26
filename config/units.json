@@ -26222,6 +26222,7 @@
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??$_Reallocate_for@V<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEAAV01@IV<lambda_9366063389c5f42a00a5088cf24e69de>@@PBD@Z": "a0141a25",
    "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??1cTSWinProcTrackItem@@UAE@XZ": "a0779ccd",
    "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": "a014205a",
    "??4sTrack@@QAEAAU0@ABU0@@Z": "a0779d9f",
    "??_GcTSWinProcTrackItem@@UAEPAXI@Z": "a0779e09",
@@ -26233,12 +26234,14 @@
    "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
    "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
    "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
    "?_Xlen_string@std@@YAXXZ": "a01411c0",
    "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a0144402",
    "?onAttach@cTSWinProcTrackItem@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077acd3",
    "?onCommand@cTSWinProcTrackItem@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a077b207"
   },
   "locals": {
+   "__ehhandler$??1cTSWinProcTrackItem@@UAE@XZ": "a0d571f0",
    "__ehhandler$?SetSelected@cTSWinProcTrackItem@@UAEX_N0@Z": "a0d5706f",
    "__ehhandler$?onAttach@cTSWinProcTrackItem@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0d661b1"
   },
@@ -26656,12 +26659,15 @@
  "src/TSUI/cTSWinProcWantsCatThumb.cpp": {
   "category": "game",
   "functions": {
+   "??1cTSWinProcWantsCatalogThumbnail@@UAE@XZ": "a07c0421",
    "??_GcTSWinProcWantsCatalogThumbnail@@UAEPAXI@Z": "a07c04e2",
    "?QueryInterface@cTSWinProcWantsCatalogThumbnail@@UAE_NIPAPAX@Z": "a07c0711",
    "?onAttach@cTSWinProcWantsCatalogThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c0b8d",
    "?onDetach@cTSWinProcWantsCatalogThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a07c0c43"
   },
-  "locals": {},
+  "locals": {
+   "__ehhandler$??1cTSWinProcWantsCatalogThumbnail@@UAE@XZ": "a0d2b4f0"
+  },
   "profile": "cpp_size"
  },
  "src/TSUI/cTSWinProcWantsCatalog.cpp": {
