@@ -47,8 +47,10 @@ public:
 
 class cIGZPersistResourceFactory : public cIGZUnknown {
 public:
-    virtual void FactoryUnknown03();
-    virtual void FactoryUnknown04();
+    // Adjacent overloads: the vtable order is the reverse of this order.
+    virtual bool CreateInstance(uint32 type, uint32 riid, void** out, uint32 param, cIGZUnknown* unknown);  // guess
+    virtual bool CreateInstance(cIGZPersistDBRecord& record, uint32 riid, void** out, uint32 param,
+                                cIGZUnknown* unknown);  // guess
     virtual void FactoryUnknown05();
     virtual bool Write(cIGZPersistResource& resource, cIGZPersistDBRecord* record);  // guess
 };
@@ -83,12 +85,12 @@ typedef std::vector<cGZPersistResourceKey> tKeyVector;
 class cIGZPersistDBSegment : public cIGZUnknown {
 public:
     virtual void SegmentUnknown03();
-    virtual void SegmentUnknown04();
+    virtual bool Shutdown();  // guess
     virtual void SegmentUnknown05();
     virtual void SegmentUnknown06();
     virtual void SegmentUnknown07();
     virtual void SegmentUnknown08();
-    virtual void SegmentUnknown09();
+    virtual bool Close();  // guess
     virtual bool Flush();  // guess
     virtual void SegmentUnknown11();
     virtual void SegmentUnknown12();
@@ -110,17 +112,17 @@ public:
 class cIGZPersistCacheStrategy : public cIGZUnknown {
 public:
     virtual void CacheUnknown03();
-    virtual void CacheUnknown04();
+    virtual bool Shutdown();  // guess
     virtual void CacheUnknown05();
     virtual void CacheUnknown06();
-    virtual void CacheUnknown07();
-    virtual void CacheUnknown08();
+    virtual bool GetResource(const cGZPersistResourceKey& key, cIGZPersistResource** out);  // guess
+    virtual bool AddResource(const cGZPersistResourceKey& key, cIGZPersistResource* resource);  // guess
     virtual bool UnregisterResource(const cGZPersistResourceKey& key);  // guess
     virtual bool HasRegisteredResource(const cGZPersistResourceKey& key);  // guess
-    virtual void CacheUnknown11();
+    virtual bool IsKeyCacheable(const cGZPersistResourceKey& key);  // guess
     virtual uint32 GetResourceList(tKeyVector* list, cIGZPersistResourceKeyFilter* filter);  // guess
     virtual void CacheUnknown13();
-    virtual void CacheUnknown14();
+    virtual bool OnIdle(uint32 time);  // guess
     virtual bool ForceGarbageCollection();  // guess
     virtual void SetGarbageCollectionActive(bool active);  // guess
     virtual bool IsGarbageCollectionActive();  // guess
@@ -140,6 +142,25 @@ public:
     }
 
     cIGZPersistCacheStrategy* mPtr;
+};
+
+// guess: resource holder whose out-parameter accessor empties it first.
+class cResourceRef {
+public:
+    cResourceRef() : mPtr(0) {}
+    ~cResourceRef() {
+        if (mPtr) mPtr->Release();
+    }
+    cIGZPersistResource** AsPPObj() {
+        cIGZPersistResource* old = mPtr;
+        if (old) {
+            mPtr = 0;
+            old->Release();
+        }
+        return &mPtr;
+    }
+
+    cIGZPersistResource* mPtr;
 };
 
 // guess: record holder whose out-parameter accessor drops the old reference.
@@ -171,7 +192,18 @@ public:
 
 cITSResourceFactory* GetResourceFactory();
 
-class cIGZSystemService : public cIGZUnknown {};
+class cIGZSystemService : public cIGZUnknown {
+public:
+    virtual void ServiceUnknown03();  // guess
+    virtual void ServiceUnknown04();  // guess
+    virtual void ServiceUnknown05();  // guess
+    virtual void ServiceUnknown06();  // guess
+    virtual void ServiceUnknown07();  // guess
+    virtual bool Init();              // guess
+    virtual bool Shutdown();
+    virtual void ServiceUnknown10();  // guess
+    virtual bool OnIdle(uint32 time);
+};
 class cRZUnknownMT : public cIGZUnknown {
 public:
     char mUnknown04[0x14];
@@ -235,11 +267,14 @@ public:
     virtual bool IsGarbageCollectionActive();
     virtual void SetSegmentCacheSegment(cIGZPersistDBSegment* segment);
     virtual cIGZPersistDBSegment* GetSegmentCacheSegment();
-    virtual void Unknown48();
+    virtual void CommitSegmentCache();
     virtual bool GetCachedResource(const cGZPersistResourceKey& key, uint32 id, void** out);
     virtual bool AddResourceToCache(const cGZPersistResourceKey& key, cIGZPersistResource* resource);
     virtual bool CreateNewResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* unknown);
     virtual bool CreateAndSerialize(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* unknown, cIGZPersistDBSegment* segment);
+    virtual bool ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, cIGZUnknown* unknown);
+    virtual bool Shutdown();
+    virtual bool OnIdle(uint32 time);
 
     uint32 GetDefaultGroupID() {
         mIDLock.Lock();
@@ -775,4 +810,144 @@ cIGZPersistDBSegment* cGZPersistResourceManager::GetSegmentCacheSegment() {
     cIGZPersistDBSegment* segment = mSegmentCacheSegment;
     mSegmentLock.Unlock();
     return segment;
+}
+
+// Not matching yet
+uint32 cGZPersistResourceManager::GetAvailableResourceList(tKeyVector* list, cIGZPersistResourceKeyFilter* filter) {
+    mSegmentLock.Lock();
+    uint32 count = 0;
+    for (tSegmentIterator it = mSegments.begin(), end = mSegments.end(); it != end; ++it) {
+        cIGZPersistDBSegment* segment = *it;
+        count += segment->GetResourceKeyList(list, filter);
+    }
+    mSegmentLock.Unlock();
+    return count;
+}
+
+void cGZPersistResourceManager::CommitSegmentCache() {
+    mSegmentLock.Lock();
+    if (mSegmentCacheSegment) mSegmentCacheSegment->Flush();
+    mSegmentLock.Unlock();
+}
+
+// Not matching yet
+bool cGZPersistResourceManager::GetCachedResource(const cGZPersistResourceKey& key, uint32 id, void** out) {
+    cResourceRef resource;
+    mCacheLock.Lock();
+    tStrategyIterator it = mStrategies.begin();
+    while (it != mStrategies.end()) {
+        cCacheStrategyRef strategy(it->mPtr);
+        if (strategy.mPtr->GetResource(key, resource.AsPPObj())) {
+            bool result = resource.mPtr->QueryInterface(id, out);
+            mCacheLock.Unlock();
+            return result;
+        }
+        ++it;
+    }
+    mCacheLock.Unlock();
+    return false;
+}
+
+bool cGZPersistResourceManager::AddResourceToCache(const cGZPersistResourceKey& key, cIGZPersistResource* resource) {
+    mCacheLock.Lock();
+    bool result = false;
+    for (tStrategyIterator it = mStrategies.begin(); it != mStrategies.end() && !result; ++it) {
+        cIGZPersistCacheStrategy* strategy = it->mPtr;
+        if (strategy->IsKeyCacheable(key)) {
+            strategy->AddResource(key, resource);
+            result = true;
+        }
+    }
+    mCacheLock.Unlock();
+    return result;
+}
+
+bool cGZPersistResourceManager::CreateNewResource(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* unknown) {
+    bool result = false;
+    cIGZPersistResourceFactory* factory = 0;
+    if (FindObjectFactory(key, &factory)) {
+        result = factory->CreateInstance(key.type, id, out, flags, unknown);
+        factory->Release();
+    }
+    return result;
+}
+
+bool cGZPersistResourceManager::CreateAndSerialize(const cGZPersistResourceKey& key, uint32 id, void** out, uint32 flags, cIGZUnknown* unknown, cIGZPersistDBSegment* segment) {
+    bool result = false;
+    cIGZPersistResourceFactory* factory;
+    if (FindObjectFactory(key, &factory)) {
+        cIGZPersistDBSegment* found = segment;
+        if (segment || FindDBSegment(key, &found)) {
+            result = ReadRecord(key, factory, found, id, out, flags, unknown) ? true : false;
+            if (!segment) found->Release();
+        }
+        factory->Release();
+    }
+    return result;
+}
+
+bool cGZPersistResourceManager::ReadRecord(const cGZPersistResourceKey& key, cIGZPersistResourceFactory* factory, cIGZPersistDBSegment* segment, uint32 id, void** out, uint32 flags, cIGZUnknown* unknown) {
+    bool result = false;
+    cDBRecordRef record;
+    if (segment->OpenRecord(key, record.AsPPObj(), 1)) {
+        cIGZPersistResource* resource = 0;
+        if (factory->CreateInstance(*record.mPtr, 0x456b8f1d, (void**)&resource, flags, unknown)) {
+            resource->SetKey(key);
+            result = resource->QueryInterface(id, out);
+            segment->CommitRecord(record.mPtr);
+            resource->Release();
+        } else {
+            segment->AbortRecord(record.mPtr);
+        }
+    } else if (record.mPtr) {
+        segment->AbortRecord(record.mPtr);
+    }
+    return result;
+}
+
+// Not matching yet
+bool cGZPersistResourceManager::Shutdown() {
+    mCacheLock.Lock();
+    for (tStrategyIterator it = mStrategies.begin(); it != mStrategies.end(); ++it) {
+        it->mPtr->Shutdown();
+    }
+    mStrategies.clear();
+    mCacheLock.Unlock();
+
+    mFactoryLock.Lock();
+    for (std::unordered_multimap<uint32, cIGZPersistResourceFactory*>::iterator factoryIt = mFactories.begin();
+         factoryIt != mFactories.end(); ++factoryIt) {
+        if (factoryIt->second) factoryIt->second->Release();
+    }
+    mFactories.clear();
+    mFactoryLock.Unlock();
+
+    mSegmentLock.Lock();
+    for (tSegmentIterator segmentIt = mSegments.begin(), end = mSegments.end(); segmentIt != end; ++segmentIt) {
+        cIGZPersistDBSegment* segment = *segmentIt;
+        if (segment) {
+            segment->Close();
+            segment->Shutdown();
+            segment->Release();
+        }
+    }
+    mSegments.clear();
+    if (mSegmentCacheSegment) {
+        mSegmentCacheSegment->Flush();
+        mSegmentCacheSegment->Close();
+        mSegmentCacheSegment->Shutdown();
+        mSegmentCacheSegment = 0;
+    }
+    mSegmentLock.Unlock();
+    return true;
+}
+
+bool cGZPersistResourceManager::OnIdle(uint32 time) {
+    mCacheLock.Lock();
+    bool result;
+    for (tStrategyIterator it = mStrategies.begin(); it != mStrategies.end(); ++it) {
+        result |= it->mPtr->OnIdle(time);
+    }
+    mCacheLock.Unlock();
+    return result;
 }
