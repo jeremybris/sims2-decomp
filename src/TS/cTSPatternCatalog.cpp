@@ -10,6 +10,9 @@ struct cPersistKey {  // guess
     uint32 mGroup;
     uint32 mInstance;
     uint32 mUnknown0C;
+
+    uint32 GetGroup() const { return mGroup; }  // guess
+    void SetGroup(uint32 group) { mGroup = group; }  // guess
 };
 struct cGZPersistResourceKey {
     uint32 mParts[4];
@@ -157,9 +160,9 @@ public:
     uint32 mUnknown08[5];
 };
 
-class cTSNewNeighborhoodBase1 {  // guess
+class cRZUnknown {  // guess
 public:
-    cTSNewNeighborhoodBase1();
+    cRZUnknown();
     virtual void Base00();
     uint32 mUnknown04;  // guess
 };
@@ -187,7 +190,7 @@ class cITSTerrainPaintEntry : public cIGZUnknown {};  // guess
 
 class cIGZResourceFactoryBase : public cIGZUnknown {};  // guess
 
-class cPatternEntryFactory : public cIGZResourceFactoryBase, public cTSNewNeighborhoodBase1 {  // guess
+class cPatternEntryFactory : public cIGZResourceFactoryBase, public cRZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -331,17 +334,17 @@ bool cTSPatternCatalog::QueryInterface(uint32 id, void** out) {
     return cRZSystemService::QueryInterface(id, out);
 }
 
-// Not matching yet
 bool cTSPatternCatalog::Init() {
     if (!cRZSystemService::Init()) return false;
     cResourceManagerPtr managerPtr(0x656b8efc);
     if (!managerPtr.mPtr) return false;
     cRefHolder<cPatternEntryFactory> factory(new cPatternEntryFactory);
-    return static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->RegisterFactory(0xaca74f79, 0xcca8e925, factory) &&
-           static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->RegisterFactory(0xaca74f79, 0xaca8ea06, factory) &&
-           static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->RegisterFactory(0xaca74f79, 0x2cb230b8, factory) &&
-           static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->RegisterFactory(0xaca74f79, 0x6d619378, factory) &&
-           static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->RegisterFactory(0xaca74f79, 0x4dcadb7e, factory);
+    if (!static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->RegisterFactory(0xaca74f79, 0xcca8e925, factory)) return false;
+    if (!static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->RegisterFactory(0xaca74f79, 0xaca8ea06, factory)) return false;
+    if (!static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->RegisterFactory(0xaca74f79, 0x2cb230b8, factory)) return false;
+    if (!static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->RegisterFactory(0xaca74f79, 0x6d619378, factory)) return false;
+    if (!static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->RegisterFactory(0xaca74f79, 0x4dcadb7e, factory)) return false;
+    return true;
 }
 
 bool cTSPatternCatalog::Shutdown() {
@@ -349,7 +352,6 @@ bool cTSPatternCatalog::Shutdown() {
     return cRZSystemService::Shutdown();
 }
 
-// Not matching yet
 bool cTSPatternCatalog::AddEntry(cITSPatternEntryBase* entry, cIGZPersistDBSegment* segment) {
     cResourceManagerPtr managerPtr(0x656b8efc);
     cPersistKey key;
@@ -359,7 +361,7 @@ bool cTSPatternCatalog::AddEntry(cITSPatternEntryBase* entry, cIGZPersistDBSegme
         GetResourceFactory()->NewInstance(instance);
         key.mInstance = instance;
     }
-    if (!key.mGroup) key.mGroup = 0x4c8cc5c0;
+    if (!key.GetGroup()) key.SetGroup(0x4c8cc5c0);
     switch (entry->GetEntryType()) {
     case 0:
     case 1:
@@ -379,20 +381,19 @@ bool cTSPatternCatalog::AddEntry(cITSPatternEntryBase* entry, cIGZPersistDBSegme
         key.mType = 0x4dcadb7e;
         break;
     }
-    if (key.mType) {
-        cIGZPersistDBSegment* target = 0;
-        if (segment)
-            target = segment;
-        else
-            static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->FindDBSegment(key, &target);
-        if (!target) target = mDefaultSegment;
-        if (target->Exists(key)) static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->Remove(key);
-        entry->SetKey(key);
-        static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->Register(entry);
-        if (static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->Write(key, target)) {
-            target->Flush();
-            return true;
-        }
+    if (!key.mType) return false;
+    cIGZPersistDBSegment* target = 0;
+    if (segment)
+        target = segment;
+    else
+        static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->FindDBSegment(key, &target);
+    if (!target) target = mDefaultSegment;
+    if (target->Exists(key)) static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->Remove(key);
+    entry->SetKey(key);
+    static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->Register(entry);
+    if (static_cast<cIGZPersistResourceManager*>(managerPtr.mPtr)->Write(key, target)) {
+        target->Flush();
+        return true;
     }
     return false;
 }

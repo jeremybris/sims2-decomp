@@ -8481,19 +8481,61 @@
  },
  "src/TS/cTSMaterialCatalog.cpp": {
   "category": "game",
+  "copies": {
+   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBD@Z": "a0aff020"
+  },
   "functions": {
+   "??$_Emplace_reallocate@V?$cRefHolder@VcITSModelMaterialEntry@@@@@?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@AAEPAV?$cRefHolder@VcITSModelMaterialEntry@@@@QAV2@$$QAV2@@Z": "a0cb6f00",
+   "??$_Find_lower_bound@I@?$_Tree@V?$_Tmap_traits@IPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@@std@@@2@$0A@@std@@@std@@IBE?AU?$_Tree_find_result@PAU?$_Tree_node@U?$pair@$$CBIPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@@std@@PAX@std@@@1@ABI@Z": "a01463b0",
+   "??$_Uninitialized_move@PAV?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@YAPAV?$cRefHolder@VcITSModelMaterialEntry@@@@QAV1@0PAV1@AAV?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@Z": "a014b8a0",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z": "a0173790",
+   "??A?$map@IPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@@std@@@2@@std@@QAEAAPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@1@$$QAI@Z": "a01d2180",
+   "??A?$map@IPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@@std@@@2@@std@@QAEAAPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@1@ABI@Z": "a01d2180",
+   "??A?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@QAEAAPAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z": "a0d04f60",
+   "?AddEntry@cTSMaterialCatalog@@UAE_NPAVcITSModelMaterialEntryBase@@PAVcIGZPersistDBSegment@@@Z": "a0d05140",
+   "?AddPackedMaterialsFile@cTSMaterialCatalog@@UAE_NPBDPAPAVcIGZPersistDBSegment@@@Z": "a0d05790",
    "?AddUnpackedMaterialsDirectory@cTSMaterialCatalog@@UAE_NPBDPAPAVcIGZPersistDBSegment@@@Z": "a0d05900",
+   "?CollectList@cTSMaterialCatalog@@QAEXAAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@PAV23@PBVcRZAllocString@@PBUcMaterialCreator@@@Z": "a0d07000",
+   "?CollectNames@cTSMaterialCatalog@@QAEXAAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@PAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@3@PBVcRZAllocString@@PBUcMaterialCreator@@@Z": "a0d07170",
    "?DoMessage@cTSMaterialCatalog@@UAE_NPAVcIGZMessage2@@@Z": "a0d06250",
    "?Init@cTSMaterialCatalog@@UAE_NXZ": "a0d069b0",
+   "?LoadMaterialEntry@@YAXABUcGZPersistResourceKey@@PAVcTSMaterialCatalog@@@Z": "a0d06d00",
+   "?LoadProperties@cTSModelMaterialEntryBase@@QAEXPAVcITSPropertySet@@@Z": "a0d076c0",
    "?ParseCatalog@cTSMaterialCatalog@@UAEIXZ": "a0d06ba0",
    "?QueryInterface@cTSMaterialCatalog@@UAE_NIPAPAX@Z": "a0d06f80",
-   "?Shutdown@cTSMaterialCatalog@@UAE_NXZ": "a0d07eb0"
+   "?QueryMaterials@cTSMaterialCatalog@@UAEXAAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@PBVcRZAllocString@@PBUcMaterialCreator@@@Z": "a0d071f0",
+   "?QueryMaterials@cTSMaterialCatalog@@UAEXAAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@IPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@PBVcRZAllocString@@PBUcMaterialCreator@@@Z": "a0d07340",
+   "?SaveProperties@cTSModelMaterialEntryBase@@QAEXPAVcITSPropertySet@@@Z": "a0d062f0",
+   "?Shutdown@cTSMaterialCatalog@@UAE_NXZ": "a0d07eb0",
+   "?_Deallocate_for_capacity@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAXAAV?$cRZAllocator@D@@QADI@Z": "a0152b80",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBIPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBIPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@@std@@PAX@std@@@2@QAU32@@Z": "a0148bb0",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@PAX@std@@@2@QAU32@@Z": "a0148bb0",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?_Xlength@?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@CAXXZ": "a01443b0",
+   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBD@Z": "a0aff020",
+   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@QBDI@Z": "a01603f0",
+   "?clear@?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@QAEXXZ": "a0176f00"
   },
   "locals": {
+   "__ehhandler$??$_Emplace_reallocate@V?$cRefHolder@VcITSModelMaterialEntry@@@@@?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@AAEPAV?$cRefHolder@VcITSModelMaterialEntry@@@@QAV2@$$QAV2@@Z": "a0d89a19",
+   "__ehhandler$??$_Uninitialized_move@PAV?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@YAPAV?$cRefHolder@VcITSModelMaterialEntry@@@@QAV1@0PAV1@AAV?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@Z": "a0d18ecd",
+   "__ehhandler$??A?$map@IPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@@std@@@2@@std@@QAEAAPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@1@$$QAI@Z": "a0d1bdfd",
+   "__ehhandler$??A?$map@IPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@@std@@@2@@std@@QAEAAPAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@1@ABI@Z": "a0d1bdfd",
+   "__ehhandler$??A?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@UcLessStringNoCase@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@2@@std@@@2@@std@@QAEAAPAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z": "a0d80d15",
+   "__ehhandler$?AddPackedMaterialsFile@cTSMaterialCatalog@@UAE_NPBDPAPAVcIGZPersistDBSegment@@@Z": "a0d8da08",
    "__ehhandler$?AddUnpackedMaterialsDirectory@cTSMaterialCatalog@@UAE_NPBDPAPAVcIGZPersistDBSegment@@@Z": "a0d8da3d",
+   "__ehhandler$?CollectList@cTSMaterialCatalog@@QAEXAAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@PAV23@PBVcRZAllocString@@PBUcMaterialCreator@@@Z": "a0d8dc96",
    "__ehhandler$?DoMessage@cTSMaterialCatalog@@UAE_NPAVcIGZMessage2@@@Z": "a0d2005d",
    "__ehhandler$?Init@cTSMaterialCatalog@@UAE_NXZ": "a0d7df7c",
-   "__ehhandler$?ParseCatalog@cTSMaterialCatalog@@UAEIXZ": "a0d8dc25"
+   "__ehhandler$?LoadMaterialEntry@@YAXABUcGZPersistResourceKey@@PAVcTSMaterialCatalog@@@Z": "a0d1dae5",
+   "__ehhandler$?LoadProperties@cTSModelMaterialEntryBase@@QAEXPAVcITSPropertySet@@@Z": "a0d8dd15",
+   "__ehhandler$?ParseCatalog@cTSMaterialCatalog@@UAEIXZ": "a0d8dc25",
+   "__ehhandler$?QueryMaterials@cTSMaterialCatalog@@UAEXAAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@PBVcRZAllocString@@PBUcMaterialCreator@@@Z": "a0d4f6e5",
+   "__ehhandler$?QueryMaterials@cTSMaterialCatalog@@UAEXAAV?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@IPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@PBVcRZAllocString@@PBUcMaterialCreator@@@Z": "a0d8dccd",
+   "__ehhandler$?SaveProperties@cTSModelMaterialEntryBase@@QAEXPAVcITSPropertySet@@@Z": "a0d8db4d",
+   "__ehhandler$?_Deallocate_for_capacity@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAXAAV?$cRZAllocator@D@@QADI@Z": "a0d18a50",
+   "__ehhandler$?clear@?$vector@V?$cRefHolder@VcITSModelMaterialEntry@@@@V?$cRZAllocator@V?$cRefHolder@VcITSModelMaterialEntry@@@@@@@std@@QAEXXZ": "a0d18e90"
   },
   "profile": "cpp"
  },
@@ -9536,7 +9578,9 @@
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@1@@Z": "a01fc790",
    "??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@1@@Z": "a01fc790",
    "??E?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@@std@@@std@@@std@@QAEAAV01@XZ": "a015dc50",
+   "?AddEntry@cTSPatternCatalog@@UAE_NPAVcITSPatternEntryBase@@PAVcIGZPersistDBSegment@@@Z": "a0ca07b0",
    "?DeleteEntry@cTSPatternCatalog@@UAE_NPAVcITSPatternEntryBase@@@Z": "a0ca1280",
+   "?Init@cTSPatternCatalog@@UAE_NXZ": "a0ca2880",
    "?ParseCatalog@cTSPatternCatalog@@UAEIXZ": "a0ca2a40",
    "?QueryCANHProducts@cTSPatternCatalog@@UAEXAAV?$vector@PBVcITSCANHEntry@@V?$allocator@PBVcITSCANHEntry@@@std@@@std@@@Z": "a0ca2f10",
    "?QueryFences@cTSPatternCatalog@@UAEXAAV?$vector@PBVcITSFenceEntry@@V?$allocator@PBVcITSFenceEntry@@@std@@@std@@@Z": "a0ca3240",
@@ -9553,7 +9597,9 @@
    "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSProductPatternEntry@@@@@std@@PAX@1@@Z": "a0d18e90",
    "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSRoofPatternEntry@@@@@std@@PAX@1@@Z": "a0d18e90",
    "__ehhandler$??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@@std@@@std@@QAEXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBIV?$cRefHolder@VcITSTerrainPaintEntry@@@@@std@@PAX@1@@Z": "a0d18e90",
+   "__ehhandler$?AddEntry@cTSPatternCatalog@@UAE_NPAVcITSPatternEntryBase@@PAVcIGZPersistDBSegment@@@Z": "a0d1ac9d",
    "__ehhandler$?DeleteEntry@cTSPatternCatalog@@UAE_NPAVcITSPatternEntryBase@@@Z": "a0d87e5d",
+   "__ehhandler$?Init@cTSPatternCatalog@@UAE_NXZ": "a0d88254",
    "__ehhandler$?ParseCatalog@cTSPatternCatalog@@UAEIXZ": "a0d8828d"
   },
   "profile": "cpp"
@@ -13104,6 +13150,24 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcMemoryThumbnail.cpp": {
+  "category": "game",
+  "functions": {
+   "??0cTSWinProcMemoryThumbnail@@QAE@XZ": "a07880df",
+   "??1cTSWinProcMemoryThumbnail@@UAE@XZ": "a0788242",
+   "??_GcTSWinProcMemoryThumbnail@@UAEPAXI@Z": "a0788355",
+   "?QueryInterface@cTSWinProcMemoryThumbnail@@UAE_NIPAPAX@Z": "a0788d49",
+   "?SetSelected@cTSWinProcMemoryThumbnail@@UAEX_N@Z": "a0788fca",
+   "?onAttach@cTSWinProcMemoryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0789311",
+   "?onCommand@cTSWinProcMemoryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0789428",
+   "?onDetach@cTSWinProcMemoryThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a078952d"
+  },
+  "locals": {
+   "__ehhandler$??0cTSWinProcMemoryThumbnail@@QAE@XZ": "a0d67090",
+   "__ehhandler$??1cTSWinProcMemoryThumbnail@@UAE@XZ": "a0d1fb00"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcNameSongDialog.cpp": {
   "category": "game",
   "functions": {
@@ -13629,6 +13693,19 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcTryOnThumbnail.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcClothingTryOnThumbnail@@UAE@XZ": "a06d3d50",
+   "??_GcTSWinProcClothingTryOnThumbnail@@UAEPAXI@Z": "a06d3e08",
+   "?QueryInterface@cTSWinProcClothingTryOnThumbnail@@UAE_NIPAPAX@Z": "a06d4327",
+   "?onCommand@cTSWinProcClothingTryOnThumbnail@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06d5b5b"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcClothingTryOnThumbnail@@UAE@XZ": "a0d18b00"
+  },
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcVacationBenefits.cpp": {
   "category": "game",
   "functions": {
@@ -13674,6 +13751,23 @@
    "__ehhandler$?Init@cTSWinProcVanityDialog@@UAE_NPAVcIGZWin@@PAUcGZMessage@@@Z": "a0d1ff9d",
    "__ehhandler$?SetupChildComponents@cTSWinProcVanityDialog@@UAEXI@Z": "a0d4dc60",
    "__ehhandler$?ShowChildComponents@cTSWinProcVanityDialog@@UAE_NI_N@Z": "a0d4dc60"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcWallChooser.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcWallChooser@@UAE@XZ": "a0671ef1",
+   "??_GcTSWinProcWallChooser@@UAEPAXI@Z": "a0671f9f",
+   "?DoWinProcMessage@cTSWinProcWallChooser@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a067255c",
+   "?QueryInterface@cTSWinProcWallChooser@@UAE_NIPAPAX@Z": "a0672ada",
+   "?Show@cTSWinProcWallChooser@@UAE_NXZ": "a0672d65",
+   "?onAttach@cTSWinProcWallChooser@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0673855",
+   "?onBtnClickedID@cTSWinProcWallChooser@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a0673c74"
+  },
+  "locals": {
+   "__ehhandler$??1cTSWinProcWallChooser@@UAE@XZ": "a0d18e90",
+   "__ehhandler$?Show@cTSWinProcWallChooser@@UAE_NXZ": "a0d1bd7d"
   },
   "profile": "cpp_size"
  },

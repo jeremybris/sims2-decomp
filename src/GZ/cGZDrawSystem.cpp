@@ -162,13 +162,13 @@ public:
     virtual bool CreateEngine(cIGZUnknown* unknown, cIGZDrawContextEngine** engine) = 0;
 };
 
-class cRZUnknown : public cIGZUnknown {  // guess
+class cRZRefCount : public cIGZUnknown {  // guess
 public:
-    cRZUnknown();
+    cRZRefCount();
     uint32 mRefCount;
 };
 
-class cRZDrawContextEngineFactory : public cIGZDrawContextEngineFactory, public cRZUnknown {  // guess
+class cRZDrawContextEngineFactory : public cIGZDrawContextEngineFactory, public cRZRefCount {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();

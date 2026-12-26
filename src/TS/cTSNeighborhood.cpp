@@ -277,9 +277,9 @@ public:
 };
 int GetPersistentPersonFieldCount();  // guess
 
-class cTSNewNeighborhoodBase1 {  // guess
+class cRZUnknown {  // guess
 public:
-    cTSNewNeighborhoodBase1();
+    cRZUnknown();
     virtual void Base00();
     uint32 mUnknown04;  // guess
 };
@@ -293,7 +293,7 @@ public:
     virtual cIGZString& SetString(const cIGZString& other);  // guess
 };
 
-class cTSNewNeighborhoodSpecification : public cTSNewNeighborhoodBase1,
+class cTSNewNeighborhoodSpecification : public cRZUnknown,
                                         public cITSNeighborhoodSpecification {  // guess
 public:
     cTSNewNeighborhoodSpecification() {}

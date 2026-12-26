@@ -46,6 +46,7 @@ public:
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
+    virtual ~cTSWinProcGrid();
     virtual void TableUnknown25();
     virtual void TableUnknown26();
     virtual void TableUnknown27();
