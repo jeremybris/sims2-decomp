@@ -4037,6 +4037,7 @@
  "?SetHighlight@cTSUserToolPlopNeighborhoodObject@@QAEXH@Z": "a0799c83",
  "?SetHolder@cTSUserToolObject@@QAEXH_N@Z": "a067f341",
  "?SetId@cTSWinProcManageBusiness@@QAEXI@Z": "a06f193b",
+ "?SetInitializationFlag@cGZWin@@QAEX_N@Z": "a0933f35",
  "?SetInstance@cTSNeighborhoodDataImportExportContext@@UAE_NI@Z": "a0479a00",
  "?SetInverted@cTSUserToolTerrainSculpt@@QAEXI@Z": "a068f9a6",
  "?SetInverted@cTSUserToolTerrainSculpt@@QAEX_N@Z": "a068f9a6",
