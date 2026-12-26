@@ -76,7 +76,7 @@ public:
     virtual cGZColorFormat GetColorFormat();                             // guess
     virtual void GetColorFormat(cGZColorFormat& format);                 // guess
     virtual uint32 GetBitsPerPixel();                                    // guess
-    virtual void Buffer17();                                             // guess
+    virtual uint32 GetBytesPerPixel();                                   // guess
     virtual bool Fill(uint32 color, const cRZRect& rect, const cRZRect* clip);  // guess
     virtual bool Fill(uint32 color, long left, long top, long right, long bottom, const cRZRect* clip);  // guess
     virtual bool Fill(uint32 color, const cRZRect* clip);                // guess
@@ -91,6 +91,10 @@ public:
     virtual bool Blt(cIGZBuffer* source, const cRZRect& sourceRect, const cRZRect& destRect, const cRZRect* clip);  // guess
     virtual uint32 ConvertRGBValueToNative(uint8 r, uint8 g, uint8 b);                // guess
     virtual bool ConvertNativeValueToRGB(uint32 value, uint8& r, uint8& g, uint8& b);  // guess
+    virtual void Buffer32(); virtual void Buffer33(); virtual void Buffer34(); virtual void Buffer35();  // guess
+    virtual uint32 GetChangeCounter();                                   // guess
+    virtual void* GetHardwareCache();                                    // guess
+    virtual bool SetHardwareCache(void* cache);                          // guess
 };
 
 class cIGZBufferShader : public cIGZUnknown {  // guess
@@ -122,7 +126,7 @@ public:
     virtual void Context18();  // guess
     virtual void ResetToDefaultState();
     virtual void SetColor(uint32 index, uint32 color);
-    virtual void SetColorAll();  // guess
+    virtual void SetColorAll(uint32 color);  // guess
     virtual void SetState48(uint32 value);  // guess
     virtual void SetState46(bool value);    // guess
     virtual void SetState45(bool value);    // guess
@@ -155,9 +159,46 @@ public:
 class cIGZDrawContextAsBuffer : public cIGZUnknown {
 public:
     virtual void AsBuffer03();  // guess
-    virtual void AsBuffer04(); virtual void AsBuffer05(); virtual void AsBuffer06(); virtual void AsBuffer07();
-    virtual void AsBuffer08();  // guess
+    virtual cIGZDrawContext* GetContext();     // guess
+    virtual cIGZDrawContext* LockContext();    // guess
+    virtual void UnlockContext();              // guess
+    virtual void Init(cIGZDrawContext* context, cIGZBuffer* buffer);  // guess
+    virtual void ResetSize();                  // guess
     virtual void SetBltShader(cIGZBuffer* shader);  // guess
+};
+
+// Owning pointer whose assignment and reset are inlined, as the game does in Init.
+template <class T>
+class cGZDrawRef {  // guess
+public:
+    cGZDrawRef& operator=(T* other) {
+        if (other != mPtr) {
+            T* old = mPtr;
+            if (other) other->AddRef();
+            mPtr = other;
+            if (old) old->Release();
+        }
+        return *this;
+    }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+    void** AsPPVoid() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return reinterpret_cast<void**>(&mPtr);
+    }
+
+    T* mPtr;
+};
+
+union cGZShadeColor {  // guess
+    uint32 mValue;
+    struct {
+        uint8 r, g, b, a;
+    } mChannel;
 };
 
 class cGZDrawContextAsBuffer : public cIGZBuffer,
@@ -191,17 +232,28 @@ public:
     virtual bool Blt(cIGZBuffer* source, const cRZRect& sourceRect, const cRZRect& destRect, const cRZRect* clip);
     virtual uint32 ConvertRGBValueToNative(uint8 r, uint8 g, uint8 b);
     virtual bool ConvertNativeValueToRGB(uint32 value, uint8& r, uint8& g, uint8& b);
+    virtual uint32 GetChangeCounter();
+    virtual void* GetHardwareCache();
+    virtual bool SetHardwareCache(void* cache);
+    virtual bool SetShadeColor(uint8 r, uint8 g, uint8 b, uint8 a);
+    virtual bool GetShadeColor(uint8& r, uint8& g, uint8& b, uint8& a);
+    virtual cIGZDrawContext* GetContext();
+    virtual cIGZDrawContext* LockContext();
+    virtual void UnlockContext();
+    virtual void Init(cIGZDrawContext* context, cIGZBuffer* buffer);
+    virtual void ResetSize();
+    virtual void SetBltShader(cIGZBuffer* shader);
 
     uint32 NativeToARGB32(uint32 value);
 
-    cRZAutoRefCount<cIGZDrawContext> mpContext;   // 0x14
-    cIGZBuffer* mpBuffer;                         // 0x18
-    uint32 mUnknown1c;                            // 0x1c
+    cGZDrawRef<cIGZDrawContext> mpContext;       // 0x14
+    cGZDrawRef<cIGZBuffer> mpBuffer;              // 0x18
+    cGZDrawRef<cIGZBufferShader> mpShader;        // 0x1c  guess
     cRZRect mArea;                                // 0x20
     long mLockCount;                              // 0x30
     cGZBufferColorType::eColorType mColorType;    // 0x34
     cGZSurfaceDesc mSurface;                      // 0x38
-    uint32 mUnknown50;                            // 0x50
+    cGZShadeColor mShadeColor;                    // 0x50  guess
     bool mbTransparent;                           // 0x54
     bool mbRestoreState;                          // 0x55
 };
@@ -236,7 +288,7 @@ uint32 cGZDrawContextAsBuffer::Release() {
 
 // Not matching yet.
 bool cGZDrawContextAsBuffer::Lock(uint32 flags) {
-    bool write = (flags & 0x8000) != 0;
+    bool write = (flags >> 15) & 1;
     if (mLockCount == 0) {
         mbRestoreState = write && (!mpContext->IsTargetAttached() || mpContext->IsHardwareAccelerated());
         mpContext->SetTarget(mpBuffer);
@@ -451,4 +503,87 @@ bool cGZDrawContextAsBuffer::ConvertNativeValueToRGB(uint32 value, uint8& r, uin
     g = (uint8)(argb >> 8);
     b = (uint8)argb;
     return true;
+}
+
+uint32 cGZDrawContextAsBuffer::GetChangeCounter() {
+    return mpBuffer->GetChangeCounter();
+}
+
+void* cGZDrawContextAsBuffer::GetHardwareCache() {
+    return mpBuffer->GetHardwareCache();
+}
+
+bool cGZDrawContextAsBuffer::SetHardwareCache(void* cache) {
+    return mpBuffer->SetHardwareCache(cache);
+}
+
+bool cGZDrawContextAsBuffer::SetShadeColor(uint8 r, uint8 g, uint8 b, uint8 a) {
+    if (mpShader) mpShader->SetShadeColor(r, g, b, a);
+    mShadeColor.mValue = (((((a << 8) | b) << 8) | g) << 8) | r;
+    return true;
+}
+
+bool cGZDrawContextAsBuffer::GetShadeColor(uint8& r, uint8& g, uint8& b, uint8& a) {
+    if (mShadeColor.mValue != 0xffffffff) {
+        r = mShadeColor.mChannel.r;
+        g = mShadeColor.mChannel.g;
+        b = mShadeColor.mChannel.b;
+        a = mShadeColor.mChannel.a;
+        return true;
+    }
+    return false;
+}
+
+cIGZDrawContext* cGZDrawContextAsBuffer::GetContext() {
+    if (!mpContext->IsTargetAttached()) {
+        mpContext->SetTarget(mpBuffer);
+        mpContext->Context43();
+    }
+    return mpContext;
+}
+
+cIGZDrawContext* cGZDrawContextAsBuffer::LockContext() {
+    Lock(0x8010);
+    return mpContext;
+}
+
+void cGZDrawContextAsBuffer::UnlockContext() {
+    Unlock(0x8010);
+}
+
+void cGZDrawContextAsBuffer::Init(cIGZDrawContext* context, cIGZBuffer* buffer) {
+    mpContext = context;
+    mpBuffer = buffer;
+    mArea = buffer->GetBufferArea();
+    mColorType = buffer->GetColorFormat().mType;
+    mSurface.mBytesPerPixel = buffer->GetBytesPerPixel();
+    mSurface.mWidth = mArea.right - mArea.left;
+    mSurface.mHeight = mArea.bottom - mArea.top;
+    mpContext->SetTarget(0);
+    mShadeColor.mValue = 0xffffffff;
+    if (mpBuffer->QueryInterface(0x86d72b57, mpShader.AsPPVoid())) {
+        uint8 r, g, b, a;
+        if (mpShader->GetShadeColor(r, g, b, a))
+            mShadeColor.mValue = (((((a << 8) | b) << 8) | g) << 8) | r;
+    }
+}
+
+void cGZDrawContextAsBuffer::ResetSize() {
+    mArea = mpBuffer->GetBufferArea();
+    mpContext->SetTarget(0);
+    mpContext->SetTarget(mpBuffer);
+    mpContext->Context43();
+}
+
+void cGZDrawContextAsBuffer::SetBltShader(cIGZBuffer* shader) {
+    cRZAutoRefCount<cIGZBufferShader> bufferShader;
+    if (shader->QueryInterface(0x86d72b57, (void**)bufferShader.AsPPObj())) {
+        uint8 r, g, b, a;
+        if (bufferShader->GetShadeColor(r, g, b, a))
+            mpContext->SetColorAll((a << 24) + (r << 16) + (g << 8) + b);
+        else
+            mpContext->SetColorAll(0xffffffff);
+    } else {
+        mpContext->SetColorAll(0xffffffff);
+    }
 }

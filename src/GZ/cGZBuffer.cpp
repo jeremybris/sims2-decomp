@@ -182,8 +182,34 @@ uint32 GetColorTypeBytes(cGZBufferColorType::eColorType type) {  // guess
     return 0;
 }
 
+// Block of fixed-size objects; the page allocator that owns it is shared by the engine.
+struct cRZPage {  // guess
+    uint32 mUnknown0;
+    uint32 mUnknown4;
+    void* mFreeList;    // guess
+    uint32 mUsedCount;  // guess
+};
+
+class cRZPagePool {  // guess
+public:
+    void FreePage(cRZPage* page);   // guess
+    void ReusePage(cRZPage* page);  // guess
+};
+extern cRZPagePool gBufferPagePool;  // guess
+
 class cGZBuffer : public cIGZBuffer, public cIGZBufferShader, public cIGZAggregate {
 public:
+    static void operator delete(void* ptr) {
+        cRZPage* page = reinterpret_cast<cRZPage*>(reinterpret_cast<uint32>(ptr) & 0xffffe000);
+        *static_cast<void**>(ptr) = page->mFreeList;
+        page->mFreeList = ptr;
+        page->mUsedCount -= 1;
+        if (page->mUsedCount == 0)
+            gBufferPagePool.FreePage(page);
+        else if (page->mUsedCount == 0x40000048)
+            gBufferPagePool.ReusePage(page);
+    }
+
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
