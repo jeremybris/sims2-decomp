@@ -23,6 +23,65 @@ public:
 };
 
 class cITSNeighborhoodInfo : public cIGZUnknown {};
+
+class cITSNeighborhoodNames {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual const char* LotPrefix();  // guess
+};
+
+class cITSCurrentNames {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual cITSNeighborhoodNames* Names();  // guess
+};
+
+class cITSNamesOwner {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual cITSCurrentNames* CurrentNames();  // guess
+};
+
+cITSNamesOwner* GetTSGlobals();
+
+class cITSNeighborhoodLot {  // guess
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual void Unknown08();
+    virtual void Unknown09();
+    virtual void Unknown10();
+    virtual void Unknown11();
+    virtual void Unknown12();
+    virtual void Unknown13();
+    virtual void Unknown14();
+    virtual void Unknown15();
+    virtual void Unknown16();
+    virtual void Unknown17();
+    virtual long GetID();  // guess
+};
 class cITSNeighborhoodGroupData : public cIGZUnknown {};
 
 class ITSStateRegistry {
@@ -123,9 +182,9 @@ public:
     virtual void Unknown66() = 0;
     virtual void Unknown67() = 0;
     virtual void Unknown68() = 0;
-    virtual void Unknown69() = 0;
-    virtual void Unknown70() = 0;
-    virtual void Unknown71() = 0;
+    virtual bool GetLotName(cIGZString& name, long lot, cITSNeighborhoodNames* names) = 0;  // guess
+    virtual bool GetLotNameOfLot(cIGZString& name, cITSNeighborhoodLot* lot, cITSNeighborhoodNames* names) = 0;  // guess
+    virtual bool Unknown71() = 0;
     virtual void Unknown72() = 0;
     virtual cITSNeighborhoodResource* Unknown73() = 0;
     virtual void Unknown74() = 0;
@@ -378,6 +437,10 @@ public:
     virtual int Unknown31();
     virtual cITSNeighborhoodResource* Unknown73();
     virtual ~cTSNeighborhood();
+    virtual bool GetLotName(cIGZString& name, long lot, cITSNeighborhoodNames* names);  // guess
+    virtual bool GetLotNameOfLot(cIGZString& name, cITSNeighborhoodLot* lot,
+                                 cITSNeighborhoodNames* names);  // guess
+    virtual bool Unknown71();
 
     void Setup();  // guess
 
@@ -393,6 +456,7 @@ public:
     cRefPtr<cITSNeighborhoodResource> mUnknownA4;  // guess
     char mUnknownA8[8];  // guess
     bool mInitialized;
+    bool mUnknownB1;  // guess
     cNeighborhoodMember mUnknownB4;
     cRefPtr<cITSNeighborhood> mPrimary;
     cRefPtr<cITSNeighborhoodGroupData> mGroupData;
@@ -493,6 +557,20 @@ cITSNeighborhoodResource* cTSNeighborhood::Unknown73() {
     }
     return mUnknownA4;
 }
+
+// Not matching yet
+bool cTSNeighborhood::GetLotName(cIGZString& name, long lot, cITSNeighborhoodNames* names) {
+    if (!names)
+        names = GetTSGlobals()->CurrentNames()->Names();
+    name.Sprintf("%s_Lot%d", names->LotPrefix(), lot);
+    return lot != 0;
+}
+
+bool cTSNeighborhood::GetLotNameOfLot(cIGZString& name, cITSNeighborhoodLot* lot, cITSNeighborhoodNames* names) {
+    return GetLotName(name, lot->GetID(), names);
+}
+
+bool cTSNeighborhood::Unknown71() { return mUnknownB1; }
 
 cITSNeighborhoodSpecification* CreateNeighborhoodSpecification() {
     return new cTSNewNeighborhoodSpecification;

@@ -123,6 +123,7 @@ public:
     virtual void RemoveSelFromList(cITSObjectSelector* selector) = 0;
     virtual void RemoveSpecificSel(cITSObjectSelector* selector) = 0;
     virtual void ClearList() = 0;
+    virtual long FindSelectorIndex(uint32 guid) = 0;  // guess
 };
 
 class cTSObjectTypeList : public cITSObjectTypeList {
@@ -145,6 +146,7 @@ public:
     virtual void RemoveSelFromList(cITSObjectSelector* selector);
     virtual void RemoveSpecificSel(cITSObjectSelector* selector);
     virtual void ClearList();
+    virtual long FindSelectorIndex(uint32 guid);
 
     void UpdateList();  // guess
 
@@ -302,4 +304,11 @@ void cTSObjectTypeList::RemoveSpecificSel(cITSObjectSelector* selector) {
 
 void cTSObjectTypeList::ClearList() {
     mList.clear();
+}
+
+long cTSObjectTypeList::FindSelectorIndex(uint32 guid) {
+    for (std::vector<cITSObjectSelector*>::iterator it = mList.begin(); it != mList.end(); ++it) {
+        if ((*it)->GetGUID() == guid) return it - mList.begin();
+    }
+    return -1;
 }
