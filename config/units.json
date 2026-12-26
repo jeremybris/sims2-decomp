@@ -5927,6 +5927,13 @@
   "category": "game",
   "functions": {
    "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??0cRZVariant@@QAE@E@Z": "a09c7a94",
+   "??0cRZVariant@@QAE@G@Z": "a09c7aea",
+   "??0cRZVariant@@QAE@I@Z": "a09c7b3d",
+   "??0cRZVariant@@QAE@J@Z": "a09c7b16",
+   "??0cRZVariant@@QAE@M@Z": "a09c7b64",
+   "??0cRZVariant@@QAE@_K@Z": "a09c7cb8",
+   "??0cRZVariant@@QAE@_N@Z": "a09c7ce2",
    "??4cRZVariant@@UAEAAVcIGZVariant@@ABV1@@Z": "a09c803c",
    "??9cRZVariant@@UBE_NABVcIGZVariant@@@Z": "a09c85ee",
    "?AddRef@cRZVariant@@UAEIXZ": "a09c8622",

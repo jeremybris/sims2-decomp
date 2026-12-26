@@ -167,6 +167,8 @@ public:
     cRZVariant(uint8 val);
     cRZVariant(uint16 val);
     cRZVariant(unsigned long val);
+    cRZVariant(unsigned int val);
+    cRZVariant(long val);
     cRZVariant(uint64 val);
     cRZVariant(float val);
     cRZVariant(double val);
@@ -318,6 +320,64 @@ public:
                             char delimiter);
     bool SetValueFromString(const cIGZString& str, unsigned long type);
 };
+
+cRZVariant::cRZVariant(bool val) {
+    mValue.words[0] = 0;
+    mValue.b = val;
+    mType = 1;
+    mRefCount = 0;
+    mValue.words[1] = 0;
+    mCount = 0;
+}
+
+cRZVariant::cRZVariant(uint8 val) {
+    mValue.words[0] = 0;
+    mValue.u8 = val;
+    mType = 2;
+    mRefCount = 0;
+    mValue.words[1] = 0;
+    mCount = 0;
+}
+
+cRZVariant::cRZVariant(uint16 val) {
+    mValue.words[0] = 0;
+    mValue.u16 = val;
+    mType = 4;
+    mRefCount = 0;
+    mValue.words[1] = 0;
+    mCount = 0;
+}
+
+cRZVariant::cRZVariant(unsigned int val) {
+    mValue = Value();
+    mValue.u32 = val;
+    mType = 6;
+    mRefCount = 0;
+    mCount = 0;
+}
+
+cRZVariant::cRZVariant(long val) {
+    mValue = Value();
+    mValue.s32 = val;
+    mType = 7;
+    mRefCount = 0;
+    mCount = 0;
+}
+
+cRZVariant::cRZVariant(uint64 val) {
+    mCount = 0;
+    memcpy(&mValue, &val, sizeof(val));
+    mType = 8;
+    mRefCount = 0;
+}
+
+cRZVariant::cRZVariant(float val) {
+    mValue = Value();
+    mType = 10;
+    mRefCount = 0;
+    mValue.f32 = val;
+    mCount = 0;
+}
 
 bool cRZVariant::QueryInterface(uint32 iid, void** out) {
     switch (iid) {
