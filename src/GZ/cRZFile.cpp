@@ -26,8 +26,8 @@ public:
     virtual bool Remove() = 0;
     virtual bool Rename(const cIGZString& name) = 0;
     virtual bool Exists() = 0;
-    virtual bool Copy(const cIGZString& source, bool failIfExists) = 0;
-    virtual bool Copy(const cIGZFile& source, bool failIfExists) = 0;
+    virtual bool Copy(const cIGZString& source, bool overwrite) = 0;
+    virtual bool Copy(const cIGZFile& source, bool overwrite) = 0;
     virtual const cIGZString* GetPath() const = 0;
     virtual void Unknown26() = 0;
     virtual void Unknown27() = 0;
@@ -63,8 +63,8 @@ public:
     virtual bool Remove();
     virtual bool Rename(const cIGZString& name);
     virtual bool Exists();
-    virtual bool Copy(const cIGZString& source, bool failIfExists);
-    virtual bool Copy(const cIGZFile& source, bool failIfExists);
+    virtual bool Copy(const cIGZString& source, bool overwrite);
+    virtual bool Copy(const cIGZFile& source, bool overwrite);
     virtual const cIGZString* GetPath() const;
     virtual void Unknown26();
     virtual void Unknown27();
@@ -77,7 +77,7 @@ public:
 
     static bool Remove(const cIGZString& path);
     static bool Rename(const cIGZString& from, const cIGZString& to);
-    static bool Copy(const cIGZString& from, const cIGZString& to, bool failIfExists);
+    static bool Copy(const cIGZString& from, const cIGZString& to, bool overwrite);
     static bool FileExists(const cIGZString& path);
     static uint32 GetLength(const cIGZString& path);
 
@@ -115,6 +115,9 @@ public:
 
 extern DWORD (WINAPI* gpGetFileAttributesW)(LPCWSTR);  // guess
 extern BOOL (WINAPI* gpDeleteFileW)(LPCWSTR);  // guess
+extern HANDLE (WINAPI* gpFindFirstFileW)(LPCWSTR, LPWIN32_FIND_DATAW);  // guess
+extern BOOL (WINAPI* gpCopyFileW)(LPCWSTR, LPCWSTR, BOOL);  // guess
+extern BOOL (WINAPI* gpMoveFileExW)(LPCWSTR, LPCWSTR, DWORD);  // guess
 extern HANDLE (WINAPI* gpCreateFileW)(LPCWSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE);  // guess
 std::wstring ToWideString(const cIGZString& text);  // guess
 bool GetFullPathWide(const std::wstring& path, std::wstring& fullPath);  // guess
@@ -387,15 +390,15 @@ bool cRZFile::Exists() {
     return result;
 }
 
-bool cRZFile::Copy(const cIGZFile& source, bool failIfExists) {
-    bool result = Copy(cRZString(*source.GetPath()), mPath, failIfExists);
+bool cRZFile::Copy(const cIGZFile& source, bool overwrite) {
+    bool result = Copy(cRZString(*source.GetPath()), mPath, overwrite);
     if (!result)
         RecordError();
     return result;
 }
 
-bool cRZFile::Copy(const cIGZString& source, bool failIfExists) {
-    bool result = Copy(source, mPath, failIfExists);
+bool cRZFile::Copy(const cIGZString& source, bool overwrite) {
+    bool result = Copy(source, mPath, overwrite);
     if (!result)
         RecordError();
     return result;
@@ -473,4 +476,50 @@ bool cRZFile::FileExists(const cIGZString& path) {
         ConvertToCodePage(path, name, -1);
         return GetFileAttributesA(name.ToChar()) != INVALID_FILE_ATTRIBUTES;
     }
+}
+
+bool cRZFile::Copy(const cIGZString& from, const cIGZString& to, bool overwrite) {
+    if (gpCopyFileW) {
+        return gpCopyFileW(ToWideString(from).c_str(), ToWideString(to).c_str(), !overwrite) != 0;
+    } else {
+        cRZString fromName;
+        cRZString toName;
+        ConvertToCodePage(from, fromName, -1);
+        ConvertToCodePage(to, toName, -1);
+        return CopyFileA(fromName.ToChar(), toName.ToChar(), !overwrite) != 0;
+    }
+}
+
+bool cRZFile::Rename(const cIGZString& from, const cIGZString& to) {
+    if (gpMoveFileExW) {
+        return gpMoveFileExW(ToWideString(from).c_str(), ToWideString(to).c_str(), MOVEFILE_COPY_ALLOWED) != 0;
+    } else {
+        cRZString fromName;
+        cRZString toName;
+        ConvertToCodePage(from, fromName, -1);
+        ConvertToCodePage(to, toName, -1);
+        return MoveFileA(fromName.ToChar(), toName.ToChar()) != 0;
+    }
+}
+
+uint32 cRZFile::GetLength(const cIGZString& path) {
+    uint32 length = -1;
+    if (gpFindFirstFileW) {
+        WIN32_FIND_DATAW data;
+        HANDLE find = gpFindFirstFileW(ToWideString(path).c_str(), &data);
+        if (find != INVALID_HANDLE_VALUE) {
+            length = data.nFileSizeLow;
+            FindClose(find);
+        }
+    } else {
+        cRZString name;
+        ConvertToCodePage(path, name, -1);
+        WIN32_FIND_DATAA data;
+        HANDLE find = FindFirstFileA(name.ToChar(), &data);
+        if (find != INVALID_HANDLE_VALUE) {
+            length = data.nFileSizeLow;
+            FindClose(find);
+        }
+    }
+    return length;
 }
