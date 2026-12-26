@@ -5792,6 +5792,15 @@
   "locals": {},
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cRZRect.cpp": {
+  "category": "game",
+  "functions": {
+   "??8cRZRect@@QBE_NABU0@@Z": "a02144da",
+   "?PtInRect@cRZRect@@QBE_NJJ@Z": "a05c8b6d"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cRZStopwatch.cpp": {
   "category": "game",
   "functions": {
