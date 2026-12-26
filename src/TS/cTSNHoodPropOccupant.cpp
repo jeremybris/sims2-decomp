@@ -236,13 +236,15 @@ public:
 // Not matching yet
 bool cTSNHoodPropOccupant::QueryInterface(uint32 id, void** out) {
     switch (id) {
+    case 0x2c0c10c8:
+        *out = static_cast<cITSNHoodPropOccupant*>(this);
+        static_cast<cITSNHoodOccupant*>(this)->AddRef();
+        return true;
+    }
+    switch (id) {
     case 1:
     case 0xbfeb839:
         *out = this;
-        static_cast<cITSNHoodOccupant*>(this)->AddRef();
-        return true;
-    case 0x2c0c10c8:
-        *out = static_cast<cITSNHoodPropOccupant*>(this);
         static_cast<cITSNHoodOccupant*>(this)->AddRef();
         return true;
     }

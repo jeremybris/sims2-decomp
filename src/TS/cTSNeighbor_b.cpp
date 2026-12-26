@@ -539,6 +539,12 @@ public:
     virtual void WriteAttributes(int a, int b, int c);  // guess
     virtual uint32 GetNeighborVacationValue(int which);  // guess
     virtual void SetNeighborVacationValue(int which, uint32 value);  // guess
+    virtual uint32 GetType() const;
+    virtual uint32 GetGroup() const;
+    virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
     virtual ~cTSNeighbor();
     cGZPersistResourceKey GetKey() const;
     cTSNeighbor();
@@ -796,3 +802,30 @@ cGZPersistResourceKey cTSNeighbor::GetKey() const {
 }
 
 cTSNeighbor::cTSNeighbor() {}
+
+uint32 cTSNeighbor::GetType() const {
+    return mGUID.a;
+}
+
+bool cTSNeighbor::SetType(uint32 value) {
+    mGUID.a = value;
+    return true;
+}
+
+uint32 cTSNeighbor::GetGroup() const {
+    return mGUID.b;
+}
+
+bool cTSNeighbor::SetGroup(uint32 value) {
+    mGUID.b = value;
+    return true;
+}
+
+uint32 cTSNeighbor::GetInstance() const {
+    return mGUID.c;
+}
+
+bool cTSNeighbor::SetInstance(uint32 value) {
+    mGUID.c = value;
+    return true;
+}

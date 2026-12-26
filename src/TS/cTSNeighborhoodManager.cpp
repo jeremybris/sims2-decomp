@@ -477,8 +477,8 @@ cITSNeighborhoodInfo* cTSNeighborhoodManager::FirstNeighborhoodInfo() {
 // Not matching yet
 cITSNeighborhoodInfo* cTSNeighborhoodManager::NextNeighborhoodInfo() {
     while (mIterator != mIDMap.end()) {
-        cITSNeighborhoodInfo* info = mIterator->second;
-        cITSNeighborhoodInfo* result = info->IsFlag(1) ? 0 : info;
+        cITSNeighborhoodInfo* result = mIterator->second;
+        if (result->IsFlag(1)) result = 0;
         ++mIterator;
         if (result) return result;
     }
