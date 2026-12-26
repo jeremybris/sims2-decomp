@@ -4692,11 +4692,14 @@
   "functions": {
    "?AddRef@cGZWinIMEProxy@@UAEIXZ": "a096cdd1",
    "?DoMessage@cGZWinIMEProxy@@UAE_NAAUcGZMessage@@@Z": "a096cf71",
+   "?FinalRelease@cGZWinIMEProxy@@QAEXXZ": "a096d02c",
    "?Init@cGZWinIMEProxy@@UAE_NXZ": "a096d8a4",
    "?Release@cGZWinIMEProxy@@UAEIXZ": "a096dcc4",
    "?SetCandidateListWinEnabled@cGZWinIMEProxy@@UAEX_N@Z": "a096de80",
    "?SetCompositionWinEnabled@cGZWinIMEProxy@@UAEX_N@Z": "a096e16a",
-   "?Shutdown@cGZWinIMEProxy@@UAE_NXZ": "a096eb5b"
+   "?Shutdown@cGZWinIMEProxy@@UAE_NXZ": "a096eb5b",
+   "?StartCandidateList@cGZWinIMEProxy@@QAEXXZ": "a096ec7b",
+   "?StartComposition@cGZWinIMEProxy@@QAEXXZ": "a096ed48"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -4704,6 +4707,8 @@
  "src/GZ/cGZWinIMEProxy_b.cpp": {
   "category": "game",
   "functions": {
+   "?EndCandidateList@cGZWinIMEProxy@@QAEXXZ": "a096cfba",
+   "?EndComposition@cGZWinIMEProxy@@QAEXXZ": "a096cff3",
    "?OnTick@cGZWinIMEProxy@@UAE_NI@Z": "a096da43",
    "?QueryInterface@cGZWinIMEProxy@@UAE_NIPAPAX@Z": "a096dbe7"
   },
