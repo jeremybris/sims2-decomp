@@ -13421,6 +13421,19 @@
   "locals": {},
   "profile": "cpp_size"
  },
+ "src/TS/cTSUserToolGroundCursor.cpp": {
+  "category": "game",
+  "functions": {
+   "?IsCursorLoaded@cTSUserToolGroundCursor@@QAE_NXZ": "a079b92a",
+   "?MoveCursor@cTSUserToolGroundCursor@@QAEXPBUcPosition@@@Z": "a079b948",
+   "?RotateCursor@cTSUserToolGroundCursor@@QAEXABUcQuaternion@@@Z": "a079b939",
+   "?SetCursorEffect@cTSUserToolGroundCursor@@QAEXPBD@Z": "a079ba03",
+   "?SetCursorScale@cTSUserToolGroundCursor@@QAEXM@Z": "a079ba13",
+   "?StopCursor@cTSUserToolGroundCursor@@QAEXXZ": "a079b90d"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TS/cTSUserToolHandler.cpp": {
   "category": "game",
   "functions": {

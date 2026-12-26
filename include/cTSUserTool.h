@@ -2,11 +2,43 @@
 
 #include "cRZAutoRefCount.h"
 
-class cIGZEffect;  // guess
 class cIGZVariant;
 struct cQuaternion;  // guess
 struct cPosition { float x, y, z; };  // guess
+struct cMatrix3 { float m[9]; };  // guess
 struct cRZPoint { int x, y; };
+
+struct cTransform {  // guess
+    cTransform();
+    unsigned char mFlags;
+    uint16 mChanges;
+    cMatrix3 mRotation;
+    float mScale;
+    cPosition mPosition;
+};
+
+class cIGZEffect : public cIGZUnknown {  // guess
+public:
+    virtual void Start(int a);  // guess
+    virtual void Stop(int a);  // guess
+    virtual bool IsRunning();  // guess
+    virtual void Effect06();
+    virtual void SetHidden(bool hidden);  // guess
+    virtual void SetPaused(bool paused);  // guess
+    virtual void Effect09();
+    virtual void SetTransform(const cTransform& transform);  // guess
+    virtual void Effect11();
+    virtual void Effect12();
+    virtual void Effect13();
+    virtual void Effect14();
+    virtual void Effect15();
+    virtual void Effect16();
+    virtual void Effect17();
+    virtual void Effect18();
+    virtual void GetTransform(cTransform& transform);  // guess
+    virtual void Effect20();
+    virtual bool IsLoaded();  // guess
+};
 
 class cIGZMessage2 : public cIGZUnknown {
 public:
@@ -195,4 +227,21 @@ public:
 
     int mUnknown30[7];
     bool mCancelled;  // guess
+};
+
+class cTSUserToolGroundBased : public cTSUserToolBuyBuild {
+public:
+    int mUnknown50[5];
+};
+
+class cTSUserToolGroundCursor : public cTSUserToolGroundBased {
+public:
+    void StopCursor();  // guess
+    bool IsCursorLoaded();  // guess
+    void RotateCursor(const cQuaternion& rotation);  // guess
+    void MoveCursor(const cPosition* position);  // guess
+    void SetCursorEffect(const char* name);  // guess
+    void SetCursorScale(float scale);  // guess
+
+    cRZAutoRefCount<cIGZEffect> mCursor;  // guess
 };
