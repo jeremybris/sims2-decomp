@@ -266,7 +266,7 @@ public:
 class cTSWinProcSnapshotThumbnail : public cRZWinProc4, public cITSWinProcSnapshotBinThumbnail {
 public:
     cTSWinProcSnapshotThumbnail();
-    virtual ~cTSWinProcSnapshotThumbnail();
+    virtual ~cTSWinProcSnapshotThumbnail() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -302,7 +302,7 @@ public:
 cTSWinProcSnapshotThumbnail::cTSWinProcSnapshotThumbnail() {}  // guess
 
 // Not matching yet
-cTSWinProcSnapshotThumbnail::~cTSWinProcSnapshotThumbnail() {}
+cTSWinProcSnapshotThumbnail::~cTSWinProcSnapshotThumbnail() throw() {}
 
 bool cTSWinProcSnapshotThumbnail::QueryInterface(uint32 id, void** out) {
     if (id != 0xc856aa6) return cRZWinProc4::QueryInterface(id, out);

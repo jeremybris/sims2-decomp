@@ -267,7 +267,7 @@ class cTSWinProcGroupNameDialog : public cRZWinProc4 {
 public:
     cTSWinProcGroupNameDialog();
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);
-    virtual ~cTSWinProcGroupNameDialog();
+    virtual ~cTSWinProcGroupNameDialog() throw();
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onBtnClickedID(cIGZWin* window, const cGZMessage& message);  // guess
@@ -287,7 +287,7 @@ public:
 
 cTSWinProcGroupNameDialog::cTSWinProcGroupNameDialog() {}  // guess
 
-cTSWinProcGroupNameDialog::~cTSWinProcGroupNameDialog() {}
+cTSWinProcGroupNameDialog::~cTSWinProcGroupNameDialog() throw() {}
 
 bool cTSWinProcGroupNameDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
     if (message.mType == 5 && message.mData1 == 0x1b) return OnCancel();

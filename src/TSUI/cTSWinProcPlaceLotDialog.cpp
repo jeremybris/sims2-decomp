@@ -467,7 +467,7 @@ class cTSWinProcPlaceLotDialog : public cRZWinProc4,
                                  public cIGZWinMessageFilter {
 public:
     cTSWinProcPlaceLotDialog();
-    virtual ~cTSWinProcPlaceLotDialog();
+    virtual ~cTSWinProcPlaceLotDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -652,3 +652,5 @@ bool cTSWinProcPlaceLotDialog::DoMessage(cIGZWin* window, cGZMessage& message) {
     }
     return false;
 }
+
+cTSWinProcPlaceLotDialog::~cTSWinProcPlaceLotDialog() throw() {}  // guess

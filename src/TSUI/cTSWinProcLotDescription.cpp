@@ -198,7 +198,7 @@ public:
 class cTSWinProcLotDescription : public cTSWinProcPopup, public cITSWinProcLotDescription {
 public:
     cTSWinProcLotDescription();
-    virtual ~cTSWinProcLotDescription();
+    virtual ~cTSWinProcLotDescription() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -225,7 +225,7 @@ public:
 cTSWinProcLotDescription::cTSWinProcLotDescription() {}
 
 // Not matching yet
-cTSWinProcLotDescription::~cTSWinProcLotDescription() {}
+cTSWinProcLotDescription::~cTSWinProcLotDescription() throw() {}
 
 bool cTSWinProcLotDescription::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

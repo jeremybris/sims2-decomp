@@ -192,7 +192,7 @@ struct cTSOption {  // guess
 class cTSWinProcOptionGroup : public cRZWinProc4, public cITSWinProcOptionGroup {
 public:
     cTSWinProcOptionGroup();
-    virtual ~cTSWinProcOptionGroup();
+    virtual ~cTSWinProcOptionGroup() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -213,7 +213,7 @@ public:
 // Not matching yet
 cTSWinProcOptionGroup::cTSWinProcOptionGroup() {}  // guess
 
-cTSWinProcOptionGroup::~cTSWinProcOptionGroup() {}
+cTSWinProcOptionGroup::~cTSWinProcOptionGroup() throw() {}
 
 bool cTSWinProcOptionGroup::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

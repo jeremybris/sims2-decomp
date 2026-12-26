@@ -514,7 +514,7 @@ class cITSWinProcPhoneBookParty : public cIGZUnknown {};  // guess
 class cTSWinProcPhoneBookParty : public cTSWinProcPhoneBookDialog, public cITSWinProcPhoneBookParty {
 public:
     cTSWinProcPhoneBookParty();
-    virtual ~cTSWinProcPhoneBookParty();
+    virtual ~cTSWinProcPhoneBookParty() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -690,3 +690,5 @@ bool cTSWinProcPhoneBookParty::OnOk() {
     }
     return true;
 }
+
+cTSWinProcPhoneBookParty::~cTSWinProcPhoneBookParty() throw() {}  // guess

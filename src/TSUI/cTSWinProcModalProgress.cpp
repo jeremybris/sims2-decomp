@@ -302,7 +302,7 @@ class cTSWinProcModalProgressDialog : public cRZWinProc4,
                                       public cIGZMessageTarget2 {
 public:
     cTSWinProcModalProgressDialog(uint32 scriptID);
-    virtual ~cTSWinProcModalProgressDialog();
+    virtual ~cTSWinProcModalProgressDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -405,3 +405,5 @@ bool cTSWinProcModalProgressDialog::DoMessage(cIGZMessage2* message) {
     }
     return false;
 }
+
+cTSWinProcModalProgressDialog::~cTSWinProcModalProgressDialog() throw() {}  // guess

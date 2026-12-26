@@ -153,7 +153,7 @@ class cITSWinProcLTAScorePopup : public cIGZUnknown {};  // guess
 class cTSWinProcLTAScorePopup : public cTSWinProcPopup, public cITSWinProcLTAScorePopup {
 public:
     cTSWinProcLTAScorePopup();
-    virtual ~cTSWinProcLTAScorePopup();
+    virtual ~cTSWinProcLTAScorePopup() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -176,7 +176,7 @@ public:
 // Not matching yet
 cTSWinProcLTAScorePopup::cTSWinProcLTAScorePopup() {}  // guess
 
-cTSWinProcLTAScorePopup::~cTSWinProcLTAScorePopup() {}
+cTSWinProcLTAScorePopup::~cTSWinProcLTAScorePopup() throw() {}
 
 bool cTSWinProcLTAScorePopup::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

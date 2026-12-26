@@ -365,7 +365,7 @@ public:
 class cTSWinProcObjectDesignDialog : public cRZWinProc4, public cITSWinProcObjectDesignDialog {
 public:
     cTSWinProcObjectDesignDialog();
-    virtual ~cTSWinProcObjectDesignDialog();
+    virtual ~cTSWinProcObjectDesignDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -572,3 +572,5 @@ cIGZUnknown* cTSWinProcObjectDesignDialog::GetSelectedMaterial2() {
     if (mGrid2 && mGrid2->GetWindow() && mGrid2->GetWindow()->IsVisible()) return mGrid2->GetSelectedMaterial();
     return 0;
 }
+
+cTSWinProcObjectDesignDialog::~cTSWinProcObjectDesignDialog() throw() {}  // guess

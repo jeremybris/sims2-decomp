@@ -617,7 +617,7 @@ class cTSWinProcNeighborhoodUCP : public cRZWinProc4,
                                   public cIGZMessageTarget2 {
 public:
     cTSWinProcNeighborhoodUCP();
-    virtual ~cTSWinProcNeighborhoodUCP();
+    virtual ~cTSWinProcNeighborhoodUCP() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -646,7 +646,7 @@ public:
 
 cTSWinProcNeighborhoodUCP::cTSWinProcNeighborhoodUCP() {}  // guess
 
-cTSWinProcNeighborhoodUCP::~cTSWinProcNeighborhoodUCP() {}  // guess
+cTSWinProcNeighborhoodUCP::~cTSWinProcNeighborhoodUCP() throw() {}  // guess
 
 bool cTSWinProcNeighborhoodUCP::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

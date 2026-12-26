@@ -248,7 +248,7 @@ public:
 class cTSWinProcSelectCollectionDialog : public cRZWinProc4, public cITSWinProcSelectCollectionDialog {
 public:
     cTSWinProcSelectCollectionDialog();
-    virtual ~cTSWinProcSelectCollectionDialog();
+    virtual ~cTSWinProcSelectCollectionDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -270,7 +270,7 @@ public:
 
 cTSWinProcSelectCollectionDialog::cTSWinProcSelectCollectionDialog() {}  // guess
 
-cTSWinProcSelectCollectionDialog::~cTSWinProcSelectCollectionDialog() {}
+cTSWinProcSelectCollectionDialog::~cTSWinProcSelectCollectionDialog() throw() {}
 
 bool cTSWinProcSelectCollectionDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

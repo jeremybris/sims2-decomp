@@ -243,7 +243,7 @@ class cTSWinProcGoOnHoneymoonDialog : public cRZWinProc4,
                                       public cITSObjectDialog {
 public:
     cTSWinProcGoOnHoneymoonDialog();
-    virtual ~cTSWinProcGoOnHoneymoonDialog();
+    virtual ~cTSWinProcGoOnHoneymoonDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -283,7 +283,7 @@ public:
 };
 
 // Not matching yet
-cTSWinProcGoOnHoneymoonDialog::~cTSWinProcGoOnHoneymoonDialog() {}
+cTSWinProcGoOnHoneymoonDialog::~cTSWinProcGoOnHoneymoonDialog() throw() {}
 
 bool cTSWinProcGoOnHoneymoonDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

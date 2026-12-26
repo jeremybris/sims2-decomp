@@ -366,7 +366,7 @@ class cTSWinProcSetMajorDialog : public cRZWinProc4,
                                  public cITSObjectDialog {
 public:
     cTSWinProcSetMajorDialog();
-    virtual ~cTSWinProcSetMajorDialog();
+    virtual ~cTSWinProcSetMajorDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -549,3 +549,5 @@ bool cTSWinProcSetMajorDialog::Show() {
     }
     return mWindow != 0;
 }
+
+cTSWinProcSetMajorDialog::~cTSWinProcSetMajorDialog() throw() {}  // guess

@@ -370,7 +370,7 @@ public:
 class cTSWinProcNameLotDialog : public cRZWinProc4, public cITSWinProcNameLotDialog {
 public:
     cTSWinProcNameLotDialog();
-    virtual ~cTSWinProcNameLotDialog();
+    virtual ~cTSWinProcNameLotDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -526,3 +526,5 @@ bool cTSWinProcNameLotDialog::Show() {
 void cTSWinProcNameLotDialog::LotName(cIGZString& name) {
     if (mNameEdit) mNameEdit->GetText(name);
 }
+
+cTSWinProcNameLotDialog::~cTSWinProcNameLotDialog() throw() {}  // guess

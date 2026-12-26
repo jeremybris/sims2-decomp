@@ -581,7 +581,7 @@ class cITSWinProcPhoneBookNeighbors : public cIGZUnknown {};  // guess
 class cTSWinProcPhoneBookNeighbors : public cTSWinProcPhoneBookDialog, public cITSWinProcPhoneBookNeighbors {
 public:
     cTSWinProcPhoneBookNeighbors();
-    virtual ~cTSWinProcPhoneBookNeighbors();
+    virtual ~cTSWinProcPhoneBookNeighbors() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -717,3 +717,5 @@ bool cTSWinProcPhoneBookNeighbors::PreShow() {
     SetMode(mMode);
     return cTSWinProcPhoneBookDialog::PreShow();
 }
+
+cTSWinProcPhoneBookNeighbors::~cTSWinProcPhoneBookNeighbors() throw() {}  // guess

@@ -160,7 +160,7 @@ class cITSWinProcMoodPopup : public cIGZUnknown {};  // guess
 class cTSWinProcMoodPopup : public cTSWinProcPopup, public cITSWinProcMoodPopup {
 public:
     cTSWinProcMoodPopup();
-    virtual ~cTSWinProcMoodPopup();
+    virtual ~cTSWinProcMoodPopup() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -177,7 +177,7 @@ public:
 // Not matching yet
 cTSWinProcMoodPopup::cTSWinProcMoodPopup() {}  // guess
 
-cTSWinProcMoodPopup::~cTSWinProcMoodPopup() {}
+cTSWinProcMoodPopup::~cTSWinProcMoodPopup() throw() {}
 
 bool cTSWinProcMoodPopup::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

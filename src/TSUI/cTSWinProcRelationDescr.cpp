@@ -85,7 +85,7 @@ public:
 class cTSWinProcRelationshipDescription : public cTSWinProcPopup, public cITSWinProcRelationshipDescription {
 public:
     cTSWinProcRelationshipDescription();
-    virtual ~cTSWinProcRelationshipDescription();
+    virtual ~cTSWinProcRelationshipDescription() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -101,7 +101,7 @@ public:
 cTSWinProcRelationshipDescription::cTSWinProcRelationshipDescription() {}
 
 // Not matching yet
-cTSWinProcRelationshipDescription::~cTSWinProcRelationshipDescription() {}
+cTSWinProcRelationshipDescription::~cTSWinProcRelationshipDescription() throw() {}
 
 bool cTSWinProcRelationshipDescription::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

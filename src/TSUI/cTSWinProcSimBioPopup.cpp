@@ -300,7 +300,7 @@ public:
 class cTSWinProcSimBioPopup : public cTSWinProcPopup, public cITSWinProcSimBioPopup {
 public:
     cTSWinProcSimBioPopup();
-    virtual ~cTSWinProcSimBioPopup();
+    virtual ~cTSWinProcSimBioPopup() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -318,7 +318,7 @@ public:
 cTSWinProcSimBioPopup::cTSWinProcSimBioPopup() {}
 
 // Not matching yet
-cTSWinProcSimBioPopup::~cTSWinProcSimBioPopup() {}
+cTSWinProcSimBioPopup::~cTSWinProcSimBioPopup() throw() {}
 
 bool cTSWinProcSimBioPopup::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

@@ -432,7 +432,7 @@ class cTSWinProcNeighborhoodImportNameAndDescr : public cRZWinProc4,
                                                  public cIGZWinMessageFilter {
 public:
     cTSWinProcNeighborhoodImportNameAndDescr();
-    virtual ~cTSWinProcNeighborhoodImportNameAndDescr();
+    virtual ~cTSWinProcNeighborhoodImportNameAndDescr() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -462,7 +462,7 @@ public:
     bool mTextFocus;                         // guess
 };
 
-cTSWinProcNeighborhoodImportNameAndDescr::~cTSWinProcNeighborhoodImportNameAndDescr() {}
+cTSWinProcNeighborhoodImportNameAndDescr::~cTSWinProcNeighborhoodImportNameAndDescr() throw() {}
 
 bool cTSWinProcNeighborhoodImportNameAndDescr::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

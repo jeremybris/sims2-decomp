@@ -141,7 +141,7 @@ public:
 class cTSWinProcMaterialThumbnail : public cRZWinProc4, public cITSWinProcMaterialThumbnail {
 public:
     cTSWinProcMaterialThumbnail();
-    virtual ~cTSWinProcMaterialThumbnail();
+    virtual ~cTSWinProcMaterialThumbnail() throw();
     virtual bool QueryInterface(uint32 id, void** out);    virtual uint32 AddRef();
     virtual uint32 Release();
 
@@ -162,7 +162,7 @@ public:
 
 cTSWinProcMaterialThumbnail::cTSWinProcMaterialThumbnail() {}  // guess
 
-cTSWinProcMaterialThumbnail::~cTSWinProcMaterialThumbnail() {}
+cTSWinProcMaterialThumbnail::~cTSWinProcMaterialThumbnail() throw() {}
 
 bool cTSWinProcMaterialThumbnail::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

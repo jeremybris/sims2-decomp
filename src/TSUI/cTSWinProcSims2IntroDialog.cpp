@@ -347,7 +347,7 @@ public:
 class cTSWinProcSims2IntroDialog : public cRZWinProc4, public cITSWinProcSims2IntroDialog {
 public:
     cTSWinProcSims2IntroDialog();
-    virtual ~cTSWinProcSims2IntroDialog();
+    virtual ~cTSWinProcSims2IntroDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -365,7 +365,7 @@ public:
 cTSWinProcSims2IntroDialog::cTSWinProcSims2IntroDialog() {}
 
 // Not matching yet
-cTSWinProcSims2IntroDialog::~cTSWinProcSims2IntroDialog() {}
+cTSWinProcSims2IntroDialog::~cTSWinProcSims2IntroDialog() throw() {}
 
 bool cTSWinProcSims2IntroDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

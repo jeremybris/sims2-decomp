@@ -380,7 +380,7 @@ class cTSWinProcMakeABabyProgressDialog : public cRZWinProc4,
                                           public cIGZMessageTarget2 {
 public:
     cTSWinProcMakeABabyProgressDialog();
-    virtual ~cTSWinProcMakeABabyProgressDialog();
+    virtual ~cTSWinProcMakeABabyProgressDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -490,3 +490,5 @@ bool cTSWinProcMakeABabyProgressDialog::DoMessage(cIGZMessage2* message) {
     }
     return false;
 }
+
+cTSWinProcMakeABabyProgressDialog::~cTSWinProcMakeABabyProgressDialog() throw() {}  // guess

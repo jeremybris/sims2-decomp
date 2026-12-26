@@ -536,7 +536,7 @@ public:
 class cTSWinProcLTARewards : public cRZWinProc4, public cIGZWinMessageFilter {
 public:
     cTSWinProcLTARewards();
-    virtual ~cTSWinProcLTARewards();
+    virtual ~cTSWinProcLTARewards() throw();
     virtual uint32 AddRef();
     virtual uint32 Release();
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
@@ -577,7 +577,7 @@ cTSWinProcLTARewards::cTSWinProcLTARewards()
       mUnknown6c(0) {}
 
 // Not matching yet
-cTSWinProcLTARewards::~cTSWinProcLTARewards() {}
+cTSWinProcLTARewards::~cTSWinProcLTARewards() throw() {}
 
 bool cTSWinProcLTARewards::onAttach(cIGZWin* window, const cGZMessage& message) {
     mWindow = window;

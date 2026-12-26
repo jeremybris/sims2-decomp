@@ -272,7 +272,7 @@ public:
 class cTSWinProcReputationDialog : public cTSWinProcPopup, public cITSWinProcReputationDialog {
 public:
     cTSWinProcReputationDialog();
-    virtual ~cTSWinProcReputationDialog();
+    virtual ~cTSWinProcReputationDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -296,7 +296,7 @@ public:
 cTSWinProcReputationDialog::cTSWinProcReputationDialog() {}  // guess
 
 // Not matching yet
-cTSWinProcReputationDialog::~cTSWinProcReputationDialog() {}
+cTSWinProcReputationDialog::~cTSWinProcReputationDialog() throw() {}
 
 bool cTSWinProcReputationDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

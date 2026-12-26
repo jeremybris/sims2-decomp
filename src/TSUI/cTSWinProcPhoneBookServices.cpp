@@ -634,7 +634,7 @@ public:
 class cTSWinProcPhoneBookServices : public cTSWinProcPhoneBookDialog, public cITSWinProcPhoneBookServices {
 public:
     cTSWinProcPhoneBookServices();
-    virtual ~cTSWinProcPhoneBookServices();
+    virtual ~cTSWinProcPhoneBookServices() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -728,3 +728,5 @@ void cTSWinProcPhoneBookServices::AddAvailableServices() {
 cITSWinProcPhoneBookDialog* cTSWinProcPhoneBookServices::AsITSWinProcPhoneBookDialog() {
     return this;
 }
+
+cTSWinProcPhoneBookServices::~cTSWinProcPhoneBookServices() throw() {}  // guess
