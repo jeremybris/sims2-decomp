@@ -235,6 +235,7 @@ public:
     virtual void SetExtra(cIGZUnknown* extra);
 
     cTSAudioEvent();
+    virtual ~cTSAudioEvent();
     static void* operator new(size_t size);
     static void operator delete(void* ptr, size_t size);
 
@@ -247,29 +248,6 @@ public:
 
 // guess: stands in for the constructor, so that the vtables and their adjustor thunks are emitted.
 cTSAudioEvent::cTSAudioEvent() {}
-
-bool cTSAudioEvent::QueryInterface(uint32 id, void** out) {
-    bool result = false;
-    switch (id) {
-    case 1:
-    case 0xbc7957d:
-    case 0x5b523ba4:
-        *out = static_cast<cITSAudioEvent*>(this);
-        AddRef();
-        return true;
-    case 0x65297976:
-    case 0xa52294b4:
-        *out = static_cast<cIGZMessage2*>(this);
-        AddRef();
-        return true;
-    case 0xebb10cdd:
-        *out = static_cast<cGZPropertySetUint32*>(this);
-        AddRef();
-        return true;
-    default:
-        return result;
-    }
-}
 
 uint32 cTSAudioEvent::AddRef() {
     return _InterlockedIncrement(&mRefCount);
@@ -453,6 +431,7 @@ cRefHolder<cTSObjectSelection>& cTSAudioEvent::UnknownE33(cTSObjectSelection* se
     return mSelection = selection;
 }
 
+// Not matching yet
 bool cTSAudioEvent::GetString(uint32 key, cIGZString& value) {
     cPropertyString property;
     bool result = GetValue(key, property);
@@ -462,6 +441,7 @@ bool cTSAudioEvent::GetString(uint32 key, cIGZString& value) {
     return result;
 }
 
+// Not matching yet
 bool cTSAudioEvent::GetString(uint32 iid, void** out) {
     cPropertyString property;
     GetValue(0xebcb7385, property);

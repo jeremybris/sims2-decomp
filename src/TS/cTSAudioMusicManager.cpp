@@ -19,7 +19,6 @@ bool cTSAudioMusicManager::QueryInterface(uint32 id, void** out) {
     return false;
 }
 
-// Not matching yet.
 uint32 cTSAudioMusicManager::Release() {
     if (--mRefCount == 0) {
         delete this;
@@ -174,18 +173,16 @@ uint64 cTSAudioMusicManager::GetMusicCategoryId(const cIGZString& name) {
 
 // Not matching yet.
 const std::list<uint32>* cTSAudioMusicManager::GetMusicCategoryTrackList(uint64 category) {
-    cAutoPtr<cTSMusicDirectory> directory;
-    if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(&directory.mPtr)))
-        return directory->GetTrackList();
-    return &mEmptyTrackList;
+    cRZAutoRefCount<cTSMusicDirectory> directory;
+    return _FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj())) ? directory->GetTrackList()
+                                                                                              : &mEmptyTrackList;
 }
 
 // Not matching yet.
 uint64 cTSAudioMusicManager::GetMusicCategoryTrackId(uint64 category, const cIGZString& name) {
-    cAutoPtr<cTSMusicDirectory> directory;
-    if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(&directory.mPtr)))
-        return directory->GetTrackId(name);
-    return 0;
+    cRZAutoRefCount<cTSMusicDirectory> directory;
+    return _FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj())) ? directory->GetTrackId(name)
+                                                                                              : 0;
 }
 
 bool cTSAudioMusicManager::IsMusicSource(uint32 group, uint32 instance, uint32 key) {
@@ -200,17 +197,16 @@ bool cTSAudioMusicManager::IsMusicSource(uint32 group, uint32 instance, uint32 k
 
 // Not matching yet.
 void cTSAudioMusicManager::EnableMusicTrack(uint64 category, uint64 track, bool enabled) {
-    cAutoPtr<cTSMusicDirectory> directory;
-    if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(&directory.mPtr)))
+    cRZAutoRefCount<cTSMusicDirectory> directory;
+    if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj())))
         directory->EnableTrack(track, enabled);
 }
 
 // Not matching yet.
 bool cTSAudioMusicManager::GetMusicTrackEnabledState(uint64 category, uint64 track) {
-    cAutoPtr<cTSMusicDirectory> directory;
-    if (_FindMusicDirectoryById(category, reinterpret_cast<void**>(&directory.mPtr)))
-        return directory->IsTrackEnabled(track);
-    return true;
+    cRZAutoRefCount<cTSMusicDirectory> directory;
+    return _FindMusicDirectoryById(category, reinterpret_cast<void**>(directory.AsPPObj())) ? directory->IsTrackEnabled(track)
+                                                                                              : true;
 }
 
 void cTSAudioMusicManager::Pause(float time) {
@@ -229,29 +225,23 @@ void cTSAudioMusicManager::Update(long time) {
     if (mCurrentState) mCurrentState->Update(time);
 }
 
-// Not matching yet.
 bool cTSAudioMusicManager::DoMessage(cIGZMessage2* message) {
-    bool handled = false;
-    cAutoPtr<cIGZMessage2Standard> standard;
-    if (message->QueryInterface(0x65297976, reinterpret_cast<void**>(&standard.mPtr))) {
-        switch (static_cast<cIGZMessage2Standard*>(static_cast<cIGZUnknown*>(message))->GetType()) {
-        case 0xb3:
-        case 0x4c8e7905:
-            handled = _HandleNeighborhoodMessage(standard);
-            break;
-        case 0x4c3220e7:
-            handled = _HandleLotMessage(standard);
-            break;
-        case 0xb6:
-            handled = _HandleTransitionMessages(standard);
-            break;
-        case 0xb4:
-        case 0x2bea2063:
-            handled = _HandleControlPanelModeChange(standard);
-            break;
-        }
+    cRZAutoRefCount<cIGZMessage2Standard> standard;
+    if (!message->QueryInterface(0x65297976, reinterpret_cast<void**>(standard.AsPPObj()))) return false;
+    switch (static_cast<cIGZMessage2Standard*>(static_cast<cIGZUnknown*>(message))->GetType()) {
+    case 0xb3:
+    case 0x4c8e7905:
+        return _HandleNeighborhoodMessage(standard);
+    case 0x4c3220e7:
+        return _HandleLotMessage(standard);
+    case 0xb6:
+        return _HandleTransitionMessages(standard);
+    case 0xb4:
+    case 0x2bea2063:
+        return _HandleControlPanelModeChange(standard);
+    default:
+        return false;
     }
-    return handled;
 }
 
 cTSAudioMusicManager::cTSAudioMusicManager() {}
