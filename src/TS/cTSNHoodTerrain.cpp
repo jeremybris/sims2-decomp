@@ -391,7 +391,70 @@ public:
     virtual uint32 GetRefCount();
 };
 
-class cIGZMessage2;
+class cIGZMessage2 : public cIGZUnknown {};
+
+class cIGZMessage2Standard : public cIGZUnknown {  // guess
+public:
+    virtual void Standard03();
+    virtual uint32 GetType();  // guess
+    virtual void Standard05();
+    virtual void Standard06();
+    virtual void Standard07();
+    virtual void Standard08();
+    virtual int GetData1();  // guess
+};
+
+class cITSTerrainRecord : public cIGZUnknown {  // guess
+public:
+    virtual void Record03();
+    virtual void Record04();
+    virtual void Record05();
+    virtual void Record06();
+    virtual void Record07();
+    virtual void Record08();
+    virtual void Record09();
+    virtual bool Close();  // guess
+};
+
+class cITSStateRegistryOwner {  // guess
+public:
+    virtual void Registry00();
+    virtual void Registry01();
+    virtual void Registry02();
+    virtual void Registry03();
+    virtual void Registry04();
+    virtual void Registry05();
+    virtual void Registry06();
+    virtual void Registry07();
+    virtual void Registry08();
+    virtual void Registry09();
+    virtual void Registry10();
+    virtual void Registry11();
+    virtual void Registry12();
+    virtual void Registry13();
+    virtual void Registry14();
+    virtual void Registry15();
+    virtual bool BeginSave(uint32 group);  // guess
+    virtual void Registry17();
+    virtual void Registry18();
+    virtual void Registry19();
+    virtual void Registry20();
+    virtual void Registry21();
+    virtual void Registry22();
+    virtual void Registry23();
+    virtual void Registry24();
+    virtual void Registry25();
+    virtual void Registry26();
+    virtual void Registry27();
+    virtual void Registry28();
+    virtual void Registry29();
+    virtual void Registry30();
+    virtual void Registry31();
+    virtual void Registry32();
+    virtual void Registry33();
+    virtual bool OpenRecord(const cResourceKey& key, uint32 id, cITSTerrainRecord** record);  // guess
+};
+cITSStateRegistryOwner* GetStateRegistry();
 
 class cIGZMessageTarget2 : public cIGZUnknown {
 public:
@@ -485,6 +548,9 @@ public:
     virtual void UpdateNormals(bool force);
     virtual void UpdateRegion(const cTerrainRect& rect);  // guess
     virtual bool Save();
+    virtual uint32 Unknown40(int value);
+    virtual bool DoMessage(cIGZMessage2* message);
+    void HandleStateMessage(int data);  // guess
     virtual bool SetTerrainType(const cIGZString& name);
     virtual bool GetTerrainType(cIGZString& name);
     virtual void SetTriangleHideStatus(tTriangle& triangle, bool hide, bool notify);
@@ -972,5 +1038,31 @@ void cTSNHoodTerrain::AddPaintInfo(const cRZString& key, const cRZString& value,
     if (count >= 1) {
         info.mCurveEnd = points[count - 1].x;
         info.mUnknown58 = (uint32)ceil(info.mCurveEnd / 10.0f);
+    }
+}
+
+bool cTSNHoodTerrain::Save() {
+    cITSStateRegistryOwner* registry = GetStateRegistry();
+    bool result = registry->BeginSave(Unknown40(0));
+    cRZAutoRefCount<cITSTerrainRecord> record;
+    if (registry->OpenRecord(GetKey(), 0x656b8f0c, record.AsPPObj()))
+        result &= record->Close();
+    else
+        result = false;
+    return result;
+}
+
+// Not matching yet
+bool cTSNHoodTerrain::DoMessage(cIGZMessage2* message) {
+    if (!message) return false;
+    cRZAutoRefCount<cIGZMessage2Standard> standard;
+    if (!message->QueryInterface(0x65297976, (void**)standard.AsPPObj())) return false;
+    switch (standard->GetType()) {
+    case 0xaf:
+    case 0xb1:
+        HandleStateMessage(standard->GetData1());
+        return true;
+    default:
+        return false;
     }
 }
