@@ -23,6 +23,7 @@ public:
 
 class cRZIStream : public cIGZIStream {
 public:
+    virtual ~cRZIStream();
     uint32 mRefCount;
     bool mbNativeOrder;     // guess
     uint32 mUnknownC;       // guess
@@ -62,6 +63,10 @@ public:
 long long __stdcall Swap64(long long value);  // guess
 
 cRZIFStream::cRZIFStream() {}  // guess
+
+cRZIFStream::~cRZIFStream() {
+    delete mStream;
+}
 
 bool cRZIFStream::Skip(unsigned long bytes) {
     mStream->ignore(bytes);

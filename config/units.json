@@ -5151,6 +5151,7 @@
   "functions": {
    "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
    "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??1cRZIFStream@@UAE@XZ": "a01b528c",
    "??_GcRZIFStream@@UAEPAXI@Z": "a01b576f",
    "?GetBinarySint64@cRZIFStream@@QAE_NAA_J@Z": "a01b5da9",
    "?GetFloat32@cRZIFStream@@UAE_NAAM@Z": "a01b5952",
