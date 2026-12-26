@@ -3899,10 +3899,12 @@
    "?SetOutlineColors@cGZWinOptGrp@@UAE_NKKKK@Z": "a095bbd3",
    "?SetValue@cGZWinOptGrp@@UAE_NK@Z": "a095bc1c",
    "?Shutdown@cGZWinOptGrp@@UAE_NXZ": "a095bcc3",
+   "?enumfunc_btncolors@cGZWinOptGrp@@SA_NPAVcIGZWin@@KPAX1@Z": "a095bf81",
    "?set_opt_grp_flag@cGZWinOptGrp@@QAE_NJ_N@Z": "a095c4d1",
    "?update_button_colors@cGZWinOptGrp@@QAEXXZ": "a095c53b",
    "?update_font_flags_button@cGZWinOptGrp@@QAE_NXZ": "a095c563",
-   "?update_font_flags_label@cGZWinOptGrp@@QAE_NXZ": "a095c5d7"
+   "?update_font_flags_label@cGZWinOptGrp@@QAE_NXZ": "a095c5d7",
+   "?update_label_color@cGZWinOptGrp@@QAE_NXZ": "a095c63d"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
