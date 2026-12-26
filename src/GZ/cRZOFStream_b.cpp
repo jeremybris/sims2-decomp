@@ -17,21 +17,34 @@ public:
     virtual bool SetFloat64(double value) = 0;
     virtual bool SetRZCharStr(const char* text) = 0;
     virtual bool SetGZStr(const cIGZString& text) = 0;
-    virtual void Unknown16() = 0;
+    virtual void Unknown16(cIGZOStream* stream) = 0;
     virtual bool SetVoid(const void* data, unsigned long size) = 0;
     virtual bool GetError() = 0;
 };
 
+class cTSObjectSelection;
+
+template <class T>
+class cRefHolder;
+
 class cRZOStream : public cIGZOStream {
 public:
+    virtual uint32 Release();
+    virtual cRefHolder<cTSObjectSelection>& SetSelection(cTSObjectSelection* selection);  // guess
+    virtual cTSObjectSelection* GetSelection();  // guess
+    virtual ~cRZOStream();
+    virtual bool SetNativeOrder(bool value);  // guess
+    virtual void Unknown16(cIGZOStream* stream);
+
     uint32 mRefCount;
     bool mbNativeOrder;  // guess
     uint32 mUnknownC;    // guess
-    std::ostream* mStream;  // guess
 };
 
 class cRZTextOStream : public cRZOStream {
 public:
+    virtual ~cRZTextOStream();
+    std::ostream* mStream;  // guess
     bool mbBinary;     // guess
     bool mbAutoFlush;  // guess
 };
@@ -91,4 +104,8 @@ bool cRZOFStream::SetBinarySint8(char value) {
 
 bool cRZOFStream::SetBinaryUint8(unsigned char value) {
     return SetVoid(&value, 1);
+}
+
+cRZOFStream::~cRZOFStream() {
+    delete mStream;
 }

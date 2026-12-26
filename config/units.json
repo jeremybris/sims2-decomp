@@ -5723,6 +5723,7 @@
  "src/GZ/cRZOFStream_b.cpp": {
   "category": "game",
   "functions": {
+   "??1cRZOFStream@@UAE@XZ": "a01b52d8",
    "?SetBinarySint8@cRZOFStream@@QAE_ND@Z": "a01b63e7"
   },
   "locals": {},
