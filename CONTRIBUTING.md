@@ -58,7 +58,44 @@ If the compiler reports that a path is too long, add `"toolchain": "C:/ts2-toolc
    If the function uses `fs:[0]`, it handles exceptions, so it needs `cpp` or `cpp_size` whatever its class.
 6. Run `python tools/check.py`, then open a pull request.
 
-Stuck on a few bytes? See [docs/matching-notes.md](docs/matching-notes.md).
+Stuck on a few bytes? See the [matching notes](docs/matching-notes.md) and
+[shared knowledge base](docs/knowledge.md) for recorded examples and open questions.
+
+## Plan and reserve a batch
+
+Start with one function. After your first claim-linked PR merges, use a fresh branch at
+upstream main and preview a related group. These commands open no issues.
+
+```powershell
+python tools/preflight.py
+python tools/claim.py list --tier medium
+python tools/claim.py list --class cRZFile
+python tools/claim.py batch --class cRZFile --tier medium --count 5 --dry-run
+```
+
+| Tier | Candidate bytes | Suggested group for experienced contributors |
+|---|---:|---:|
+| easy | 16-64 | 10-20 |
+| medium | 65-256 | 5-10 |
+| hard | 257+ | 1-5 |
+
+Tiers estimate effort from size. The ranked list groups named candidates by class, favoring
+existing units, potential bytes and coverage of known methods. Within each class and tier it
+prefers functions without recorded address references, then larger candidates. Some symbols
+cannot be classified. The existing `list` and `start ADDRESS` commands remain available.
+
+Adjust the class and count to fit the available work and your remaining slots.
+**Removing `--dry-run` opens public issues** using the live candidate list. Availability can
+change since the preview. Each issue goes through normal upstream approval. The seven-day
+term and 20 open claims per account apply across all workers, including pending requests.
+The command stops before posting if it cannot fill the requested group from its snapshot.
+
+Opening several issues is not atomic. Keep the printed `work/claims-*.txt` receipt. Each
+`request ADDRESS` precedes a public request and its `NUMBER ADDRESS` line records the response.
+After a timeout or interruption, compare the receipt with your upstream issues, including
+requests without a recorded response. Never repeat a batch blindly. Check each number with
+`python tools/claim.py status NUMBER`. Start only on a CONFIRMED issue for the intended address.
+Use the single-address command for missing requests once you have ruled out duplicates.
 
 ## Match several functions at once
 
@@ -75,7 +112,34 @@ The `classes` and `packet` commands of `work.py` need tables extracted from the 
 
 ## Required checks for everyone
 
-Run `git fetch origin main` and `python tools/check.py --base origin/main` before submitting.
+Run preflight before each matching batch, after an interruption or rejection and before submitting.
+It fetches the canonical repository into `refs/remotes/sims2-upstream/main`, even if
+`origin` is a fork. It leaves the current branch and working files alone. Read the current
+guides it lists. If behind, preserve edits, merge that upstream ref and review any changed
+instructions before continuing.
+
+```powershell
+python tools/preflight.py --resume 123 124
+python tools/preflight.py --submit 123 124
+python tools/preflight.py --submit 123 124 --pushed origin
+```
+
+Replace the example numbers with all claims for this task. Resume allows unfinished edits.
+Submit requires a clean, committed branch and checks claim ownership, expiry, issue history,
+added addresses, lost matches and allowed paths. It runs source rules and a full rebuild,
+then prints the claim links for the PR. After pushing, specify your fork remote with
+`--pushed` to also check the remote branch of the same name. GitHub checks still apply.
+
+Start each new PR on a fresh branch from current upstream main. A claim number makes a
+useful unique branch name, for example `claim/1234`. Keep using that branch for fixes to the same PR.
+After pushing, compare `git rev-parse HEAD` with the first column of
+`git ls-remote --exit-code FORK refs/heads/BRANCH` using your fork remote and branch name.
+If the push failed, the branch is missing or the commits differ, stop and check the destination.
+Check the files on GitHub's comparison page before opening the PR. An old branch can still
+show files after a squash merge. CI rejects a linked function claim if merging adds no matches.
+
+For manual checks, fetch upstream main and run `python tools/check_rules.py` and
+`python tools/check.py --base UPSTREAM_MAIN` using that fetched revision.
 CI compares the rebuilt addresses to the base commit. A net increase cannot offset a missing
 address. Keep old matches working when refactoring. A duplicate registration may move as long
 as its address still matches. There is no PR label or maintainer exemption for a lost address.
@@ -83,6 +147,10 @@ as its address still matches. There is no PR label or maintainer exemption for a
 For match PRs, maintainers and contributors must both complete the template and link active
 claims. Each reserved new address must belong to the author and be linked. Separately generated
 progress and tooling changes without new matches need no function reservations.
+
+The owner's AI agents also match large rounds in `claude/round-*` branches of this repository.
+Those need no reservations, but CI rejects a round that includes a function anyone has reserved.
+Every other check, the checklist and the size limits apply to rounds too.
 
 Any PR adding at least 3,000 lines, changing more than 30 files or reaching 120,000 diff bytes
 must be split or approved by a different human collaborator, member or owner on the current
@@ -148,7 +216,7 @@ By opening a pull request you dedicate your own contribution to the public domai
 
 - Never commit or post game files, machine code or disassembly.
 - No leaked source or confidential material, and no code copied from projects whose licence doesn't allow it. Names, types and method order from public sources are fine; say where they came from.
-- No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `throw()`, `goto`, pragmas or `noinline`. GitHub's check refuses them; test with `python tools/check_rules.py`.
+- No inline assembly, raw bytes or tricks to steer the compiler: no `volatile`, `noexcept`, `throw()`, `goto`, pragmas or `noinline`. The one exception is `throw()` on a destructor, when the game's destructor calls `__EH_prolog` and yours doesn't (see [matching notes](docs/matching-notes.md)). GitHub's check refuses the rest; test with `python tools/check_rules.py`.
 - No invented functions. If a function only matches when the file has a helper that the game doesn't, it isn't matched yet. An empty constructor marked `// guess` is fine when it only makes the compiler emit a class's tables.
 - Real functions that don't match yet may stay in the source with a `// Not matching yet` comment. Don't record them.
 - Use the shared types in `include/` where they exist, and never copy the string class into a source file. Many existing files still declare their own interfaces; moving those into shared headers is welcome.

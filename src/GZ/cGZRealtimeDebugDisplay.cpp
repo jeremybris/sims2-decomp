@@ -183,11 +183,10 @@ bool cGZRealtimeDebugDisplay::AddLine(cIGZString* text) {
 
 // Not matching yet
 bool cGZRealtimeDebugDisplay::RemoveLine(cIGZString* text) {
-    std::list<cDebugDisplayItem*>::iterator it = mItems.begin();
     cDebugDisplayItem* found = 0;
-    for (; it != mItems.end(); ++it) {
+    for (cDebugDisplayItem* entry : mItems) {
         if (!found) {
-            cDebugTextItem* item = static_cast<cDebugTextItem*>(*it);
+            cDebugTextItem* item = static_cast<cDebugTextItem*>(entry);
             if (item->mType == 0 && item->mText == text)
                 found = item;
         }
@@ -195,6 +194,7 @@ bool cGZRealtimeDebugDisplay::RemoveLine(cIGZString* text) {
     if (found) {
         mItems.remove(found);
         found->Release();
+        found = 0;
         cGZMessage message(0x428e9072);
         MessageServer()->MessageSend(message);
         return true;
@@ -224,11 +224,10 @@ bool cGZRealtimeDebugDisplay::AddBarGraph(float* values, uint32 count) {
 
 // Not matching yet
 bool cGZRealtimeDebugDisplay::RemoveBarGraph(float* values) {
-    std::list<cDebugDisplayItem*>::iterator it = mItems.begin();
     cDebugDisplayItem* found = 0;
-    for (; it != mItems.end(); ++it) {
+    for (cDebugDisplayItem* entry : mItems) {
         if (!found) {
-            cDebugGraphItem* item = static_cast<cDebugGraphItem*>(*it);
+            cDebugGraphItem* item = static_cast<cDebugGraphItem*>(entry);
             if (item->mType == 1 && item->mValues == values)
                 found = item;
         }
@@ -236,6 +235,7 @@ bool cGZRealtimeDebugDisplay::RemoveBarGraph(float* values) {
     if (found) {
         mItems.remove(found);
         found->Release();
+        found = 0;
         cGZMessage message(0x428e9072);
         MessageServer()->MessageSend(message);
         return true;
@@ -264,11 +264,10 @@ bool cGZRealtimeDebugDisplay::AddStripMeter(float* values, uint32 count) {
 
 // Not matching yet
 bool cGZRealtimeDebugDisplay::RemoveStripMeter(float* values) {
-    std::list<cDebugDisplayItem*>::iterator it = mItems.begin();
     cDebugDisplayItem* found = 0;
-    for (; it != mItems.end(); ++it) {
+    for (cDebugDisplayItem* entry : mItems) {
         if (!found) {
-            cDebugGraphItem* item = static_cast<cDebugGraphItem*>(*it);
+            cDebugGraphItem* item = static_cast<cDebugGraphItem*>(entry);
             if (item->mType == 2 && item->mValues == values)
                 found = item;
         }
@@ -276,6 +275,7 @@ bool cGZRealtimeDebugDisplay::RemoveStripMeter(float* values) {
     if (found) {
         mItems.remove(found);
         found->Release();
+        found = 0;
         cGZMessage message(0x428e9072);
         MessageServer()->MessageSend(message);
         return true;

@@ -2,7 +2,7 @@
 #define WINSOCK_API_LINKAGE
 #include <winsock2.h>
 
-#include "IGZUnknown.h"
+#include "cRZString.h"
 #include "cRZAutoRefCount.h"
 
 class cTSWantMessage;  // guess
@@ -38,6 +38,7 @@ public:
     virtual int Set(int code);  // guess
     virtual int Get();  // guess
     virtual void Report(void* target);  // guess
+    const char* Describe();             // guess
 
     int mCode;  // guess
     int mRaw;  // guess
@@ -430,36 +431,6 @@ bool cRZNetStreamSocket::SetConnectionInfo(unsigned long socket, const cRZSocket
     mType = type;
     mProtocol = protocol;
     return true;
-}
-
-// Not matching yet: register allocation differs slightly.
-bool cRZNetStreamSocket::Receive(void* buffer, long* length) {
-    int result;
-    int errorCode;
-    if (*length > 0) {
-        result = recv(mSocket, (char*)buffer, *length, 0);
-        if (result == SOCKET_ERROR) {
-            *length = 0;
-            errorCode = WSAGetLastError();
-            cRZSocketError error(errorCode);
-            mLastError = error;
-            if (errorCode == 0x2733)
-                return true;
-            if (errorCode == 0x2734)
-                return true;
-            return false;
-        }
-        if (result == 0) {
-            *length = 0;
-            cRZSocketError error(0x2749);
-            mLastError = error;
-            CloseSocket();
-            return false;
-        }
-        *length = result >= 0 ? result : 0;
-        return true;
-    }
-    return *length == 0;
 }
 
 bool cRZNetDatagramSocket::QueryInterface(uint32 id, void** out) {
@@ -1107,4 +1078,9 @@ bool cRZNetSocket::ShutdownAsyncSystem() {
         mpWindow = 0;
     }
     return true;
+}
+
+void cRZSocketError::Report(void* target) {
+    const char* description = Describe();
+    static_cast<cIGZString*>(target)->Sprintf("Winsock error %d %s", mRaw, description);
 }

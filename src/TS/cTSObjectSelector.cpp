@@ -267,6 +267,13 @@ public:
     virtual void Unknown20();
     virtual void Unknown21();
     virtual cITSObjectSelector* GetMaster(cITSObjectSelector* selector);  // guess
+    virtual int Unknown23();  // guess
+    virtual int Unknown24();  // guess
+    virtual int Unknown25();  // guess
+    virtual int Unknown26();  // guess
+    virtual int Unknown27();  // guess
+    virtual int Unknown28();  // guess
+    virtual int Unknown29(int id);  // guess
 };
 
 class ITSNeighborhoodSystem : public cIGZUnknown {
@@ -294,6 +301,7 @@ public:
     virtual void Unknown23();
     virtual cITSSelectorSystem* GetSelectorSystem();  // guess
     virtual cITSEntryTable* GetEntryTable();  // guess
+    virtual cITSSelectorSystem* Unknown26();  // guess
 };
 
 class cITSObjectExtension : public cIGZUnknown {
@@ -498,8 +506,17 @@ public:
 
     virtual ~cTSObjectSelector();
 
+    bool IsUnknown88One();  // guess
+    int GetUnknown8CId();  // guess
+    void SetUnknown90(const cGZPersistResourceKey& key, cITSObjectFile* file);  // guess
+    uint32 GetGroupIdValue();  // guess
+    void SetUnknown14(uint32 value);  // guess
+    void SetInitTreeVersion(int value);  // guess
+    uint32 GetUnknownA4();  // guess
+    void SetUnknownA4(uint32 value);  // guess
+
     uint32 mRefCount;          // guess
-    cITSObjectFile* mFile;     // guess
+    tSelectorPtr<cITSObjectFile> mFile;  // guess
     tSelectorPtr<cIGZUnknown> mUnknown10;  // guess
     uint32 mUnknown14;         // guess
     uint32 mUnknown18;         // guess
@@ -518,7 +535,9 @@ public:
     int mInitTreeVersion;      // guess
     tSelectorPtr<cIGZUnknown> mUnknown80;  // guess
     uint32 mFlags;             // guess
-    uint32 mUnknown88[3];
+    uint32 mUnknown88;         // guess
+    uint32 mUnknown8C;         // guess
+    uint32 mUnknown90;         // guess
     int mSaveType;             // guess
     uint32 mUnknown98;         // guess
     uint32 mUnknown9C;         // guess
@@ -913,6 +932,25 @@ void cTSObjectSelector::Unknown74() {
     mUnknownA8.Clear();
 }
 
+bool cTSObjectSelector::IsUnknown88One() { return mUnknown88 == 1; }
+
+int cTSObjectSelector::GetUnknown8CId() { return 0x5b12bf90; }
+
+void cTSObjectSelector::SetUnknown90(const cGZPersistResourceKey& key, cITSObjectFile* file) {
+    mUnknown90 = key.mType;
+    mFile = file;
+}
+
+uint32 cTSObjectSelector::GetGroupIdValue() { return mUnknown90; }
+
+void cTSObjectSelector::SetUnknown14(uint32 value) { mUnknown14 = value; }
+
+void cTSObjectSelector::SetInitTreeVersion(int value) { mInitTreeVersion = value; }
+
+uint32 cTSObjectSelector::GetUnknownA4() { return mUnknownA4; }
+
+void cTSObjectSelector::SetUnknownA4(uint32 value) { mUnknownA4 = value; }
+
 
 class cIEdithMTObjectStub : public cIGZUnknown {  // guess
 public:
@@ -947,6 +985,7 @@ public:
     virtual bool Unknown03(int value, cIEdithMTObjectStub* obj, bool a, bool b);  // guess
     virtual void Unknown04();  // guess
     virtual void SetSlot5(void* value);  // guess
+    bool InitValues(int value, bool a, bool b);  // guess
 
     char mPad04[4];  // guess
     int mField08;  // guess
@@ -960,12 +999,24 @@ public:
 class cTSInteraction {  // guess
 public:
     short GetField12();  // guess
+    short GetField40();  // guess
+    bool GetFlag68();  // guess
+    int GetSelectorValue();  // guess
 
     char mPad[0x12];  // guess
     short mField12;  // guess
+    char mPad14[0x2c];  // guess
+    short mField40;  // guess
+    char mPad42[0x26];  // guess
+    uint32 mField68;  // guess
 };
 
 short cTSInteraction::GetField12() { return mField12; }
+short cTSInteraction::GetField40() { return mField40; }
+bool cTSInteraction::GetFlag68() { return (mField68 >> 11) & 1; }
+int cTSInteraction::GetSelectorValue() {
+    return GetNeighborhoodSystem()->Unknown26()->Unknown29(mField12);
+}
 
 bool cEdithObjectTestSim::Unknown03(int value, cIEdithMTObjectStub* obj, bool a, bool b) {
     mField08 = value;
@@ -974,6 +1025,15 @@ bool cEdithObjectTestSim::Unknown03(int value, cIEdithMTObjectStub* obj, bool a,
     mField0C = 0;
     mField28 = 0;
     SetSlot5(obj->Method95());
+    return true;
+}
+
+bool cEdithObjectTestSim::InitValues(int value, bool a, bool b) {
+    mField08 = value;
+    mByte10 = a;
+    mByte11 = b;
+    mField0C = 0;
+    mField28 = 0;
     return true;
 }
 

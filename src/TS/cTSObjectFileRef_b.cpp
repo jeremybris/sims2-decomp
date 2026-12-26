@@ -542,3 +542,9 @@ long cTSObjectFileRef::SetInfo(cITSPersistDBRecord* record, uint32 type, short i
     }
     return -96;
 }
+
+// Not matching yet
+void cTSObjectFileRef::GetID(cITSPersistDBRecord* record, short* id) {
+    cGZPersistResourceKey key = record->GetKey();
+    *id = key.mInstance;
+}

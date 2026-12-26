@@ -336,7 +336,7 @@ public:
     virtual void Win75();
     virtual void Win76();
     virtual void Win77();
-    virtual void Win78();
+    virtual uint32 Win78();  // guess
     virtual void Win79();
     virtual void Win80();
     virtual void Win81();
@@ -425,7 +425,7 @@ public:
     virtual void Win164();
     virtual void Win165();
     virtual void Win166();
-    virtual void Win167();
+    virtual void Win167(uint32 id, void* message);  // guess
     virtual void NotifyParent(uint32 id, uint32 message, cIGZWin* sender, long data1, long data2);  // guess
 };
 
@@ -435,13 +435,15 @@ public:
     virtual void SetFlag(uint32 flag, bool value);
     virtual ~cGZWin();
     bool IsVisible();
+    void UnknownWindowCall();  // guess
 
     cIGZWinMgr* mWinMgr;  // guess
     uint32 mUnknown08;
     uint32 mRefCount;
     char mUnknown10[0x48];
     uint32 mID;  // guess
-    char mUnknown5C[0x9c];
+    uint32 mUnknown5C;  // guess
+    char mUnknown60[0x98];
 };
 
 class cIGZWinFileBrowser : public cIGZUnknown {
@@ -636,12 +638,12 @@ public:
     virtual void Browser97();
     virtual uint32 Browser98();                  // guess
     virtual bool Browser99(uint32 width);        // guess
-    virtual void Browser100();
-    virtual void Browser101();
-    virtual void Browser102();
-    virtual void Browser103();
+    virtual bool GetHighlightColor(uint32& color);     // guess
+    virtual uint32 GetHighlightNativeColor();          // guess
+    virtual bool SetHighlightColor(uint32 color);      // guess
+    virtual bool SetHighlightRZColor(cRZColor color);  // guess
     virtual void Browser104();
-    virtual void Browser105();
+    virtual bool SetUnknown37C(cIGZBuffer* buffer);    // guess
     virtual bool Browser106();                   // guess
     virtual void Browser107(bool value);         // guess
     virtual void Browser108(bool live);          // guess
@@ -652,7 +654,7 @@ public:
     virtual void Browser113();
     virtual void Browser114();
     virtual void Browser115();
-    virtual void UpdatePath();           // guess
+    virtual bool UpdatePath();           // guess
     virtual void UpdateDirectoryList();  // guess
     virtual void UpdateFileList();       // guess
     virtual void Browser119();
@@ -669,7 +671,6 @@ public:
 
     uint32 FindGridRow(const cRZString* text) const;  // guess
     cIGZBuffer* GetUnknown37C();  // guess
-    bool SetUnknown37C(cIGZBuffer* buffer);  // guess
     uint32 GetUnknownValue();  // guess
     bool ClearUnknownItems();  // guess
     bool ActivateUnknownItem(uint32 index);  // guess
@@ -730,7 +731,8 @@ public:
     bool mbLineGrid;            // guess
     bool mbColumnGrid;          // guess
     bool mbOutlineUse;          // guess
-    char mUnknown377[5];        // 0x377
+    bool mUnknown377[1];        // 0x377
+    uint32 mHighlightColor;     // 0x378  guess
     cIGZBuffer* mpUnknown37C;   // 0x37c // guess
     char mUnknown380[8];        // 0x380
     bool mbDirty;
@@ -1594,4 +1596,50 @@ void HeapInsertUnknown(long* first, long hole, long top, long* value, sUnknownSo
         hole = parent;
     }
     first[hole] = *value;
+}
+
+bool cGZWinFileBrowser::GetHighlightColor(uint32& color) {
+    color = mHighlightColor;
+    return true;
+}
+
+uint32 cGZWinFileBrowser::GetHighlightNativeColor() {
+    return Window().ConvertColor(mHighlightColor);
+}
+
+bool cGZWinFileBrowser::SetHighlightColor(uint32 color) {
+    mHighlightColor = color;
+    mUnknown377[0] = 1;
+    Window().Invalidate();
+    return true;
+}
+
+// Not matching yet
+bool cGZWinFileBrowser::SetHighlightRZColor(cRZColor color) {
+    mHighlightColor = Window().ConvertNativeColor(color.mColor);
+    mUnknown377[0] = 1;
+    Window().Invalidate();
+    return true;
+}
+
+void cGZWinFileBrowser::Browser109() {
+    Window().UnknownWindowCall();
+}
+
+bool cGZWinFileBrowser::UpdatePath() {
+    if (!DirectoryExists(mDirectory)) mDirectory = mDefaultDirectory;
+    struct {  // guess
+        uint32 type;
+        uint32 data;
+        const cIGZString* directory;
+        uint32 unused;
+    } message;
+    message.data = Window().Win78();
+    message.unused = 0;
+    message.type = 0x7abe7205;
+    message.directory = &mDirectory;
+    Window().Win167(Window().mUnknown5C, &message);
+    UpdateFileList();
+    UpdateDirectoryList();
+    return true;
 }

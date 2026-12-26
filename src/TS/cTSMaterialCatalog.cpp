@@ -10,6 +10,9 @@ struct cPersistKey {  // guess
     uint32 mGroup;
     uint32 mInstance;
     uint32 mUnknown0C;
+
+    uint32 GetGroup() const { return mGroup; }  // guess
+    void SetGroup(uint32 group) { mGroup = group; }  // guess
 };
 struct cGZPersistResourceKey {
     uint32 mParts[4];
@@ -43,6 +46,12 @@ public:
 };
 
 typedef std::vector<cGZPersistResourceKey, cRZAllocator<cGZPersistResourceKey> > tKeyList;
+class cRZAllocString : public std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > {  // guess
+public:
+    cRZAllocString() {}
+    cRZAllocString(const char* text);
+    bool IsEqualNoCase(const cRZAllocString& other) const { return _stricmp(c_str(), other.c_str()) == 0; }  // guess
+};
 
 template <class T>
 class cRefHolder {  // guess
@@ -55,6 +64,18 @@ public:
     }
     ~cRefHolder() {
         if (mPtr) mPtr->Release();
+    }
+    cRefHolder& operator=(const cRefHolder& other) {
+        if (&other != this) {
+            T* ptr = other.mPtr;
+            T* old = mPtr;
+            if (ptr != old) {
+                if (ptr) ptr->AddRef();
+                mPtr = ptr;
+                if (old) old->Release();
+            }
+        }
+        return *this;
     }
     T* operator->() const { return mPtr; }
     operator T*() const { return mPtr; }
@@ -90,6 +111,13 @@ public:
     virtual void Segment17();
     virtual void Segment18();
     virtual void GetKeyList(tKeyList& keys, cMaterialKeyFilter* filter);  // guess
+    virtual void Segment20();
+    virtual void Segment21();
+    virtual void Segment22();
+    virtual void Segment23();
+    virtual void Segment24();
+    virtual void Segment25();
+    virtual bool DeleteRecord(const cPersistKey& key);  // guess
 };
 
 class cIGZServiceManager : public cIGZUnknown {  // guess
@@ -156,12 +184,22 @@ public:
     uint32 mUnknown08[5];
 };
 
-class cTSNewNeighborhoodBase1 {  // guess
+class cRZUnknown {  // guess
 public:
-    cTSNewNeighborhoodBase1();
+    cRZUnknown();
     virtual void Base00();
     uint32 mUnknown04;  // guess
 };
+
+// Identifies who made a material.
+struct cMaterialCreator {  // guess
+    cMaterialCreator() {}
+    void ToString(cRZAllocString& text) const;  // guess
+
+    uint32 mParts[4];
+};
+
+cMaterialCreator ParseMaterialCreator(const char* text);  // guess
 
 extern const char* kMaterialSuffix;  // guess
 
@@ -172,12 +210,62 @@ public:
     virtual void Entry05(); virtual void Entry06(); virtual void Entry07(); virtual void Entry08();
     virtual void Entry09(); virtual void Entry10(); virtual void Entry11();
     virtual int GetEntryType();  // guess
+    virtual const char* GetName();  // guess
+    virtual const cMaterialCreator* GetCreator();  // guess
+    virtual uint32 GetFlags();  // guess
 };
-class cITSModelMaterialEntry : public cIGZUnknown {};  // guess
+
+class cITSProperty {  // guess
+public:
+    ~cITSProperty() {}
+    virtual void Unknown00();
+};
+
+class cPropertyUint32 : public cITSProperty {
+public:
+    cPropertyUint32(uint32 value = 0) : mValue(value) {}
+    virtual void Unknown00();
+
+    uint32 mValue;
+};
+
+class cPropertyString : public cITSProperty {  // guess
+public:
+    cPropertyString() {}
+    cPropertyString(const char* value);
+    virtual void Unknown00();
+
+    cRefHolder<cIGZString> mValue;
+};
+
+class cITSPropertySet : public cIGZUnknown {  // guess
+public:
+    virtual void SetProperty(const cRZAllocString& name, const cITSProperty& property);  // guess
+    virtual void P04(); virtual void P05(); virtual void P06(); virtual void P07(); virtual void P08();
+    virtual bool GetProperty(const cRZAllocString& name, cITSProperty& property);  // guess
+};
+
+// A material's own data.
+class cTSModelMaterialEntryBase : public cITSModelMaterialEntryBase {  // guess
+public:
+    void SaveProperties(cITSPropertySet* properties);  // guess
+    void LoadProperties(cITSPropertySet* properties);  // guess
+
+    void SetName(const char* name);  // guess
+    void SetCreator(const cMaterialCreator& creator);  // guess
+    void SetFlags(uint32 flags);  // guess
+};
+class cITSModelMaterialEntry : public cIGZUnknown {  // guess
+public:
+    virtual cITSModelMaterialEntryBase* GetMaterial();  // guess
+    virtual uint32 GetMaterialType();  // guess
+    virtual cRZAllocString GetName();  // guess
+    virtual cRZAllocString GetSubsetName();  // guess
+};
 
 class cIGZResourceFactoryBase : public cIGZUnknown {};  // guess
 
-class cMaterialEntryFactory : public cIGZResourceFactoryBase, public cTSNewNeighborhoodBase1 {  // guess
+class cMaterialEntryFactory : public cIGZResourceFactoryBase, public cRZUnknown {  // guess
 public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
@@ -186,7 +274,7 @@ public:
 
 class cITSMaterialResources : public cIGZUnknown {  // guess
 public:
-    virtual void R03();
+    virtual bool GetResource(const cGZPersistResourceKey& key, uint32 iid, void** out, int a, void* b);  // guess
     virtual void R04();
     virtual void R05();
     virtual void R06();
@@ -272,7 +360,7 @@ public:
     virtual void F08(); virtual void F09(); virtual void F10(); virtual void F11(); virtual void F12();
     virtual void F13(); virtual void F14(); virtual void F15(); virtual void F16(); virtual void F17();
     virtual void F18(); virtual void F19(); virtual void F20(); virtual void F21();
-    virtual bool OpenPacked(uint32 iid, cIGZPersistDBSegment** out, int mode, const cRZString& name, const char* folder);  // guess
+    virtual bool OpenPacked(uint32 iid, cIGZPersistDBSegment** out, int mode, const cIGZString& name, const char* folder);  // guess
 };
 
 class cRZPath {
@@ -308,23 +396,23 @@ public:
     virtual bool DoMessage(cIGZMessage2* message) = 0;
 };
 
-typedef std::vector<cRefHolder<cITSModelMaterialEntry> > tMaterials;
-typedef std::vector<cRefHolder<cITSModelMaterialEntryBase> > tEntryList;
+typedef std::vector<cRefHolder<cITSModelMaterialEntry>, cRZAllocator<cRefHolder<cITSModelMaterialEntry> > > tMaterials;
 struct cLessStringNoCase {  // guess
-    bool operator()(const std::string& a, const std::string& b) const;
+    bool operator()(const std::string& a, const std::string& b) const { return _stricmp(a.c_str(), b.c_str()) < 0; }
 };
-typedef std::map<std::string, tEntryList*, cLessStringNoCase> tNameMap;
+typedef std::map<std::string, tMaterials*, cLessStringNoCase> tNameMap;
+
 
 class cITSMaterialCatalog : public cIGZUnknown {
 public:
     virtual bool AddEntry(cITSModelMaterialEntryBase* entry, cIGZPersistDBSegment* segment) = 0;
-    virtual void DeleteEntry(cITSModelMaterialEntry* entry) = 0;
+    virtual bool DeleteEntry(cITSModelMaterialEntry* entry) = 0;
     virtual uint32 ParseCatalog() = 0;
     virtual uint32 ParseSegment(cIGZPersistDBSegment* segment) = 0;
     virtual void RemoveAllEntries() = 0;
-    virtual void QueryMaterials(tMaterials& out, const cRZString& name, const void* a, void* b) = 0;              // guess
-    virtual void QueryMaterials(tMaterials& out, uint32 type, const cRZString* name, const void* a, void* b) = 0;  // guess
-    virtual void Catalog10() = 0;
+    virtual void QueryMaterials(tMaterials& out, uint32 type, const std::string* name, const cRZAllocString* subset, const cMaterialCreator* creator) = 0;  // guess
+    virtual void QueryMaterials(tMaterials& out, const std::string& name, const cRZAllocString* subset, const cMaterialCreator* creator) = 0;              // guess
+    virtual void InsertEntry(cITSModelMaterialEntry* entry) = 0;  // guess
     virtual bool AddPackedMaterialsFile(const char* path, cIGZPersistDBSegment** out) = 0;
     virtual bool AddUnpackedMaterialsDirectory(const char* path, cIGZPersistDBSegment** out) = 0;
 };
@@ -338,28 +426,41 @@ public:
     virtual bool Shutdown();
     virtual bool DoMessage(cIGZMessage2* message);
     virtual bool AddEntry(cITSModelMaterialEntryBase* entry, cIGZPersistDBSegment* segment);
-    virtual void DeleteEntry(cITSModelMaterialEntry* entry);
+    virtual bool DeleteEntry(cITSModelMaterialEntry* entry);
     virtual uint32 ParseCatalog();
     virtual uint32 ParseSegment(cIGZPersistDBSegment* segment);
     virtual void RemoveAllEntries();
-    virtual void QueryMaterials(tMaterials& out, const cRZString& name, const void* a, void* b);
-    virtual void QueryMaterials(tMaterials& out, uint32 type, const cRZString* name, const void* a, void* b);
-    virtual void Catalog10();
+    virtual void QueryMaterials(tMaterials& out, uint32 type, const std::string* name, const cRZAllocString* subset, const cMaterialCreator* creator);
+    virtual void QueryMaterials(tMaterials& out, const std::string& name, const cRZAllocString* subset, const cMaterialCreator* creator);
+    virtual void InsertEntry(cITSModelMaterialEntry* entry);
     virtual bool AddPackedMaterialsFile(const char* path, cIGZPersistDBSegment** out);
     virtual bool AddUnpackedMaterialsDirectory(const char* path, cIGZPersistDBSegment** out);
 
     void setup_segments();
-    void CollectList(tMaterials& out, tEntryList* list, const void* a, void* b);  // guess
-    void CollectNames(tMaterials& out, tNameMap* names, const void* a, void* b);  // guess
+    void CollectList(tMaterials& out, tMaterials* list, const cRZAllocString* subset, const cMaterialCreator* creator);  // guess
+    void CollectNames(tMaterials& out, tNameMap* names, const cRZAllocString* subset, const cMaterialCreator* creator);  // guess
 
     uint32 mCount;                             // guess
     std::map<uint32, tNameMap*> mByType;       // guess
-    std::map<std::string, tEntryList*> mByName;  // guess
+    tNameMap mByName;                          // guess
     cTerrainMessageRegistration mRegistration;
     cIGZPersistDBSegment* mDefaultSegment;  // guess
 };
 
 void LoadMaterialEntry(const cGZPersistResourceKey& key, cTSMaterialCatalog* catalog);  // guess
+
+// Not matching yet
+void cMaterialCreator::ToString(cRZAllocString& text) const {
+    static char buffer[37];
+    sprintf(buffer, "%08x-", mParts[0]);
+    sprintf(buffer + 9, "%04x-", mParts[1] >> 16);
+    sprintf(buffer + 14, "%04x-", mParts[1] & 0xffff);
+    sprintf(buffer + 19, "%04x-", mParts[2] >> 16);
+    sprintf(buffer + 24, "%04x", mParts[2] & 0xffff);
+    sprintf(buffer + 28, "%08x", mParts[3]);
+    buffer[36] = 0;
+    text = static_cast<const cRZAllocString&>(buffer);
+}
 
 bool cTSMaterialCatalog::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -400,17 +501,16 @@ bool cTSMaterialCatalog::DoMessage(cIGZMessage2* message) {
     return false;
 }
 
-// Not matching yet
 bool cTSMaterialCatalog::AddEntry(cITSModelMaterialEntryBase* entry, cIGZPersistDBSegment* segment) {
     cITSMaterialResources* resources = GetStateRegistry()->GetMaterialResources();
     cPersistKey key;
     entry->GetKey(key);
-    uint32 instance = key.mInstance;
-    if (!instance) {
+    if (!key.mInstance) {
+        uint32 instance;
         GetResourceFactory()->NewInstance(instance);
         key.mInstance = instance;
     }
-    if (!key.mGroup) key.mGroup = 0x8c6965ac;
+    if (!key.GetGroup()) key.SetGroup(0x8c6965ac);
     switch (entry->GetEntryType()) {
     case 1:
         key.mType = 0x4c697e5a;
@@ -420,9 +520,10 @@ bool cTSMaterialCatalog::AddEntry(cITSModelMaterialEntryBase* entry, cIGZPersist
     cIGZPersistDBSegment* target = 0;
     if (segment)
         target = segment;
-    else
+    else {
         resources->FindDBSegment(key, &target);
-    if (!target) target = mDefaultSegment;
+        if (!target) target = mDefaultSegment;
+    }
     if (!target) return false;
     if (resources->Exists(key)) resources->Remove(key);
     entry->SetKey(key);
@@ -441,6 +542,111 @@ uint32 cTSMaterialCatalog::ParseCatalog() {
     return mCount;
 }
 
+void cTSModelMaterialEntryBase::SaveProperties(cITSPropertySet* properties) {
+    GetStateRegistry()->GetMaterialResources();
+    cRZAllocString creator;
+    GetCreator()->ToString(creator);
+    if (GetEntryType() == 0) properties->SetProperty("type", cPropertyString("none"));
+    properties->SetProperty("flags", cPropertyUint32(GetFlags()));
+    properties->SetProperty("name", cPropertyString(GetName()));
+    properties->SetProperty("creator", cPropertyString(creator.c_str()));
+}
+
+void cTSModelMaterialEntryBase::LoadProperties(cITSPropertySet* properties) {
+    cPropertyUint32 number;
+    cPropertyString text;
+    if (properties->GetProperty("flags", number)) SetFlags(number.mValue);
+    if (properties->GetProperty("name", text)) SetName(text.mValue->ToChar());
+    if (properties->GetProperty("creator", text)) SetCreator(ParseMaterialCreator(text.mValue->ToChar()));
+}
+
+// Not matching yet
+bool cTSMaterialCatalog::DeleteEntry(cITSModelMaterialEntry* entry) {
+    tNameMap* names = mByType[entry->GetMaterialType()];
+    if (names) {
+        cRZString lower(entry->GetName().c_str());
+        lower.MakeLower();
+        if (!lower.EndsWith(kMaterialSuffix, 5, true)) lower.append(kMaterialSuffix);
+        tMaterials* list = (*names)[static_cast<const std::string&>(lower.ToChar())];
+        if (list) {
+            for (tMaterials::iterator it = list->begin(); it != list->end(); ++it) {
+                if (*it == entry) {
+                    list->erase(it);
+                    break;
+                }
+            }
+            mByName[static_cast<const std::string&>(lower.ToChar())] = list;
+        }
+    }
+    cPersistKey key;
+    entry->GetMaterial()->GetKey(key);
+    if (!key.mInstance || !key.mGroup) return false;
+    cITSMaterialResources* resources = GetStateRegistry()->GetMaterialResources();
+    if (resources->Exists(key)) resources->Remove(key);
+    cIGZPersistDBSegment* segment = 0;
+    resources->FindDBSegment(key, &segment);
+    if (!segment) return false;
+    return segment->DeleteRecord(key);
+}
+
+// Not matching yet
+void cTSMaterialCatalog::InsertEntry(cITSModelMaterialEntry* entry) {
+    if (!entry) return;
+    tNameMap* names = mByType[entry->GetMaterialType()];
+    if (!names) {
+        names = new tNameMap;
+        mByType[entry->GetMaterialType()] = names;
+    }
+    cRZString lower(entry->GetName().c_str());
+    lower.MakeLower();
+    if (!lower.EndsWith(kMaterialSuffix, 5, true)) lower.append(kMaterialSuffix);
+    tMaterials* list = (*names)[static_cast<const std::string&>(lower.ToChar())];
+    if (!list) {
+        list = new tMaterials;
+        (*names)[static_cast<const std::string&>(lower.ToChar())] = list;
+    }
+    tMaterials::iterator it = list->begin();
+    for (; it != list->end(); ++it) {
+        cITSModelMaterialEntry* other = *it;
+        if (other == entry || (other->GetSubsetName().IsEqualNoCase(entry->GetSubsetName()) &&
+                               _stricmp(other->GetMaterial()->GetName(), entry->GetMaterial()->GetName()) == 0))
+            break;
+    }
+    if (it == list->end()) {
+        list->push_back(entry);
+        mCount++;
+    }
+    mByName[static_cast<const std::string&>(lower.ToChar())] = list;
+}
+
+void cTSMaterialCatalog::CollectList(tMaterials& out, tMaterials* list, const cRZAllocString* subset, const cMaterialCreator* creator) {
+    if (!list) return;
+    for (tMaterials::iterator it = list->begin(); it != list->end(); ++it) {
+        cITSModelMaterialEntry* entry = *it;
+        if ((!subset || subset->IsEqualNoCase(entry->GetSubsetName())) &&
+            (!creator || memcmp(creator, entry->GetMaterial()->GetCreator(), sizeof(cMaterialCreator)) == 0))
+            out.push_back(entry);
+    }
+}
+
+void cTSMaterialCatalog::CollectNames(tMaterials& out, tNameMap* names, const cRZAllocString* subset, const cMaterialCreator* creator) {
+    if (!names) return;
+    for (tNameMap::iterator it = names->begin(); it != names->end(); ++it) CollectList(out, it->second, subset, creator);
+}
+
+void LoadMaterialEntry(const cGZPersistResourceKey& key, cTSMaterialCatalog* catalog) {
+    cITSMaterialResources* resources = GetStateRegistry()->GetMaterialResources();
+    cRefHolder<cITSModelMaterialEntryBase> material;
+    if (!resources->GetResource(key, 0x2c696643, reinterpret_cast<void**>(&material.mPtr), 0, 0)) return;
+    switch (material->GetEntryType()) {
+    case 1: {
+        cRefHolder<cITSModelMaterialEntry> entry;
+        material->QueryInterface(0x4c697e55, reinterpret_cast<void**>(&entry.mPtr));
+        catalog->InsertEntry(entry);
+    }
+    }
+}
+
 // Not matching yet
 uint32 cTSMaterialCatalog::ParseSegment(cIGZPersistDBSegment* segment) {
     cRefHolder<cIGZPersistDBSegment> holder(segment);
@@ -457,60 +663,62 @@ uint32 cTSMaterialCatalog::ParseSegment(cIGZPersistDBSegment* segment) {
 
 // Not matching yet
 void cTSMaterialCatalog::RemoveAllEntries() {
-    for (std::map<uint32, tNameMap*>::iterator it = mByType.begin(); it != mByType.end(); ++it) {
+    for (std::map<uint32, tNameMap*>::iterator it = mByType.begin(); it != mByType.end();) {
         tNameMap* names = it->second;
         if (names) {
-            for (tNameMap::iterator name = names->begin(); name != names->end(); ++name) delete name->second;
-            delete names;
+            for (tNameMap::iterator name = names->begin(); name != names->end();) {
+                tMaterials* list = name->second;
+                ++name;
+                delete list;
+            }
         }
+        ++it;
+        delete names;
     }
     mByType.clear();
     mByName.clear();
 }
 
-// Not matching yet
-void cTSMaterialCatalog::QueryMaterials(tMaterials& out, const cRZString& name, const void* a, void* b) {
+void cTSMaterialCatalog::QueryMaterials(tMaterials& out, const std::string& name, const cRZAllocString* subset, const cMaterialCreator* creator) {
     out.clear();
     if (!mByName.empty()) {
-        cRZString lower(static_cast<const std::string&>(name));
+        cRZString lower(name);
         lower.MakeLower();
         if (!lower.EndsWith(kMaterialSuffix, 5, true)) lower.append(kMaterialSuffix);
-        CollectList(out, mByName[lower.ToChar()], a, b);
+        CollectList(out, mByName[static_cast<const std::string&>(lower.ToChar())], subset, creator);
     }
 }
 
-// Not matching yet
-void cTSMaterialCatalog::QueryMaterials(tMaterials& out, uint32 type, const cRZString* name, const void* a, void* b) {
+void cTSMaterialCatalog::QueryMaterials(tMaterials& out, uint32 type, const std::string* name, const cRZAllocString* subset, const cMaterialCreator* creator) {
     out.clear();
     if (!mByType.empty()) {
         if (type) {
             tNameMap* names = mByType[type];
             if (names) {
                 if (name) {
-                    cRZString lower(static_cast<const std::string&>(*name));
+                    cRZString lower(*name);
                     lower.MakeLower();
                     if (!lower.EndsWith(kMaterialSuffix, 5, true)) lower.append(kMaterialSuffix);
-                    CollectList(out, (*names)[lower.ToChar()], a, b);
+                    tMaterials* list = (*names)[static_cast<const std::string&>(lower.ToChar())];
+                    CollectList(out, list, subset, creator);
                 } else {
-                    CollectNames(out, names, a, b);
+                    CollectNames(out, names, subset, creator);
                 }
             }
         } else {
             for (std::map<uint32, tNameMap*>::iterator it = mByType.begin(); it != mByType.end(); ++it)
-                CollectNames(out, it->second, a, b);
+                CollectNames(out, it->second, subset, creator);
         }
     }
 }
 
-// Not matching yet
 bool cTSMaterialCatalog::AddPackedMaterialsFile(const char* path, cIGZPersistDBSegment** out) {
     cRZString name(path);
     if (cRZFile::FileExists(name)) {
         cResourceManagerPtr fileSystemPtr(0x9af5e924);
         cRZPath fullPath(name);
         cITSFileSystem* fileSystem = static_cast<cITSFileSystem*>(fileSystemPtr.mPtr);
-        const cRZString& fileName = fullPath.GetName();
-        return fileSystem->OpenPacked(0x656b8f0c, out, 2, fileName, fullPath.GetFolder(true, true));
+        return fileSystem->OpenPacked(0x656b8f0c, out, 2, fullPath.GetName(), fullPath.GetFolder(true, true));
     }
     return false;
 }

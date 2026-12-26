@@ -567,15 +567,14 @@ bool cTSWinProcNeighborhoodImport::Initialize(cIGZScriptableControlSet** control
     return false;
 }
 
-// Not matching yet
 int cTSWinProcNeighborhoodImport::Show() {
     if (mDialog && !mShowing) {
         cWinMgrRef winMgr;
         if (winMgr.mPtr) {
             mShowing = true;
             if (winMgr->GetMainWindow()) {
-                mDialog->Move((winMgr->GetMainWindow()->GetW() - mDialog->GetW()) / 2,
-                              (winMgr->GetMainWindow()->GetH() - mDialog->GetH()) / 2);
+                mDialog->Move((winMgr.mPtr->GetMainWindow()->GetW() - mDialog->GetW()) / 2,
+                              (winMgr.mPtr->GetMainWindow()->GetH() - mDialog->GetH()) / 2);
             }
             if (mPreview) mPreview->AsIGZWin()->Disable();
             if ((mType == 5 || mType == 6 || mType == 7) && !mTitleFormat.empty()) {

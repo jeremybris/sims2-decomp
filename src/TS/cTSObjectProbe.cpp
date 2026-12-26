@@ -52,18 +52,40 @@ public:
 
 cITSNeighborhoodSystem* GetNeighborhoodSystem();
 
-// Deletes the sample array when the probe goes away.
-class cSampleArray {  // guess
+// Average of the last samples, worked out again only after a new sample.
+class cRunningAverage {  // guess
 public:
-    cSampleArray() : mPtr(0) {}
-    ~cSampleArray() { delete[] mPtr; }
-    double& operator[](int index) { return mPtr[index]; }
+    cRunningAverage() : mSamples(0) {}
+    ~cRunningAverage() { delete[] mSamples; }
+    double& GetAverage() {
+        if (mbDirty) {
+            int count = std::min(mMax, mCount);
+            double total = 0.0;
+            for (int i = 0; i < count; i++) total += mSamples[i];
+            if (count > 0) total /= count;
+            mbDirty = false;
+            return mAverage = total;
+        }
+        return mAverage;
+    }
 
-    double* mPtr;
+    double* mSamples;
+    int mCount;
+    int mMax;
+    bool mbDirty;
+    double mAverage;
 };
 
 struct cTSProbePrim {  // guess
-    cTSProbePrim() : mUnknown24(0), mCount(0), mUnknown2c(0), mTime(0), mUnknown34(0), mUnknown36(0), mUnknown38(0) {}
+    cTSProbePrim() {
+        mUnknown34 = 0;
+        mUnknown36 = 0;
+        mUnknown38 = 0;
+        mTime = 0;
+        mUnknown2c = 0;
+        mUnknown24 = 0;
+        mCount = 0;
+    }
     long mPrim;
     cRZString mName;
     long mUnknown24;
@@ -149,11 +171,7 @@ public:
 
     uint32 mRefCount;
     cRZStopwatch mSimTimer;
-    cSampleArray mSamples;
-    int mSampleCount;
-    int mSampleMax;
-    bool mAverageDirty;
-    double mAverage;
+    cRunningAverage mSimTime;
     std::vector<cTSProbeFrame> mFrames;
     long mFrame;
     bool mPaused;
@@ -189,11 +207,16 @@ void cTSObjectProbe::BeginSim() {
 void cTSObjectProbe::EndSim() {
     if (!mPaused) {
         mSimTimer.Stop();
-        int index = mSampleCount++ % mSampleMax;
-        mSamples[index] = mSimTimer.GetElapsed();
+        int sample = mSimTime.mCount;
+        sample %= mSimTime.mMax;
+        mSimTime.mCount++;
+        double time = mSimTimer.GetElapsed();
+        mSimTime.mSamples[sample] = time;
         mSimTimer.Restart();
-        mAverageDirty = true;
-        cTSProbeFrame& frame = mFrames[mFrame % 300];
+        mSimTime.mbDirty = true;
+        long index = mFrame;
+        index %= 300;
+        cTSProbeFrame& frame = mFrames[index];
         for (size_t i = 0; i < frame.mTrees.size(); i++) {
             frame.mTrees[i].mTreeTimer.Stop();
             long elapsed = frame.mTrees[i].mTreeTimer.GetElapsed();
@@ -206,15 +229,7 @@ void cTSObjectProbe::EndSim() {
 
 // Not matching yet
 double cTSObjectProbe::GetAverageSimTime() {
-    if (mAverageDirty) {
-        int count = std::min(mSampleMax, mSampleCount);
-        double total = 0.0;
-        for (int i = 0; i < count; i++) total += mSamples[i];
-        if (count > 0) total /= count;
-        mAverageDirty = false;
-        mAverage = total;
-    }
-    return static_cast<long>(mAverage);
+    return static_cast<long>(mSimTime.GetAverage());
 }
 
 void cTSObjectProbe::BeginPrim() {
@@ -225,10 +240,11 @@ void cTSObjectProbe::EndAnim() {
     if (!mPaused) mFrames[mFrame % 300].mTimer.Stop();
 }
 
-// Not matching yet
 void cTSObjectProbe::BeginLoco() {
     if (!mPaused) {
-        cTSProbeFrame& frame = mFrames[mFrame % 300];
+        long index = mFrame;
+        index %= 300;
+        cTSProbeFrame& frame = mFrames[index];
         frame.mTrees[frame.mCurrent].mPrimTimer.Restart();
     }
 }
@@ -236,7 +252,9 @@ void cTSObjectProbe::BeginLoco() {
 // Not matching yet
 void cTSObjectProbe::EndPrim(long prim) {
     if (!mPaused) {
-        cTSProbeFrame& frame = mFrames[mFrame % 300];
+        long index = mFrame;
+        index %= 300;
+        cTSProbeFrame& frame = mFrames[index];
         frame.mTrees[frame.mCurrent].mPrimTimer.Stop();
         cTSProbeTree& tree = frame.mTrees[frame.mCurrent];
         size_t i;
@@ -252,10 +270,11 @@ void cTSObjectProbe::EndPrim(long prim) {
     }
 }
 
-// Not matching yet
 void cTSObjectProbe::BeginTree(cRZString& name, short argument1, short argument2, bool skipped) {
     if (!mPaused) {
-        cTSProbeFrame& frame = mFrames[mFrame % 300];
+        long index = mFrame;
+        index %= 300;
+        cTSProbeFrame& frame = mFrames[index];
         frame.mCurrent = 0;
         size_t i;
         for (i = 0; i < frame.mTrees.size(); i++) {
@@ -282,10 +301,11 @@ void cTSObjectProbe::BeginTree(cRZString& name, short argument1, short argument2
     }
 }
 
-// Not matching yet
 void cTSObjectProbe::EndTree() {
     if (!mPaused) {
-        cTSProbeFrame& frame = mFrames[mFrame % 300];
+        long index = mFrame;
+        index %= 300;
+        cTSProbeFrame& frame = mFrames[index];
         if (frame.mCurrent) {
             frame.mTrees[frame.mCurrent].mTreeTimer.Stop();
             long elapsed = frame.mTrees[frame.mCurrent].mTreeTimer.GetElapsed();

@@ -484,7 +484,7 @@ public:
     void SetNormalOperationID(uint32 id);                   // guess
     void SetCurrentOperation(int operation);                // guess
     void UpdateTerrainDisplay();                            // guess
-    void SetInverted(bool inverted);                        // guess
+    void SetInverted(uint32 inverted);                      // guess
     void PlaceCursor(const cTSLocation& location);          // guess
     void ApplyTerrainSculptBrush(const cTSLocation& location);  // guess
 
@@ -496,7 +496,7 @@ public:
     uint32 mChoice;         // guess
     bool mbChanged;         // guess
     bool mbUnknown89;       // guess
-    uint32 mUnknown8c;
+    uint32 mInverted;       // guess
     int mOperation;         // guess
     uint32 mUnknown94;
     cSculptOwner* mOwner;   // guess
@@ -636,12 +636,12 @@ bool cTSUserToolTerrainSculpt::Shutdown() {
 void cTSUserToolTerrainSculpt::StateChange(uint32 state) {
     switch ((uint16)state) {
     case 1:
-        SetInverted(false);
+        SetInverted(0);
         break;
     case 2:
         break;
     case 3:
-        SetInverted(true);
+        SetInverted(1);
         break;
     }
 }
@@ -712,5 +712,19 @@ void cTSUserToolTerrainSculpt::OnDrag(const cTSLocation& location) {
         mLastLocation = location;
         PlaceCursor(location);
         if (mTool.mHolder.mPtr) SetToolState(mTool->GetCost());
+    }
+}
+
+void cTSUserToolTerrainSculpt::SetInverted(uint32 inverted) {
+    if (mInverted != inverted) {
+        int operation = mOperation;
+        mInverted = inverted;
+        if (inverted == 1) {
+            if (operation == 1)
+                operation = 2;
+            else if (operation == 2)
+                operation = 1;
+        }
+        SetCurrentOperation(operation);
     }
 }

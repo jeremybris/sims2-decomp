@@ -1,3 +1,4 @@
+#include <list>
 #include <utility>
 #include <vector>
 
@@ -334,7 +335,7 @@ public:
     virtual bool Shutdown();
 
     bool EnsureScriptInterpreter();   // guess
-    void PushParent();
+    bool PushParent();
     bool PopParent();
     cIGZScriptableWin* TopParent();
 
@@ -342,7 +343,7 @@ public:
     cIGZScriptTerp* mTerp;                         // 0x34  guess
     cIGZUnknown* mTagHandler;                      // 0x38  guess
     bool mbHasTagHandler;                          // 0x3c  guess
-    char mUnknown40[8];
+    std::list<cIGZScriptableWin*> mParents;        // 0x40  guess
     cIGZScriptableWin* mCurrentParent;             // 0x48  guess
     bool mbPushedTarget;                           // 0x4c  guess
     uint32 mCurrentTag;                            // 0x50  guess
@@ -650,4 +651,22 @@ bool cGZUIScriptService::Shutdown() {
         mbInitialized = false;
     }
     return true;
+}
+
+bool cGZUIScriptService::PushParent() {
+    if (mCurrentParent) {
+        mCurrentParent->AddRef();
+        mParents.push_front(mCurrentParent);
+        mCurrentParent = 0;
+    }
+    return true;
+}
+
+bool cGZUIScriptService::PopParent() {
+    if (!mParents.empty()) {
+        mParents.front()->Release();
+        mParents.pop_front();
+        return true;
+    }
+    return false;
 }

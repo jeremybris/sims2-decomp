@@ -457,6 +457,11 @@ public:
     virtual void ObjectUnknown257();
     virtual void ObjectUnknown258();
     virtual void OnLeaveLiveMode();  // guess
+    virtual void ObjectUnknown260();
+    virtual void ObjectUnknown261();
+    virtual void ObjectUnknown262();
+    virtual void ObjectUnknown263();
+    virtual void LoadFrom(cITSObjectFileRef* file);  // guess
 };
 
 class cITSPersonNode : public cIGZUnknown {  // guess
@@ -1092,10 +1097,10 @@ public:
     virtual void ModuleUnknown106(cITSObject* object);  // guess
     virtual bool Method107();
     virtual ~cIEdithObjectModule() {}
-    virtual void ModuleUnknown109();
+    virtual uint32 GetGZCLSID();
     virtual void ModuleUnknown110();
     virtual void SetSystemA(uint32 id);
-    virtual void LoadObjects(cITSObjectFileRef* file);
+    virtual bool LoadObjects(cITSObjectFileRef* file);
     virtual void ModuleUnknown113();
     virtual void SetSystemB(uint32 id);
     virtual void ModuleUnknown115();
@@ -1128,6 +1133,8 @@ public:
     virtual void NotifyLeaveLiveMode();
     virtual cITSObject* GetObjectFromID(long id);
     virtual cITSObject* GetValidatedObjectFromID(long id);
+    virtual uint32 GetGZCLSID();
+    virtual bool LoadObjects(cITSObjectFileRef* file);
     virtual std::list<cITSObject*>* GetObjectList();
     virtual cRoomRecord* GetRoomRecord(int index);
     virtual std::vector<cITSObject*>* GetObjectTable();
@@ -1807,3 +1814,14 @@ void cEdithObjectModule::KillObject(short id) {
     }
 }
 
+uint32 cEdithObjectModule::GetGZCLSID() {
+    return 0x4f626a4d;
+}
+
+bool cEdithObjectModule::LoadObjects(cITSObjectFileRef* file) {
+    for (std::list<cITSObject*>::iterator it = mObjectList.begin(), end = mObjectList.end(); it != end; ++it) {
+        if (*it)
+            (*it)->LoadFrom(file);
+    }
+    return true;
+}

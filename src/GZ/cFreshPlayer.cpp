@@ -171,7 +171,9 @@ public:
     virtual void SetVolume(long volume);  // guess
     virtual bool Cell09();  // guess
     virtual bool Cell10();  // guess
-    char mData[0x4c];
+    char mData04[0x19];  // guess
+    bool mbActive;       // guess
+    char mData1e[0x32];  // guess
 };
 
 class cIGZSndUpdateTarget : public cIGZUnknown {};
@@ -288,18 +290,19 @@ public:
     virtual bool StopNoLock();
     virtual void Player54();  // guess
     virtual void Player55();  // guess
-    virtual void Player56();  // guess
-    virtual void Player57();  // guess
+    virtual void Player56(long row, long column);  // guess
+    virtual bool Player57(long row, long column);  // guess
     virtual void Player58();  // guess
     virtual long Player59();  // guess
-    virtual void Player60();  // guess
+    virtual long Player60();  // guess
     virtual long Player61();  // guess
     virtual bool Player62();  // guess
-    virtual void Player63();  // guess
+    virtual long Player63();  // guess
     virtual long Player64();  // guess
 
     void UpdatePlayerInfo();
     void UpdateFade();  // guess
+    bool CanStartCell(cFreshCellPlayer* cell);  // guess
     long GetBeatTime(long beat);  // guess
     long GetTempoDelay(long index, long divisor);  // guess
     static void VolumeFadeTimerCallback(void* data);  // guess
@@ -662,9 +665,9 @@ bool cFreshPlayer::Play(long volume) {
 void cFreshPlayer::StopFade() {
     if (mbFading) {
         mpFadeTimer->Stop();
-        gFreshCriticalSection.Unlock();
-        mbFading = false;
         gFreshCriticalSection.Lock();
+        mbFading = false;
+        gFreshCriticalSection.Unlock();
         mpFadeTimer->Stop();
         delete mpFadeTimer;
         mpFadeTimer = 0;
@@ -913,4 +916,52 @@ void cFreshPlayer::UpdateFade() {  // guess
 
 void cFreshPlayer::VolumeFadeTimerCallback(void* data) {  // guess
     static_cast<cFreshPlayer*>(data)->UpdateFade();
+}
+
+void cFreshPlayer::Player56(long row, long column) {  // guess
+    mUnknown5C = row;
+    mUnknown60 = column;
+    cFreshCellPlayer* cell = mCells[row][column];
+    if (!cell->Cell10())
+        cell->Cell09();
+    if (cell->Cell10())
+        cell->Cell07();
+}
+
+bool cFreshPlayer::Player57(long row, long column) {  // guess
+    if (mCells[row][column]->Cell10()) {
+        Player56(row, column);
+    } else {
+        cFreshCellPlayer* cell = mCells[row][column];
+        if (CanStartCell(cell)) {
+            cell->SetCell(mpScore->mCells[row][column]);
+            cell->Cell05();
+        }
+    }
+    return true;
+}
+
+long cFreshPlayer::Player60() {  // guess
+    long count = 0;
+    for (long row = 0; row < mpScore->mRows; row++) {
+        for (long column = 0; column < mpScore->mColumns; column++) {
+            cFreshCellPlayer* cell = mCells[row][column];
+            if (cell && cell->mbActive)
+                count++;
+        }
+    }
+    return count;
+}
+
+// Not matching yet
+long cFreshPlayer::Player63() {  // guess
+    long rows = mpScore->mRows - 1;
+    long columns = mpScore->mColumns - 1;
+    long total = (mXPos + 1) * static_cast<long>(mpScore->mUnknown18[0]) / (columns ? columns : 1) +
+                 (mZPos + 1) * static_cast<long>(mpScore->mUnknown18[1]) / (rows ? rows : 1) +
+                 mZoom * mpScore->mUnknown10 / 100;
+    long result = mUnknown50;
+    if (total <= result)
+        result = total;
+    return result;
 }

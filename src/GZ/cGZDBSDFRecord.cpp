@@ -263,18 +263,22 @@ bool cGZDBSDFRecord::SetFieldVoid(const void* data, uint32 size) {
 
 // Not matching yet.
 uint32 cGZDBSDFRecord::Read(void* buffer, uint32 size) {
-    if (!mbOpen || mAccessFlags != kAccessRead) return 0;
     unsigned long count = size;
-    mFile.ReadWithCount(buffer, count);
-    return count;
+    if (mbOpen && mAccessFlags == kAccessRead) {
+        mFile.ReadWithCount(buffer, count);
+        return count;
+    }
+    return 0;
 }
 
 // Not matching yet.
 uint32 cGZDBSDFRecord::Write(const void* buffer, uint32 size) {
-    if (!mbOpen || mAccessFlags == kAccessRead) return 0;
     unsigned long count = size;
-    mFile.WriteWithCount(buffer, count);
-    return count;
+    if (mbOpen && mAccessFlags != kAccessRead) {
+        mFile.WriteWithCount(buffer, count);
+        return count;
+    }
+    return 0;
 }
 
 bool cGZDBSDFRecord::Tell(uint32& position) {

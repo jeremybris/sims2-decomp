@@ -808,3 +808,45 @@ uint32 cGZDBSegmentDirectoryFiles::DoGetResourceKeyList(tKeyList* keys, cIGZPers
     }
     return count;
 }
+
+// Not matching yet
+bool cGZDBSegmentDirectoryFiles::DoCloseRecord(cIGZPersistDBRecord* record) {
+    bool result = false;
+    tFileMap::iterator it = FindKeyWithLegacySupport(record->GetKey());
+    if (it != mFiles.end()) {
+        cDirectoryFileInfo& info = it->second;
+        for (std::list<cGZDBFileRecordRef>::iterator file = info.mRecords.begin(); file != info.mRecords.end(); ++file) {
+            if (*file == record) {
+                cGZDBFileRecord* fileRecord = *file;
+                if (fileRecord) {
+                    fileRecord->Close();
+                    info.RemoveRecord(fileRecord);
+                    result = true;
+                }
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+// Not matching yet
+bool cGZDBSegmentDirectoryFiles::DoAbortRecord(cIGZPersistDBRecord* record) {
+    bool result = false;
+    tFileMap::iterator it = FindKeyWithLegacySupport(record->GetKey());
+    if (it != mFiles.end()) {
+        cDirectoryFileInfo& info = it->second;
+        for (std::list<cGZDBFileRecordRef>::iterator file = info.mRecords.begin(); file != info.mRecords.end(); ++file) {
+            if (*file == record) {
+                cGZDBFileRecord* fileRecord = *file;
+                if (fileRecord) {
+                    fileRecord->Abort();
+                    info.RemoveRecord(fileRecord);
+                    result = true;
+                }
+                break;
+            }
+        }
+    }
+    return result;
+}

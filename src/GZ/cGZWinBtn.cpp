@@ -88,6 +88,29 @@ public:
 
 cIGZFontSys* GZFontSys();  // guess
 
+class cIGZMessageSink : public cIGZUnknown {  // guess
+public:
+    virtual void Sink3();
+    virtual void Sink4();
+    virtual void Sink5();
+    virtual void Sink6();
+    virtual void Sink7();
+    virtual void Sink8();
+    virtual void Sink9();
+    virtual void Sink10();
+    virtual void Sink11();
+    virtual void Send(void* context, uint32 type, long data1, long data2, uint32 data3);
+};
+
+cIGZMessageSink* GetGZMessageSink();  // guess
+
+class cIGZMessageTarget : public cIGZUnknown {
+public:
+    virtual bool DoMessage(const cGZMessage& message);  // guess
+};
+
+cIGZMessageTarget* GetMessageTarget();  // guess
+
 class cIGZTimer {  // guess
 public:
     virtual void Timer0();
@@ -429,7 +452,7 @@ public:
     bool set_btn_flag(long flag, bool value);
     bool GetFlag(long flag);  // guess
     bool on_layout(long width, long height);
-    void hide_tip();
+    bool hide_tip();
     void after_target_changed();  // guess
     bool Draw();  // guess
     static void flash_callback(void* data);  // guess
@@ -951,5 +974,18 @@ bool cGZWinBtn::Draw() {
     areaRect.mRight = areaRect.mLeft + width;
     areaRect.mBottom = areaRect.mTop + height;
     mGraphics->DrawBitmap(mBuffer, &drawRect, &areaRect);
+    return true;
+}
+
+void cGZWinBtn::flash_callback(void* data) {
+    GetGZMessageSink()->Send(static_cast<cGZWinBtn*>(data)->AsIGZWin(), 0xc7ec278e, 0, 0, 0);
+}
+
+bool cGZWinBtn::hide_tip() {
+    cIGZMessageTarget* target = GetMessageTarget();
+    if (target) {
+        cGZMessage message = {0x22c010d8, static_cast<uint32>(mUnknown1a8), 0, 0};
+        target->DoMessage(message);
+    }
     return true;
 }

@@ -841,15 +841,15 @@ void cTSWinProcClothingDialog::ApplyClothingChoice(uint32 category) {
             cITSSkeleton* skeleton = mPreview->GetSkeleton();
             float scale = 1.0f / sqrtf(kAxisY * kAxisY + kAxisX * kAxisX + kAxisZ * kAxisZ);
             float half = angle * 0.5f;
-            float c = cosf(half);
+            float s = sinf(half);
             float q[4];
             float x = kAxisX * scale;
             float y = kAxisY * scale;
             float z = kAxisZ * scale;
-            q[1] = y * c;
-            q[0] = x * c;
-            q[2] = z * c;
-            q[3] = sinf(half);
+            q[1] = y * s;
+            q[0] = x * s;
+            q[2] = z * s;
+            q[3] = cosf(half);
             skeleton->SetRotation(q);
         }
     }

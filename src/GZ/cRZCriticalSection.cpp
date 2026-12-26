@@ -4,14 +4,14 @@
 
 class cRZCriticalSection {
 public:
-    virtual void CriticalSection00();
+    virtual DWORD CriticalSection00();
 
-    // The recorded Lock and Unlock symbols are reversed. This entry acquires the lock.
-    virtual void Unlock();  // guess
-    virtual DWORD Lock();  // guess
+    virtual void Lock();  // guess
+    virtual DWORD Unlock();  // guess
     virtual void CriticalSection03();
     virtual DWORD CriticalSection04();
     virtual void CriticalSection05();
+    virtual ~cRZCriticalSection();
 
 private:
     struct State {  // guess
@@ -22,7 +22,7 @@ private:
     State* mpState;
 };
 
-void cRZCriticalSection::Unlock() {
+void cRZCriticalSection::Lock() {
     State* state = mpState;
     EnterCriticalSection(&state->mSection);
     // The native lock serializes writers. Virtual slot 4 reads the count without acquiring it.
@@ -30,10 +30,15 @@ void cRZCriticalSection::Unlock() {
     state->mLockCount.store(depth + 1, std::memory_order_relaxed);
 }
 
-DWORD cRZCriticalSection::Lock() {
+DWORD cRZCriticalSection::Unlock() {
     State* state = mpState;
     const DWORD depth = state->mLockCount.load(std::memory_order_relaxed) - 1;
     state->mLockCount.store(depth, std::memory_order_relaxed);
     LeaveCriticalSection(&state->mSection);
     return depth;
+}
+
+DWORD cRZCriticalSection::CriticalSection00() {
+    delete this;
+    return 0;
 }

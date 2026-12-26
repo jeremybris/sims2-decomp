@@ -312,12 +312,12 @@ long cTSBusinessInfo::GetTotal(long type, uint32 count) {
 
 // Not matching yet
 long cTSBusinessInfo::GetTotalHours(uint32 count) {
+    long result = 0;
     uint32 periods = mProfitAndLoss.size();
     if (count != -1) {
         periods = mNumPeriods > 0u ? periods - 1 : periods;
         periods = std::min(periods, count);
     }
-    long result = 0;
     for (uint32 i = 0; i < periods; i++) {
         result += GetProfitAndLossData(i).mHours;
     }

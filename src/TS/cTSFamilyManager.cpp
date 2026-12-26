@@ -813,6 +813,7 @@ public:
     virtual void GetFamilyIDs(std::vector<short>& ids);
     virtual void GetHomelessFamilyIDs(std::vector<short>& ids);
     virtual bool MoveIn(long id, long lot);
+    virtual bool IsLotOwnedByNIDsFamily(long id, cITSLotInfo* lot);
     virtual long CanMoveFamilyIntoLot(long id, long lot);
     virtual long CanEvictFamilyIntoLot(long id, long lot);
     virtual bool DoMessage(cIGZMessage2* message);
@@ -1126,3 +1127,9 @@ long cTSFamilyManager::CanEvictFamilyIntoLot(long id, long lot) {
 cTSFamilyManager::cTSFamilyManager() {}
 
 cTSFamilyManager::~cTSFamilyManager() {}
+
+bool cTSFamilyManager::IsLotOwnedByNIDsFamily(long id, cITSLotInfo* lot) {
+    cAutoPtr<cITSFamily> family = GetFamilyForLot(lot->GetLotID());
+    if (family && family->GetID() == id) return true;
+    return false;
+}

@@ -443,12 +443,13 @@ public:
     virtual bool DoModal() = 0;  // guess
     virtual bool SetName(cIGZWin* window) = 0;  // guess
     virtual bool ApplySelection(uint32 value) = 0;  // guess
+    virtual uint32 GetFlags() = 0;                  // guess
 };
 
 class cTSWinProcCollectionDialog : public cTSWinProcGrid, public cITSWinProcCollectionDialog {
 public:
     cTSWinProcCollectionDialog();
-    virtual ~cTSWinProcCollectionDialog();
+    virtual ~cTSWinProcCollectionDialog() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -465,6 +466,7 @@ public:
     virtual bool DoModal();
     virtual bool SetName(cIGZWin* window);
     virtual bool ApplySelection(uint32 value);
+    virtual uint32 GetFlags();  // guess
 
     bool EnableOkButton();  // guess
     void LoadIcons();  // guess
@@ -482,7 +484,7 @@ public:
 
 cTSWinProcCollectionDialog::cTSWinProcCollectionDialog() {}  // guess
 
-cTSWinProcCollectionDialog::~cTSWinProcCollectionDialog() {}  // guess
+cTSWinProcCollectionDialog::~cTSWinProcCollectionDialog() throw() {}  // guess
 
 bool cTSWinProcCollectionDialog::QueryInterface(uint32 id, void** out) {
     if (!out) return false;
@@ -680,4 +682,12 @@ bool cTSWinProcCollectionDialog::ApplySelection(uint32 value) {
         if (source && source->GetHandler()) result = source->GetHandler()->Apply(mSelected, value);
     }
     return result;
+}
+
+uint32 cTSWinProcCollectionDialog::GetFlags() {
+    if (mButtonA || mButtonB) {
+        if (mButtonA) mButtonA->IsChecked();
+        if (mButtonB) mButtonB->IsChecked();
+    }
+    return mFlags;
 }

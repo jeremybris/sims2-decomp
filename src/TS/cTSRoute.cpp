@@ -334,16 +334,16 @@ public:
     virtual void Unknown104();
     virtual void Unknown105();
     virtual void Unknown106();
-    virtual void Unknown107();
+    virtual void Unknown107(short v);  // guess
     virtual void Unknown108();
     virtual void Unknown109();
     virtual void Unknown110();
-    virtual void Unknown111();
-    virtual void Unknown112();
-    virtual void Unknown113();
-    virtual void Unknown114();
+    virtual void Unknown111(bool v);  // guess
+    virtual bool Unknown112();  // guess
+    virtual void Unknown113(bool v);  // guess
+    virtual bool Unknown114();  // guess
     virtual void Unknown115();
-    virtual void Unknown116();
+    virtual short Unknown116();  // guess
     virtual void Unknown117();
     virtual void Unknown118();
     virtual void Unknown119();
@@ -393,6 +393,12 @@ public:
     virtual void Set108(float v);  // guess
     virtual float Get10C();  // guess
     virtual void Destroy(bool b);  // guess
+    virtual void Unknown107(short v);
+    virtual void Unknown111(bool v);
+    virtual bool Unknown112();
+    virtual void Unknown113(bool v);
+    virtual bool Unknown114();
+    virtual short Unknown116();
 
     void Construct(void* a, void* b, void* c, void* d, bool e, bool f, bool g);
     char FindPathWithPlanner(const cITSObject* object, cIPath** path, cIPathObstacleInfo** info);
@@ -413,7 +419,8 @@ public:
     short mUnknown18;  // guess
     char pad1A[6];  // guess
     short m20;  // guess
-    char pad22[0xa];  // guess
+    short mUnknown22;  // guess
+    char pad24[8];  // guess
     cTilePt m2c;  // guess
     cTilePt m34;  // guess
     float m3C;  // guess
@@ -428,7 +435,10 @@ public:
     char pad61[7];  // guess
     short mUnknown68;  // guess
     short mWalkingStyle;
-    char pad6c[0x50];
+    char pad6c[0x41];
+    bool mbUnknownAD;  // guess
+    bool mbUnknownAE;  // guess
+    char padAF[0xd];
     uint32 mRefCount;
     short mStartA;
     short mStartD;
@@ -452,7 +462,8 @@ public:
     float m10C;
     char pad110[4];
     bool mActive;
-    char pad115[0x11];
+    char pad115[0xf];
+    short mUnknown124;  // guess
     short m126;
     short m128;
     char pad12a[2];
@@ -797,4 +808,28 @@ cTilePt* cTSRoute::Get2C() {
 
 void cTSRoute::Set128(short v) {
     m128 = v;
+}
+
+void cTSRoute::Unknown107(short v) {
+    mUnknown22 = v;
+}
+
+void cTSRoute::Unknown111(bool v) {
+    mbUnknownAD = v;
+}
+
+bool cTSRoute::Unknown112() {
+    return mbUnknownAD;
+}
+
+void cTSRoute::Unknown113(bool v) {
+    mbUnknownAE = v;
+}
+
+bool cTSRoute::Unknown114() {
+    return mbUnknownAE;
+}
+
+short cTSRoute::Unknown116() {
+    return mUnknown124;
 }

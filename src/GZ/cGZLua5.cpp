@@ -1,5 +1,6 @@
 #include "IGZUnknown.h"
 #include "cRZString.h"
+#include "cRZAutoRefCount.h"
 
 struct lua_State;
 
@@ -66,11 +67,15 @@ class cIGZLua5Thread : public cIGZUnknown {};
 
 class cGZLua5Thread : public cRZUnknown, public cIGZLua5Thread {
 public:
+    cGZLua5Thread();
+    virtual ~cGZLua5Thread() {}
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
     uint32 mThreadId;   // 0x0c  guess
     lua_State* mState;  // 0x10  guess
+    cRZAutoRefCount<cIGZUnknown> mpOwner;  // 0x14  guess
+    uint32 mUnknown18;                     // 0x18  guess
 };
 
 class cIGZLua5;
@@ -173,6 +178,8 @@ public:
     cGZLua5ThreadMap mThreads;           // 0x0c  guess
     tLuaErrorReporter mErrorReporter;    // 0x40  guess
 };
+
+cGZLua5Thread::cGZLua5Thread() {}  // guess
 
 bool cGZLua5Thread::QueryInterface(uint32 id, void** out) {
     *out = 0;

@@ -427,7 +427,7 @@ public:
 
 class cTSWinProcAlbumBlogBin : public cTSWinProcGrid, public cITSWinProcAlbumBlogBin, public cIGZMessageTarget2 {
 public:
-    virtual ~cTSWinProcAlbumBlogBin();
+    virtual ~cTSWinProcAlbumBlogBin() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -469,7 +469,7 @@ bool cTSWinProcAlbumBlogBin::QueryInterface(uint32 id, void** out) {
     return true;
 }
 
-cTSWinProcAlbumBlogBin::~cTSWinProcAlbumBlogBin() {}
+cTSWinProcAlbumBlogBin::~cTSWinProcAlbumBlogBin() throw() {}
 
 bool cTSWinProcAlbumBlogBin::Init(void* a, void* b) {
     mWindow = static_cast<cIGZWin*>(a);

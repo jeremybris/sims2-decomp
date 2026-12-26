@@ -18,7 +18,7 @@ public:
         if (mPtr) mPtr->Release();
     }
     cAutoPtr& operator=(const cAutoPtr& other) {
-        if (this != &other) operator=(other.mPtr);
+        if (&other != this) operator=(other.mPtr);
         return *this;
     }
     cAutoPtr& operator=(T* other) {
@@ -53,6 +53,7 @@ struct cGZPersistResourceKey {
         if (mInstanceHigh != other.mInstanceHigh) return mInstanceHigh < other.mInstanceHigh;
         return mInstance < other.mInstance;
     }
+    bool operator==(const cGZPersistResourceKey& other) const;
 
     uint32 mType;
     uint32 mGroup;
@@ -221,6 +222,7 @@ public:
 
 class cTSUIService : public cITSUIService {
 public:
+    cTSUIService();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -263,6 +265,8 @@ public:
     virtual ~cTSUICollectionsSupport();
 
     virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
     virtual bool Shutdown();
 
     virtual void InitCache();  // guess
@@ -299,7 +303,9 @@ public:
     cAutoPtr<cITSResource> mBinResource;  // guess
 };
 
-cTSUICollectionsSupport::cTSUICollectionsSupport() {}  // guess
+cTSUICollectionsSupport::cTSUICollectionsSupport()
+    : mIconResource(0), mBinResource(0) {
+}
 
 // Not matching yet
 cTSUICollectionsSupport::~cTSUICollectionsSupport() {
@@ -348,17 +354,19 @@ bool cTSUICollectionsSupport::GetIconResourceKey(uint32 index, cGZPersistResourc
 // Not matching yet
 void* cTSUICollectionsSupport::GetIcon(uint32 index) {
     cGZPersistResourceKey key;
-    if (!GetIconResourceKey(index, key)) return 0;
-    tIconMap::iterator it = reinterpret_cast<tIconMap&>(mIcons).find(key);
-    if (it != reinterpret_cast<tIconMap&>(mIcons).end()) return it->second;
-    cIGZPersistResourceManager* manager = GetResourceManager();
-    if (!manager) return 0;
-    cAutoPtr<cITSResourceObject> resource;
-    if (manager->GetResource(key, 0x6f1568e, (void**)resource.AsPPObj(), 0, 0)) {
-        cAutoPtr<cIGZUnknown> object;
-        if (resource->GetObject(0x20732180, (void**)object.AsPPObj())) {
-            reinterpret_cast<tIconMap&>(mIcons)[key] = object;
-            return object;
+    if (GetIconResourceKey(index, key)) {
+        tIconMap::iterator it = reinterpret_cast<tIconMap&>(mIcons).find(key);
+        if (it != reinterpret_cast<tIconMap&>(mIcons).end()) return it->second;
+        cIGZPersistResourceManager* manager = GetResourceManager();
+        if (manager) {
+            cAutoPtr<cITSResourceObject> resource;
+            if (manager->GetResource(key, 0x6f1568e, (void**)resource.AsPPObj(), 0, 0)) {
+                cAutoPtr<cIGZUnknown> object;
+                if (resource->GetObject(0x20732180, (void**)object.AsPPObj())) {
+                    reinterpret_cast<tIconMap&>(mIcons)[key] = object;
+                    return object;
+                }
+            }
         }
     }
     return 0;
@@ -525,4 +533,35 @@ int cTSUICollectionsSupport::MoveFragmentInList(uint32 index, int direction, tFr
 
 uint32 GetTSUICollectionsSupportID() {  // guess
     return 0x8cad101a;
+}
+
+cITSUICollectionsSupport* CreateTSUICollectionsSupport() {  // guess
+    return static_cast<cITSUICollectionsSupport*>(new cTSUICollectionsSupport());
+}
+
+// Not matching yet
+int cTSUICollectionsSupport::FindObjectInCollection(cITSBinInfo* bin, const cGZPersistResourceKey& key) {
+    if (InitBinCache(bin, true)) {
+        std::map<cGZPersistResourceKey, tFragmentList>::iterator it = mFragments.find(bin->GetKey());
+        if (it != mFragments.end()) {
+            int n = (int)it->second.size();
+            for (int i = 0; i < n; i++) {
+                cITSSimFragment* fragment = it->second[i];
+                if (fragment && *reinterpret_cast<cGZPersistResourceKey*>(fragment->Fragment21()) == key) return i;
+            }
+        }
+    }
+    return -1;
+}
+
+// Not matching yet
+void cTSUICollectionsSupport::InitBinCache() {
+    if (!mFragments.empty()) return;
+    cITSCollectionManager* manager = GetCollectionManager();
+    if (!manager) return;
+    tBinList bins;
+    manager->GetBinsOfType(&bins, 0x500);
+    for (tBinList::iterator it = bins.begin(); it != bins.end(); ++it) {
+        if (*it) InitBinCache(*it, false);
+    }
 }

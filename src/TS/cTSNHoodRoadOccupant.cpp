@@ -168,6 +168,8 @@ bool cTSNHoodRoadOccupant::QueryInterface(uint32 id, void** out) {
         *out = static_cast<cITSNHoodRoadOccupant*>(this);
         static_cast<cITSNHoodOccupant*>(this)->AddRef();
         return true;
+    }
+    switch (id) {
     case 1:
     case 0xbfeb839:
         *out = this;

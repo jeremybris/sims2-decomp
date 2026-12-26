@@ -102,7 +102,7 @@ public:
     virtual void SetTextFlag(long flag, long value);
     virtual void Text6();
     virtual void Text7();
-    virtual void Text8();
+    virtual void SetTextColor(long index, cRZColor color);  // guess
     virtual void Text9();
     virtual void Text10();
     virtual void Text11();
@@ -181,10 +181,10 @@ public:
     virtual void Win20();
     virtual bool RemoveChild(cIGZWin* child);
     virtual void Win22();
-    virtual void Win23();
+    virtual void SetColorEntry(long index, uint32 color);  // guess
     virtual void Win24();
     virtual void Win25();
-    virtual void Win26();
+    virtual void ClearColorEntry(long index);  // guess
     virtual void Win27();
     virtual void Win28();
     virtual void Win29();
@@ -240,7 +240,7 @@ public:
     virtual void Win79();
     virtual void Win80();
     virtual void Win81();
-    virtual void Win82();
+    virtual bool TestFlag(long flag);  // guess
     virtual void Win83();
     virtual void Win84();
     virtual void HideWindow();
@@ -352,7 +352,7 @@ public:
 class cIGZWinOptGrp : public cIGZUnknown {
 public:
     virtual void OptGrp3();
-    virtual void OptGrp4();
+    virtual bool GetOptGrpFlag(long flag);  // guess
     virtual bool SetOptGrpFlag(long flag, bool value) = 0;
     virtual bool SetGutters(unsigned char x, unsigned char y) = 0;
     virtual bool GetGutters(unsigned long& x, unsigned long& y) = 0;
@@ -385,6 +385,8 @@ public:
     virtual void OptGrp33();
     virtual void OptGrp34();
     virtual bool GetMinMaxInfo(cRZRect& info) = 0;
+    virtual void SetAutoFillType(long type, long count) = 0;    // guess
+    virtual bool GetAutoFillType(long& type, long& count) = 0;  // guess
 };
 
 class cGZWinOptGrp : public cGZWin, public cIGZWinOptGrp {
@@ -423,14 +425,19 @@ public:
     virtual bool GetOutlineColors(unsigned long& a, unsigned long& b, unsigned long& c, unsigned long& d);
     virtual bool SetAutoFill(long type);
     virtual bool AutoSize();
+    virtual bool GetMinMaxInfo(cRZRect& info);
+    virtual void SetAutoFillType(long type, long count);
+    virtual bool GetAutoFillType(long& type, long& count);
 
+    bool get_min_max_info_manual(cRZRect& info);
+    bool get_min_max_info_auto(cRZRect& info);
     bool set_opt_grp_flag(long flag, bool value);
     bool check_btn_font();
     bool check_label_font();
     bool create_main_caption();
     void on_layout(long width, long height);
     bool update_font_flags_label();
-    void update_label_color();
+    bool update_label_color();
     bool update_font_flags_button();
     void update_button_colors();
     static bool enumfunc_btncolors(cIGZWin* win, unsigned long id, void* object, void* data);  // guess
@@ -759,4 +766,71 @@ bool cGZWinOptGrp::update_font_flags_button() {
 void cGZWinOptGrp::update_button_colors() {
     Invalidate();
     EnumChildren(0x8810, enumfunc_btncolors, mColors);
+}
+
+bool cGZWinOptGrp::GetMinMaxInfo(cRZRect& info) {
+    if (mCreated == 0)
+        return get_min_max_info_manual(info);
+    return get_min_max_info_auto(info);
+}
+
+void cGZWinOptGrp::SetAutoFillType(long type, long count) {
+    mCreated = type;
+    mUnknown108 = count > 0 ? count : 1;
+}
+
+bool cGZWinOptGrp::GetAutoFillType(long& type, long& count) {
+    type = mCreated;
+    count = mUnknown108;
+    return true;
+}
+
+bool cGZWinOptGrp::update_label_color() {
+    if (!GetFlag(1)) return true;
+    cIGZWinText* caption = 0;
+    if (!GetChildAs(0x2e3a3e5, 0x212cdc1f, reinterpret_cast<void**>(&caption))) return false;
+    if (TestFlag(2)) {
+        if (GetFlag(0x100000)) {
+            cRZColor color(mColors[0]);
+            caption->SetTextColor(0, color);
+        }
+    } else {
+        if (GetFlag(0x400000)) {
+            cRZColor color(mColors[1]);
+            caption->SetTextColor(0, color);
+        }
+    }
+    caption->Release();
+    Invalidate();
+    return true;
+}
+
+bool cGZWinOptGrp::enumfunc_btncolors(cIGZWin* win, unsigned long id, void* object, void* data) {
+    cIGZWinOptGrp* group = 0;
+    if (!win->QueryInterface(0xa1336cc0, reinterpret_cast<void**>(&group))) return false;
+    cIGZWin* button = static_cast<cIGZWin*>(object);
+    uint32* colors = static_cast<uint32*>(data);
+    if (group->GetOptGrpFlag(0x1000000)) {
+        button->SetColorEntry(0, colors[2]);
+        button->SetColorEntry(1, colors[2]);
+    } else {
+        button->ClearColorEntry(0);
+        button->ClearColorEntry(1);
+    }
+    if (group->GetOptGrpFlag(0x2000000)) {
+        button->SetColorEntry(2, colors[3]);
+        button->SetColorEntry(3, colors[3]);
+    } else {
+        button->ClearColorEntry(2);
+        button->ClearColorEntry(3);
+    }
+    if (group->GetOptGrpFlag(0x4000000)) {
+        button->SetColorEntry(4, colors[4]);
+        button->SetColorEntry(5, colors[4]);
+    } else {
+        button->ClearColorEntry(4);
+        button->ClearColorEntry(5);
+    }
+    group->Release();
+    return true;
 }

@@ -379,16 +379,10 @@ bool cGZMadCowPlayer::Stop() {
     return true;
 }
 
-// Not matching yet
 bool cGZMadCowPlayer::IsPlaying() {
     cRZCriticalSectionPtrLock sndLock(mpSndSection);
     cRZCriticalSectionLock lock(mSection);
-    bool playing;
-    if (mbAudioEnabled)
-        playing = mSnd ? mSnd->IsPlaying() : false;
-    else
-        playing = mMovie && mMovie->Position() < mMovieLength;
-    return playing;
+    return mbAudioEnabled ? (mSnd ? mSnd->IsPlaying() : false) : (mMovie && mMovie->Position() < mMovieLength);
 }
 
 void cGZMadCowPlayer::SetAudioEnabled(bool enabled) {

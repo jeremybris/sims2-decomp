@@ -100,6 +100,9 @@ public:
     virtual uint32 GetType() const;
     virtual uint32 GetGroup() const;
     virtual uint32 GetInstance() const;
+    virtual bool SetType(uint32 type);
+    virtual bool SetGroup(uint32 group);
+    virtual bool SetInstance(uint32 instance);
 };
 
 class cITSTextResource : public cIGZUnknown {  // guess
@@ -252,14 +255,14 @@ class cITSNeighborhoodInfo : public cIGZUnknown {
 public:
     enum tNeighborhoodType { kType0, kType1, kType2, kType3, kType4, kType5, kType6, kType7 };  // guess
     enum tNeighborhoodTime { kTime0, kTime1 };  // guess
-    virtual const char* GroupPrefix() = 0;  // guess
+    virtual void SetGroupPrefix(const char* prefix) = 0;  // guess
+    virtual const cIGZString& GroupPrefix() = 0;  // guess
+    virtual void SetDescription(const char* description) = 0;  // guess
+    virtual const cIGZString& Description() = 0;  // guess
+    virtual void SetName(const char* name) = 0;  // guess
     virtual const cIGZString& Name() = 0;  // guess
-    virtual void Info05() = 0;
-    virtual void Info06() = 0;
-    virtual void Info07() = 0;
-    virtual void Info08() = 0;
-    virtual const char* OriginalGroupPrefix() = 0;  // guess
-    virtual void Info10() = 0;
+    virtual void SetOriginalGroupPrefix(const char* prefix) = 0;  // guess
+    virtual const cIGZString& OriginalGroupPrefix() = 0;  // guess
     virtual void SetID(long id) = 0;
     virtual void Info12() = 0;
     virtual void SetFlag(unsigned long flag, bool value) = 0;
@@ -292,7 +295,10 @@ public:
     virtual uint32 GetGZCLSID();
 };
 
-class cIGZSelfDescribing : public cIGZUnknown {};
+class cIGZSelfDescribing : public cIGZUnknown {
+public:
+    virtual bool DescribeSelf(cIGZString& description) = 0;  // guess
+};
 
 class cRZUnknown : public cIGZUnknown {
 public:
@@ -312,8 +318,14 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual const char* GroupPrefix();
-    virtual const char* OriginalGroupPrefix();
+    virtual void SetGroupPrefix(const char* prefix);
+    virtual const cIGZString& GroupPrefix();
+    virtual void SetDescription(const char* description);
+    virtual const cIGZString& Description();
+    virtual void SetName(const char* name);
+    virtual const cIGZString& Name();
+    virtual void SetOriginalGroupPrefix(const char* prefix);
+    virtual const cIGZString& OriginalGroupPrefix();
     virtual void SetID(long id);
     virtual void SetFlag(unsigned long flag, bool value);
     virtual bool IsFlag(unsigned long flag);
@@ -333,6 +345,8 @@ public:
     virtual uint32 GetGZCLSID();
     virtual cGZPersistResourceKey GetKey() const;
     virtual bool SetKey(const cGZPersistResourceKey& key);
+    virtual bool SetInstance(uint32 instance);
+    virtual bool DescribeSelf(cIGZString& description);
 
     cRZString mGroupPrefix;  // guess
     cRZString mDescription;  // guess
@@ -373,10 +387,40 @@ bool cTSNeighborhoodInfo::QueryInterface(uint32 id, void** out) {
 }
 
 // Not matching yet
-const char* cTSNeighborhoodInfo::GroupPrefix() { return mGroupPrefix.c_str(); }
+void cTSNeighborhoodInfo::SetGroupPrefix(const char* prefix) { mGroupPrefix = prefix; }
+
+const cIGZString& cTSNeighborhoodInfo::GroupPrefix() { return mGroupPrefix; }
 
 // Not matching yet
-const char* cTSNeighborhoodInfo::OriginalGroupPrefix() { return mOriginalGroupPrefix.c_str(); }
+void cTSNeighborhoodInfo::SetDescription(const char* description) { mDescription = description; }
+
+const cIGZString& cTSNeighborhoodInfo::Description() { return mDescription; }
+
+// Not matching yet
+void cTSNeighborhoodInfo::SetName(const char* name) { mName = name; }
+
+const cIGZString& cTSNeighborhoodInfo::Name() { return mName; }
+
+// Not matching yet
+void cTSNeighborhoodInfo::SetOriginalGroupPrefix(const char* prefix) { mOriginalGroupPrefix = prefix; }
+
+const cIGZString& cTSNeighborhoodInfo::OriginalGroupPrefix() { return mOriginalGroupPrefix; }
+
+bool cTSNeighborhoodInfo::SetInstance(uint32 instance) {
+    mKey.mInstance = instance;
+    return true;
+}
+
+bool cTSNeighborhoodInfo::DescribeSelf(cIGZString& description) {
+    description = GroupPrefix();
+    return true;
+}
+
+// Not matching yet
+void cTSNeighborhoodInfo::SetSeasonOfQuadrant(unsigned long season, unsigned long quadrant) {
+    if (season <= 3 && quadrant <= 3)
+        mSeasons[quadrant] = season;
+}
 
 void cTSNeighborhoodInfo::SetID(long id) { mID = id; }
 
@@ -478,12 +522,6 @@ bool cTSNeighborhoodInfo::GetWeatherInfo(cITSWeatherInfo** out) {
 }
 
 int cTSNeighborhoodInfo::GetSeasonOfQuadrant(unsigned long quadrant) { return mSeasons[quadrant]; }
-
-// Not matching yet
-void cTSNeighborhoodInfo::SetSeasonOfQuadrant(unsigned long season, unsigned long quadrant) {
-    unsigned long index = quadrant;
-    if (season <= 3 && index <= 3) mSeasons[index] = season;
-}
 
 bool cTSNeighborhoodInfo::IsVacationNBHType() {
     if (mType == kType5 || mType == kType6) return true;

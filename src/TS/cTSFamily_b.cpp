@@ -888,7 +888,7 @@ public:
         mKey.mInstance = 0;
         mKey.mInstanceHigh = 0;
     }
-    virtual ~cTSFamilyHistory();
+    virtual ~cTSFamilyHistory() {}
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual bool Write(cIGZOStream& stream);

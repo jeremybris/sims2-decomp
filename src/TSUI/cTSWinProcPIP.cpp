@@ -1188,7 +1188,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
-    virtual ~cTSWinProcPIP();
+    virtual ~cTSWinProcPIP() throw();
     virtual bool onAttach(cIGZWin* window, const cGZMessage& message);
     virtual bool onDetach(cIGZWin* window, const cGZMessage& message);
     virtual bool onUserAreaChanged(cIGZWin* window, const cRZRect& area);
@@ -1222,7 +1222,7 @@ public:
 };
 
 // Not matching yet
-cTSWinProcPIP::~cTSWinProcPIP() {}
+cTSWinProcPIP::~cTSWinProcPIP() throw() {}
 
 bool cTSWinProcPIP::QueryInterface(uint32 id, void** out) {
     if (!out) return false;

@@ -1682,8 +1682,8 @@ void cPlannerTuning::Init(const short* id) {
 void cPlannerTuning::AdjustOffset(float* x, float* y, float angle, const void* info) {
     float scale = mUnknown8;
     if (scale == 0.0f || angle == kNoDirection || ((reinterpret_cast<const uint16*>(info)[2]) & 0x200) != 0) return;
-    *x -= (float)sin(angle) * scale;
-    *y -= (float)cos(angle) * scale;
+    *x -= (float)cos(angle) * scale;
+    *y -= (float)sin(angle) * scale;
 }
 
 

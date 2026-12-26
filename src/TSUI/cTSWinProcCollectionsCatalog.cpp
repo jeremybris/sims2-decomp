@@ -216,6 +216,7 @@ public:
 
 class cTSWinProcGrid : public cRZWinProc4, public cITSWinProcGrid, public cIGZMessageTarget {
 public:
+    void SetMaxItems(uint32 count);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -376,7 +377,7 @@ public:
     virtual void ClearSelected(bool notify) = 0;
     virtual void SetAllowIconAreaResizing(bool allow) = 0;
     virtual void SetIconMargins(long horizontal, long vertical) = 0;
-    virtual void Catalog13() = 0;
+    virtual void SetCatalogMaxItems(uint32 count) = 0;  // guess
     virtual uint32 GetSelCollectionType() = 0;
     virtual void Catalog15() = 0;
     virtual cITSCollection* GetSelectedCollection() = 0;
@@ -417,6 +418,7 @@ public:
     virtual void SetAllowIconAreaResizing(bool allow);
     virtual void SetIconMargins(long horizontal, long vertical);
     virtual uint32 GetSelCollectionType();
+    virtual void SetCatalogMaxItems(uint32 count);  // guess
     virtual cITSCollection* GetSelectedCollection();
 
     void SelectCollection(long index, bool notify);
@@ -643,4 +645,8 @@ cITSCollection* cTSWinProcCollectionsCatalog::GetSelectedCollection() {
     int key = GetSelectedKey();
     if ((uint32)key < mCollections.size()) collection = mCollections[key];
     return collection;
+}
+
+void cTSWinProcCollectionsCatalog::SetCatalogMaxItems(uint32 count) {
+    SetMaxItems(count);
 }

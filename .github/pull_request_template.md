@@ -1,3 +1,5 @@
+<!-- New PR? Use a fresh branch. Verify the pushed commit and the files shown on GitHub before submitting. -->
+
 **Claim issue** (for matches, use Closes #NUMBER)
 
 **What this matches or changes**

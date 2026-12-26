@@ -84,7 +84,7 @@ public:
     virtual void Win34();
     virtual void Win35();
     virtual void Win36();
-    virtual void Win37();
+    virtual bool EnumChildren(uint32 iid, bool (*callback)(cIGZWin*, unsigned long, void*, void*), void* data);  // guess
     virtual cIGZWin* GetChildFromID(uint32 id);
     virtual void Win39();
     virtual void Win40();
@@ -101,14 +101,14 @@ public:
     virtual void Win51();
     virtual void Win52(uint32 a1, uint32 a2, uint32 a3, const char* a4, uint32 a5, uint32 a6, uint32 a7, uint32 a8, uint32 a9);  // guess
     virtual void Win53();
-    virtual void Win54();
+    virtual long GetTitleHeight();  // guess
     virtual void Win55();
     virtual void Win56();
     virtual void Win57();
     virtual void Win58();
     virtual void Win59();
     virtual void Win60();
-    virtual void Win61();
+    virtual void SetH(long height);  // guess
     virtual void Win62();
     virtual void Win63();
     virtual void SetArea(long left, long top, long right, long bottom);  // guess
@@ -129,7 +129,7 @@ public:
     virtual void SetID(uint32 id);  // guess
     virtual void Win80();
     virtual void Win81();
-    virtual void Win82();
+    virtual bool GetFlag(uint32 flag);  // guess
     virtual void SetFlag(uint32 flag, bool value);  // guess
     virtual void Win84();
     virtual void HideWindow();  // guess
@@ -215,7 +215,7 @@ public:
     virtual bool Win165(uint32 id, uint32 value);  // guess
     virtual void Win166();
     virtual void Win167();
-    virtual void Win168();
+    virtual void PostMessageToWindow(cIGZWin* target, uint32 type, long data1, long data2, long data3);  // guess
     virtual void Win169();
     virtual void Win170();
 };
@@ -248,6 +248,15 @@ public:
     T* mPtr;  // guess
 };
 
+class cIGZWinField04 : public cIGZUnknown {  // guess
+public:
+    virtual void Field3();
+    virtual void Field4();
+    virtual void Field5();
+    virtual void Field6();
+    virtual void SendWinEvent(long event, cIGZWin* window, uint32 flag);  // guess
+};
+
 class cIGZWinMgr : public cIGZUnknown {  // guess
 public:
     virtual void Mgr3();
@@ -277,6 +286,45 @@ public:
     virtual bool DoWinMsg(cIGZWin* window, uint32 type, uint32 data1, uint32 data2, uint32 data3);  // guess
 };
 
+class cIGZFont : public cIGZUnknown {  // guess
+public:
+    virtual void Font03();
+    virtual void Font04();
+    virtual void Font05();
+    virtual void Font06();
+    virtual void Font07();
+    virtual void Font08();
+    virtual void Font09();
+    virtual void Font10();
+    virtual void Font11();
+    virtual void Font12();
+    virtual void Font13();
+    virtual void Font14();
+    virtual void Font15();
+    virtual void Font16();
+    virtual void Font17();
+    virtual void Font18();
+    virtual void Font19();
+    virtual void Font20();
+    virtual void Font21();
+    virtual void Font22();
+    virtual void Font23();
+    virtual void Font24();
+    virtual void Font25();
+    virtual void Font26();
+    virtual void Font27();
+    virtual void Font28();
+    virtual void Font29();
+    virtual void Font30();
+    virtual void Font31();
+    virtual void Font32();
+    virtual void Font33();
+    virtual void Font34();
+    virtual void Font35();
+    virtual void Font36();
+    virtual long GetLineHeight(long a, long b);  // guess
+};
+
 class cIGZWinFlatRect : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* AsIGZWin();
@@ -293,7 +341,7 @@ public:
     virtual void Rect14();
     virtual void Rect15();
     virtual void Rect16();
-    virtual void Rect17();
+    virtual bool AutoSize(const cRZRect& parent);
     virtual void SetStyle(long style);  // guess
 };
 
@@ -386,12 +434,15 @@ public:
     bool DispatchChildMessage(cGZMessage& message);  // guess
     bool DefaultDoMessage(cGZMessage& message);      // guess
 
-    char mUnknown04[0xc];
+    cIGZWinField04* mUnknown04;  // guess
+    char mUnknown08[8];
     uint32 mSerial;  // guess
     char mUnknown14[0x20];  // guess
     long mField34;  // guess
     long mField38;  // guess
-    char mUnknown3C[0x48];  // guess
+    char mUnknown3C[0x1c];  // guess
+    cIGZWin* mUnknown58;  // guess
+    char mUnknown5C[0x28];  // guess
     uint32 mField84;  // guess
     char mUnknown88[0x70];  // guess
 };
@@ -401,6 +452,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool AutoSize(const cRZRect& parent);
 
     char mUnknownFC[0x14];  // guess
 };
@@ -422,6 +474,8 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual bool Win101();
+    virtual bool AutoSize(const cRZRect& parent);
+    void GetMinSize(long& width, long& height);  // guess
     virtual bool GetTitleBarThing(cIGZUnknown** out);
     virtual bool GetTitleBarDefaults(long& a, long& b, long& c, long& d);
     bool SetButtonFlag(uint32 flag, bool value);  // guess
@@ -457,7 +511,7 @@ public:
 class cIGZWinGen : public cIGZUnknown {
 public:
     enum BGBltType { kBGBltType0 };  // guess
-    virtual void Gen3();
+    virtual cIGZWin* AsIGZWin();  // guess
     virtual uint32 GetCLSID() = 0;
     virtual bool GetWinGenFlag(long flag) = 0;
     virtual bool SetWinGenFlag(long flag, bool value) = 0;
@@ -537,9 +591,10 @@ public:
     void destroy_title_bar();                                  // guess
     void create_side_bar();                                    // guess
     void destroy_side_bar();                                   // guess
-    void create_controls();                                    // guess
+    bool create_controls();                                    // guess
+    static bool enumfunc_gutters(cIGZWin* win, unsigned long id, void* object, void* data);  // guess
     void place_controls();                                     // guess
-    void calc_user_area(long width, long height, cRZRect& area);
+    bool calc_user_area(long width, long height, cRZRect& area);
 
     uint32 mFlags;  // guess
     uint32 mUnknown100;  // guess
@@ -1073,6 +1128,21 @@ bool cGZWinGenTitleBar::Shutdown() {
     return true;
 }
 
+bool cGZWinGenTitleBar::AutoSize(const cRZRect& parent) {
+    if (mField118) {
+        long width;
+        long height;
+        GetMinSize(width, height);
+        cGZWinFlatRect::AutoSize(parent);
+        if (GetH() < height) SetH(height);
+        mField124 = 4;
+        // mField118 is the title font (SetField118 is declared with a window pointer)
+        mField128 = (GetH() - reinterpret_cast<cIGZFont*>(mField118)->GetLineHeight(0, 0)) / 2;
+        return true;
+    }
+    return false;
+}
+
 void cGZWinGenTitleBar::SetArea(long left, long top, long right, long bottom) {
     bool changed = (right - left != GetW()) || (bottom - top != GetH());
     cGZWin::SetArea(left, top, right, bottom);
@@ -1137,4 +1207,39 @@ bool cGZWinGenTitleBar::Win101() {
 
 bool cGZWinGenTitleBar::IsButtonFlagSet(uint32 flag) {
     return (mFlags2 & flag) != 0;
+}
+
+bool cGZWinGen::enumfunc_gutters(cIGZWin* win, unsigned long, void* object, void* data) {
+    uint32 gutters = *static_cast<const uint32*>(data);
+    long left = gutters >> 16;
+    long top = static_cast<uint16>(gutters);
+    cRZRect area(left, top, win->GetW() - left, win->GetH() - top);
+    return static_cast<cIGZWinFlatRect*>(object)->AutoSize(area);
+}
+
+bool cGZWinGen::calc_user_area(long width, long height, cRZRect& area) {
+    area.mLeft = mGutterX;
+    if (mFlags & 0x10000)
+        area.mLeft += mGutterX + 8;
+    area.mRight = width - mGutterX;
+    area.mTop = mTitleBar ? mTitleBar->GetTitleHeight() + mGutterY : mGutterY;
+    area.mBottom = height - mGutterY;
+    if (area.mRight < area.mLeft)
+        area.mRight = area.mLeft;
+    if (area.mBottom < area.mTop)
+        area.mBottom = area.mTop;
+    return true;
+}
+
+bool cGZWinGen::create_controls() {
+    uint32 gutters = (mGutterX << 16) | mGutterY;
+    return EnumChildren(0xc2afa76f, enumfunc_gutters, &gutters) ? true : false;
+}
+
+bool cGZWinGen::ApplyStyleFlag(uint32 flag) {
+    if (GetFlag(0x1000))
+        mUnknown04->SendWinEvent(0xf, AsIGZWin(), flag);
+    else
+        PostMessageToWindow(mUnknown58, 1, reinterpret_cast<long>(AsIGZWin()), 0, 0);
+    return true;
 }

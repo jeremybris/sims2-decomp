@@ -159,6 +159,7 @@ static long sReturnCode;       // guess
 
 class cGZFramework : public cIGZFrameWork, public cIGZFrameWorkW32 {
 public:
+    cGZFramework();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -238,6 +239,7 @@ public:
     long mReturnCode;
     uint32 mUnknown174;
     HWND mMainWindow;
+    uint32 mUnknown17C;  // guess: the deleting destructor shows one more word
 };
 
 bool cGZFramework::QueryInterface(uint32 id, void** out) {
@@ -742,3 +744,6 @@ void cGZFramework::MessageLoop() {
         }
     }
 }
+
+// guess: stands in for the constructor, so the deleting destructor is emitted here
+cGZFramework::cGZFramework() {}

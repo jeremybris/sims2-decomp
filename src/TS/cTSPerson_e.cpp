@@ -1,6 +1,7 @@
 #include <cmath>
 #include <deque>
 #include <set>
+#include <string>
 #include <unordered_set>
 #include <vector>
 
@@ -1901,6 +1902,13 @@ public:
     virtual void Method162(int a, int b, int c);  // guess
     virtual bool Method163(int a);  // guess
     virtual bool Method164();  // guess
+    virtual void Method165();  // guess
+    virtual void ApplyAgeGrowth();  // guess
+    virtual void UnlockVacationCollectible(uint32 index);           // guess
+    virtual bool IsVacationCollectibleUnlocked(uint32 index);       // guess
+    virtual void ClearVacationCollectibleUnlock(uint32 index);      // guess
+    virtual void Method170();  // guess
+    virtual void SetVacationUnlocks(int type, uint32 mask);         // guess
 };
 
 struct cTSObjectReference {  // guess
@@ -2076,8 +2084,15 @@ public:
     virtual void Method162(int a, int b, int c);
     virtual bool Method163(int a);
     virtual bool Method164();
+    virtual void ApplyAgeGrowth();
+    virtual void UnlockVacationCollectible(uint32 index);
+    virtual bool IsVacationCollectibleUnlocked(uint32 index);
+    virtual void ClearVacationCollectibleUnlock(uint32 index);
+    virtual void SetVacationUnlocks(int type, uint32 mask);
+    virtual bool CanCancelAction(int index);
 
     void UpdateMemories(bool a, bool b);  // guess
+    void ApplyGrowth(float amount);  // guess
     virtual void OnClosePeopleListChanged(short id, bool added, bool changedRoom);
     virtual void OnVisiblePeopleListChanged(short id, bool added, bool changedRoom);  // guess
 
@@ -2134,8 +2149,8 @@ public:
     short mUnknown8fa;
     int mUnknown8fc;
     cTSAttributeWriter* mAttributeWriter;  // 900, guess
-    int mUnknown904;
-    int mUnknown908;
+    uint32 mVacationUnlocks;   // guess
+    uint32 mVacationUnlocks2;  // guess
 };
 
 // Not matching yet
@@ -2362,3 +2377,105 @@ void cTSPerson::Method162(int a, int b, int c) { mAttributeWriter->Run(a, b, c);
 bool cTSPerson::Method163(int a) { return mAttributeWriter->Method163(a); }
 
 bool cTSPerson::Method164() { return mAttributeWriter->Method164(); }
+
+class cITSProperty {  // guess
+public:
+    virtual ~cITSProperty() {}
+};
+
+class cVariantBool : public cITSProperty {  // guess
+public:
+    cVariantBool() : mValue(false) {}
+    virtual ~cVariantBool() {}
+    bool mValue;
+};
+
+class cRZAllocString : public std::basic_string<char, std::char_traits<char>, cRZAllocator<char> > {  // guess
+public:
+    cRZAllocString(const char* text);
+};
+
+// Service that reports whether a named game feature is allowed.
+class cITSFeatureService : public cIGZUnknown {  // guess
+public:
+    virtual void Feature03();
+    virtual void Feature04();
+    virtual void Feature05();
+    virtual void Feature06();
+    virtual void Feature07();
+    virtual void Feature08();
+    virtual void QueryFeature(const cRZAllocString& name, cITSProperty& value);  // guess
+};
+
+struct cFeatureServiceRef : public cServiceRef {  // guess
+    cFeatureServiceRef() {
+        mPtr = 0;
+        cIGZServiceManager* manager = GetServiceManager();
+        if (manager) manager->GetService(0xac1887e, 0x4bb0d269, &mPtr);
+    }
+    ~cFeatureServiceRef() { Release(); }
+};
+
+// Not matching yet
+bool cTSPerson::CanCancelAction(int index) {
+    if (IsHuman() && !Method55() && !Method56()) return true;
+    bool result = false;
+    cFeatureServiceRef service;
+    if (service.mPtr) {
+        cVariantBool value;
+        cRZAllocString name("petActionCancel");
+        static_cast<cITSFeatureService*>((cIGZUnknown*)service.mPtr)->QueryFeature(name, value);
+        result = value.mValue;
+    }
+    return result;
+}
+
+void cTSPerson::ApplyAgeGrowth() {
+    short growth = GetPersonData(0xba, true);
+    if (growth) {
+        short age = GetPersonData(0x3a, true);
+        if (age <= 1) {
+            switch (growth) {
+            case 1:
+            case 2:
+            case 3:
+                ApplyGrowth(0.07089f);
+                break;
+            }
+        } else if (age <= 0x33) {
+            switch (growth) {
+            case 1:
+                ApplyGrowth(0.38f);
+                break;
+            case 2:
+            case 3:
+                ApplyGrowth(0.184f);
+                break;
+            }
+        }
+    }
+}
+
+void cTSPerson::UnlockVacationCollectible(uint32 index) {
+    if (index < 32)
+        mVacationUnlocks |= 1 << index;
+    else
+        mVacationUnlocks2 |= 1 << (index - 32);
+}
+
+bool cTSPerson::IsVacationCollectibleUnlocked(uint32 index) {
+    if (index < 32) return (mVacationUnlocks & (1 << index)) != 0;
+    return (mVacationUnlocks2 & (1 << (index - 32))) != 0;
+}
+
+void cTSPerson::ClearVacationCollectibleUnlock(uint32 index) {
+    mVacationUnlocks = 0;
+    mVacationUnlocks2 = 0;
+}
+
+void cTSPerson::SetVacationUnlocks(int type, uint32 mask) {
+    if (type == 1)
+        mVacationUnlocks = mask;
+    else if (type == 2)
+        mVacationUnlocks2 = mask;
+}

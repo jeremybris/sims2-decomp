@@ -410,7 +410,7 @@ public:
     virtual void PartitionUnknown10();
     virtual void PartitionUnknown11();
     virtual void PartitionUnknown12();
-    virtual void PartitionUnknown13();
+    virtual uint32 PartitionUnknown13();  // guess
     virtual void PartitionUnknown14();
     virtual void PartitionUnknown15();
     virtual void PartitionUnknown16();
@@ -656,31 +656,31 @@ public:
     virtual cITSProductTerrainPaint* TerrainPaintProduct(const char* name);
     virtual bool DeleteTerrainPaintProduct(cITSProductTerrainPaint* product);
     virtual int Unknown52();  // guess
-    virtual void Unknown53();
+    virtual cITSProductPartition* Unknown53(long index);  // guess
     virtual void Unknown54();
     virtual int Unknown55();  // guess
-    virtual void Unknown56();
+    virtual cITSProductPartition* Unknown56(long index);  // guess
     virtual void Unknown57();
-    virtual void Unknown58();
-    virtual void Unknown59();
-    virtual void Unknown60();
-    virtual void Unknown61();
+    virtual int Unknown58();  // guess
+    virtual cITSProductPartition* Unknown59(long index);  // guess
+    virtual cITSProductPartition* Unknown60(uint32 id);  // guess
+    virtual cITSProductPartition* Unknown61(uint32 style);  // guess
     virtual int Unknown62();  // guess
-    virtual void Unknown63();
-    virtual void Unknown64();
+    virtual cITSProductPartition* Unknown63(long index);  // guess
+    virtual cITSProductPartition* Unknown64(uint32 id);  // guess
     virtual int Unknown65();  // guess
-    virtual void Unknown66();
-    virtual void Unknown67();
-    virtual void Unknown68();
+    virtual cITSProductFence* Unknown66(long index);  // guess
+    virtual cITSProductFence* Unknown67(uint32 id, bool useDefault);  // guess
+    virtual cITSProductFence* Unknown68();  // guess
     virtual bool Unknown69(cITSProductFence* product);  // guess
     virtual int Unknown70();  // guess
-    virtual void Unknown71();
-    virtual void Unknown72();
+    virtual cITSProductFence* Unknown71(long index);  // guess
+    virtual cITSProductFence* Unknown72(uint32 id);  // guess
     virtual cITSProductFence* Unknown73();  // guess
     virtual bool Unknown74(cITSProductFence* product);  // guess
     virtual int Unknown75();  // guess
-    virtual void Unknown76();
-    virtual void Unknown77();
+    virtual cITSProductPartition* Unknown76(uint32 index);  // guess
+    virtual cITSProductPartition* Unknown77(uint32 id);  // guess
     virtual void Unknown78();
     virtual void Unknown79();
     virtual bool Unknown80();  // guess
@@ -741,6 +741,20 @@ public:
     virtual bool Unknown74(cITSProductFence* product);  // guess
     virtual int Unknown75();  // guess
     virtual bool Unknown80();  // guess
+    virtual cITSProductPartition* Unknown53(long index);  // guess
+    virtual cITSProductPartition* Unknown56(long index);  // guess
+    virtual int Unknown58();  // guess
+    virtual cITSProductPartition* Unknown59(long index);  // guess
+    virtual cITSProductPartition* Unknown60(uint32 id);  // guess
+    virtual cITSProductPartition* Unknown61(uint32 style);  // guess
+    virtual cITSProductPartition* Unknown63(long index);  // guess
+    virtual cITSProductPartition* Unknown64(uint32 id);  // guess
+    virtual cITSProductFence* Unknown66(long index);  // guess
+    virtual cITSProductFence* Unknown67(uint32 id, bool useDefault);  // guess
+    virtual cITSProductFence* Unknown71(long index);  // guess
+    virtual cITSProductFence* Unknown72(uint32 id);  // guess
+    virtual cITSProductPartition* Unknown76(uint32 index);  // guess
+    virtual cITSProductPartition* Unknown77(uint32 id);  // guess
     virtual ~cTSCatalog();
 
     typedef std::vector<tProductPtr<cITSProductObject> > tObjects;
@@ -1145,7 +1159,7 @@ bool cTSCatalog::DeleteTerrainPaintProduct(cITSProductTerrainPaint* product) {
 extern const char gEmptyName[];  // guess
 
 static bool PatternLess(cITSProductPattern* a, cITSProductPattern* b) {  // guess
-    return strcmp(a->GetSortName(), b->GetSortName()) < 0;
+    return _stricmp(a->GetSortName(), b->GetSortName()) < 0;
 }
 
 void cTSCatalog::AddPatternProduct(tProductPatternType type, cITSProductPattern* pattern) {
@@ -1168,11 +1182,11 @@ bool cTSCatalog::DeletePatternProduct(cITSProductPattern* pattern) {
     tProductPatternType type = pattern->GetType();
     tPatternMap::iterator it = mPatternMaps[type == 1 ? 1 : 0].find(pattern->GetName());
     if (it != mPatternMaps[type == 1 ? 1 : 0].end()) {
-        for (tPatterns::iterator entry = mPatterns[type == 1 ? 1 : 0].begin();
-             entry != mPatterns[type == 1 ? 1 : 0].end(); ++entry) {
+        tPatterns& list = mPatterns[type == 1 ? 1 : 0];
+        for (tPatterns::iterator entry = list.begin(); entry != list.end(); ++entry) {
             if (*entry == pattern) {
                 mPatternMaps[type == 1 ? 1 : 0].erase(it);
-                mPatterns[type == 1 ? 1 : 0].erase(entry);
+                list.erase(entry);
                 return true;
             }
         }
@@ -1200,11 +1214,11 @@ int cTSCatalog::Unknown65() {
 bool cTSCatalog::Unknown69(cITSProductFence* product) {
     tFenceMap::iterator it = mUnknown16C.find(product->GetID());
     if (it != mUnknown16C.end()) {
-        tFences& fences = mUnknownC4;
-        for (tFences::iterator entry = fences.begin(), end = fences.end(); entry != end; ++entry) {
+        tFences& list = mUnknownC4;
+        for (tFences::iterator entry = list.begin(); entry != list.end(); ++entry) {
             if (*entry == product) {
                 mUnknown16C.erase(it);
-                fences.erase(entry);
+                list.erase(entry);
                 return true;
             }
         }
@@ -1227,12 +1241,11 @@ cITSProductFence* cTSCatalog::Unknown73() {
 bool cTSCatalog::Unknown74(cITSProductFence* product) {
     tFenceMap::iterator it = mUnknown174.find(product->GetID());
     if (it != mUnknown174.end()) {
-        tFenceMap& map = mUnknown174;
-        tFences::iterator entry, end;
-        for (entry = mUnknownD0.begin(), end = mUnknownD0.end(); entry != end; ++entry) {
+        tFences& list = mUnknownD0;
+        for (tFences::iterator entry = list.begin(); entry != list.end(); ++entry) {
             if (*entry == product) {
-                map.erase(it);
-                mUnknownD0.erase(entry);
+                mUnknown174.erase(it);
+                list.erase(entry);
                 return true;
             }
         }
@@ -1254,6 +1267,77 @@ bool cTSCatalog::Unknown80() {
         return true;
     }
     return false;
+}
+
+cITSProductPartition* cTSCatalog::Unknown53(long index) {
+    return mUnknown94[index];
+}
+
+cITSProductPartition* cTSCatalog::Unknown56(long index) {
+    return mUnknownA0[index];
+}
+
+int cTSCatalog::Unknown58() {
+    return mUnknownAC.size();
+}
+
+cITSProductPartition* cTSCatalog::Unknown59(long index) {
+    return mUnknownAC[index];
+}
+
+cITSProductPartition* cTSCatalog::Unknown60(uint32 id) {
+    tPartitionMap::iterator it = mUnknown15C.find(id);
+    if (it != mUnknown15C.end()) return it->second;
+    return 0;
+}
+
+cITSProductPartition* cTSCatalog::Unknown61(uint32 style) {
+    for (tPartitionMap::iterator it = mUnknown15C.begin(); it != mUnknown15C.end(); ++it) {
+        if (it->second->PartitionUnknown13() == style) return it->second;
+    }
+    return 0;
+}
+
+cITSProductPartition* cTSCatalog::Unknown63(long index) {
+    return mUnknownB8[index];
+}
+
+cITSProductPartition* cTSCatalog::Unknown64(uint32 id) {
+    tPartitionMap::iterator it = mUnknown164.find(id);
+    if (it != mUnknown164.end()) return it->second;
+    return 0;
+}
+
+cITSProductFence* cTSCatalog::Unknown66(long index) {
+    return mUnknownC4[index];
+}
+
+cITSProductFence* cTSCatalog::Unknown67(uint32 id, bool useDefault) {
+    tFenceMap::iterator it = mUnknown16C.find(id);
+    if (it != mUnknown16C.end()) return it->second;
+    if (useDefault) return Unknown68();
+    return 0;
+}
+
+cITSProductFence* cTSCatalog::Unknown71(long index) {
+    return mUnknownD0[index];
+}
+
+cITSProductFence* cTSCatalog::Unknown72(uint32 id) {
+    tFenceMap::iterator it = mUnknown174.find(id);
+    if (it != mUnknown174.end()) return it->second;
+    return 0;
+}
+
+cITSProductPartition* cTSCatalog::Unknown76(uint32 index) {
+    if (index < mUnknownE8.size()) return mUnknownE8[index];
+    return 0;
+}
+
+cITSProductPartition* cTSCatalog::Unknown77(uint32 id) {
+    tPartitionMap::iterator it = mUnknown17C.find(id);
+    if (it != mUnknown17C.end()) return it->second;
+    return 0;
 }
 
 // Not matching yet

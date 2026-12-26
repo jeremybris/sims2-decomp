@@ -1,4 +1,5 @@
 // cTSWinProcGoOnVacationDialog: the dialog for picking who goes on vacation, and for how long.
+#include <algorithm>
 #include <map>
 #include <vector>
 #include "cRZString.h"
@@ -447,7 +448,7 @@ public:
     virtual void TSGameMode_12();
     virtual void TSGameMode_13();
     virtual void TSGameMode_14();
-    virtual short GetValue(int index);  // guess
+    virtual unsigned short GetValue(int index);  // guess
 };
 
 cTSGameMode* GetGameMode();
@@ -483,6 +484,60 @@ public:
 };
 
 typedef std::vector<cNeighborRef> cNeighborList;  // guess
+
+class cIGZUnitProvider : public cIGZUnknown {  // guess
+public:
+    virtual void Unit03();
+    virtual void Unit04();
+    virtual void Unit05();
+    virtual void Unit06();
+    virtual void Unit07();
+    virtual void Unit08();
+    virtual void Unit09();
+    virtual void Unit10();
+    virtual void Unit11();
+    virtual void Unit12();
+    virtual void Unit13();
+    virtual void Unit14();
+    virtual void Unit15();
+    virtual void Unit16();
+    virtual void Unit17();
+    virtual void Unit18();
+    virtual void Unit19();
+    virtual void Unit20();
+    virtual void Unit21();
+    virtual void Unit22();
+    virtual void Unit23();
+    virtual void Unit24();
+    virtual void Unit25();
+    virtual void Unit26();
+    virtual void Unit27();
+    virtual void Unit28();
+    virtual void Unit29();
+    virtual void Unit30();
+    virtual void Unit31();
+    virtual void Unit32();
+    virtual void Unit33();
+    virtual void Unit34();
+    virtual void Unit35();
+    virtual void Unit36();
+    virtual void Unit37();
+    virtual void* GetCollator(int index);  // guess
+};
+
+cIGZUnitProvider* GZUnitProvider();
+
+struct cCompareNeighborName {  // guess
+    cCompareNeighborName(void* collator) : mCollator(collator) {}
+    bool operator()(const cNeighborRef& a, const cNeighborRef& b) const;
+    void* mCollator;  // guess
+};
+struct cCompareNeighborRelationship {  // guess
+    bool operator()(const cNeighborRef& a, const cNeighborRef& b) const;
+};
+struct cCompareNeighborChemistry {  // guess
+    bool operator()(const cNeighborRef& a, const cNeighborRef& b) const;
+};
 
 class cITSStateRenderer;
 
@@ -829,7 +884,18 @@ bool cTSWinProcGoOnVacationDialog::MoveSelectedItem(cNeighborList& from, cNeighb
     return false;
 }
 
-// Not matching yet
+void cTSWinProcGoOnVacationDialog::SortNeighborCallListByName(cNeighborList& list) {
+    std::sort(list.begin(), list.end(), cCompareNeighborName(GZUnitProvider()->GetCollator(0)));
+}
+
+void cTSWinProcGoOnVacationDialog::SortNeighborCallListByRelationship(cNeighborList& list) {
+    std::sort(list.begin(), list.end(), cCompareNeighborRelationship());
+}
+
+void cTSWinProcGoOnVacationDialog::SortNeighborCallListByChemistry(cNeighborList& list) {
+    std::sort(list.begin(), list.end(), cCompareNeighborChemistry());
+}
+
 void cTSWinProcGoOnVacationDialog::PopulateListBox(cNeighborList& entries, cIListBox* list,
                                                    bool keep) {
     if (list) {
@@ -859,30 +925,29 @@ void cTSWinProcGoOnVacationDialog::PopulateListBox(cNeighborList& entries, cILis
         }
         list->SetScrollPosition(scroll);
         if (keep && selection != -1) {
-            list->SetSelection((uint32)selection < list->GetCount() ? selection
-                                                                  : (int)list->GetCount() - 1,
-                               true, true, false);
-            ShowSelectedSim();
+            if ((uint32)selection < list->GetCount())
+                list->SetSelection(selection, true, true, false);
+            else
+                list->SetSelection(list->GetCount() - 1, true, true, false);
         }
+        ShowSelectedSim();
     }
 }
 
-// Not matching yet
 void cTSWinProcGoOnVacationDialog::SetupDaysOfWeek() {
     cRZString name;
     cTSResourceString todayName(0x258, 8, 0x7fa7dc7c, 0x2026960b);
     cTSGameMode* mode = GetGameMode();
-    short today = mode ? mode->GetValue(0x22) : -1;
-    int first = (unsigned short)today;
-    short day = today;
+    short day = mode ? mode->GetValue(0x22) : -1;
+    unsigned short first = day;
     mDayBox->AddItem(cRZString(), 0, 0, day);
     mDayBox->SetItemText(mDayBox->GetCount() - 1, todayName, &mTextColor, 0, 0);
     day = (day + 1) % 7;
-    do {
+    while (day != (short)first) {
         GetDayName(day + 1, name);
         mDayBox->AddItem(cRZString(), 0, 0, day);
         mDayBox->SetItemText(mDayBox->GetCount() - 1, name, &mTextColor, 0, 0);
         day = (day + 1) % 7;
-    } while (day != (short)first);
+    }
     mDayBox->SetSelection(0, true, true, false);
 }

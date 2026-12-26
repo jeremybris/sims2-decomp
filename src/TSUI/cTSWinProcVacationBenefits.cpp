@@ -9,6 +9,13 @@ struct cGZMessage {  // guess
     long data2;
 };
 
+struct cRZRect {  // guess
+    int left;
+    int top;
+    int right;
+    int bottom;
+};
+
 class cIGZWin : public cIGZUnknown {  // guess
 public:
     virtual void Win03();
@@ -16,10 +23,10 @@ public:
     virtual void Win05();
     virtual void Win06();
     virtual void Win07();
-    virtual void Win08();
-    virtual void Win09();
+    virtual cIGZWin* GetChildAt(uint32 index);  // guess
+    virtual void SetAreaMode(uint32 mode);  // guess
     virtual void Win10();
-    virtual void Win11();
+    virtual cIGZWin* GetParentWin();  // guess
     virtual void Win12();
     virtual void Win13();
     virtual void Win14();
@@ -27,11 +34,11 @@ public:
     virtual void Win16();
     virtual void Win17();
     virtual void Win18();
-    virtual void Win19();
-    virtual void Win20();
+    virtual void AddChild(cIGZWin* child);  // guess
+    virtual void RemoveChild(cIGZWin* child);  // guess
     virtual void Win21();
     virtual void Win22();
-    virtual void Win23();
+    virtual void RemoveAllChildren();  // guess
     virtual void Win24();
     virtual void Win25();
     virtual void Win26();
@@ -51,14 +58,14 @@ public:
     virtual void Win40();
     virtual void Win41();
     virtual void Win42();
-    virtual void Win43();
+    virtual bool GetChildAsID(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win44();
-    virtual void Win45();
+    virtual bool GetChildAs(uint32 id, uint32 iid, void** out);  // guess
     virtual void Win46();
     virtual void Win47();
     virtual void Win48();
     virtual int GetWidth();  // guess
-    virtual void Win50();
+    virtual int GetHeight();  // guess
     virtual void Win51();
     virtual void Win52();
     virtual void Win53();
@@ -67,14 +74,14 @@ public:
     virtual void Win56();
     virtual void Win57();
     virtual void Win58();
-    virtual void Win59();
+    virtual const cRZRect& GetArea();  // guess
     virtual void Win60();
     virtual void Win61();
     virtual void Win62();
     virtual void Win63();
     virtual void Win64();
     virtual void Win65();
-    virtual void Win66();
+    virtual void SetPosition(int x, int y);  // guess
     virtual void Win67();
     virtual void Win68();
     virtual void Win69();
@@ -86,13 +93,13 @@ public:
     virtual void Win75();
     virtual void Win76();
     virtual void Win77();
-    virtual void Win78();
+    virtual uint32 GetID();  // guess
     virtual void Win79();
     virtual void Win80();
     virtual void Win81();
     virtual void Win82();
     virtual void SetFlag(uint32 flag, bool value);  // guess
-    virtual void Win84();
+    virtual void SetEnabled(bool enabled);  // guess
     virtual void Win85();
     virtual void Win86();
     virtual void Win87();
@@ -103,22 +110,29 @@ public:
 
 struct cRewardItem {  // guess
     ~cRewardItem();
-    char mUnknown00[0x68];
+    char mUnknown00[0x64];
+    uint32 mSimID;  // guess
     unsigned short mPoints[6];  // guess
+};
+
+struct cRZColor {  // guess
+    cRZColor(uint32 value) : mValue(value) {}
+    cRZColor(const cRZColor& other) : mValue(other.mValue) {}
+    uint32 mValue;
 };
 
 class cIListBox : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* AsIGZWin();  // guess
-    virtual void List04();
-    virtual void List05();
-    virtual void List06();
-    virtual void List07();
+    virtual void SetRowSpacing(uint32 value);  // guess
+    virtual void SetRowHeight(uint32 value);  // guess
+    virtual void SetStyle6(uint32 value);  // guess
+    virtual void SetMultiSelect(int value);  // guess
     virtual void List08();
     virtual void List09();
     virtual void List10();
     virtual void List11();
-    virtual void List12();
+    virtual uint32 GetRowCount() const;  // guess
     virtual void SetColumnWidth(int width);  // guess
     virtual void List14();
     virtual void List15();
@@ -150,6 +164,15 @@ public:
     virtual void List41();
     virtual void List42();
     virtual int GetSelection();  // guess
+    virtual void List44();
+    virtual void List45();
+    virtual void List46();
+    virtual void List47();
+    virtual void SetHighlight(cRZColor color, int mode);  // guess
+    virtual void List49();
+    virtual void List50();
+    virtual void List51();
+    virtual void SetColors(uint32 a, int b, cIGZUnknown* c, cIGZUnknown* d, cIGZUnknown* e, int f);  // guess
 };
 
 class cIButton : public cIGZUnknown {  // guess
@@ -189,6 +212,149 @@ public:
     virtual void SetCaption(const cIGZString& text);  // guess
     virtual void Button36();
     virtual void Invalidate();  // guess
+};
+
+template <class T>
+class cRefLocal {  // guess
+public:
+    cRefLocal() : mPtr(0) {}
+    ~cRefLocal() {
+        if (mPtr) mPtr->Release();
+    }
+    T* operator->() const { return mPtr; }
+    operator T*() const { return mPtr; }
+    void** AsPPVoid() {
+        if (mPtr) {
+            T* old = mPtr;
+            mPtr = 0;
+            old->Release();
+        }
+        return reinterpret_cast<void**>(&mPtr);
+    }
+    T* mPtr;
+};
+
+class cIGZBuffer : public cIGZUnknown {};  // guess
+void ApplyThumbnailMask(cIGZUnknown* mask, cIGZBuffer* buffer);
+bool LoadWindow(uint32 id, int parent, cIGZUnknown* proc, cIGZUnknown** out, int flags);  // guess
+
+class cIImageSource : public cIGZUnknown {  // guess
+public:
+    virtual void Source03();
+    virtual void SetImage(cIGZUnknown* image);  // guess
+    virtual bool GetImage(uint32 iid, void** out);  // guess
+};
+
+class cIThumbnailMask : public cIGZUnknown {  // guess
+public:
+    virtual void Mask03();
+    virtual void Mask04();
+    virtual void Mask05();
+    virtual void Mask06();
+    virtual void Mask07();
+    virtual void Mask08();
+    virtual int GetImageWidth();  // guess
+    virtual int GetImageFormat(uint32 iid);  // guess
+};
+
+class cITSThumbnailMaker : public cIGZUnknown {  // guess
+public:
+    virtual void Maker03();
+    virtual void Maker04();
+    virtual void Maker05();
+    virtual void Maker06();
+    virtual void Maker07();
+    virtual void Maker08();
+    virtual void Maker09();
+    virtual void Maker10();
+    virtual bool GetThumbnail(uint32 simID, int width, int format, void** out, int a, int b);  // guess
+};
+
+class cITSModeSource : public cIGZUnknown {  // guess
+public:
+    virtual void Mode03();
+    virtual cITSThumbnailMaker* GetMaker();  // guess
+};
+
+class cServiceRef {  // guess
+public:
+    void Release();
+};
+
+class cModeSourceRef : public cServiceRef {  // guess
+public:
+    cModeSourceRef();
+    ~cModeSourceRef();
+    cITSModeSource* operator->() const { return mPtr; }
+    cITSModeSource* mPtr;
+};
+
+class cITSPopupWin {  // guess
+public:
+    virtual void Popup00();
+    virtual void Popup01();
+    virtual void Popup02();
+    virtual void Init();  // guess
+    virtual void Popup04();
+    virtual void Hide();  // guess
+    virtual void Show();  // guess
+    virtual void Popup07();
+    virtual void Popup08();
+    virtual void Popup09();
+    virtual void SetAnchor(const cRZRect& area);  // guess
+    virtual void SetPlacement(int a, int b);  // guess
+};
+
+class cITSRewardPopupBase : public cIGZUnknown {  // guess
+public:
+    virtual void Base03();
+    virtual void Base04();
+    virtual void Base05();
+    virtual void Base06();
+    virtual void Base07();
+    virtual void Base08();
+    virtual void Base09();
+    virtual void Base10();
+    virtual void Base11();
+    virtual void Base12();
+    virtual void Base13();
+    virtual void Base14();
+    virtual void Base15();
+    virtual void Base16();
+    virtual void Base17();
+    virtual void Base18();
+    virtual void Base19();
+    virtual void Base20();
+    virtual void Base21();
+    virtual void Base22();
+    virtual void Base23();
+    virtual void Base24();
+    virtual void Base25();
+    virtual void Base26();
+    virtual void Base27();
+    virtual void Base28();
+    virtual void Base29();
+    virtual void SetContent(cIGZUnknown* image, const cIGZString& name, const cIGZString& text);  // guess
+};
+
+class cITSRewardPopupOther {  // guess
+public:
+    virtual void Other00();
+};
+
+class cTSRewardPopup : public cITSRewardPopupBase, public cITSRewardPopupOther, public cITSPopupWin {  // guess
+public:
+    cTSRewardPopup();
+    virtual bool QueryInterface(uint32 id, void** out);
+    virtual uint32 AddRef();
+    virtual uint32 Release();
+    char mUnknown[0xcc];  // guess
+};
+
+class cRefHolder {  // guess
+public:
+    cRefHolder& operator=(cIGZUnknown* value);
+    cTSRewardPopup* mPtr;
 };
 
 class cITSObject : public cIGZUnknown {  // guess
@@ -370,7 +536,7 @@ public:
 };
 cITSDialogSource* GetDialogSource();
 
-bool IsButtonEnabled(cIGZWin* window, uint32 id);  // guess
+bool IsButtonState(cIGZWin* window, uint32 id);
 
 class cRZWinProc4 : public cIGZUnknown {  // guess
 public:
@@ -417,6 +583,15 @@ public:
     virtual cITSObjectDialog* AsITSObjectDialog() = 0;
 };
 
+class cIDialogHost : public cIGZUnknown {  // guess
+public:
+    virtual void Host03();
+    virtual void Host04();
+    virtual void Host05();
+    virtual void Host06();
+    virtual void SetHandler(cRZWinProc4* handler);  // guess
+};
+
 class cTSWinProcVacationBenefitsDialog : public cRZWinProc4,
                                          public cITSObjectDialog,
                                          public cIGZWinMessageFilter,
@@ -427,16 +602,17 @@ public:
     virtual uint32 Release();
     virtual bool Shutdown(void* a, void* b);
     virtual bool onCommand(cIGZWin* window, cGZMessage& message);
+    virtual bool DoMessage(cIGZWin* window, cGZMessage& message);
 
     virtual bool DoWinProcMessage(cIGZWin* window, cGZMessage& message);
     virtual bool Proc26();  // guess
     virtual bool OnApplyToAll();
-    virtual bool Proc28();  // guess
+    virtual bool Initialize();  // guess
     virtual void ConfigureListBox();
     virtual bool GetAndConfigureDefaultListBox(uint32 id, uint32 iid, void** out);
     virtual void Proc31();  // guess
     virtual void ShowSelectedSim();
-    virtual void Proc33();  // guess
+    virtual void ConfigureRewardTrack();  // guess
     virtual void ConfigureReward(long index, cIGZWin* window);
     virtual bool RewardButtonClicked(long index, bool selected);
     virtual bool GetRewardThumbnail(int a, int b, int c);  // guess
@@ -465,9 +641,12 @@ public:
     cDialogPtr<cIGZUnknown> mHolder28;  // guess
     cDialogPtr<cIGZUnknown> mHolder2C;  // guess
     cDialogPtr<cIGZUnknown> mHolder30;  // guess
-    uint32 mUnknown34[19];              // guess
+    uint32 mUnknown34[14];              // guess
+    cRZColor mColor;                    // guess
+    uint32 mRowValue;                   // guess
+    uint32 mUnknown74[3];               // guess
     cITSObject* mpObject;               // guess
-    uint32 mUnknown84;                  // guess
+    cRefHolder mPopup;                  // guess
     cDialogPtr<cIListBox> mListBox;     // guess
     uint32 mUnknown8C[2];               // guess
     unsigned short* mpPoints;           // guess
@@ -522,21 +701,23 @@ bool cTSWinProcVacationBenefitsDialog::onCommand(cIGZWin* window, cGZMessage& me
     return false;
 }
 
-// Not matching yet.
+// Not matching yet
 bool cTSWinProcVacationBenefitsDialog::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
-    if (!window) return false;
-    uint32 type = message.type;
-    switch (type) {
-        default:
-            if (type & 0x10000000) {
-                return RewardButtonClicked(type & 0xefffffff, IsButtonEnabled(mWindow, type));
-            }
-            return false;
-        case 0xaaaa:
-            return Proc26();
-        case 0x2000:
-            return OnApplyToAll();
+    if (window) {
+        uint32 type = message.type;
+        switch (type) {
+            default:
+                if (type & 0x10000000) {
+                    return RewardButtonClicked(type & 0xefffffff, IsButtonState(mWindow, type));
+                }
+                break;
+            case 0xaaaa:
+                return Proc26();
+            case 0x2000:
+                return OnApplyToAll();
+        }
     }
+    return false;
 }
 
 bool cTSWinProcVacationBenefitsDialog::OnApplyToAll() {
@@ -599,11 +780,13 @@ bool cTSWinProcVacationBenefitsDialog::GetRewardText(long index, cIGZString& nam
     return true;
 }
 
-// Not matching yet.
 void cTSWinProcVacationBenefitsDialog::UpdateTrack() {
     cIGZWin* track = mWindow->GetChildFromID(0x1359b998);
     if (track) {
-        for (int i = 1; i <= 6; i++) ConfigureReward(i, track->GetChildByIndex((uint16)i));
+        for (long i = 1; i <= 6; i++) {
+            cIGZWin* child = track->GetChildByIndex((uint16)i);
+            ConfigureReward(i, child);
+        }
     }
     cIGZWin* label = mWindow->GetChildFromID(0xab07);
     if (label) {
@@ -634,6 +817,131 @@ bool cTSWinProcVacationBenefitsDialog::AreAllPointsAssigned() {
         }
     }
     return true;
+}
+
+bool cTSWinProcVacationBenefitsDialog::Initialize() {
+    if (!mWindow) {
+        cRefLocal<cIGZWin> window;
+        if (LoadWindow(0xacdc6000, 0, 0, reinterpret_cast<cIGZUnknown**>(&window.mPtr), 1) && window) {
+            window->SetAreaMode(0);
+            cIGZWin* child = window->GetChildAt(0);
+            if (child) {
+                if (child->GetParentWin()) child->GetParentWin()->RemoveChild(child);
+                cRefLocal<cIDialogHost> host;
+                if (child->QueryInterface(0x5386d516, reinterpret_cast<void**>(&host.mPtr))) {
+                    host->SetHandler(this);
+                }
+            }
+        }
+    }
+    return mWindow != 0;
+}
+
+// Not matching yet
+bool cTSWinProcVacationBenefitsDialog::GetAndConfigureDefaultListBox(uint32 id, uint32 iid, void** out) {
+    if (mWindow) {
+        cRefLocal<cIListBox> box;
+        if (mWindow->GetChildAs(id, 0xac17ce2e, reinterpret_cast<void**>(&box.mPtr))) {
+            box->SetStyle6(reinterpret_cast<uint32>(mHolder24.mPtr));
+            box->SetRowHeight(mRowValue);
+            box->SetRowSpacing(box->AsIGZWin()->GetHeight() / box->GetRowCount());
+            box->SetMultiSelect(1);
+            box->SetColors(1, 0, mHolder2C, mHolder28, mHolder30, 3);
+            box->SetHighlight(mColor, 0);
+            return box->QueryInterface(iid, out);
+        }
+    }
+    return false;
+}
+
+void cTSWinProcVacationBenefitsDialog::ShowSelectedSim() {
+    if (mWindow) {
+        long selection = 0;
+        if (mListBox && mListBox->GetSelection() != -1) {
+            selection = mListBox->GetSelection();
+            cRewardItem* item;
+            mListBox->GetItemData(selection, 0, &item);
+            mpPoints = item->mPoints;
+        }
+        cRefLocal<cIGZWin> panel;
+        if (mWindow->GetChildAsID(0x9000, 0x22ba0121, reinterpret_cast<void**>(&panel.mPtr))) {
+            cRefLocal<cIImageSource> image;
+            if (panel->GetChildAsID(0x9001, 0xc12cea13, reinterpret_cast<void**>(&image.mPtr))) {
+                cRefLocal<cIThumbnailMask> mask;
+                if (image->GetImage(0x20732180, reinterpret_cast<void**>(&mask.mPtr)) &&
+                    panel->GetChildAsID(0x9002, 0xc12cea13, image.AsPPVoid())) {
+                    cModeSourceRef source;
+                    if (source.mPtr && source->GetMaker()) {
+                        cRefLocal<cIGZBuffer> thumbnail;
+                        cRewardItem* item;
+                        mListBox->GetItemData(selection, 0, &item);
+                        uint32 simID = item->mSimID;
+                        if (source->GetMaker()->GetThumbnail(simID, mask->GetImageWidth(),
+                                mask->GetImageFormat(0x20732180), thumbnail.AsPPVoid(), 1, 1)) {
+                            ApplyThumbnailMask(mask, thumbnail);
+                            image->SetImage(thumbnail);
+                            panel->SetEnabled(true);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Not matching yet
+void cTSWinProcVacationBenefitsDialog::ConfigureRewardTrack() {
+    if (mWindow) {
+        cIGZWin* track = mWindow->GetChildFromID(0x1359b998);
+        if (track) {
+            track->RemoveAllChildren();
+            cRefLocal<cIGZWin> window;
+            int y = 0;
+            int x = -11;
+            for (int i = 1; i <= 6; i++) {
+                LoadWindow(0xacdc6001, 0, 0, reinterpret_cast<cIGZUnknown**>(window.AsPPVoid()), 0);
+                if (!window) break;
+                window->SetAreaMode(0);
+                cIGZWin* child = window->GetChildAt(0);
+                track->AddChild(child);
+                child->SetPosition(x, y);
+                x += child->GetWidth() - 12;
+                if (i == 3) {
+                    x = -11;
+                    y += child->GetHeight();
+                }
+                ConfigureReward(i, child);
+            }
+        }
+    }
+}
+
+bool cTSWinProcVacationBenefitsDialog::DoMessage(cIGZWin* window, cGZMessage& message) {
+    if (message.m0 == 0x13 || message.m0 == 0x14) {
+        cRefLocal<cIGZUnknown> button;
+        if (window && window->QueryInterface(0x8810, reinterpret_cast<void**>(&button.mPtr))) {
+            if (!mPopup.mPtr) {
+                mPopup = static_cast<cITSRewardPopupBase*>(new cTSRewardPopup);
+                mPopup.mPtr->Init();
+            }
+            if (message.m0 == 0x13) {
+                long index = (uint16)window->GetID();
+                cRefLocal<cIGZUnknown> image;
+                GetRewardThumbnail(index, 0x20732180, reinterpret_cast<int>(&image.mPtr));
+                cRZString name;
+                cRZString text;
+                GetRewardText(index + 1, name, text);
+                cRZRect area = window->GetArea();
+                mPopup.mPtr->SetContent(image, name, text);
+                mPopup.mPtr->SetAnchor(area);
+                mPopup.mPtr->SetPlacement(1, 0x10);
+                mPopup.mPtr->Show();
+            } else {
+                mPopup.mPtr->Hide();
+            }
+        }
+    }
+    return false;
 }
 
 cITSObjectDialog* cTSWinProcVacationBenefitsDialog::AsITSObjectDialog() {

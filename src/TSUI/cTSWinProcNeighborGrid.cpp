@@ -1758,3 +1758,7 @@ bool cTSWinProcGrid::DoWinProcMessage(cIGZWin* window, cGZMessage& message) {
         return false;
     }
 }
+
+uint32 cTSWinProcManageBusiness::Release() {
+    return cRZWinProc4::Release();
+}

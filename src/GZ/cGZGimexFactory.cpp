@@ -197,6 +197,21 @@ public:
 
 cITSResourceFactory* GetResourceFactory();
 
+class cIGZGraphicSystem : public cIGZUnknown {  // guess
+public:
+    virtual bool CreateBuffer(cIGZBuffer** buffer);  // guess
+};
+
+class cResourceManagerPtr {  // guess
+public:
+    cResourceManagerPtr();
+    ~cResourceManagerPtr();
+    cIGZPersistResourceManager* mPtr;
+};
+
+extern cIGZPersistResourceManager* gGimexResourceManager;  // guess
+
+
 class cIGZGimexFactory : public cIGZUnknown {
 public:
     virtual bool LoadFromFile(const cIGZString& path, cIGZBuffer* buffer, long bufferType) = 0;
@@ -278,6 +293,7 @@ public:
     virtual bool SerialWrite(cIGZPersistResource& resource, cIGZPersistDBSerialRecord& record);
 
     cIGZPersistResourceManager* GetResMan();
+    cIGZGraphicSystem* GetGraphicSystem();  // guess
     bool CreateBuffer(cIGZBuffer** buffer);
     bool LoadWithReader(cIGZGimexReader* reader, uint32 index, cIGZBuffer* buffer, long bufferType);
     bool SaveWithWriter(cIGZGimexWriter* writer, uint32 index, cIGZBuffer* buffer, cRZRect& area, uint32 quality);
@@ -575,4 +591,18 @@ bool cGZGimexFactory::SerialWrite(cIGZPersistResource& resource, cIGZPersistDBSe
         }
     }
     return result;
+}
+
+cIGZPersistResourceManager* cGZGimexFactory::GetResMan() {
+    if (!gGimexResourceManager) {
+        cResourceManagerPtr manager;
+        if (manager.mPtr) gGimexResourceManager = manager.mPtr;
+    }
+    return gGimexResourceManager;
+}
+
+bool cGZGimexFactory::CreateBuffer(cIGZBuffer** buffer) {
+    if (!GetResourceFactory()->GetClassObject(0xc470d325, 0x20732180, reinterpret_cast<void**>(buffer)))
+        return GetGraphicSystem()->CreateBuffer(buffer);
+    return true;
 }

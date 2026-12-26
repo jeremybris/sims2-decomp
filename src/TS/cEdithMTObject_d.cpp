@@ -2621,3 +2621,20 @@ void cTSObject::Part5aead0() {
         if (GetType() == 8 && Method188()) mHost->HostUnknown18()->GetObject((short)GetID());
     }
 }
+
+// Not matching yet
+std::vector<short>* cEdithMTObject::Method265(short index) {
+    if (index > -1) {
+        uint32 entry = index;
+        if (entry < m198.size()) return &m198[entry];
+        return 0;
+    }
+    return 0;
+}
+
+// Not matching yet
+bool cEdithMTObject::Method107() {
+    if (Method104()) return false;
+    if (Method309() || (mModule && mModule->GetValue(0x4e))) return true;
+    return false;
+}

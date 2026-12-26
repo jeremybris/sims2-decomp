@@ -133,7 +133,7 @@ public:
 class cTSUINotificationService : public cTSUIService, public cITSUINotificationService, public cIGZMessageTarget2 {
 public:
     cTSUINotificationService();
-    virtual ~cTSUINotificationService();
+    virtual ~cTSUINotificationService() throw();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -294,3 +294,5 @@ bool cTSUINotificationService::DoMessage(cIGZMessage2* message) {
     }
     return false;
 }
+
+cTSUINotificationService::~cTSUINotificationService() throw() {}  // guess

@@ -516,17 +516,17 @@ public:
     virtual bool GetService(uint32 iid, void** out);  // guess
 };
 
-class cTSUndoManagerBase {  // guess
+class cTSUCPStateBase {  // guess
 public:
     virtual void Base00();
     uint32 m4;
 };
 
-class cITSUndoManager : public cIGZUnknown {};  // guess
+class cITSUCPState : public cIGZUnknown {};  // guess
 
-class cTSUndoManager : public cTSUndoManagerBase, public cITSUndoManager {  // guess
+class cTSUCPState : public cTSUCPStateBase, public cITSUCPState {  // guess
 public:
-    cTSUndoManager();
+    cTSUCPState();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -575,7 +575,7 @@ public:
     virtual void Toolbar11();
     virtual void SetUCPWindow(cIGZWin* window) = 0;
     virtual uint32 GetSelectedSim() = 0;
-    virtual cITSUndoManager* GetUserToolUndoManager() = 0;
+    virtual cITSUCPState* GetUserToolUndoManager() = 0;
     virtual cIGZWin* GetCachedWindow(uint32 id) = 0;
     virtual void SetMode(int mode, bool unpause, bool playSound) = 0;
     virtual void SetSimulatorPaused(bool paused, bool playSound) = 0;
@@ -591,10 +591,10 @@ public:
     virtual void Toolbar27();
     virtual uint32 GetPreviousSpeed() = 0;  // guess
     virtual void Toolbar29();
-    virtual void Toolbar30();
-    virtual void Toolbar31();
-    virtual void Toolbar32();
-    virtual void Toolbar33();
+    virtual void Toolbar30(uint16 value);  // guess
+    virtual uint16 Toolbar31();  // guess
+    virtual void Toolbar32(int value);  // guess
+    virtual void Toolbar33(bool value);  // guess
     virtual void Toolbar34();
     virtual void Toolbar35();
     virtual void Toolbar36();
@@ -606,10 +606,10 @@ public:
     virtual void Toolbar42();
     virtual void Toolbar43();
     virtual void Toolbar44();
-    virtual void Toolbar45();
+    virtual void* Toolbar45();  // guess
     virtual void Toolbar46();
     virtual void Toolbar47();
-    virtual void Toolbar48();
+    virtual void Toolbar48(bool flag);  // guess
     virtual void Toolbar49();
     virtual void Toolbar50();
     virtual void Toolbar51();
@@ -617,19 +617,19 @@ public:
     virtual void Toolbar53();
     virtual void Toolbar54();
     virtual void Toolbar55();
-    virtual void Toolbar56();
+    virtual bool Toolbar56();  // guess
     virtual void Toolbar57();
     virtual void Toolbar58();
-    virtual void Toolbar59();
+    virtual void Toolbar59(float value);  // guess
     virtual void Toolbar60();
     virtual void Toolbar61();
     virtual void Toolbar62();
-    virtual void Toolbar63();
+    virtual void Toolbar63(int value);  // guess
     virtual void Toolbar64();
     virtual void Toolbar65();
     virtual void Toolbar66();
     virtual void Toolbar67();
-    virtual void Toolbar68();
+    virtual void Toolbar68(int delta);  // guess
     virtual void Toolbar69();
     virtual void Toolbar70();
     virtual void Toolbar71();
@@ -639,6 +639,7 @@ public:
     virtual void Toolbar75();
     virtual void Toolbar76();
     virtual void OnUCPWindowChanged(cIGZWin* window) = 0;  // guess
+    virtual void Toolbar78();  // guess
 };
 
 // A counted reference held in the dialog list.
@@ -685,6 +686,23 @@ public:
 class cTSPipRenderer {  // guess
 public:
     virtual ~cTSPipRenderer();
+    void Start(uint32 id, int flags);  // guess
+    void Stop();  // guess
+};
+
+class cIGZWinUser {  // guess
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual bool V03(cIGZWin* window);  // guess
+};
+
+class cTSUIGroupInfo;
+class cTSUIGroupInfoRef {  // guess
+public:
+    cTSUIGroupInfoRef& operator=(cTSUIGroupInfo* info);
+    cTSUIGroupInfo* mPtr;
 };
 
 class cTSMainToolbar : public cRZSystemService,
@@ -706,7 +724,7 @@ public:
     virtual bool InitForNewLot();
     virtual void SetUCPWindow(cIGZWin* window);
     virtual uint32 GetSelectedSim();  // guess
-    virtual cITSUndoManager* GetUserToolUndoManager();  // guess
+    virtual cITSUCPState* GetUserToolUndoManager();  // guess
     virtual cIGZWin* GetCachedWindow(uint32 id);  // guess
     virtual void SetMode(int mode, bool unpause, bool playSound);
     virtual void SetSimulatorPaused(bool paused, bool playSound);
@@ -718,6 +736,20 @@ public:
     virtual bool Write(cIGZOStream& out);
     virtual bool Read(cIGZIStream& in);
     virtual uint32 GetGZCLSID();
+    virtual void Toolbar03();  // guess
+    virtual void Toolbar04();  // guess
+    virtual void Toolbar30(uint16 value);  // guess
+    virtual uint16 Toolbar31();  // guess
+    virtual void Toolbar32(int value);  // guess
+    virtual void Toolbar33(bool value);  // guess
+    virtual void* Toolbar45();  // guess
+    virtual void Toolbar48(bool flag);  // guess
+    virtual bool Toolbar56();  // guess
+    virtual void Toolbar59(float value);  // guess
+    virtual void Toolbar63(int value);  // guess
+    virtual void Toolbar68(int delta);  // guess
+    virtual void Toolbar69();  // guess
+    virtual void OnUCPWindowChanged(cIGZWin* window);  // guess
 
     void MarkClean() {  // guess
         mDirtyA = false;
@@ -740,9 +772,11 @@ public:
     uint32 mLockCount;            // guess
     int mSpeed;                   // guess
     int mPreviousSpeed;           // guess
-    char pad58[0xc];
+    int mMode;                    // guess
+    char pad5c[8];
     int m64;                      // guess
-    char pad68[8];
+    int m68;                      // guess
+    int m6c;                      // guess
     bool mPaused;                 // guess
     cTSPipRenderer* mPip;         // guess
     cWinPtr<cIGZUnknown> mCacheHost;      // guess
@@ -750,11 +784,28 @@ public:
     std::list<cDialogRef> mDialogs;  // guess
     bool mFocusLost;              // guess
     cWinPtr<cITSSimChooser> mSimChooser;  // guess
-    char pad90[0x1a];
+    cIGZWinUser* mWinUser;        // guess
+    char pad94[9];
+    bool m9d;                     // guess
+    bool m9e;                     // guess
+    bool m9f;                     // guess
+    bool ma0;                     // guess
+    char padA1[9];
     bool mIgnoreFocus;            // guess
-    char padab[0x39];
-    cRZAutoRefCount<cITSUndoManager> mUndoManager;  // guess
+    char padAB[5];
+    float mFloatB0;               // guess
+    uint16 mWordB4;               // guess
+    char padB6[6];
+    void* mPtrBC;                 // guess
+    char padC0[0x20];
+    cTSUIGroupInfoRef mGroupInfo; // guess
+    cRZAutoRefCount<cITSUCPState> mUndoManager;  // guess
+    char padE8[0x1c];
+    char mReturn104;              // guess
 };
+
+class cTSNotifyObj;
+bool DoTSNotify(int a, int b, cTSNotifyObj* target, void* data);
 
 bool cTSMainToolbar::QueryInterface(uint32 id, void** out) {
     switch (id) {
@@ -823,8 +874,8 @@ uint32 cTSMainToolbar::GetSelectedSim() {
     return mSimChooser ? mSimChooser->GetSelectedSim() : 0;
 }
 
-cITSUndoManager* cTSMainToolbar::GetUserToolUndoManager() {
-    if (!mUndoManager) mUndoManager = new cTSUndoManager;
+cITSUCPState* cTSMainToolbar::GetUserToolUndoManager() {
+    if (!mUndoManager) mUndoManager = new cTSUCPState;
     return mUndoManager;
 }
 
@@ -983,6 +1034,62 @@ bool cTSMainToolbar::Shutdown() {
 
 uint32 cTSMainToolbar::GetGZCLSID() {
     return 0x8b0c79d6;
+}
+
+void cTSMainToolbar::Toolbar04() {
+    mDirtyA = true;
+}
+
+void cTSMainToolbar::Toolbar30(uint16 value) {
+    mWordB4 = value;
+}
+
+uint16 cTSMainToolbar::Toolbar31() {
+    return mWordB4;
+}
+
+void cTSMainToolbar::Toolbar32(int value) {
+    if (mCacheHost)
+        DoTSNotify(0, 0, reinterpret_cast<cTSNotifyObj*>(static_cast<cIGZUnknown*>(mCacheHost)), &value);
+}
+
+void cTSMainToolbar::Toolbar33(bool value) {
+    m9f = value;
+}
+
+void* cTSMainToolbar::Toolbar45() {
+    return &mReturn104;
+}
+
+void cTSMainToolbar::Toolbar48(bool flag) {
+    if (mMode == 0xb && mPip) {
+        if (flag)
+            mPip->Start(0x4f5e3d96, 0);
+        else
+            mPip->Stop();
+    }
+}
+
+bool cTSMainToolbar::Toolbar56() {
+    return m9e;
+}
+
+void cTSMainToolbar::Toolbar59(float value) {
+    mFloatB0 = value;
+}
+
+void cTSMainToolbar::Toolbar63(int value) {
+    m64 = value;
+    if (value == 2) m68 = 2;
+}
+
+void cTSMainToolbar::Toolbar68(int delta) {
+    int value = m6c + delta;
+    if ((uint32)(value - 1) <= 6) m6c = value;
+}
+
+void cTSMainToolbar::OnUCPWindowChanged(cIGZWin* window) {
+    if (mWinUser->V03(window)) Toolbar78();
 }
 
 cTSMainToolbar::cTSMainToolbar() {}  // guess (emits class tables)
@@ -1297,10 +1404,11 @@ public:
 };
 
 // Not matching yet
-void SyncGameModeState() {
+void cTSMainToolbar::Toolbar69() {
     cTSGameModeExtra* game = reinterpret_cast<cTSGameModeExtra*>(GetGameMode());
     if (game) {
-        switch (game->GetState()) {
+        int state = game->GetState();
+        switch (state) {
         case 0:
         case 3:
             game->SetState(2);

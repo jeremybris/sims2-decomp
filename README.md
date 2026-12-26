@@ -19,10 +19,10 @@ For documentation fixes, skip the claim and game setup.
 <!-- progress -->
 | | Matched | Total | Progress |
 |---|---:|---:|---:|
-| Code (bytes) | 739,169 | 12,185,787 | **6.07%** |
-| Functions | 8,569 | 63,935 | 13.40% |
+| Code (bytes) | 1,186,558 | 12,186,414 | **9.74%** |
+| Functions | 14,258 | 63,993 | 22.28% |
 
-Functions matched from contributor source: 8,165. Public library source: 404 functions.
+Functions matched from contributor source: 13,832. Public library source: 426 functions.
 <!-- /progress -->
 
 The [progress page](https://mutterbutter123.github.io/sims2-decomp/) updates after a successful build on `main`. If these totals change, a checked pull request synchronizes the table and progress history. That update can take a few minutes or wait until the maintainer's reviewer is online.
@@ -71,7 +71,10 @@ You do not need the game to run `python tools/check.py`, which is the same check
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents are welcome and should read [AGENTS.md](AGENTS.md). [docs/matching-notes.md](docs/matching-notes.md) collects what we have learned about getting functions to match.
+See [CONTRIBUTING.md](CONTRIBUTING.md). AI agents are welcome and should read [AGENTS.md](AGENTS.md).
+[Matching notes](docs/matching-notes.md) and the [knowledge base](docs/knowledge.md) collect
+techniques, recorded examples and open questions. Experienced contributors can
+[plan related matches and reserve a batch](CONTRIBUTING.md#plan-and-reserve-a-batch).
 
 ## How matches are checked
 

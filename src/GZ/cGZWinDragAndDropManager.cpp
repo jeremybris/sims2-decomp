@@ -8,6 +8,7 @@ struct cGZMessage {  // guess
     uint32 mType;
     long mData1;
     long mData2;
+    long mData3;
 };
 
 class cIGZBuffer : public cIGZUnknown {};  // guess
@@ -308,7 +309,8 @@ public:
     virtual bool AddDropSourceProxy(uint32 id, cIGZWin* parent, bool add);
     virtual bool DoMessage(cIGZWin* window, cGZMessage& message);
 
-    bool SendMessageAE(cIGZWin* source, cIGZWin* target, uint32 type, void* data, uint32 data2, uint32 data3);
+    void DispatchToWindows(cIGZWin* source, cIGZWin* target, cGZMessage& message);  // guess
+    void SendMessageAE(cIGZWin* source, cIGZWin* target, uint32 type, void* data, uint32 data2, uint32 data3);
     void ClearDragData();
     void StartCaptureSourceWindowImage();
     void UpdateDragImage();  // guess
@@ -510,4 +512,24 @@ bool cGZWinDragAndDropManager::DoMessage(cIGZWin* window, cGZMessage& message) {
         }
     }
     return result;
+}
+
+void cGZWinDragAndDropManager::SendMessageAE(cIGZWin* source, cIGZWin* target, uint32 type, void* data, uint32 data2,
+                                             uint32 data3) {
+    if (source || target) {
+        cGZMessage message;
+        message.mType = type;
+        message.mData1 = reinterpret_cast<long>(data);
+        message.mData2 = data2;
+        message.mData3 = data3;
+        DispatchToWindows(source, target, message);
+    }
+}
+
+void cGZWinDragAndDropManager::ClearDragData() {
+    mpDragData->mType = 0;
+    mpDragData->mpWindow = 0;
+    mpDragData->mpSource = 0;
+    mpDragData->mpImage = 0;
+    mpDragData->mpDragImage = 0;
 }

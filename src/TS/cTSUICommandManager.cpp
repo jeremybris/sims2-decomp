@@ -331,7 +331,7 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual bool OnTick(long time);
-    virtual ~cTSUICommandManager();
+    virtual ~cTSUICommandManager() throw();
     virtual cITSUICommandTarget* GetWindowProxyCommandTargetByName(const cIGZString& name);
     virtual bool FindProxyCommandTarget(cIGZWin* window, uint32 iid, void** out);
     virtual bool RegisterProxyCommandTarget(cITSUICommandTarget* target);
@@ -433,7 +433,7 @@ bool cTSUICommandManager::OnTick(long time) {
     return true;
 }
 
-cTSUICommandManager::~cTSUICommandManager() {}
+cTSUICommandManager::~cTSUICommandManager() throw() {}
 
 bool cTSUICommandManager::FindProxyCommandTarget(cIGZWin* window, uint32 iid, void** out) {
     if (window) {

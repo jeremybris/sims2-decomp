@@ -976,3 +976,9 @@ bool cTSWinProcSelectItemsDialog::OnCancel() {
 void cTSWinProcSelectItemsDialog::EnableOkButton(bool enabled) {
     if (mOkButton) mOkButton->AsIGZWin()->SetFlag(2, enabled);
 }
+
+bool cTSWinProcSelectItemsDialog::CanAfford(int price) {
+    int funds = mUnknown170;
+    if (mbAllowMultiple) funds -= mFunds;
+    return price <= funds;
+}

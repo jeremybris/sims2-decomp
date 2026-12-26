@@ -175,6 +175,18 @@ uint32 cGZDBPFIndexModifiable::GetFarthestFileExtent() {
     return extent;
 }
 
+// Not matching yet: the game calls _Find_lower_bound out of line.
+void cGZDBPFIndexModifiable::GetTypes(std::set<uint32>& types) {
+    for (tRecordMap::value_type& node : mRecords)
+        types.insert(node.first.mType);
+}
+
+// Not matching yet: the game calls _Find_lower_bound out of line.
+void cGZDBPFIndexModifiable::GetGroups(std::set<uint32>& groups) {
+    for (tRecordMap::value_type& node : mRecords)
+        groups.insert(node.first.mGroup);
+}
+
 uint32 cGZDBPFIndexModifiable::GetMemoryFootprint() {
     return sizeof(*this) + mRecords.size() * 0x20;
 }
