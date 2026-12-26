@@ -7,6 +7,33 @@
 #include "IGZUnknown.h"
 #include "cRZString.h"
 
+class cIGZAllocator : public cIGZUnknown {  // guess
+public:
+    virtual void* Allocate(size_t size);  // guess
+    virtual void Free(void* ptr);  // guess
+};
+
+cIGZAllocator* GetAllocator();  // guess
+
+__forceinline cIGZAllocator* Allocator() {  // guess
+    static cIGZAllocator* sAllocator = GetAllocator();
+    return sAllocator;
+}
+
+// The engine's allocator for standard containers.
+template <class T>
+class cRZAllocator {
+public:
+    typedef T value_type;
+    cRZAllocator() {}
+    template <class U>
+    cRZAllocator(const cRZAllocator<U>&) {}
+    T* allocate(size_t count) { return static_cast<T*>(Allocator()->Allocate(count * sizeof(T))); }
+    void deallocate(T* ptr, size_t) { Allocator()->Free(ptr); }
+    bool operator==(const cRZAllocator&) const { return true; }
+    bool operator!=(const cRZAllocator&) const { return false; }
+};
+
 class cRZUnknown : public cIGZUnknown {
 public:
     virtual bool QueryInterface(uint32 id, void** out);
@@ -101,8 +128,8 @@ public:
 
 class cITSFamilyDataImportExportContext : public cITSDataImportExportContext {
 public:
-    virtual void FamilyUnknown22();
-    virtual void FamilyUnknown23();
+    virtual void FamilyUnknown22(long id);                                 // guess
+    virtual void GetFamilyIds(std::vector<long, cRZAllocator<long> >& out);  // guess: allocator
     virtual void FamilyUnknown24();
     virtual void FamilyUnknown25();
     virtual void FamilyUnknown26();
@@ -111,25 +138,44 @@ public:
 
 class cITSNeighborDataImportExportContext : public cITSDataImportExportContext {
 public:
-    virtual void NeighborUnknown22();
+    virtual void NeighborUnknown22(long id);           // guess
     virtual void NeighborUnknown23();
     virtual void NeighborUnknown24();
     virtual void NeighborUnknown25();
-    virtual void NeighborUnknown26();
-    virtual void NeighborUnknown27();
-    virtual void NeighborUnknown28();
+    virtual void RemoveNeighborId(long id);                  // guess: slot
+    virtual bool IsNeighborIdIncludedAsPrimary(long id);              // guess: slot
+    virtual bool IsNeighborIdIncluded(long id);     // guess: slot
     virtual void NeighborUnknown29();
     virtual void NeighborUnknown30();
     virtual void NeighborUnknown31();
     virtual void NeighborUnknown32();
-    virtual void NeighborUnknown33();
+    virtual long LookupUnknownId(long id);                // guess
     virtual void NeighborUnknown34();
     virtual void NeighborUnknown35();
     virtual void NeighborUnknown36();
 };
 
 class cIGZIStream;
-class cIGZOStream;
+
+class cIGZOStream : public cIGZUnknown {  // guess
+public:
+    virtual void Stream03();
+    virtual void Stream04();
+    virtual void Stream05();
+    virtual void Stream06();
+    virtual void Stream07();
+    virtual bool WriteSint32(long value);    // guess
+    virtual bool WriteUint32(uint32 value);  // guess
+    virtual void Stream10();
+    virtual void Stream11();
+    virtual void Stream12();
+    virtual void Stream13();
+    virtual void Stream14();
+    virtual void Stream15();
+    virtual void Stream16();
+    virtual void Stream17();
+    virtual bool GetError();  // guess
+};
 
 class cIGZSerializable : public cIGZUnknown {
 public:
@@ -176,14 +222,22 @@ public:
     virtual bool GetRemappedNeighborhoodID(long id, long& out);
     virtual void RemapGUID(long guid, long newGuid);
     virtual bool GetRemappedGUID(long guid, long& out);
+    virtual void FamilyUnknown22(long id);
+    virtual void GetFamilyIds(std::vector<long, cRZAllocator<long> >& out);
+    virtual void NeighborUnknown22(long id);
+    virtual void RemoveNeighborId(long id);
+    virtual bool IsNeighborIdIncludedAsPrimary(long id);
+    virtual bool IsNeighborIdIncluded(long id);
+    virtual long LookupUnknownId(long id);
+    virtual bool Write(cIGZOStream& stream);
 
     std::unordered_map<long, long> mNeighborIds;  // +0x18
     std::unordered_map<long, long> mGuids;        // +0x38
     long mNeighborhoodId;                       // +0x58
     long mNewNeighborhoodId;                    // +0x5c
     std::unordered_map<long, long> mMap60;        // guess
-    std::set<int> mSet80;                       // guess
-    std::set<int> mSet88;                       // guess
+    std::set<long> mSet80;                      // guess
+    std::set<long> mSet88;                      // guess
     std::unordered_map<long, long> mMap90;        // guess
     std::unordered_map<long, long> mMapB0;        // guess
     std::unordered_map<long, long> mMapD0;        // guess
@@ -350,6 +404,69 @@ bool cTSNeighborhoodDataImportExportContext::GetRemappedGUID(long guid, long& ou
         return true;
     }
     return false;
+}
+
+void cTSNeighborhoodDataImportExportContext::GetFamilyIds(std::vector<long, cRZAllocator<long> >& out) {
+    for (std::unordered_map<long, long>::iterator it = mMap60.begin(); it != mMap60.end(); ++it)
+        out.push_back(it->first);
+}
+
+void cTSNeighborhoodDataImportExportContext::NeighborUnknown22(long id) {
+    FamilyUnknown22(id);
+}
+
+void cTSNeighborhoodDataImportExportContext::RemoveNeighborId(long id) {
+    mSet80.erase(id);
+    mSet88.erase(id);
+}
+
+bool cTSNeighborhoodDataImportExportContext::IsNeighborIdIncludedAsPrimary(long id) {
+    return mSet80.find(id) != mSet80.end();
+}
+
+bool cTSNeighborhoodDataImportExportContext::IsNeighborIdIncluded(long id) {
+    return mSet88.find(id) != mSet88.end() || mSet80.find(id) != mSet80.end();
+}
+
+long cTSNeighborhoodDataImportExportContext::LookupUnknownId(long id) {
+    std::unordered_map<long, long>::iterator it = mMapD0.find(id);
+    return it != mMapD0.end() ? it->second : -1;
+}
+
+bool cTSNeighborhoodDataImportExportContext::Write(cIGZOStream& stream) {
+    stream.WriteUint32(2);
+    stream.WriteSint32(mNeighborIds.size());
+    for (std::unordered_map<long, long>::iterator it = mNeighborIds.begin(); it != mNeighborIds.end(); ++it) {
+        stream.WriteSint32(it->first);
+        stream.WriteSint32(it->second);
+    }
+    stream.WriteSint32(mMap60.size());
+    for (std::unordered_map<long, long>::iterator it = mMap60.begin(); it != mMap60.end(); ++it) {
+        stream.WriteSint32(it->first);
+        stream.WriteSint32(it->second);
+    }
+    stream.WriteUint32(mSet80.size());
+    for (std::set<long>::iterator it = mSet80.begin(), end = mSet80.end(); it != end; ++it)
+        stream.WriteSint32(*it);
+    stream.WriteUint32(mSet88.size());
+    for (std::set<long>::iterator it = mSet88.begin(), end = mSet88.end(); it != end; ++it)
+        stream.WriteSint32(*it);
+    stream.WriteUint32(mMapD0.size());
+    for (std::unordered_map<long, long>::iterator it = mMapD0.begin(), end = mMapD0.end(); it != end; ++it) {
+        stream.WriteSint32(it->first);
+        stream.WriteSint32(it->second);
+    }
+    stream.WriteUint32(mMap90.size());
+    for (std::unordered_map<long, long>::iterator it = mMap90.begin(), end = mMap90.end(); it != end; ++it) {
+        stream.WriteSint32(it->first);
+        stream.WriteSint32(it->second);
+    }
+    stream.WriteUint32(mMapB0.size());
+    for (std::unordered_map<long, long>::iterator it = mMapB0.begin(), end = mMapB0.end(); it != end; ++it) {
+        stream.WriteSint32(it->first);
+        stream.WriteSint32(it->second);
+    }
+    return !stream.GetError();
 }
 
 // Matched functions adjacent in the game binary; class and member names are guesses.
