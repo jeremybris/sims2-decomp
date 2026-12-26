@@ -19561,6 +19561,54 @@
   },
   "profile": "cpp_size"
  },
+ "src/TSUI/cTSWinProcSetMajorDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSWinProcSetMajorDialog@@UAEPAXI@Z": "a06de166",
+   "?DoWinProcMessage@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06de199",
+   "?OnCancel@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06de31c",
+   "?OnOk@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06de340",
+   "?QueryInterface@cTSWinProcSetMajorDialog@@UAE_NIPAPAX@Z": "a06de896",
+   "?Show@cTSWinProcSetMajorDialog@@UAE_NXZ": "a06de250",
+   "?onBtnClickedID@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06df183",
+   "?onDetach@cTSWinProcSetMajorDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06df1cd"
+  },
+  "locals": {
+   "__ehhandler$?Show@cTSWinProcSetMajorDialog@@UAE_NXZ": "a0d54167"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcSetPriceDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??_GcTSWinProcSetPriceDialog@@UAEPAXI@Z": "a06ededa",
+   "?DoWinProcMessage@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a06edf01",
+   "?InitGUI@cTSWinProcSetPriceDialog@@UAEXXZ": "a06ee2d7",
+   "?QueryInterface@cTSWinProcSetPriceDialog@@UAE_NIPAPAX@Z": "a06ee626",
+   "?UpdateControls@cTSWinProcSetPriceDialog@@UAEXXZ": "a06ee709",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?onCommand@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06eef07",
+   "?onDetach@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@ABUcGZMessage@@@Z": "a06eef25"
+  },
+  "locals": {
+   "__ehhandler$?DoWinProcMessage@cTSWinProcSetPriceDialog@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a0d1967d"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcSetWageDialog.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cTSWinProcSetWageDialog@@UAE@XZ": "a06f5308",
+   "??_GcTSWinProcSetWageDialog@@UAEPAXI@Z": "a06f5321",
+   "?InitGUI@cTSWinProcSetWageDialog@@UAEXXZ": "a06f547f",
+   "?QueryInterface@cTSWinProcSetWageDialog@@UAE_NIPAPAX@Z": "a06f54bf",
+   "?UpdateControls@cTSWinProcSetWageDialog@@UAEXXZ": "a06f5523"
+  },
+  "locals": {},
+  "profile": "cpp_size"
+ },
  "src/TSUI/cTSWinProcSetWageDialog_b.cpp": {
   "category": "game",
   "functions": {
@@ -19597,6 +19645,30 @@
    "__ehhandler$?Refresh@cTSWinProcSewClothingDialog@@UAEX_N@Z": "a0d5b49d",
    "__ehhandler$?Show@cTSWinProcSewClothingDialog@@UAE_NXZ": "a0d54167",
    "__ehhandler$?_Tidy@?$vector@UcGZPersistResourceKey@@V?$cRZAllocator@UcGZPersistResourceKey@@@@@std@@AAEXXZ": "a0d18a50"
+  },
+  "profile": "cpp_size"
+ },
+ "src/TSUI/cTSWinProcSewClothingGrid.cpp": {
+  "category": "game",
+  "functions": {
+   "??$?0ABUpiecewise_construct_t@std@@V?$tuple@ABUcGZPersistResourceKey@@@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@1@ABUpiecewise_construct_t@1@$$QAV?$tuple@ABUcGZPersistResourceKey@@@1@$$QAV?$tuple@$$V@1@@Z": "a06cf8fc",
+   "??$_Find@UcGZPersistResourceKey@@@?$_Tree@V?$_Tset_traits@UcGZPersistResourceKey@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@UcGZPersistResourceKey@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@UcGZPersistResourceKey@@PAX@1@ABUcGZPersistResourceKey@@@Z": "a06cfa87",
+   "??$_Try_emplace@ABUcGZPersistResourceKey@@$$V@?$map@UcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@U?$less@UcGZPersistResourceKey@@@std@@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@@4@@std@@AAE?AU?$pair@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@_N@1@ABUcGZPersistResourceKey@@@Z": "a070f9a4",
+   "??_GcTSWinProcSewClothingGrid@@UAEPAXI@Z": "a070fe40",
+   "?CreateThumbnail@cTSWinProcSewClothingGrid@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a071056e",
+   "?Init@cTSWinProcSewClothingGrid@@UAE_NPAVcIGZWin@@AAUcGZMessage@@@Z": "a07122c3",
+   "?QueryInterface@cTSWinProcSewClothingGrid@@UAE_NIPAPAX@Z": "a0710b89",
+   "?SetThumbnailItem@cTSWinProcSewClothingGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0711631",
+   "?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@2@U?$_Tree_id@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@2@QAU32@@Z": "a0143f5f",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@2@@Z": "a014405e",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@2@@Z": "a014411f",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {
+   "?piecewise_construct@std@@3Upiecewise_construct_t@1@B": "a0df2281",
+   "__ehhandler$??$?0ABUpiecewise_construct_t@std@@V?$tuple@ABUcGZPersistResourceKey@@@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@std@@@std@@QAE@AAV?$allocator@U?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@std@@@1@PAU?$_Tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVcITSSewClothingThumbnail@@@std@@PAX@1@ABUpiecewise_construct_t@1@$$QAV?$tuple@ABUcGZPersistResourceKey@@@1@$$QAV?$tuple@$$V@1@@Z": "a0d4e5e8",
+   "__ehhandler$?CreateThumbnail@cTSWinProcSewClothingGrid@@UAE_NPAVcIGZWin@@AAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@@Z": "a0d5b02b",
+   "__ehhandler$?SetThumbnailItem@cTSWinProcSewClothingGrid@@UAE_NAAU?$pair@V?$cRZAutoRefCount@VcIGZWin@@@@V?$cWinPtr@VcIGZUnknown@@@@@std@@I@Z": "a0d2077d"
   },
   "profile": "cpp_size"
  },
