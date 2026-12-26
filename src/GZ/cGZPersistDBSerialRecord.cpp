@@ -1,3 +1,5 @@
+#include <stdlib.h>
+
 #include "cRZString.h"
 
 struct cGZPersistResourceKey {
@@ -184,6 +186,10 @@ public:
     virtual bool GetFieldFloat64(double& value);
     virtual bool GetFieldFloat64(double* values, uint32 count);
     virtual bool GetFieldResKey(cGZPersistResourceKey& value);
+    virtual bool SetFieldUint16(uint16 value);
+    virtual bool SetFieldSint16(short value);
+    virtual bool SetFieldUint64(unsigned __int64 value);
+    virtual bool SetFieldSint64(__int64 value);
     virtual bool SetFieldFloat32(float value);
     virtual bool SetFieldFloat32(float* values, uint32 count);
     virtual bool SetFieldFloat64(double value);
@@ -201,6 +207,8 @@ public:
     virtual bool Skip(uint32 size);
     virtual bool GetGZStr(cIGZString& value);
     virtual bool GetVoid(void* data, uint32 size);
+
+    bool mbNoByteSwap;  // 0x40  guess
 };
 
 bool cGZPersistDBSerialRecord::QueryInterface(uint32 id, void** out) {
@@ -273,6 +281,36 @@ bool cGZPersistDBSerialRecord::SetFieldFloat64(double value) {
 
 bool cGZPersistDBSerialRecord::SetFieldFloat64(double* values, uint32 count) {
     return SetFieldVoid(values, count * 8);
+}
+
+// Not matching yet (the game's swap goes through memory in a way the intrinsic does not produce)
+bool cGZPersistDBSerialRecord::SetFieldUint16(uint16 value) {
+    if (!mbNoByteSwap)
+        value = (uint16)(_byteswap_ulong(value) >> 16);
+    uint32 temp = value;
+    return SetFieldVoid(&temp, 2);
+}
+
+// Not matching yet (same as SetFieldUint16)
+bool cGZPersistDBSerialRecord::SetFieldSint16(short value) {
+    if (!mbNoByteSwap)
+        value = (short)(_byteswap_ulong((uint16)value) >> 16);
+    uint32 temp = (uint16)value;
+    return SetFieldVoid(&temp, 2);
+}
+
+// Not matching yet (same as SetFieldUint16)
+bool cGZPersistDBSerialRecord::SetFieldUint64(unsigned __int64 value) {
+    if (!mbNoByteSwap)
+        value = _byteswap_uint64(value);
+    return SetFieldVoid(&value, 8);
+}
+
+// Not matching yet (same as SetFieldUint16)
+bool cGZPersistDBSerialRecord::SetFieldSint64(__int64 value) {
+    if (!mbNoByteSwap)
+        value = (__int64)_byteswap_uint64(value);
+    return SetFieldVoid(&value, 8);
 }
 
 bool cGZPersistDBSerialRecord::SetFieldString(const cIGZString& value) {

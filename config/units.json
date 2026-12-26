@@ -1976,6 +1976,39 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZPersistBufferResFactory.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZPersistBufferResourceFactory@@UAEPAXI@Z": "a09b6650",
+   "?CreateInstance@cGZPersistBufferResourceFactory@@UAE_NIIPAPAX@Z": "a09b6710",
+   "?CreateInstance@cGZPersistBufferResourceFactory@@UAE_NIIPAPAXIPAVcIGZUnknown@@@Z": "a09b6740",
+   "?QueryInterface@cGZPersistBufferResourceFactory@@UAE_NIPAPAX@Z": "a09b7d00",
+   "?SetColorType@cGZPersistBufferResourceFactory@@UAEXUcGZColorFormat@@@Z": "a09b8120"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
+ "src/GZ/cGZPersistBufferResource.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZPersistBufferResource@@UAEPAXI@Z": "a09b6630",
+   "?DebugClassTag@cGZPersistBufferResource@@UAE_NAAVcIGZString@@@Z": "a09b67b0",
+   "?GetBuffer@cGZPersistBufferResource@@UAEPAVcIGZBuffer@@XZ": "a09b6910",
+   "?GetBufferAs@cGZPersistBufferResource@@UAE_NIPAPAX@Z": "a09b68f0",
+   "?QueryInterface@cGZPersistBufferResource@@UAE_NIPAPAX@Z": "a09b7c80",
+   "?SetBuffer@cGZPersistBufferResource@@UAEXPAVcIGZBuffer@@@Z": "a09b80f0"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
+ "src/GZ/cGZPersistBufferResource_b.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cGZPersistBufferResource@@UAE@XZ": "a09b6590"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZPersistCacheStrategyBasic.cpp": {
   "category": "game",
   "functions": {
@@ -2254,6 +2287,21 @@
   "locals": {},
   "profile": "cpp_noeh"
  },
+ "src/GZ/cGZRESIDtoExtensionMap.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcGZRESIDtoExtensionMap@@UAEPAXI@Z": "a099ecd0",
+   "?AddRESIDtoExtensionAssociation@cGZRESIDtoExtensionMap@@UAE_NIABVcIGZString@@@Z": "a099f0f0",
+   "?Copy@cGZRESIDtoExtensionMap@@UAEXPAVcIGZPersistRESIDtoExtensionMap@@@Z": "a099faa0",
+   "?EraseAll@cGZRESIDtoExtensionMap@@UAEXXZ": "a09a0d40",
+   "?ExtensionToRESID@cGZRESIDtoExtensionMap@@UAE_NABVcIGZString@@AAI@Z": "a09a0dd0",
+   "?QueryInterface@cGZRESIDtoExtensionMap@@UAE_NIPAPAX@Z": "a09a2690",
+   "?RESIDToExtension@cGZRESIDtoExtensionMap@@UAE_NABIAAVcIGZString@@@Z": "a09a26c0",
+   "?_Throw_tree_length_error@std@@YAXXZ": "a0144162"
+  },
+  "locals": {},
+  "profile": "cpp_noeh"
+ },
  "src/GZ/cGZRealtimeDebugDisplay.cpp": {
   "category": "game",
   "functions": {
@@ -2273,6 +2321,42 @@
    "?Show@cGZRealtimeDebugDisplay@@UAEXXZ": "a0970c12",
    "?Shutdown@cGZRealtimeDebugDisplay@@UAE_NXZ": "a0970c63",
    "?clear@?$list@PAVcDebugDisplayItem@@V?$allocator@PAVcDebugDisplayItem@@@std@@@std@@QAEXXZ": "a0232e3b"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
+ "src/GZ/cGZRegistry.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Find@VcRZString@@@?$_Tree@V?$_Tmap_traits@VcRZString@@U?$pair@VcRZString@@V1@@std@@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@3@$0A@@std@@@std@@ABEPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@1@ABVcRZString@@@Z": "a0612f59",
+   "??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@std@@SAXAAV?$allocator@U?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@std@@@1@PAU01@@Z": "a0c6cad2",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@IIABV?$allocator@D@1@@Z": "a0141caf",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZString@@QAE@ABV0@II@Z": "a0141eb3",
+   "??0cRZString@@QAE@XZ": "a0144f5b",
+   "??1?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@QAE@XZ": "a0c6cb8a",
+   "??1?$pair@VcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@QAE@XZ": "a0c6cb8a",
+   "??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QAEAAV01@XZ": "a014210b",
+   "?EnumCategory@cGZRegistry@@UAE_NPBDP6AXABVcIGZString@@1PAX@Z2@Z": "a0c6cbf3",
+   "?Lookup@cGZRegistry@@UAE_NPBDABVcIGZString@@AAV2@@Z": "a0c6ccb0",
+   "?QueryInterface@cGZRegistry@@UAE_NIPAPAX@Z": "a0c6cdfd",
+   "?Unregister@cGZRegistry@@UAE_NABVcIGZString@@@Z": "a0c6d06e",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Erase_unchecked@?$_Tree@V?$_Tmap_traits@VcRZString@@U?$pair@VcRZString@@V1@@std@@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@3@$0A@@std@@@std@@AAEPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0c6d0aa",
+   "?_Extract@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@QAEPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@U_Iterator_base0@2@@2@@Z": "a0143b4e",
+   "?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@2@@Z": "a014405e",
+   "?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@SAPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@2@PAU32@@Z": "a014409f",
+   "?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@@std@@@std@@QAEXPAU?$_Tree_node@U?$pair@$$CBVcRZString@@U?$pair@VcRZString@@V1@@std@@@std@@PAX@2@@Z": "a014411f",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?_Xran@?$_String_val@U?$_Simple_types@D@std@@@std@@SAXXZ": "a01443bb"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
@@ -2861,6 +2945,31 @@
   },
   "profile": "cpp_size_noeh"
  },
+ "src/GZ/cGZSndSegmentDataSourceCreator.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBDI@Z": "a0144e13",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "??0cRZString@@QAE@ABVcIGZString@@@Z": "a0144f2a",
+   "??_GcGZSndSegmentDataSourceCreator@@UAEPAXI@Z": "a0b26928",
+   "?AddSndDataSourceDef@cGZSndSegmentDataSourceCreator@@UAE_NIABVcIGZString@@@Z": "a0b26947",
+   "?QueryInterface@cGZSndSegmentDataSourceCreator@@UAE_NIPAPAX@Z": "a0b26c66",
+   "?Release@cGZSndSegmentDataSourceCreator@@UAEIXZ": "a0b26c9e",
+   "?RemoveSndDataSourceDef@cGZSndSegmentDataSourceCreator@@UAEXI@Z": "a0b26cb9",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@I@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@I@std@@@std@@@2@@Z": "a01ce31e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
  "src/GZ/cGZSndSegmentDataSourceUTalk.cpp": {
   "category": "game",
   "functions": {
@@ -2875,6 +2984,23 @@
   },
   "locals": {},
   "profile": "cpp_size"
+ },
+ "src/GZ/cGZSndSegmentDataSourceXA.cpp": {
+  "category": "game",
+  "functions": {
+   "??1cGZSndSegmentDataSourceXA@@UAE@XZ": "a0b225cd",
+   "??_GcGZSndSegmentDataSourceXA@@UAEPAXI@Z": "a0b225e0",
+   "?Close@cGZSndSegmentDataSourceXA@@UAE_NXZ": "a0b22602",
+   "?DataIsValid@cGZSndSegmentDataSourceXA@@UAE_NXZ": "a0b2263c",
+   "?IsLocked@cGZSndSegmentDataSourceXA@@UAE_NXZ": "a0b2298f",
+   "?Lock@cGZSndSegmentDataSourceXA@@UAE_NPAPAEPAI@Z": "a0b22997",
+   "?Open@cGZSndSegmentDataSourceXA@@UAE_NXZ": "a0b22a05",
+   "?ReadPart@cGZSndSegmentDataSourceXA@@UAEIPAEJ@Z": "a0b22b06",
+   "?SetDataIsValid@cGZSndSegmentDataSourceXA@@UAE_N_N@Z": "a0b22c18",
+   "?Unlock@cGZSndSegmentDataSourceXA@@UAE_NXZ": "a0b22c28"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
  },
  "src/GZ/cGZSndSegmentWavDataSource.cpp": {
   "category": "game",
@@ -3170,12 +3296,14 @@
    "??1?$_List_node_emplace_op2@V?$allocator@U?$_List_node@UJob@cIGZWWWSystem@@PAX@std@@@std@@@std@@QAE@XZ": "a0974b14",
    "??1Cookie@@QAE@XZ": "a0974b3a",
    "??1Job@cIGZWWWSystem@@QAE@XZ": "a0974b6d",
+   "??1cRZCookieManager@@UAE@XZ": "a0974c2f",
    "??1cRZURL@@QAE@XZ": "a0974c5d",
    "??4?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QAEAAV01@$$QAV01@@Z": "a0974ce9",
    "??4?$vector@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QAEAAV01@ABV01@@Z": "a0974d1e",
    "??4Cookie@@QAEAAU0@$$QAU0@@Z": "a0974d49",
    "??4Cookie@@QAEAAU0@ABU0@@Z": "a0974ddd",
    "??4Job@cIGZWWWSystem@@QAEAAU01@ABU01@@Z": "a0974e71",
+   "??_GcRZCookieManager@@UAEPAXI@Z": "a0974f85",
    "?AddRef@cGZWWWSystem@@UAEIXZ": "a0975a60",
    "?AddRef@cGZWWWSystem@@W3AEIXZ": "a0975a84",
    "?AddRef@cGZWWWSystem@@W7AEIXZ": "a0975a8c",
@@ -3495,6 +3623,29 @@
    "?clear@?$list@U?$pair@$$CBJPAVcIGZString@@@std@@V?$allocator@U?$pair@$$CBJPAVcIGZString@@@std@@@2@@std@@QAEXXZ": "a0225a90",
    "?clear@?$list@U?$pair@$$CBJTcRZColor@@@std@@V?$allocator@U?$pair@$$CBJTcRZColor@@@std@@@2@@std@@QAEXXZ": "a0225a90",
    "?erase@?$list@PAVcIGZCtrlCreator@@V?$allocator@PAVcIGZCtrlCreator@@@std@@@std@@QAE?AV?$_List_iterator@V?$_List_val@U?$_List_simple_types@PAVcIGZCtrlCreator@@@std@@@std@@@2@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@PAVcIGZCtrlCreator@@@std@@@std@@@2@@Z": "a01ce31e"
+  },
+  "locals": {},
+  "profile": "cpp_size_noeh"
+ },
+ "src/GZ/cGZWinDebugDisplay.cpp": {
+  "category": "game",
+  "functions": {
+   "??$_Allocate@$07U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a0141318",
+   "??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPAXI@Z": "a01412ed",
+   "??$_Construct@$00PBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXQBDI@Z": "a014135c",
+   "??$_Deallocate@$07@std@@YAXPAXI@Z": "a0141405",
+   "??$_Free_non_head@V?$allocator@U?$_List_node@PAVcIGZWin@@PAX@std@@@std@@@?$_List_node@PAVcIGZWin@@PAX@std@@SAXAAV?$allocator@U?$_List_node@PAVcIGZWin@@PAX@std@@@1@PAU01@@Z": "a01af7ef",
+   "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@QBD@Z": "a0141136",
+   "??0bad_array_new_length@std@@QAE@XZ": "a0141216",
+   "?DoMessage@cGZWinDebugDisplay@@UAE_NAAUcGZMessage@@@Z": "a09341e4",
+   "?Init@cGZWinDebugDisplay@@UAE_NXZ": "a09348c4",
+   "?Shutdown@cGZWinDebugDisplay@@UAE_NXZ": "a0934f8d",
+   "?_Adjust_manually_vector_aligned@std@@YAXAAPAXAAI@Z": "a01413e3",
+   "?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@CAIIII@Z": "a01411d0",
+   "?_Throw_bad_array_new_length@std@@YAXXZ": "a01412d0",
+   "?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXXZ": "a0141455",
+   "?_Xlen_string@std@@YAXXZ": "a01411c0",
+   "?clear@?$list@PAVcIGZWin@@V?$allocator@PAVcIGZWin@@@std@@@std@@QAEXXZ": "a0232e3b"
   },
   "locals": {},
   "profile": "cpp_size_noeh"
