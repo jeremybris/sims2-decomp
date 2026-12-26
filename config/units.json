@@ -9757,6 +9757,82 @@
   },
   "profile": "cpp"
  },
+ "src/TS/cMaterialStateCommands.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cAlphaBlendCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad1530",
+   "?Execute@cAlphaTestCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad16a0",
+   "?Execute@cDepthTestCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad29f0",
+   "?Execute@cFFPerVertexColorCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad3380",
+   "?Execute@cFFTextureCoordsSourceCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad3630",
+   "?Execute@cFogCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad3ea0",
+   "?Execute@cStencilCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad6540",
+   "?Execute@cStencilFunctionCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad6650",
+   "?Execute@cStencilOperationCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad6780",
+   "?Execute@cTexCoordInterpolationCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad6a50",
+   "?Execute@cTextureAddressingCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad6b80",
+   "?Execute@cTextureTransformTypeCommand@@UAEXPAVcICommandArguments@@@Z": "a0ad83f0",
+   "?GetName@cAddSpecularCommand@@UAEPBDXZ": "a0ad9530",
+   "?GetName@cAlphaBlendCommand@@UAEPBDXZ": "a0ad9540",
+   "?GetName@cAlphaTestCommand@@UAEPBDXZ": "a0ad9550",
+   "?GetName@cDepthTestCommand@@UAEPBDXZ": "a0ad95f0",
+   "?GetName@cFFPerVertexColorCommand@@UAEPBDXZ": "a0ad9670",
+   "?GetName@cFFTextureCoordsSourceCommand@@UAEPBDXZ": "a0ad9690",
+   "?GetName@cFogCommand@@UAEPBDXZ": "a0ad96e0",
+   "?GetName@cStencilCommand@@UAEPBDXZ": "a0ad9930",
+   "?GetName@cStencilFunctionCommand@@UAEPBDXZ": "a0ad9940",
+   "?GetName@cStencilOperationCommand@@UAEPBDXZ": "a0ad9950",
+   "?GetName@cTexCoordInterpolationCommand@@UAEPBDXZ": "a0ad9970",
+   "?GetName@cTextureAddressingCommand@@UAEPBDXZ": "a0ad9980",
+   "?GetName@cTextureTransformTypeCommand@@UAEPBDXZ": "a0ad9a10"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cAlphaBlendCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1b07d",
+   "__ehhandler$?Execute@cAlphaTestCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1939d",
+   "__ehhandler$?Execute@cDepthTestCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1affd",
+   "__ehhandler$?Execute@cFFPerVertexColorCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1affd",
+   "__ehhandler$?Execute@cFFTextureCoordsSourceCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1affd",
+   "__ehhandler$?Execute@cFogCommand@@UAEXPAVcICommandArguments@@@Z": "a0d770ed",
+   "__ehhandler$?Execute@cStencilCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1b03d",
+   "__ehhandler$?Execute@cStencilFunctionCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1b03d",
+   "__ehhandler$?Execute@cStencilOperationCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1939d",
+   "__ehhandler$?Execute@cTexCoordInterpolationCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1939d",
+   "__ehhandler$?Execute@cTextureAddressingCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1affd",
+   "__ehhandler$?Execute@cTextureTransformTypeCommand@@UAEXPAVcICommandArguments@@@Z": "a0d1affd"
+  },
+  "profile": "cpp"
+ },
+ "src/TS/cNeighborhoodCheats.cpp": {
+  "category": "game",
+  "functions": {
+   "?Execute@cCheckForPatchCheat@@UAEXPAVcICommandArguments@@@Z": "a01d0a61",
+   "?Execute@cQuitCheat@@UAEXPAVcICommandArguments@@@Z": "a07711a9",
+   "?GetDescription@cTextDebuggingCheat@@UAEPBDI@Z": "a076ed79",
+   "?GetName@cChangeLotClassificationCheat@@UAEPBDXZ": "a0771fb8",
+   "?GetName@cChangeLotZoningCheat@@UAEPBDXZ": "a0771fbe",
+   "?GetName@cChangeNeighborhoodTypeCheat@@UAEPBDXZ": "a0771fc4",
+   "?GetName@cCheckForPatchCheat@@UAEPBDXZ": "a01d0b2d",
+   "?GetName@cClearLotClassValueCheat@@UAEPBDXZ": "a0771fca",
+   "?GetName@cCreateNeighborhoodCheat@@UAEPBDXZ": "a0771fd0",
+   "?GetName@cDeleteAllCharactersCheat@@UAEPBDXZ": "a0771fd6",
+   "?GetName@cDeleteNeighborhoodCheat@@UAEPBDXZ": "a0771fdc",
+   "?GetName@cDumpNPCCountCheat@@UAEPBDXZ": "a0771fe8",
+   "?GetName@cInstallAllVacationNeighborhoodCheat@@UAEPBDXZ": "a0771ff4",
+   "?GetName@cInstallNeighborhoodCheat@@UAEPBDXZ": "a0771ffa",
+   "?GetName@cLoadLotCheat@@UAEPBDXZ": "a077200c",
+   "?GetName@cPrintLotClassCheat@@UAEPBDXZ": "a0772012",
+   "?GetName@cQuitCheat@@UAEPBDXZ": "a0772018",
+   "?GetName@cSimDNACheat@@UAEPBDXZ": "a0772024",
+   "?GetName@cSimOutfitCheat@@UAEPBDXZ": "a077202a",
+   "?GetName@cTSAudioEventCheat@@UAEPBDXZ": "a020fead",
+   "?GetName@cTextDebuggingCheat@@UAEPBDXZ": "a0772030"
+  },
+  "locals": {
+   "__ehhandler$?Execute@cCheckForPatchCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1bd61",
+   "__ehhandler$?Execute@cQuitCheat@@UAEXPAVcICommandArguments@@@Z": "a0d1b65a"
+  },
+  "profile": "cpp_size"
+ },
  "src/TS/cNeighborhoodThumbnailFilter.cpp": {
   "category": "game",
   "functions": {
@@ -9802,6 +9878,31 @@
   "locals": {},
   "profile": "cpp"
  },
+ "src/TS/cPropFunctions.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcBoolPropFunction@@UAEPAXI@Z": "a0b3b4b0",
+   "?Evaluate@cBoolPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0b3acf0",
+   "?Evaluate@cFloatPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0b3ae90",
+   "?Evaluate@cIntPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0b3b030",
+   "?Evaluate@cPropExistsFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0b3b1e0",
+   "?Evaluate@cSintPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0b3b2f0",
+   "?GetHelp@cBoolPropFunction@@UAEPBDH@Z": "a0b3b4e0",
+   "?GetHelp@cPropExistsFunction@@UAEPBDH@Z": "a0b3b520",
+   "?GetName@cPropExistsFunction@@UAEPBDXZ": "a0b3bb90",
+   "?_Deallocate_for_capacity@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAXAAV?$cRZAllocator@D@@QADI@Z": "a0152b80",
+   "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@QBEPBDXZ": "a01e8b70"
+  },
+  "locals": {
+   "__ehhandler$?Evaluate@cBoolPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d79d65",
+   "__ehhandler$?Evaluate@cFloatPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d79d65",
+   "__ehhandler$?Evaluate@cIntPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d79d65",
+   "__ehhandler$?Evaluate@cPropExistsFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d79d8d",
+   "__ehhandler$?Evaluate@cSintPropFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d79d65",
+   "__ehhandler$?_Deallocate_for_capacity@?$basic_string@DU?$char_traits@D@std@@V?$cRZAllocator@D@@@std@@CAXAAV?$cRZAllocator@D@@QADI@Z": "a0d18a50"
+  },
+  "profile": "cpp"
+ },
  "src/TS/cPropListCommands.cpp": {
   "category": "game",
   "functions": {
@@ -9811,6 +9912,52 @@
    "?GetName@cStringPropCommand@@UAEPBDXZ": "a0b3bbb0"
   },
   "locals": {},
+  "profile": "cpp"
+ },
+ "src/TS/cRSCExpressionFunctions.cpp": {
+  "category": "game",
+  "functions": {
+   "?Evaluate@cQueryAvailableVideoMemoryFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf4c0",
+   "?Evaluate@cQueryBooleanDeviceCapFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf530",
+   "?Evaluate@cQueryIntegerDeviceCapFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf5d0",
+   "?Evaluate@cRSCHasDeformationsFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf670",
+   "?Evaluate@cRSCHasVertexFormatElementFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf730",
+   "?Evaluate@cRSCIsEnabledFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf840",
+   "?Evaluate@cRSCMaxBonesPerVertexFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acf9e0",
+   "?Evaluate@cRSCNumLightsOfTypeFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acfab0",
+   "?Evaluate@cRSCNumMorphTargetsFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acfb80",
+   "?Evaluate@cRSCShapeHasBlendFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acfc20",
+   "?Evaluate@cRSCVertexFormatElementRangeFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acfc70",
+   "?Evaluate@cRSCViewerRenderTypeFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0acfd40",
+   "?GetDescription@cQueryAvailableVideoMemoryFunction@@UAEPBDXZ": "a0ad12e0",
+   "?GetDescription@cQueryBooleanDeviceCapFunction@@UAEPBDXZ": "a0ad12f0",
+   "?GetDescription@cQueryIntegerDeviceCapFunction@@UAEPBDXZ": "a0ad1300",
+   "?GetDescription@cRSCHasDeformationsFunction@@UAEPBDXZ": "a0ad1310",
+   "?GetDescription@cRSCHasVertexFormatElementFunction@@UAEPBDXZ": "a0ad1320",
+   "?GetDescription@cRSCIsEnabledFunction@@UAEPBDXZ": "a0ad1330",
+   "?GetDescription@cRSCMaxBonesPerVertexFunction@@UAEPBDXZ": "a0ad1340",
+   "?GetDescription@cRSCNumLightsOfTypeFunction@@UAEPBDXZ": "a0ad1350",
+   "?GetDescription@cRSCNumMorphTargetsFunction@@UAEPBDXZ": "a0ad1360",
+   "?GetDescription@cRSCShapeHasBlendFunction@@UAEPBDXZ": "a0ad1380",
+   "?GetDescription@cRSCVertexFormatElementRangeFunction@@UAEPBDXZ": "a0ad1390",
+   "?GetDescription@cRSCViewerRenderTypeFunction@@UAEPBDXZ": "a0ad13a0",
+   "?GetName@cQueryAvailableVideoMemoryFunction@@UAEPBDXZ": "a0ad97a0",
+   "?GetName@cQueryBooleanDeviceCapFunction@@UAEPBDXZ": "a0ad97b0",
+   "?GetName@cQueryIntegerDeviceCapFunction@@UAEPBDXZ": "a0ad97c0",
+   "?GetName@cRSCHasDeformationsFunction@@UAEPBDXZ": "a0ad97d0",
+   "?GetName@cRSCHasVertexFormatElementFunction@@UAEPBDXZ": "a0ad97e0",
+   "?GetName@cRSCIsEnabledFunction@@UAEPBDXZ": "a0ad97f0",
+   "?GetName@cRSCMaxBonesPerVertexFunction@@UAEPBDXZ": "a0ad9800",
+   "?GetName@cRSCNumLightsOfTypeFunction@@UAEPBDXZ": "a0ad9810",
+   "?GetName@cRSCNumMorphTargetsFunction@@UAEPBDXZ": "a0ad9820",
+   "?GetName@cRSCNumPoseTransformsFunction@@UAEPBDXZ": "a0ad9830",
+   "?GetName@cRSCShapeHasBlendFunction@@UAEPBDXZ": "a0ad9850",
+   "?GetName@cRSCVertexFormatElementRangeFunction@@UAEPBDXZ": "a0ad9860",
+   "?GetName@cRSCViewerRenderTypeFunction@@UAEPBDXZ": "a0ad9870"
+  },
+  "locals": {
+   "__ehhandler$?Evaluate@cRSCIsEnabledFunction@@UAE?AUcExpressionValue@@PAVcArguments@@PAVcExpressionContext@@@Z": "a0d76f35"
+  },
   "profile": "cpp"
  },
  "src/TS/cRSCNumTransformsFunction.cpp": {
@@ -10392,6 +10539,18 @@
    "__ehhandler$?CreatePlaylist@cTSAudioCustomPlaylistManager@@UAEPAVcITSAudioSoundPlaylist@@AAVcIGZString@@_N@Z": "a0d22873",
    "__ehhandler$?SetPlaylist@cTSAudioCustomPlaylistManager@@UAE_NAAVcIGZString@@ABV?$vector@U?$pair@II@std@@V?$allocator@U?$pair@II@std@@@2@@std@@_N@Z": "a0d2288c"
   },
+  "profile": "cpp_size"
+ },
+ "src/TS/cTSAudioDtors.cpp": {
+  "category": "game",
+  "functions": {
+   "??_GcTSAudioMusicDirectory@@UAEPAXI@Z": "a0237053",
+   "??_GcTSAudioMusicManagerState@@UAEPAXI@Z": "a0239cf7",
+   "??_GcTSAudioResourceFileNameToResKeyConverter@@UAEPAXI@Z": "a02339a7",
+   "??_GcTSAudioResourceMemoryBuffer@@UAEPAXI@Z": "a023b4f1",
+   "??_GcTSAudioSoundStitcher@@UAEPAXI@Z": "a0243200"
+  },
+  "locals": {},
   "profile": "cpp_size"
  },
  "src/TS/cTSAudioEvent.cpp": {
