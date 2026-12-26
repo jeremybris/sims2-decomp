@@ -369,7 +369,6 @@ bool cTSWinProcLivePetPanel::onDetach(cIGZWin* window, const cGZMessage& message
     return cTSWinProcLivePanelBase::onDetach(window, message);
 }
 
-// Not matching yet
 bool cTSWinProcLivePetPanel::onCommand(cIGZWin* window, const cGZMessage& message) {
     switch (message.mData1) {
     default:
@@ -382,8 +381,8 @@ bool cTSWinProcLivePetPanel::onCommand(cIGZWin* window, const cGZMessage& messag
                 mSubWindow->SetTop(current->GetTop());
                 mSubWindow->SetPosition(mSubWindow->GetRight(), GetWindow()->GetTop() - mSubWindow->GetTop());
                 current->SetPosition(0, 0);
-                GetWindow()->SetLeft(mSubWindow->GetHeight());
             }
+            GetWindow()->SetLeft(mSubWindow->GetHeight());
         }
         break;
     case 0x287259f6:

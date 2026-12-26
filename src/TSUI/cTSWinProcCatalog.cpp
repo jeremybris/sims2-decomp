@@ -887,6 +887,8 @@ public:
     virtual void onResize();                                                // guess
     virtual uint32 GetSliderThumbImageID();                                 // guess
     virtual uint32 GetSliderContainerImageID();                             // guess
+    virtual void SetToolMode(bool enabled);                                 // guess
+    virtual void ShowPage(int page, bool refresh);                          // guess
     uint32 m4;
 };
 
@@ -945,6 +947,8 @@ public:
     virtual void Catalog19();
     virtual void ClearProductList();                                            // guess
     virtual void SetSelectedProduct(cITSProduct* product);                      // guess
+    virtual void Catalog22();
+    virtual void SetCommunityLotMode(bool enabled);                             // guess
 };
 
 class cTSWinProcCatalog : public cTSWinProcGrid, public cITSWinProcCatalog, public cIGZMessageTarget2 {
@@ -981,6 +985,7 @@ public:
     virtual cITSProduct* Product(uint32 index);
     virtual void ClearProductList();
     virtual void SetSelectedProduct(cITSProduct* product);
+    virtual void SetCommunityLotMode(bool enabled);
 
     bool ValidForCatalog(cITSObjectDefinition* definition);
     void AddProduct(cITSProduct* product);
@@ -1349,7 +1354,65 @@ bool cTSWinProcCatalog::AnyPatternsInCategory(int category) {
     return false;
 }
 
-// Not matching yet.
+// Not matching yet
+void cTSWinProcCatalog::LoadObjectsByRoom(uint32 room, uint32 subSort) {
+    mCollection = 0;
+    mProducts.clear();
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    bool unlockAll = IsBuildAllowed();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->GetProductCount();
+            for (int i = 0; i < count; i++) {
+                cITSProductObject* product = world->GetProduct(i);
+                if (!product) continue;
+                cITSObjectSource* source = product->GetSource();
+                if (!source) continue;
+                cITSObjectDefinition* definition = source->GetDefinition();
+                if (!definition) continue;
+                uint32 function = definition->GetValue(0x27);
+                uint32 build = definition->GetValue(0x64);
+                bool buildable = mBuildMode && build;
+                if (!function && !buildable) continue;
+                if (mBuildMode && !unlockAll && !buildable) continue;
+                if (!(definition->GetValue(0x28) & room)) continue;
+                if (!ValidForCatalog(definition)) continue;
+                if (subSort && !(definition->GetValue(0x5e) & subSort)) continue;
+                AddProduct(product);
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+// Not matching yet
+void cTSWinProcCatalog::LoadObjectsByCommunity(uint32 type, uint32 subSort) {
+    mCollection = 0;
+    if (!mKeepProducts) mProducts.clear();
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->GetProductCount();
+            for (int i = 0; i < count; i++) {
+                cITSProductObject* product = world->GetProduct(i);
+                if (!product) continue;
+                cITSObjectSource* source = product->GetSource();
+                if (!source) continue;
+                cITSObjectDefinition* definition = source->GetDefinition();
+                if (!definition) continue;
+                if (!ValidForCatalog(definition)) continue;
+                if (!(definition->GetValue(0x45) & type)) continue;
+                if (subSort && !(definition->GetValue(0x4a) & subSort)) continue;
+                AddProduct(product);
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+// Not matching yet
 void cTSWinProcCatalog::LoadObjectsByFunction(uint32 function, uint32 subSort) {
     mCollection = 0;
     mProducts.clear();
@@ -1366,6 +1429,32 @@ void cTSWinProcCatalog::LoadObjectsByFunction(uint32 function, uint32 subSort) {
                 cITSObjectDefinition* definition = source->GetDefinition();
                 if (!definition) continue;
                 if (!(definition->GetValue(0x27) & function)) continue;
+                if (!ValidForCatalog(definition)) continue;
+                if (subSort && !(definition->GetValue(0x28) & subSort)) continue;
+                AddProduct(product);
+            }
+        }
+    }
+    PostLoadProducts();
+}
+
+// Not matching yet
+void cTSWinProcCatalog::LoadBuildObjectsByFunction(uint32 function, uint32 subSort) {
+    mCollection = 0;
+    mProducts.clear();
+    cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+    if (system) {
+        cITSProductWorld* world = system->GetProductWorld();
+        if (world) {
+            int count = world->GetProductCount();
+            for (int i = 0; i < count; i++) {
+                cITSProductObject* product = world->GetProduct(i);
+                if (!product) continue;
+                cITSObjectSource* source = product->GetSource();
+                if (!source) continue;
+                cITSObjectDefinition* definition = source->GetDefinition();
+                if (!definition) continue;
+                if (!(definition->GetValue(0x64) & function)) continue;
                 if (!ValidForCatalog(definition)) continue;
                 if (subSort && !(definition->GetValue(0x28) & subSort)) continue;
                 AddProduct(product);
@@ -1460,4 +1549,20 @@ void cTSWinProcCatalog::SetThumbnailID(cThumbnailItem& item, uint32 id) {
         if (item.second->QueryInterface(0xbd78a90, (void**)thumbnail.AsPPObj()))
             thumbnail->mID = id;
     }
+}
+
+// Not matching yet
+void cTSWinProcCatalog::SetSelectedProduct(cITSProduct* product) {
+    if (product) {
+        uint32 i;
+        for (i = 0; i < mProducts.size(); i++) {
+            if ((cITSProduct*)(cITSProductTerrainPaint*)mProducts[i] == product) break;
+        }
+        if (i < mProducts.size()) SetSelection(i, true, false, true);
+    }
+}
+
+void cTSWinProcCatalog::SetCommunityLotMode(bool enabled) {
+    SetToolMode(enabled);
+    if (!enabled) ShowPage(0, true);
 }
