@@ -301,6 +301,7 @@ public:
     virtual void FinderUnknown40();
     virtual void FinderUnknown41();
     virtual cITSNeighborhoodAgent* FindNeighborhoodAgent(uint32 id);
+    virtual cITSPerson* FindPerson(uint32 guid);  // guess
 };
 
 class cITSNeighborhoodDelegate : public cIGZUnknown {  // guess
@@ -324,6 +325,81 @@ public:
     virtual void DelegateAction();
 };
 
+class cITSWantQueue {  // guess
+public:
+    virtual void QueueUnknown00();
+    virtual void QueueUnknown01();
+    virtual void QueueUnknown02();
+    virtual void QueueUnknown03();
+    virtual void QueueUnknown04();
+    virtual void QueueUnknown05();
+    virtual void QueueUnknown06();
+    virtual void QueueUnknown07();
+    virtual void QueueUnknown08();
+    virtual void QueueUnknown09();
+    virtual void QueueUnknown10();
+    virtual void QueueUnknown11();
+    virtual void QueueUnknown12();
+    virtual void QueueUnknown13();
+    virtual void QueueUnknown14();
+    virtual void QueueUnknown15();
+    virtual void QueueUnknown16();
+    virtual void QueueUnknown17();
+    virtual void QueueUnknown18();
+    virtual void QueueUnknown19();
+    virtual void QueueUnknown20();
+    virtual void QueueUnknown21();
+    virtual void QueueUnknown22();
+    virtual void QueueUnknown23();
+    virtual void QueueUnknown24();
+    virtual void QueueUnknown25();
+    virtual void QueueUnknown26();
+    virtual void QueueUnknown27();
+    virtual void QueueUnknown28();
+    virtual void AddPerson(cITSPerson* person);  // guess
+};
+
+class cITSNeighbor {  // guess
+public:
+    virtual void NeighborUnknown00();
+    virtual void NeighborUnknown01();
+    virtual void NeighborUnknown02();
+    virtual void NeighborUnknown03();
+    virtual void NeighborUnknown04();
+    virtual void NeighborUnknown05();
+    virtual void NeighborUnknown06();
+    virtual void NeighborUnknown07();
+    virtual void NeighborUnknown08();
+    virtual void NeighborUnknown09();
+    virtual void NeighborUnknown10();
+    virtual void NeighborUnknown11();
+    virtual void NeighborUnknown12();
+    virtual void NeighborUnknown13();
+    virtual void NeighborUnknown14();
+    virtual uint32 GetGUID();  // guess
+};
+
+class cITSNeighborManager {  // guess
+public:
+    virtual void ManagerUnknown00();
+    virtual void ManagerUnknown01();
+    virtual void ManagerUnknown02();
+    virtual void ManagerUnknown03();
+    virtual void ManagerUnknown04();
+    virtual void ManagerUnknown05();
+    virtual void ManagerUnknown06();
+    virtual void ManagerUnknown07();
+    virtual void ManagerUnknown08();
+    virtual void ManagerUnknown09();
+    virtual void ManagerUnknown10();
+    virtual void ManagerUnknown11();
+    virtual void ManagerUnknown12();
+    virtual void ManagerUnknown13();
+    virtual void ManagerUnknown14();
+    virtual void ManagerUnknown15();
+    virtual cITSNeighbor* GetNeighbor(short id, bool create);  // guess
+};
+
 class cITSNeighborhoodSystem {
 public:
     virtual void Unknown00();
@@ -332,11 +408,11 @@ public:
     virtual cITSPerson* GetActivePerson();  // guess
     virtual void Unknown04();
     virtual void Unknown05();
-    virtual void GetWantQueue();
+    virtual cITSWantQueue* GetWantQueue();
     virtual void Unknown07();
     virtual cITSNeighborhoodList* GetNeighborhoodList();  // guess
     virtual void Unknown09();
-    virtual void GetNeighborManager();
+    virtual cITSNeighborManager* GetNeighborManager();
     virtual void Unknown11();
     virtual void Unknown12();
     virtual void Unknown13();
@@ -887,6 +963,37 @@ public:
 };
 
 cTSWantSimulator::cTSWantSimulator() {}
+
+// Not matching yet
+bool cTSWantSimulator::Refresh(bool keep) {
+    cITSWantQueue* queue = GetNeighborhoodSystem()->GetWantQueue();
+    for (std::map<short, int>::iterator it = mPeople.begin(); it != mPeople.end(); it++) {
+        short id = it->first;
+        cITSNeighborhoodSystem* system = GetNeighborhoodSystem();
+        cITSNeighbor* neighbor = system->GetNeighborManager()->GetNeighbor(id, true);
+        if (neighbor) {
+            uint32 guid = neighbor->GetGUID();
+            cITSPerson* person = system->GetPersonFinder()->FindPerson(guid);
+            if (person && keep) {
+                queue->AddPerson(person);
+                continue;
+            }
+        }
+        DeletePerson(id);
+    }
+    return true;
+}
+
+void cTSWantSimulator::SetLevel(cITSPerson* person, int level) {
+    if (person) {
+        std::vector<int>& thresholds = mThresholds[person->GetAspiration()];
+        if (thresholds.size() >= 7) {
+            if (level < 0) level = 0;
+            if (level > 5) level = 5;
+            SetScore(person, (thresholds[level] + thresholds[level + 1]) / 2, false);
+        }
+    }
+}
 
 uint32 ParseGUID(const char* text);                                         // guess
 void GetTunableSkills(std::set<short>* skills);                             // guess
