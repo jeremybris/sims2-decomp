@@ -584,9 +584,9 @@ public:
     char mRest[16];
 };
 
-class cUIPopupDialog : public cDlgPart<8>, public cITSUIPopup {  // guess
+class cTSWinProcModalProgressDialog : public cDlgPart<8>, public cITSUIPopup {  // guess
 public:
-    cUIPopupDialog(uint32 id);
+    cTSWinProcModalProgressDialog(uint32 id);
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -907,13 +907,13 @@ cITSUIPopup* cTSUIDialogManager::CreateScriptedProgressDialog(uint32 flags) {
         id += 2;
     else if (flags & 0x10)
         id = 0x49001056;
-    cUIPopupDialog* dialog = new cUIPopupDialog(id);
+    cTSWinProcModalProgressDialog* dialog = new cTSWinProcModalProgressDialog(id);
     if (dialog) dialog->Start();
     return dialog;
 }
 
 cITSUIPopup* cTSUIDialogManager::GetPopupDialog20() {
-    cUIPopupDialog* dialog = new cUIPopupDialog(0x49065010);
+    cTSWinProcModalProgressDialog* dialog = new cTSWinProcModalProgressDialog(0x49065010);
     if (dialog) dialog->Start();
     return dialog;
 }
