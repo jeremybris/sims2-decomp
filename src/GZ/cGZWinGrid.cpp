@@ -377,10 +377,10 @@ public:
     virtual bool ClearCellRect(long column, long row, long width, long height) = 0;
     virtual void Grid104() = 0;
     virtual void Grid105() = 0;
-    virtual void Grid106() = 0;
-    virtual void Grid107() = 0;
-    virtual void Grid108() = 0;
-    virtual void Grid109() = 0;
+    virtual bool DeleteColumns(long first, long count, long mode) = 0;  // guess
+    virtual bool DeleteRows(long first, long count, long mode) = 0;  // guess
+    virtual bool MoveColumns(long from, long to, long count, bool move) = 0;  // guess
+    virtual bool MoveRows(long from, long to, long count, bool move) = 0;  // guess
     virtual void Grid110() = 0;
     virtual void Grid111() = 0;
     virtual bool GetCellRect(long column, long row, cRZRect& rect) = 0;
@@ -622,10 +622,10 @@ public:
     virtual bool ClearCellRect(long column, long row, long width, long height);
     virtual void Grid104();
     virtual void Grid105();
-    virtual void Grid106();
-    virtual void Grid107();
-    virtual void Grid108();
-    virtual void Grid109();
+    virtual bool DeleteColumns(long first, long count, long mode);  // guess
+    virtual bool DeleteRows(long first, long count, long mode);  // guess
+    virtual bool MoveColumns(long from, long to, long count, bool move);  // guess
+    virtual bool MoveRows(long from, long to, long count, bool move);  // guess
     virtual void Grid110();
     virtual void Grid111();
     virtual bool GetCellRect(long column, long row, cRZRect& rect);
