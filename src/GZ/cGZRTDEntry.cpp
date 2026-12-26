@@ -15,6 +15,16 @@ public:
     char mData[0x26];  // guess
 };
 
+class cGZRTDValueEntry : public cGZRTDEntry {
+public:
+    cGZRTDValueEntry();
+    virtual ~cGZRTDValueEntry();
+
+    char mValue[0x28];  // guess
+};
+
+cGZRTDValueEntry::cGZRTDValueEntry() {}  // guess
+
 cGZRTDEntry::cGZRTDEntry() : mRefCount(0) {}  // guess
 
 uint32 cGZRTDEntry::AddRef() {

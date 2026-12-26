@@ -108,7 +108,7 @@ public:
     virtual void Win58();
     virtual void Win59();
     virtual void Win60();
-    virtual void Win61();
+    virtual void SetH(long height);  // guess
     virtual void Win62();
     virtual void Win63();
     virtual void SetArea(long left, long top, long right, long bottom);  // guess
@@ -286,6 +286,45 @@ public:
     virtual bool DoWinMsg(cIGZWin* window, uint32 type, uint32 data1, uint32 data2, uint32 data3);  // guess
 };
 
+class cIGZFont : public cIGZUnknown {  // guess
+public:
+    virtual void Font03();
+    virtual void Font04();
+    virtual void Font05();
+    virtual void Font06();
+    virtual void Font07();
+    virtual void Font08();
+    virtual void Font09();
+    virtual void Font10();
+    virtual void Font11();
+    virtual void Font12();
+    virtual void Font13();
+    virtual void Font14();
+    virtual void Font15();
+    virtual void Font16();
+    virtual void Font17();
+    virtual void Font18();
+    virtual void Font19();
+    virtual void Font20();
+    virtual void Font21();
+    virtual void Font22();
+    virtual void Font23();
+    virtual void Font24();
+    virtual void Font25();
+    virtual void Font26();
+    virtual void Font27();
+    virtual void Font28();
+    virtual void Font29();
+    virtual void Font30();
+    virtual void Font31();
+    virtual void Font32();
+    virtual void Font33();
+    virtual void Font34();
+    virtual void Font35();
+    virtual void Font36();
+    virtual long GetLineHeight(long a, long b);  // guess
+};
+
 class cIGZWinFlatRect : public cIGZUnknown {  // guess
 public:
     virtual cIGZWin* AsIGZWin();
@@ -413,6 +452,7 @@ public:
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
+    virtual bool AutoSize(const cRZRect& parent);
 
     char mUnknownFC[0x14];  // guess
 };
@@ -434,6 +474,8 @@ public:
     virtual bool Init();
     virtual bool Shutdown();
     virtual bool Win101();
+    virtual bool AutoSize(const cRZRect& parent);
+    void GetMinSize(long& width, long& height);  // guess
     virtual bool GetTitleBarThing(cIGZUnknown** out);
     virtual bool GetTitleBarDefaults(long& a, long& b, long& c, long& d);
     bool SetButtonFlag(uint32 flag, bool value);  // guess
@@ -1084,6 +1126,21 @@ bool cGZWinGenTitleBar::Shutdown() {
         cGZWin::Shutdown();
     }
     return true;
+}
+
+bool cGZWinGenTitleBar::AutoSize(const cRZRect& parent) {
+    if (mField118) {
+        long width;
+        long height;
+        GetMinSize(width, height);
+        cGZWinFlatRect::AutoSize(parent);
+        if (GetH() < height) SetH(height);
+        mField124 = 4;
+        // mField118 is the title font (SetField118 is declared with a window pointer)
+        mField128 = (GetH() - reinterpret_cast<cIGZFont*>(mField118)->GetLineHeight(0, 0)) / 2;
+        return true;
+    }
+    return false;
 }
 
 void cGZWinGenTitleBar::SetArea(long left, long top, long right, long bottom) {

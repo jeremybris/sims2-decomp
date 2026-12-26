@@ -52,6 +52,22 @@ public:
     int mRefCount;  // guess
 };
 
+class cGZPersistResourceKeyFilterByType : public cGZPersistResourceKeyFilter {
+public:
+    cGZPersistResourceKeyFilterByType();
+    virtual bool IsKeyIncluded(const cGZPersistResourceKey& key);
+
+    uint32 mType;  // guess
+};
+
+class cGZPersistResourceKeyFilterByGroup : public cGZPersistResourceKeyFilter {
+public:
+    cGZPersistResourceKeyFilterByGroup();
+    virtual bool IsKeyIncluded(const cGZPersistResourceKey& key);
+
+    uint32 mGroup;  // guess
+};
+
 class cGZPersistResourceKeyFilterByTypeAndGroup : public cGZPersistResourceKeyFilter {
 public:
     cGZPersistResourceKeyFilterByTypeAndGroup();
@@ -107,6 +123,18 @@ bool cGZPersistResourceKeyFilter::QueryInterface(uint32 id, void** out) {
         return true;
     }
     return false;
+}
+
+cGZPersistResourceKeyFilterByType::cGZPersistResourceKeyFilterByType() {}  // guess
+
+bool cGZPersistResourceKeyFilterByType::IsKeyIncluded(const cGZPersistResourceKey& key) {
+    return key.mType == mType;
+}
+
+cGZPersistResourceKeyFilterByGroup::cGZPersistResourceKeyFilterByGroup() {}  // guess
+
+bool cGZPersistResourceKeyFilterByGroup::IsKeyIncluded(const cGZPersistResourceKey& key) {
+    return key.mGroup == mGroup;
 }
 
 cGZPersistResourceKeyFilterByTypeAndGroup::cGZPersistResourceKeyFilterByTypeAndGroup() {}  // guess

@@ -633,6 +633,20 @@ public:
     uint32 mRefCount;
 };
 
+bool cCompletionObj::QueryInterface(uint32 id, void** out) {
+    if (id == 0x1b3637c6) {
+        *out = this;
+        AddRef();
+        return true;
+    }
+    if (id == 1) {
+        *out = static_cast<cIGZUnknown*>(this);
+        AddRef();
+        return true;
+    }
+    return false;
+}
+
 uint32 cCompletionObj::Release() {
     if (--mRefCount == 0) {
         delete this;
