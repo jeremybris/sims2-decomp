@@ -101,6 +101,11 @@ struct cGZPersistTokenDef {
     uint16 mCount;   // guess
 };
 
+class cTSResourceString : public cRZString {  // guess
+public:
+    cRZString& Assign(const cRZString& other);
+};
+
 class cSLTokenFieldBase {
 public:
     virtual void Field00();
@@ -124,7 +129,7 @@ public:
     virtual bool SetFloat64(const unsigned long long& value, uint32 index);  // guess
 
     cGZPersistTokenDef mDef;  // +0x04 // guess
-    cRZString mName;          // +0x0c // guess
+    cTSResourceString mName;  // +0x0c // guess
 };
 
 template <class T>
@@ -183,6 +188,7 @@ public:
 
 class cSLTokenRecord : public cIGZPersistTokenRecord {
 public:
+    cSLTokenRecord();
     virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 AddRef();
     virtual uint32 Release();
@@ -222,7 +228,11 @@ public:
     tTokenFieldMap mFields;              // +0x14 // guess
 };
 
-// Not matching yet: ~cSLTokenRecord
+cSLTokenRecord::cSLTokenRecord() {}  // guess: stands in for the constructor
+
+cSLTokenRecord::~cSLTokenRecord() {
+    Shutdown();
+}
 
 bool cSLTokenRecord::QueryInterface(uint32 id, void** out) {
     if (id == 1 || id == 0xa2ace662) {
@@ -239,7 +249,32 @@ uint32 cSLTokenRecord::Release() {
     return 0;
 }
 
-// Not matching yet: InitRead
+// Not matching yet
+bool cSLTokenRecord::InitRead(cIGZPersistDBSerialRecord* record) {
+    if (mbOpen) return false;
+    mRecord = record;
+    record->AddRef();
+    mbWriting = false;
+    uint32 cookie = 0;
+    if (record->GetUint32(&cookie)) {
+        mCookie = cookie;
+        if (cookie) {
+            if (cookie == kTextTokenCookie) {
+                mbText = true;
+                cSLTokenTextRecordIO io(record);
+                mbOpen = ReadTokensFromSerialRecord(io);
+            } else if (cookie == kBinaryTokenCookie) {
+                mbText = false;
+                cSLTokenSerialRecordIO io(record);
+                mbOpen = ReadTokensFromSerialRecord(io);
+            }
+        }
+    } else {
+        mCookie = 0;
+    }
+    if (!mbOpen) Shutdown();
+    return mbOpen;
+}
 
 bool cSLTokenRecord::InitRead(cIGZPersistDBSerialRecord* record, uint32 cookie) {
     if (mbOpen) return false;
@@ -260,9 +295,29 @@ bool cSLTokenRecord::InitRead(cIGZPersistDBSerialRecord* record, uint32 cookie) 
     return mbOpen;
 }
 
-// Not matching yet: InitWriteText
+// Not matching yet
+bool cSLTokenRecord::InitWriteText(cIGZPersistDBSerialRecord* record) {
+    if (mbOpen) return false;
+    mbOpen = true;
+    mbText = true;
+    mbWriting = true;
+    mCookie = kTextTokenCookie;
+    mRecord = record;
+    record->AddRef();
+    return true;
+}
 
-// Not matching yet: InitWriteBinary
+// Not matching yet
+bool cSLTokenRecord::InitWriteBinary(cIGZPersistDBSerialRecord* record) {
+    if (mbOpen) return false;
+    mbOpen = true;
+    mbText = false;
+    mbWriting = true;
+    mCookie = kBinaryTokenCookie;
+    mRecord = record;
+    record->AddRef();
+    return true;
+}
 
 bool cSLTokenRecord::GetKey(cGZPersistResourceKey& key) {
     if (mRecord) {
@@ -277,9 +332,25 @@ uint32 cSLTokenRecord::GetCookie() {
     return 0;
 }
 
-// Not matching yet: IsTokenAvailable
+// Not matching yet
+bool cSLTokenRecord::IsTokenAvailable(const cGZPersistTokenDef& def) {
+    tTokenFieldMap::iterator it = mFields.find(def.mID);
+    if (it != mFields.end()) {
+        cSLTokenFieldBase* field = it->second;
+        if (field->mDef.mID == def.mID && field->mDef.mType == def.mType && field->mDef.mCount == def.mCount)
+            return true;
+    }
+    return false;
+}
 
-// Not matching yet: SetTokenString
+bool cSLTokenRecord::SetTokenString(const cGZPersistTokenDef& def, cIGZString& name) {
+    cSLTokenFieldBase* field = 0;
+    if (GetField(def, &field)) {
+        field->mName.Assign(cRZString(name.Data(), name.Strlen()));
+        return true;
+    }
+    return false;
+}
 
 bool cSLTokenRecord::GetFieldFloat64(const cGZPersistTokenDef& def, double& value, uint32 index) {  // guess
     cSLTokenFieldBase* field = 0;
