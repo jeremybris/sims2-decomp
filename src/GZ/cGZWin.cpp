@@ -1,4 +1,5 @@
-#include "IGZUnknown.h"
+#include <list>
+#include "cRZAutoRefCount.h"
 
 typedef unsigned char uint8;
 
@@ -49,7 +50,12 @@ public:
 
 cIGZGraphicSystem* GetGraphicSystem();
 
-class cIGZWin : public cIGZUnknown {
+class cIGZMessageTarget : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cGZMessage& message);  // guess
+};
+
+class cIGZWin : public cIGZMessageTarget {
 public:
     virtual bool DoMessage(cGZMessage& message);  // guess
     virtual bool Init();
@@ -59,7 +65,7 @@ public:
     virtual void Win8();
     virtual void Win9();
     virtual void Win10();
-    virtual void Win11();
+    virtual cIGZWin* GetParent();  // guess
     virtual void Win12();
     virtual void Win13();
     virtual void Win14();
@@ -130,11 +136,11 @@ public:
     virtual void Win79();
     virtual void Win80();
     virtual void Win81();
-    virtual void Win82();
+    virtual bool GetFlag(uint32 flag);  // guess
     virtual void SetFlag(uint32 flag, uint32 value);  // guess
     virtual void Win84(uint32 value);
     virtual void Win85();
-    virtual void Win86();
+    virtual bool Win86();
     virtual void Win87();
     virtual void Win88();
     virtual void Win89();
@@ -220,8 +226,14 @@ public:
     virtual void Win169();
 };
 
+class cIGZWinMessageFilter : public cIGZUnknown {
+public:
+    virtual bool DoMessage(cIGZWin* window, cGZMessage& message);
+};
+
 class cGZWin : public cIGZWin {
 public:
+    virtual bool QueryInterface(uint32 id, void** out);
     virtual uint32 Release();
     virtual bool DoMessage(cGZMessage& message);
     virtual bool Init();
@@ -230,6 +242,9 @@ public:
     virtual void Win120(long r, long g, long b);
     virtual ~cGZWin();
 
+    virtual bool DispatchChildMessage(cGZMessage& message);
+
+    void Refresh();
     uint32 GetWinFillColor();
     bool IsVisible();
     void SetInitializationFlag(bool enabled);  // guess
@@ -237,7 +252,11 @@ public:
 private:
     char mUnknown04[8];
     uint32 mRefCount;  // guess
-    char mUnknown10[0xd8];
+    char mUnknown10[0x90];
+    std::list<cRZAutoRefCount<cIGZWinMessageFilter>> mMessageFilters;  // guess
+    char mUnknownA8[8];
+    bool mbDispatchingMessage;  // guess
+    char mUnknownB1[0x37];
     uint32 mFlags;  // guess
     char mUnknownEC[8];
     cRZColor mFillColor;  // guess
@@ -287,4 +306,45 @@ void cGZWin::Win120(long r, long g, long b) {
 uint32 cGZWin::GetWinFillColor() {
     return GetGraphicSystem()->MakeColor(mFillColor.mBytes[2], mFillColor.mBytes[1],
                                         mFillColor.mBytes[0]);
+}
+
+bool cGZWin::QueryInterface(uint32 id, void** out) {
+    switch (id) {
+    case 0xe98b2f57:
+        *out = static_cast<cIGZMessageTarget*>(this);
+        static_cast<cIGZMessageTarget*>(this)->AddRef();
+        return true;
+    case 1:
+    case 0x22ba0121:
+        *out = static_cast<cIGZWin*>(this);
+        AddRef();
+        return true;
+    default:
+        return false;
+    }
+}
+
+bool cGZWin::DispatchChildMessage(cGZMessage& message) {
+    bool wasDispatching = mbDispatchingMessage;
+    auto it = mMessageFilters.begin();
+    mbDispatchingMessage = true;
+    bool handled = false;
+    while (!handled && it != mMessageFilters.end()) {
+        handled |= (*it)->DoMessage(this, message);
+        ++it;
+    }
+    mbDispatchingMessage = wasDispatching;
+    return handled;
+}
+
+void cGZWin::Refresh() {
+    cIGZWin* window = this;
+    if (window->Win86()) {
+        while ((window = window->GetParent())) {
+            window->Invalidate();
+            if (window->GetFlag(0x8000000) || !window->GetFlag(1)) {
+                break;
+            }
+        }
+    }
 }

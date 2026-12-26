@@ -2726,9 +2726,12 @@
  "src/GZ/cGZWin.cpp": {
   "category": "game",
   "functions": {
+   "?DispatchChildMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z": "a0930cba",
    "?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z": "a0930c91",
    "?GetWinFillColor@cGZWin@@QAEIXZ": "a09316c1",
    "?Init@cGZWin@@UAE_NXZ": "a09317d9",
+   "?QueryInterface@cGZWin@@UAE_NIPAPAX@Z": "a09325d8",
+   "?Refresh@cGZWin@@QAEXXZ": "a0931819",
    "?Release@cGZWin@@UAEIXZ": "a0932619",
    "?Win119@cGZWin@@UAEXI@Z": "a0932c3a",
    "?Win120@cGZWin@@UAEXJJJ@Z": "a0932c18",
