@@ -1,6 +1,7 @@
 // cTSAlbumLoader: reads a photo album from its XML file.
 #include <string.h>
 
+#include "cRZString.h"
 #include "IGZUnknown.h"
 
 // guess: class, member and method names here are inferred from behaviour and from the Mac version.
@@ -13,7 +14,10 @@ public:
 };
 
 class cIGZExpatCommentHandler : public cIGZUnknown {};
-class cIGZExpatDefaultHandler : public cIGZUnknown {};
+class cIGZExpatDefaultHandler : public cIGZUnknown {
+public:
+    virtual bool HandleDefault(const char* data, uint32 length);  // guess
+};
 class cIGZExpatDtdHandler : public cIGZUnknown {};
 class cIGZExpatExternalEntityReferenceHandler : public cIGZUnknown {};
 class cIGZExpatProcessingInstructionHandler : public cIGZUnknown {};
@@ -33,6 +37,7 @@ public:
     virtual bool HandleStartElement(const char* name, const char** attributes, uint32 count, uint32 ids);
     virtual bool HandleEndElement(const char* name);
     virtual bool HandleCharData(const char* data, uint32 length);
+    virtual bool HandleDefault(const char* data, uint32 length);
     virtual void Loader06();
     virtual void Loader07();
     virtual void Loader08();
@@ -60,5 +65,11 @@ bool cTSAlbumLoader::HandleCharData(const char* data, uint32 length) {
     memmove(end, data, length);
     end[length] = 0;
     mTextLength += length;
+    return true;
+}
+
+bool cTSAlbumLoader::HandleDefault(const char* data, uint32 length) {
+    cRZString text;
+    text.FromChar(data, length);
     return true;
 }

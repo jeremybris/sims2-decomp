@@ -107,20 +107,17 @@ public:
 // guess: stub, needed so that the vtable is emitted
 cTSAudioCustomPlaylistManager::cTSAudioCustomPlaylistManager() : mRefCount(0) {}
 
-// Not matching yet
 bool cTSAudioCustomPlaylistManager::QueryInterface(uint32 id, void** out) {
     switch (id) {
-    case 1:
-        *out = static_cast<cIGZUnknown*>(this);
-        break;
     case 0xb4050bc9:
         *out = static_cast<cITSAudioCustomPlaylistManager*>(this);
-        break;
-    default:
-        return false;
+        return true;
+    case 1:
+        *out = static_cast<cIGZUnknown*>(this);
+        AddRef();
+        return true;
     }
-    AddRef();
-    return true;
+    return false;
 }
 
 uint32 cTSAudioCustomPlaylistManager::Release() {
